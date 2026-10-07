@@ -16,7 +16,20 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <!-- NOT `black-translucent`, and this is load-bearing. That value asks iOS for a full-bleed
+         window, and in an installed PWA it trips WebKit 301108 ("REGRESSION (iOS 26): <meta
+         name=viewport> does not work correctly for viewport-fit=cover"): the web view is SIZED as
+         (screen - top safe-area inset) but POSITIONED at the physical top of the screen, so the
+         shortfall — exactly the top inset, measured at 62pt on an iPhone 16 Pro — is left as a
+         dead band along the bottom that the page cannot paint into. innerHeight, 100dvh, 100vh
+         and 100% all report the short height and all of them are telling the truth.
+         With the status bar opaque, iOS places the web view below it and sizes it correctly, so
+         there is no band at all. The cost is the map no longer bleeding under the Dynamic Island;
+         the gain is a shell that actually reaches the bottom of the screen. `theme-color` below
+         paints that strip, and matches the dark chrome the bottom nav and widgets already use.
+         viewport-fit=cover stays: it is what lets the shell run under the home indicator, which
+         `.pb-safe` then pads for. -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta property="og:site_name" content="FechTin Go" />
     <!-- The percent-delimited tokens below are filled at build time from the country registry
          (src/lib/country/names.ts) by the `homepage-seo` plugin in vite.config.ts. Adding a

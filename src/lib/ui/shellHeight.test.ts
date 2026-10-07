@@ -23,6 +23,15 @@ describe("app shell height", () => {
     });
   }
 
+  it("does not ask iOS for the full-bleed status bar that WebKit 301108 mis-sizes", () => {
+    // `black-translucent` makes an installed iOS PWA size its web view as (screen - top inset)
+    // while drawing it from the top of the screen, leaving a dead band along the bottom that no
+    // CSS can paint into. See the note beside the tag in index.html.
+    const style = html.match(/<meta\s+name="apple-mobile-web-app-status-bar-style"[^>]*content="([^"]*)"/)?.[1];
+    expect(style).toBeDefined();
+    expect(style).not.toBe("black-translucent");
+  });
+
   it("index.css is still the one place the shell's height is set", () => {
     const css = readFileSync(new URL("../../index.css", import.meta.url), "utf8");
     expect(css).toMatch(/height:\s*var\(--app-h\)/);

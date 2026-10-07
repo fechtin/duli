@@ -1,74 +1,49 @@
 /**
- * iOS standalone (PWA) leaves the app shell shorter than its own window, which shows up as a
- * blank strip below the bottom nav.
+ * The app shell is `position: fixed` and sized from `--app-h`, which this module measures.
  *
- * Read the cascade before touching this file. Four fixes were shipped before this comment was
- * written and NONE of them reached the screen, because `<body class="h-full">` in index.html
- * beat `body { height: var(--app-h) }` on specificity — the number below was correct and no
- * element read it. src/lib/ui/shellHeight.test.ts now guards that. If the strip is back, check
- * that guard first; a wrong number here is the second thing to suspect, not the first.
+ * TWO separate things once produced the blank strip below the bottom nav on an iPhone, and
+ * confusing them cost five rounds of fixes. Keep them apart:
  *
- * As for the number: `100dvh`,
- * `position: fixed; inset: 0` (which resolves against the initial containing block), `height:
- * 100%` and `window.innerHeight` are every one of them the height of the layout viewport — and
- * in standalone WebKit reports that as the SAFE-AREA height, short by the top and bottom insets
- * (~93pt on a home-indicator iPhone), even though `viewport-fit=cover` has already put the app's
- * origin at the physical top of the screen. So the whole shortfall lands at the bottom. Measuring
- * it in JS was just the third syntax for the same wrong number.
+ * 1. A CASCADE BUG, now fixed. `<body class="h-full">` in index.html beat
+ *    `body { height: var(--app-h) }` on specificity, so every number this module computed went
+ *    into a custom property that no element read. src/lib/ui/shellHeight.test.ts guards it.
  *
- * The one height iOS cannot get wrong is the screen's: an iPhone standalone window IS the entire
- * screen, and `screen.width/height` are hardware values that are never stale. So the measured
- * viewport is treated as a FLOOR, not an answer, and lifted to the screen height when the
- * shortfall is inset-sized. The bound matters — an iPad in Stage Manager is a standalone window
- * that is genuinely much shorter than its screen, and lifting it there would push the shell off
- * the bottom instead of the other way round.
+ * 2. A WEBKIT BUG, which is NOT ours. WebKit 301108, "REGRESSION (iOS 26): <meta name=viewport>
+ *    does not work correctly for viewport-fit=cover". In an iOS standalone PWA that asks for
+ *    `viewport-fit=cover`, the layout viewport is sized as (screen − top safe-area inset) while
+ *    being rendered from the physical top of the screen, so the shortfall — exactly the top inset,
+ *    62pt on an iPhone 16 Pro — is left as a dead band at the BOTTOM that the page cannot paint
+ *    into. `innerHeight`, `visualViewport.height`, `100vh`, `100dvh` and `100%` all agree on the
+ *    short number, and they are all telling the truth: the web view really is that tall.
  *
- * `visualViewport.height` shrinks while the soft keyboard is up, so the larger of the two
- * measurements is used: an open keyboard must not resize the shell.
+ * A previous revision tried to out-smart (2) by treating `screen.height` as the real window and
+ * lifting the shell to it. That is wrong and was measured to be wrong: the shell grew by 62pt, the
+ * bottom nav moved 62pt down, its lower half was clipped away by the edge of the web view, and the
+ * dead band stayed exactly where it was. Nothing a page does can paint outside its web view.
+ * Do not reintroduce a lift here. The dead band is addressed in index.html, by not asking for the
+ * full-bleed mode that triggers it.
+ *
+ * So: the measurement is simply the viewport, and the only subtlety left is the soft keyboard.
+ * `visualViewport.height` shrinks while the keyboard is up and `innerHeight` does not, so the
+ * larger of the two is taken — an open keyboard must not resize the shell.
  */
-
-/** Largest shortfall against the screen that can plausibly be safe-area insets, in CSS px. */
-const MAX_INSET_SHORTFALL = 140;
 
 /** Everything the shell's height is decided from, so the decision itself can be tested. */
 export interface ViewportReading {
   innerHeight: number;
   /** `visualViewport.height`, absent on browsers that don't have the API. */
   visualHeight?: number;
-  /** `screen.width` / `screen.height` as reported, i.e. possibly not swapped for orientation. */
-  screenWidth: number;
-  screenHeight: number;
-  portrait: boolean;
-  /**
-   * `navigator.standalone`, a WebKit-only property — which is exactly the gate wanted here.
-   * `(display-mode: standalone)` would also match an installed Android PWA, whose window really
-   * is shorter than the screen by the system navigation bar; lifting that one to the screen
-   * height would slide the bottom nav under the gesture bar.
-   */
-  iosStandalone: boolean;
 }
 
-/** Chooses the shell height. See the file header for why the screen gets the final say. */
+/** Chooses the shell height. See the file header for why the screen is deliberately not consulted. */
 export function resolveAppHeight(r: ViewportReading): number {
-  const measured = Math.max(r.innerHeight || 0, r.visualHeight ?? 0);
-  if (!r.iosStandalone || !r.screenWidth || !r.screenHeight) return measured;
-  // iOS has swapped screen.width/height on orientation change in some versions and not others, so
-  // ask the orientation rather than trusting which property is which.
-  const screenH = r.portrait
-    ? Math.max(r.screenWidth, r.screenHeight)
-    : Math.min(r.screenWidth, r.screenHeight);
-  const shortfall = screenH - measured;
-  return shortfall > 0 && shortfall <= MAX_INSET_SHORTFALL ? screenH : measured;
+  return Math.max(r.innerHeight || 0, r.visualHeight ?? 0);
 }
 
 function read(): ViewportReading {
   return {
     innerHeight: window.innerHeight,
     visualHeight: window.visualViewport?.height,
-    screenWidth: window.screen.width,
-    screenHeight: window.screen.height,
-    portrait: window.matchMedia("(orientation: portrait)").matches,
-    iosStandalone: (window.navigator as Navigator & { standalone?: boolean }).standalone === true,
   };
 }
 
