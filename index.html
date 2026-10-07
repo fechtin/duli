@@ -1,5 +1,11 @@
 <!doctype html>
-<html lang="vi" class="h-full">
+<!-- The root and body elements carry no height utility, and src/lib/ui/shellHeight.test.ts keeps
+     it that way. `.h-full` is a Tailwind utility (specificity 0,1,0, emitted after @layer base),
+     so it beats the `height: var(--app-h)` rule in src/index.css and silently pins the fixed
+     shell to 100% of the initial containing block — the very viewport iOS standalone
+     under-reports. That is why four rounds of measuring the right height in viewportLock.ts
+     changed nothing on an iPhone: nothing ever read the variable they wrote. -->
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -64,7 +70,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="h-full">
+  <body>
     <!-- Pre-hydration content. createRoot() clears #root before its first paint, so this is only
          ever read by a crawler that doesn't run JS (most of the ones behind LLM answers) and by a
          reader whose bundle hasn't arrived yet. On every route except "/" the Worker replaces it

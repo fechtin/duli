@@ -2,7 +2,13 @@
  * iOS standalone (PWA) leaves the app shell shorter than its own window, which shows up as a
  * blank strip below the bottom nav.
  *
- * Three fixes were tried before this one and all three read the SAME number. `100dvh`,
+ * Read the cascade before touching this file. Four fixes were shipped before this comment was
+ * written and NONE of them reached the screen, because `<body class="h-full">` in index.html
+ * beat `body { height: var(--app-h) }` on specificity — the number below was correct and no
+ * element read it. src/lib/ui/shellHeight.test.ts now guards that. If the strip is back, check
+ * that guard first; a wrong number here is the second thing to suspect, not the first.
+ *
+ * As for the number: `100dvh`,
  * `position: fixed; inset: 0` (which resolves against the initial containing block), `height:
  * 100%` and `window.innerHeight` are every one of them the height of the layout viewport — and
  * in standalone WebKit reports that as the SAFE-AREA height, short by the top and bottom insets
