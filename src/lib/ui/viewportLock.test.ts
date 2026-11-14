@@ -2,11 +2,12 @@ import { describe, expect, it } from "vitest";
 import { resolveAppHeight } from "./viewportLock";
 
 /**
- * The shell is the viewport, full stop. The screen is deliberately not an input any more: a
- * previous revision lifted the shell to `screen.height` to chase the dead band WebKit 301108
- * leaves at the bottom of an iOS standalone window, and that was measured on-device to make
- * things worse — the bottom nav moved down by the inset and had its lower half clipped off by
- * the edge of the web view, while the band stayed. See the module header.
+ * The shell is the viewport, full stop. The screen is deliberately not an input any more: two
+ * previous revisions lifted the shell to `screen.height` to chase the band WebKit 301108 leaves
+ * at the bottom of an iOS 26 standalone window, and that was measured on-device to make things
+ * worse — the bottom nav moved down by the inset and had its lower half clipped at the short
+ * viewport edge, while the band stayed. The band is closed by the standalone `html` min-height
+ * rule in index.css, after which the viewport this function reads is the full screen anyway.
  */
 describe("resolveAppHeight", () => {
   it("is the window height", () => {
@@ -22,8 +23,9 @@ describe("resolveAppHeight", () => {
   });
 
   it("does not inflate a short window towards any screen size", () => {
-    // iPhone 16 Pro: the window reads 812 inside an 874pt screen. 812 is the truth — the missing
-    // 62pt is outside the web view and no CSS height can paint there.
+    // iPhone 17: the window reads 812 inside an 874pt screen while the document is short. Fixed
+    // content is clipped at 812, so a taller shell only loses its bottom; the document rule in
+    // index.css is what turns this reading into 874.
     expect(resolveAppHeight({ innerHeight: 812, visualHeight: 812 })).toBe(812);
   });
 

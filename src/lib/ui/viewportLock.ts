@@ -8,20 +8,21 @@
  *    `body { height: var(--app-h) }` on specificity, so every number this module computed went
  *    into a custom property that no element read. src/lib/ui/shellHeight.test.ts guards it.
  *
- * 2. A WEBKIT BUG, which is NOT ours. WebKit 301108, "REGRESSION (iOS 26): <meta name=viewport>
- *    does not work correctly for viewport-fit=cover". In an iOS standalone PWA that asks for
- *    `viewport-fit=cover`, the layout viewport is sized as (screen − top safe-area inset) while
- *    being rendered from the physical top of the screen, so the shortfall — exactly the top inset,
- *    62pt on an iPhone 16 Pro — is left as a dead band at the BOTTOM that the page cannot paint
- *    into. `innerHeight`, `visualViewport.height`, `100vh`, `100dvh` and `100%` all agree on the
- *    short number, and they are all telling the truth: the web view really is that tall.
+ * 2. A WEBKIT BUG, which is NOT ours, fixed in CSS. WebKit 301108, "REGRESSION (iOS 26): <meta
+ *    name=viewport> does not work correctly for viewport-fit=cover". In an iOS 26 installed web
+ *    app the layout viewport is handed to the page as (screen − top safe-area inset), anchored at
+ *    the top of the screen — 812pt of an 874pt iPhone 17 — and position:fixed content is clipped
+ *    at that short edge, so `innerHeight`, `100dvh` and `100%` all report 812. The web view is
+ *    the full screen though (the page's own background shows in the 62pt band). The way out is
+ *    the standalone `html { min-height }` rule in src/index.css: once the document is at least
+ *    screen-tall, WebKit grants the full viewport, `innerHeight` becomes 874, and the fixed shell
+ *    this module sizes reaches the bottom by itself.
  *
- * A previous revision tried to out-smart (2) by treating `screen.height` as the real window and
- * lifting the shell to it. That is wrong and was measured to be wrong: the shell grew by 62pt, the
- * bottom nav moved 62pt down, its lower half was clipped away by the edge of the web view, and the
- * dead band stayed exactly where it was. Nothing a page does can paint outside its web view.
- * Do not reintroduce a lift here. The dead band is addressed in index.html, by not asking for the
- * full-bleed mode that triggers it.
+ * Two previous revisions tried to out-smart (2) here by treating `screen.height` as the real
+ * window and lifting the shell to it. That is wrong and was measured to be wrong (here and in an
+ * iOS 26.2 simulator by frappe/frappe-ui#1284): the shell grew by 62pt, the bottom nav moved
+ * 62pt down, its lower half was clipped at the short viewport edge, and the band stayed exactly
+ * where it was. Do not reintroduce a lift here.
  *
  * So: the measurement is simply the viewport, and the only subtlety left is the soft keyboard.
  * `visualViewport.height` shrinks while the keyboard is up and `innerHeight` does not, so the

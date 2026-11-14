@@ -23,17 +23,26 @@ describe("app shell height", () => {
     });
   }
 
-  it("does not ask iOS for the full-bleed status bar that WebKit 301108 mis-sizes", () => {
-    // `black-translucent` makes an installed iOS PWA size its web view as (screen - top inset)
-    // while drawing it from the top of the screen, leaving a dead band along the bottom that no
-    // CSS can paint into. See the note beside the tag in index.html.
-    const style = html.match(/<meta\s+name="apple-mobile-web-app-status-bar-style"[^>]*content="([^"]*)"/)?.[1];
-    expect(style).toBeDefined();
-    expect(style).not.toBe("black-translucent");
-  });
+  const css = readFileSync(new URL("../../index.css", import.meta.url), "utf8");
 
   it("index.css is still the one place the shell's height is set", () => {
-    const css = readFileSync(new URL("../../index.css", import.meta.url), "utf8");
     expect(css).toMatch(/height:\s*var\(--app-h\)/);
+  });
+
+  it("gives the document the screen's height in an installed iOS 26 app (WebKit 301108)", () => {
+    // The layout viewport an iOS 26 home-screen app gets is short by the top inset and clips
+    // fixed content at that edge; WebKit grants the full viewport only once the document itself
+    // is at least screen-tall. That is a page-level rule — a taller fixed shell was tried twice
+    // and only moved the nav down into the clip. The `min(100lvh, …)` cap keeps an app with an
+    // opaque status bar (inset 0, 100lvh over-reported — WebKit 316008) from scrolling.
+    const standalone = css.match(/@media\s*\(display-mode:\s*standalone\)\s*\{([\s\S]*?)\n\s*\}/)?.[1] ?? "";
+    expect(standalone).toMatch(/html\s*\{[^}]*min-height:\s*min\(\s*100lvh\s*,\s*calc\(\s*100%\s*\+\s*env\(safe-area-inset-top\)\s*\)\s*\)/);
+  });
+
+  it("the document rule, not the shell, is what grows — resolveAppHeight stays the viewport", () => {
+    // If the shell is ever lifted again this is where it shows: the only place the screen may be
+    // consulted is nowhere. viewportLock.test.ts covers the function; this covers the source.
+    const lock = readFileSync(new URL("./viewportLock.ts", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+    expect(lock).not.toMatch(/screen\.(height|availHeight)/);
   });
 });

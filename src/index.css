@@ -182,6 +182,28 @@
     overflow: hidden;
   }
 
+  /* iOS 26 installed web app (WebKit 301108): the status bar is drawn OVER the page, but the
+     layout viewport is handed to the page as (screen − top inset) anchored at the top of the
+     screen — 812pt of an 874pt iPhone 17 — and position:fixed content is clipped at that short
+     edge. innerHeight, 100dvh and `height: 100%` all report the short number. The web view
+     itself is the full screen: the canvas colour shows in the band, and that band is what every
+     "blank strip under the bottom nav" report has been.
+
+     Lifting the fixed shell to the screen height does NOT work (tried twice, measured: the nav
+     moves down and its lower half is clipped). What works is the document itself: once the
+     document is at least as tall as the screen, WebKit grants the full viewport, innerHeight
+     becomes 874, and the fixed shell reaches the bottom on its own. `100%` here is the short
+     viewport, so `100% + inset-top` is the screen; the `min(100lvh, …)` cap is for an installed
+     app whose status bar is opaque, where the inset is 0 but 100lvh still reports the full screen
+     (WebKit 316008) — without the cap that page would scroll by the status-bar height.
+     Scoped to standalone so a Safari tab (whose viewport is right) is untouched.
+     Guarded by src/lib/ui/shellHeight.test.ts. */
+  @media (display-mode: standalone) {
+    html {
+      min-height: min(100lvh, calc(100% + env(safe-area-inset-top)));
+    }
+  }
+
   body {
     /* Lock the shell to the measured window height. inset:0 was tried here first and
        is no better than the 100dvh it replaced — a fixed box resolves against the
