@@ -56,7 +56,7 @@ export const hueRoyalDestinations: Destination[] = [
       "Lăng nằm ở nơi hai nhánh của sông Hương hợp lưu.",
     ],
     travelTips: [
-      "Đi thuyền trên sông Hương tới lăng là cách tiếp cận đúng tinh thần của công trình.",
+      "Nếu có thể, tới lăng bằng thuyền trên sông Hương — lăng nằm ngay ngã ba sông, lối vào ấy hợp lẽ hơn đi xe.",
       "Đứng ở cổng chính nhìn thẳng theo trục là góc thấy rõ nhất sự đối xứng.",
     ],
     bestTime: "Tháng 1 đến tháng 4, buổi sáng",
@@ -175,7 +175,7 @@ export const hueRoyalDestinations: Destination[] = [
     type: "market",
     lng: 107.5885,
     lat: 16.4726,
-    summary: "Chợ lớn nhất Huế bên bờ sông Hương, và là nơi ăn hết một vòng ẩm thực cung đình bình dân.",
+    summary: "Chợ lớn nhất Huế, ngay đầu cầu Trường Tiền — đến để ăn hơn là để mua.",
     story:
       "Chợ Đông Ba có từ thời Nguyễn, nằm ngay đầu cầu Trường Tiền phía bờ bắc, và là chỗ để ăn hơn là để mua. Khu ẩm thực trong chợ bày đủ những món Huế mà đi lẻ ngoài phố phải chạy khắp thành phố mới gom được: bún bò, bánh bèo, bánh nậm, bánh lọc, bánh khoái, chè hạt sen, cơm hến. Ngoài ra là các quầy mè xửng, tôm chua, ruốc Huế và nón bài thơ — loại nón lá mỏng, soi lên nắng thì hiện ra hình và câu thơ ép giữa hai lớp lá. Chợ đông, chật và nói thách; nhưng đây là chỗ nhanh nhất để hiểu Huế ăn gì.",
     facts: [

@@ -46,7 +46,7 @@ export const daejeonDestinations: Destination[] = [
     type: "mountain",
     lng: 127.207,
     lat: 36.342,
-    summary: "Dãy núi hình mào gà lưng rồng, từ lâu được coi là ngọn núi linh thiêng bậc nhất miền trung.",
+    summary: "Dãy núi hình mào gà lưng rồng, nơi người Hàn xưa tin là chỗ tụ khí nhất miền trung.",
     story:
       "Tên núi ghép từ 'gà' và 'rồng' — đường sống núi gồ ghề như mào gà đặt trên lưng rồng. Người Hàn từ xưa xem đây là nơi tụ khí, nên quanh núi có rất nhiều am, chùa và cả những giáo phái nhỏ từng chọn nơi này làm đất tu. Chùa Gapsa ở sườn tây nổi tiếng nhất vào mùa thu, còn Donghaksa phía đông đẹp nhất mùa xuân khi hoa nở dọc suối. Đường mòn nối hai chùa qua đèo mất chừng bốn tiếng.",
     facts: [
@@ -81,7 +81,7 @@ export const daejeonDestinations: Destination[] = [
     lat: 36.3287,
     summary: "Khu chợ truyền thống lớn nhất miền trung, nơi bánh mì Sungsimdang xếp hàng dài mỗi ngày.",
     story:
-      "Chợ Jungang trải dài nhiều dãy phố quanh ga Daejeon, bán mọi thứ từ vải vóc, đồ khô đến thuốc bắc. Nhưng thứ khiến du khách đến Daejeon là một tiệm bánh: Sungsimdang, mở từ 1956, với món bánh mì chiên nhân đậu đỏ và bánh sầu riêng nhân kem mà người ta xếp hàng cả tiếng để mua. Daejeon vì thế được gọi đùa là 'thành phố bánh mì'. Ăn xong, đi vài bước là tới các quán mì tay và canh xương lâu năm trong chợ.",
+      "Chợ Jungang trải dài nhiều dãy phố quanh ga Daejeon, bán mọi thứ từ vải vóc, đồ khô đến thuốc bắc. Nhưng thứ kéo người ta tới Daejeon lại là một tiệm bánh: Sungsimdang, mở từ 1956, với món bánh mì chiên nhân đậu đỏ và bánh sầu riêng nhân kem mà người ta xếp hàng cả tiếng để mua. Daejeon vì thế được gọi đùa là 'thành phố bánh mì'. Ăn xong, đi vài bước là tới các quán mì tay và canh xương lâu năm trong chợ.",
     facts: [
       "Là chợ truyền thống lớn nhất khu vực Chungcheong.",
       "Tiệm bánh Sungsimdang hoạt động từ năm 1956, là biểu tượng của Daejeon.",

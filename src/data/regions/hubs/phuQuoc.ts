@@ -52,7 +52,7 @@ export const phuQuocDestinations: Destination[] = [
     lat: 10.2163,
     summary: "Chợ đêm ở Dương Đông — hải sản chọn từ bể, nước mắm và ngọc trai nuôi tại đảo.",
     story:
-      "Chợ đêm họp trên một tuyến phố ngắn ở Dương Đông, ngay cạnh Dinh Cậu, và nó gần như là trung tâm buổi tối của cả đảo. Nửa chợ là quán hải sản: bể cá sống xếp dọc mặt tiền, khách chỉ con nào thì bắt con đó cân và chế biến ngay — ghẹ, tôm tích, nhum, cá bống mú. Nửa còn lại bán ba thứ đặc sản của đảo: nước mắm Phú Quốc, hồ tiêu và ngọc trai nuôi. Nước mắm ở đây ủ trong thùng gỗ từ cá cơm đánh quanh đảo và có chỉ dẫn địa lý riêng. Chợ đông, ồn và nói thách, nhưng cân đúng và giá công khai thì vẫn nhiều hơn là không.",
+      "Chợ đêm họp trên một tuyến phố ngắn ở Dương Đông, ngay cạnh Dinh Cậu, và nó gần như là trung tâm buổi tối của cả đảo. Nửa chợ là quán hải sản: bể cá sống xếp dọc mặt tiền, khách chỉ con nào thì bắt con đó cân và chế biến ngay — ghẹ, tôm tích, nhum, cá bống mú. Nửa còn lại bán ba thứ đặc sản của đảo: nước mắm Phú Quốc, hồ tiêu và ngọc trai nuôi. Nước mắm ở đây ủ trong thùng gỗ từ cá cơm đánh quanh đảo và có chỉ dẫn địa lý riêng. Chợ đông, ồn và có nói thách, nhưng phần nhiều quán vẫn cân đúng và để giá công khai.",
     facts: [
       "Chợ họp trên một tuyến phố ngắn ở thị trấn Dương Đông, cạnh Dinh Cậu.",
       "Các quán hải sản để khách tự chọn con từ bể cá sống rồi cân và chế biến tại chỗ.",
@@ -117,7 +117,7 @@ export const phuQuocDestinations: Destination[] = [
     lat: 10.0439,
     summary: "Trại giam tù binh lớn nhất miền Nam thời chiến, nay là di tích với các mô hình phục dựng.",
     story:
-      "Ở đầu nam đảo, cách những khu nghỉ dưỡng chỉ mươi cây số, là nơi từng giam giữ hàng chục nghìn tù binh trong chiến tranh — trại giam tù binh lớn nhất miền Nam, quen gọi là nhà lao Cây Dừa. Khu di tích hôm nay giữ lại các dãy nhà giam lợp tôn, hàng rào kẽm gai nhiều lớp, chòi canh, và phục dựng bằng tượng những hình thức tra tấn từng diễn ra ở đây, trong đó có chuồng cọp kẽm gai — những lồng nhỏ đặt ngoài trời không đủ để ngồi hay nằm. Đây là phần lịch sử mà phần lớn khách tới Phú Quốc không biết, và nó đối lập gay gắt với hình ảnh hòn đảo nghỉ dưỡng.",
+      "Ở đầu nam đảo, cách những khu nghỉ dưỡng chỉ mươi cây số, là nơi từng giam giữ hàng chục nghìn tù binh trong chiến tranh — trại giam tù binh lớn nhất miền Nam, quen gọi là nhà lao Cây Dừa. Khu di tích hôm nay giữ lại các dãy nhà giam lợp tôn, hàng rào kẽm gai nhiều lớp, chòi canh, và phục dựng bằng tượng những hình thức tra tấn từng diễn ra ở đây, trong đó có chuồng cọp kẽm gai — những lồng nhỏ đặt ngoài trời không đủ để ngồi hay nằm. Đây là phần lịch sử mà phần lớn khách tới Phú Quốc không biết, và nó trái ngược hẳn với hình ảnh hòn đảo nghỉ dưỡng.",
     facts: [
       "Đây từng là trại giam tù binh lớn nhất miền Nam trong chiến tranh, quen gọi là nhà lao Cây Dừa.",
       "Khu di tích giữ lại các dãy nhà giam lợp tôn, hàng rào kẽm gai và chòi canh.",

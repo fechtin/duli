@@ -17,7 +17,7 @@ export const northeastDepthDestinations: Destination[] = [
     summary:
       "Dòng suối bậc thang chảy giữa thung lũng Huyền Đinh – Yên Tử, gắn với hệ thống đền thờ Thánh Mẫu Thượng Ngàn.",
     story:
-      "Suối Mỡ len lỏi qua thung lũng giữa dãy Huyền Đinh – Yên Tử, đổ xuống thành từng bậc nước trắng xóa rồi tụ lại ở những vũng đá trong vắt. Con đường mòn ven suối dẫn du khách đi ngược dòng, qua bóng cây cổ thụ và tiếng nước reo không dứt, tới ba ngôi đền Hạ, Trung, Thượng thờ Thánh Mẫu Thượng Ngàn — theo truyền thuyết chính là công chúa Quế Mỵ Nương, con gái vua Hùng, người đã khơi dòng nước cứu dân vùng hạn. Ngày thường nơi đây tĩnh lặng như một khu rừng riêng, còn mùa lễ hội tháng Ba âm lịch thì rộn ràng người trẩy hội từ khắp vùng Kinh Bắc.",
+      "Suối Mỡ len lỏi qua thung lũng giữa dãy Huyền Đinh – Yên Tử, đổ xuống thành từng bậc nước trắng xóa rồi tụ lại ở những vũng đá trong vắt. Lối mòn ven suối đi ngược dòng, dưới bóng cây cổ thụ và tiếng nước reo không dứt, tới ba ngôi đền Hạ, Trung, Thượng thờ Thánh Mẫu Thượng Ngàn — theo truyền thuyết chính là công chúa Quế Mỵ Nương, con gái vua Hùng, người đã khơi dòng nước cứu dân vùng hạn. Ngày thường nơi đây tĩnh lặng như một khu rừng riêng, còn mùa lễ hội tháng Ba âm lịch thì rộn ràng người trẩy hội từ khắp vùng Kinh Bắc.",
     facts: [
       "Suối nằm trong thung lũng núi Huyền Đinh – Yên Tử, cách Hà Nội khoảng 80km theo quốc lộ 31.",
       "Hệ thống đền Hạ – Trung – Thượng thờ Thánh Mẫu Thượng Ngàn trải dọc theo dòng suối.",
@@ -26,7 +26,7 @@ export const northeastDepthDestinations: Destination[] = [
     ],
     travelTips: [
       "Đi giày bám tốt: đá ven suối trơn quanh năm vì hơi nước.",
-      "Kết hợp cùng Tây Yên Tử và chùa Vĩnh Nghiêm trong một vòng cung tâm linh Bắc Giang.",
+      "Tiện đường ghép cùng Tây Yên Tử và chùa Vĩnh Nghiêm trong cùng một chuyến.",
     ],
     bestTime: "Tháng 4 đến tháng 9, mùa suối nhiều nước",
     visitDuration: "Nửa ngày",
@@ -218,7 +218,7 @@ export const northeastDepthDestinations: Destination[] = [
     summary:
       "Phiên chợ vùng cao họp mỗi sáng Chủ nhật trên cao nguyên trắng, rực rỡ váy áo người Mông Hoa.",
     story:
-      "Sáng Chủ nhật, cao nguyên Bắc Hà thức dậy từ lúc trời còn mờ sương. Người Mông Hoa, Dao, Tày, Nùng từ các bản xa đổ về, ngựa thồ nối nhau trên những con dốc, váy áo thêu rực rỡ nhuộm kín cả sườn đồi. Chợ chia thành từng khu rất rõ: khu thổ cẩm, khu thắng cố nghi ngút khói bên chảo lớn, khu rượu ngô Bản Phố rót ra can nhựa, và bãi ngựa nơi đàn ông ngồi mặc cả cả buổi. Đây là chợ phiên chứ không phải chợ du lịch — người ta tới để mua bán và gặp nhau, du khách chỉ là khách mời của một nhịp sống đã diễn ra như thế hàng trăm năm.",
+      "Sáng Chủ nhật, cao nguyên Bắc Hà thức dậy từ lúc trời còn mờ sương. Người Mông Hoa, Dao, Tày, Nùng từ các bản xa đổ về, ngựa thồ nối nhau trên những con dốc, váy áo thêu đủ màu loang kín cả sườn đồi. Chợ chia thành từng khu rất rõ: khu thổ cẩm, khu thắng cố nghi ngút khói bên chảo lớn, khu rượu ngô Bản Phố rót ra can nhựa, và bãi ngựa nơi đàn ông ngồi mặc cả cả buổi. Đây là chợ phiên chứ không phải chợ du lịch — người ta tới để mua bán và gặp nhau, còn mình chỉ là khách ghé qua một nhịp sống đã diễn ra như thế hàng trăm năm.",
     facts: [
       "Chợ chỉ họp vào sáng Chủ nhật hằng tuần, tan trước giữa trưa.",
       "Bắc Hà được gọi là 'cao nguyên trắng' vì mùa xuân mận tam hoa nở trắng đồi.",
@@ -418,7 +418,7 @@ export const northeastDepthDestinations: Destination[] = [
     summary:
       "Thác ba tầng giữa rừng Chiêm Hóa, mỗi tầng đổ xuống một hồ nước trong xanh dưới chân núi Phiêng Khàng.",
     story:
-      "Từ Chiêm Hóa đi thêm hai mươi lăm cây số rồi lội bộ chừng một cây số đường rừng là nghe tiếng nước. Thác Bản Ba đổ ba tầng nối nhau trên dòng ngòi Ba: tầng Tát Củm cao nhất, nước rơi thẳng xuống một hồ sâu màu ngọc; tầng Tát Cao và Tát Gió thấp hơn nhưng trải rộng, nước lan trên mặt đá thành từng dải mỏng như voan. Xung quanh là rừng nguyên sinh còn nguyên tán, và những thửa ruộng bậc thang của người Tày bản Ba ôm lấy chân núi. Nơi đây được công nhận danh thắng cấp quốc gia từ năm 2007 nhưng vẫn giữ được vẻ vắng vẻ hiếm có.",
+      "Từ Chiêm Hóa đi thêm hai mươi lăm cây số rồi lội bộ chừng một cây số đường rừng là nghe tiếng nước. Thác Bản Ba đổ ba tầng nối nhau trên dòng ngòi Ba: tầng Tát Củm cao nhất, nước rơi thẳng xuống một hồ sâu màu ngọc; tầng Tát Cao và Tát Gió thấp hơn nhưng trải rộng, nước lan trên mặt đá thành từng dải mỏng như voan. Xung quanh là rừng nguyên sinh còn nguyên tán, và những thửa ruộng bậc thang của người Tày bản Ba ôm lấy chân núi. Được công nhận danh thắng cấp quốc gia từ năm 2007, vậy mà đến giờ vẫn vắng, hiếm nơi nào được như thế.",
     facts: [
       "Thác gồm ba tầng chính trên dòng ngòi Ba, ở độ cao địa hình khoảng 170m.",
       "Được công nhận là danh thắng cấp quốc gia năm 2007.",

@@ -13,18 +13,18 @@ export const southeastDestinations: Destination[] = [
     lng: 107.0843,
     lat: 10.3349,
     summary:
-      "Thành phố biển gần Sài Gòn với bãi tắm dài và tượng Chúa Kitô khổng lồ trên đỉnh Núi Nhỏ.",
+      "Bãi biển cuối tuần của người Sài Gòn, với tượng Chúa dang tay trên Núi Nhỏ mà bạn leo được lên tận cánh tay.",
     story:
-      "Vũng Tàu là thành phố biển thân quen của người Sài Gòn, chỉ cách trung tâm vài giờ xe. Bãi Sau trải dài cát vàng, sóng êm, đông vui mỗi cuối tuần; Bãi Trước lại lặng lẽ với hàng dừa nghiêng đón hoàng hôn. Trên đỉnh Núi Nhỏ, tượng Chúa Kitô cao 32 mét dang tay nhìn ra biển, du khách leo gần 800 bậc thang để lên tới chân tượng và phóng tầm mắt khắp thành phố. Hải sản tươi rói, gió biển mặn mòi và những con đường ven biển làm nên một Vũng Tàu hào sảng, phóng khoáng rất Nam Bộ.",
+      "Vũng Tàu là chỗ người Sài Gòn chạy xuống tắm biển trong ngày: sáng đi, chiều về. Bãi Sau dài, cát vàng, sóng vừa, cuối tuần đông kín dù và ghế; Bãi Trước ở phía bên kia thành phố không tắm được nhưng là nơi dân địa phương ra ngồi hóng gió chiều dưới hàng dừa. Trên đỉnh Núi Nhỏ là tượng Chúa Kitô cao 32 mét dang tay ra biển; leo gần 800 bậc mới tới chân tượng, rồi còn chui vào trong, lên cầu thang xoắn ra tận vai tượng để đứng trên cánh tay nhìn xuống cả thành phố. Gần đó là hải đăng từ 1862, một trong những ngọn cổ nhất nước. Vũng Tàu không đẹp kiểu hoang sơ; nó là thành phố biển sống thật, có hải sản rẻ, bánh khọt và những con đường ven biển chạy xe máy rất sướng.",
     facts: [
       "Tượng Chúa Kitô Vũng Tàu cao 32 mét, hoàn thành năm 1994.",
-      "Bên trong tượng có cầu thang xoắn dẫn lên hai cánh tay dang rộng.",
+      "Trong tượng có cầu thang xoắn dẫn lên hai cánh tay dang rộng.",
       "Bãi Sau (Thùy Vân) là bãi tắm chính, dài hơn 8 km.",
-      "Hải đăng Vũng Tàu xây từ năm 1862 là một trong những ngọn cổ nhất Việt Nam.",
+      "Hải đăng Vũng Tàu xây từ năm 1862, một trong những ngọn cổ nhất Việt Nam.",
     ],
     travelTips: [
-      "Leo lên tượng Chúa vào sáng sớm để tránh nắng và đông người.",
-      "Thử bánh khọt Vũng Tàu, đặc sản trứ danh của thành phố.",
+      "Leo tượng Chúa lúc mới mở cửa buổi sáng: bậc thang trống trải không bóng cây, sau 9h vừa nắng vừa phải xếp hàng chui lên cánh tay.",
+      "Bánh khọt là món phải ăn ở Vũng Tàu; quán nào đông người địa phương buổi sáng thì vào.",
     ],
     bestTime: "Tháng 11 đến tháng 4 (mùa khô, biển êm)",
     visitDuration: "1–2 ngày",
@@ -47,18 +47,18 @@ export const southeastDestinations: Destination[] = [
     lng: 106.6062,
     lat: 8.6831,
     summary:
-      "Quần đảo hoang sơ giữa Biển Đông, nổi tiếng với bãi biển nguyên sơ, hệ sinh thái biển và di tích nhà tù lịch sử.",
+      "Quần đảo 16 hòn ngoài khơi, nửa là nhà tù cũ và nghĩa trang Hàng Dương, nửa là biển vắng, san hô và bãi rùa đẻ.",
     story:
-      "Côn Đảo là quần đảo gồm 16 hòn đảo lớn nhỏ nằm ngoài khơi Biển Đông, từng được mệnh danh là 'địa ngục trần gian' với hệ thống nhà tù khắc nghiệt thời thực dân. Ngày nay, Côn Đảo hồi sinh thành điểm đến tâm linh và sinh thái bậc nhất: nghĩa trang Hàng Dương với mộ chị Võ Thị Sáu linh thiêng, những bãi biển nước trong vắt, rạn san hô và rùa biển lên đẻ trứng mỗi mùa. Vẻ đẹp tĩnh lặng, trầm mặc xen lẫn hoang sơ khiến Côn Đảo trở thành nơi vừa để chiêm nghiệm vừa để nghỉ dưỡng giữa thiên nhiên thuần khiết.",
+      "Côn Đảo là nơi hiếm hoi mà người ta đi vừa để viếng vừa để nghỉ, và hai việc ấy không hề mâu thuẫn. Hơn một thế kỷ đảo là nhà tù; người Pháp rồi chính quyền Sài Gòn giam tù chính trị ở đây, và cái tên 'địa ngục trần gian' là của những người từng ở trong đó. Trại giam và chuồng cọp vẫn mở cho vào xem. Nghĩa trang Hàng Dương là nơi an nghỉ của hàng nghìn người, trong đó có chị Võ Thị Sáu; người Việt lên đảo gần như ai cũng ra viếng mộ chị lúc nửa đêm, nghĩa trang sáng đèn và đông người hơn ban ngày. Ban ngày thì đảo là một chuyện khác hẳn: bãi biển dài không một bóng người, nước trong, san hô ngay gần bờ, và mùa hè rùa biển bò lên bãi đẻ trứng trong Vườn quốc gia. Đảo nhỏ, đi xe máy một vòng là hết, nhưng ít người về trong hai ngày.",
     facts: [
-      "Vườn quốc gia Côn Đảo bảo tồn rùa biển và rạn san hô quý hiếm.",
+      "Vườn quốc gia Côn Đảo bảo tồn rùa biển và rạn san hô.",
       "Nghĩa trang Hàng Dương là nơi an nghỉ của hàng nghìn tù nhân yêu nước.",
-      "Du khách thường viếng mộ chị Võ Thị Sáu vào lúc nửa đêm.",
-      "Côn Đảo từng được tạp chí du lịch quốc tế bình chọn là đảo bí ẩn nhất thế giới.",
+      "Người đi viếng thường ra mộ chị Võ Thị Sáu lúc nửa đêm.",
+      "Côn Đảo từng được một tạp chí du lịch quốc tế bình chọn là đảo bí ẩn nhất thế giới.",
     ],
     travelTips: [
-      "Đặt vé máy bay hoặc tàu cao tốc sớm vì lượng khách giới hạn.",
-      "Mang theo đồ lễ giản dị nếu muốn viếng nghĩa trang Hàng Dương ban đêm.",
+      "Đặt máy bay hoặc tàu cao tốc sớm, nhất là cuối tuần và dịp lễ: chuyến ít, chỗ hết nhanh, và tàu hay hủy khi biển động.",
+      "Nếu đi viếng Hàng Dương ban đêm, mang đồ lễ giản dị thôi; ăn mặc kín, nói nhỏ, và nên đi theo người địa phương lần đầu.",
     ],
     bestTime: "Tháng 3 đến tháng 9 (biển lặng, dễ ra đảo nhỏ)",
     visitDuration: "2–3 ngày",
@@ -80,18 +80,18 @@ export const southeastDestinations: Destination[] = [
     lng: 107.4286,
     lat: 11.4231,
     summary:
-      "Khu dự trữ sinh quyển rộng lớn với rừng nhiệt đới nguyên sinh, đa dạng động thực vật và khu cứu hộ gấu, voọc.",
+      "Rừng nhiệt đới nguyên sinh lớn nhất còn lại ở Nam Bộ, cách Sài Gòn vài giờ xe: đạp xe trong rừng, soi thú đêm, chèo thuyền ở Bàu Sấu.",
     story:
-      "Vườn quốc gia Cát Tiên trải rộng trên ba tỉnh, là một trong những khu rừng nhiệt đới nguyên sinh quý giá nhất còn sót lại ở Nam Bộ. Đây là khu dự trữ sinh quyển được UNESCO công nhận, mái nhà của hàng trăm loài chim, thú quý như voi, bò tót, vượn đen má vàng. Du khách đạp xe xuyên rừng tới cây tung cổ thụ ngàn năm, chèo thuyền trên Bàu Sấu ngắm cá sấu hoang dã, hay ghé Trung tâm cứu hộ Linh trưởng và gấu. Đêm xuống, tour soi đèn tìm thú hoang mang lại cảm giác phiêu lưu giữa thiên nhiên hoang dã đậm chất rừng già.",
+      "Cát Tiên là mảng rừng già thật sự gần Sài Gòn nhất, và vào đến trong là quên ngay thành phố. Rừng trải trên ba tỉnh, UNESCO xếp vào khu dự trữ sinh quyển; có voi, bò tót, vượn đen má vàng, hàng trăm loài chim, dù phần lớn bạn chỉ nghe thấy chứ không thấy. Cách đi phổ biến là thuê xe đạp chạy theo đường mòn trong rừng, tới cây tung ngàn năm có bộ rễ bạnh cao hơn đầu người, hay đi bộ vào Bàu Sấu, đầm nước giữa rừng nơi cá sấu hoang dã còn sống, chèo thuyền ra lúc chiều là thấy chúng nổi đầu. Trung tâm cứu hộ gấu và linh trưởng ở trong vườn nhận thú từ các vụ buôn lậu, vào xem được. Đêm thì có xe mở chạy chậm soi đèn tìm nai, hoẵng ăn cỏ ven đường; không chắc gặp gì, nhưng tiếng rừng đêm đã đáng.",
     facts: [
-      "Cát Tiên được UNESCO công nhận là khu dự trữ sinh quyển thế giới năm 2001.",
-      "Bàu Sấu là vùng đất ngập nước Ramsar quan trọng quốc tế.",
-      "Vườn là nơi cư trú của loài tê giác Java cuối cùng ở Việt Nam (đã tuyệt chủng năm 2010).",
-      "Cây tung cổ thụ trong rừng có bộ rễ bạnh khổng lồ nổi tiếng.",
+      "Cát Tiên được UNESCO công nhận khu dự trữ sinh quyển thế giới năm 2001.",
+      "Bàu Sấu là vùng đất ngập nước Ramsar có tầm quan trọng quốc tế.",
+      "Nơi sống của con tê giác Java cuối cùng ở Việt Nam, đã tuyệt chủng năm 2010.",
+      "Cây tung cổ thụ trong rừng có bộ rễ bạnh khổng lồ.",
     ],
     travelTips: [
-      "Đặt tour soi thú đêm và chèo thuyền Bàu Sấu trước với ban quản lý vườn.",
-      "Mang giày leo núi, áo dài tay và thuốc chống vắt khi đi rừng sâu.",
+      "Tour soi thú đêm và chuyến đi Bàu Sấu phải đặt trước với ban quản lý vườn; đến nơi mới hỏi thường hết chỗ hoặc không có người dẫn.",
+      "Đi giày kín, áo dài tay và xịt thuốc chống vắt trước khi vào rừng, nhất là mùa mưa; vắt ở đây nhiều thật, không phải lời dọa.",
     ],
     bestTime: "Tháng 12 đến tháng 5 (mùa khô, dễ di chuyển trong rừng)",
     visitDuration: "1–2 ngày",
@@ -114,18 +114,18 @@ export const southeastDestinations: Destination[] = [
     lng: 106.98923,
     lat: 10.91852,
     summary:
-      "Khu du lịch sinh thái với thác nước trải rộng, vườn hoa và không gian xanh mát gần Biên Hòa.",
+      "Thác thấp trải rộng qua nhiều bậc đá trong một khu du lịch có bãi cỏ và chỗ cắm trại, điểm dã ngoại cuối tuần gần Biên Hòa.",
     story:
-      "Thác Giang Điền nằm giữa vùng quê Đồng Nai, là điểm đến quen thuộc cho những chuyến dã ngoại cuối tuần của người Sài Gòn và Biên Hòa. Dòng thác không quá hùng vĩ nhưng trải rộng, nước đổ qua các bậc đá tạo nên bức tranh êm dịu giữa rừng cây. Khu du lịch được quy hoạch thành những thảm cỏ xanh, vườn hoa rực rỡ, hồ nước và khu cắm trại lý tưởng cho gia đình. Vào mùa mưa, thác trở nên cuồn cuộn và đẹp nhất; mùa khô nước hiền hòa, thích hợp ngồi bên bờ nghe tiếng nước reo và tận hưởng không khí trong lành.",
+      "Giang Điền không phải thác để trầm trồ, mà là thác để trải bạt ngồi cả ngày. Nước đổ qua nhiều bậc đá rộng, cao khoảng hai chục mét, thành một dải trắng loang giữa cây; mùa mưa thì ầm ầm và đục, mùa khô hiền hơn, lộ đá và lội được. Quanh thác là khu du lịch làm sẵn: thảm cỏ cắt gọn, vườn hoa, hồ nước, chỗ dựng lều và sân cho các công ty về teambuilding, nên cuối tuần đông gia đình và các nhóm trẻ từ Sài Gòn, Biên Hòa. Thợ ảnh cưới cũng hay chọn chỗ này. Đi với trẻ con hay nhóm bạn thì hợp; đi tìm thiên nhiên hoang dã thì không.",
     facts: [
-      "Thác Giang Điền cao khoảng 20 mét, trải rộng nhiều tầng đá.",
-      "Khu du lịch có dịch vụ cắm trại, picnic và teambuilding.",
-      "Mùa mưa (tháng 6–10) là lúc thác đẹp và nhiều nước nhất.",
-      "Nơi đây thường được chọn làm bối cảnh chụp ảnh cưới.",
+      "Thác cao khoảng 20 mét, trải rộng qua nhiều tầng đá.",
+      "Khu du lịch có cắm trại, picnic và sân teambuilding.",
+      "Mùa mưa (tháng 6–10) thác nhiều nước và đẹp nhất.",
+      "Thường được chọn làm chỗ chụp ảnh cưới.",
     ],
     travelTips: [
-      "Đi vào mùa mưa nếu muốn ngắm thác nhiều nước và hùng vĩ.",
-      "Mang theo đồ ăn để picnic trên các thảm cỏ trong khu du lịch.",
+      "Đi mùa mưa nếu muốn thấy thác đầy; mùa khô nước ít nhưng lội xuống chân thác được, hợp đi với trẻ con.",
+      "Mang đồ ăn vào tự trải bạt trên bãi cỏ; đồ ăn trong khu có nhưng ít lựa chọn, cuối tuần phải chờ.",
     ],
     bestTime: "Tháng 6 đến tháng 10 (mùa mưa, thác nhiều nước)",
     visitDuration: "Nửa ngày",
@@ -145,18 +145,18 @@ export const southeastDestinations: Destination[] = [
     lng: 106.6515,
     lat: 10.9787,
     summary:
-      "Ngôi miếu cổ thờ Bà Thiên Hậu, trung tâm lễ hội rước kiệu lớn nhất Bình Dương dịp rằm tháng Giêng.",
+      "Miếu người Hoa ở Thủ Dầu Một thờ Bà Thiên Hậu; rằm tháng Giêng rước kiệu Bà qua phố, cả thành phố đóng đường đi theo.",
     story:
-      "Chùa Bà Thiên Hậu ở Thủ Dầu Một là ngôi miếu cổ do cộng đồng người Hoa lập nên để thờ Thiên Hậu Thánh Mẫu, vị thần bảo hộ cho người đi biển và cầu bình an. Kiến trúc đậm phong cách Hoa Nam với mái ngói âm dương, những hình rồng phượng tinh xảo và làn khói nhang nghi ngút quanh năm. Vào dịp rằm tháng Giêng, lễ rước kiệu Bà diễn ra tưng bừng, thu hút hàng vạn người từ khắp nơi đổ về, biến cả thành phố thành một biển người với cờ phướn, lân sư rồng rộn ràng. Đây là lễ hội văn hóa tâm linh lớn và đặc sắc bậc nhất miền Đông Nam Bộ.",
+      "Ngày thường chùa Bà là một miếu Hoa cỡ vừa giữa phố Thủ Dầu Một: mái ngói âm dương, rồng phượng gốm trên nóc, nhang vòng treo lủng lẳng và khói cay mắt. Bốn bang người Hoa trong vùng cùng góp xây để thờ Thiên Hậu, vị thần phù hộ người đi biển mà dân di cư mang theo khi vào Nam. Người Bình Dương lên đây đầu năm 'vay lộc' Bà, cuối năm quay lại trả lễ, nên lúc nào cũng có người. Nhưng phải đến rằm tháng Giêng mới thấy hết: kiệu Bà được rước ra khỏi miếu đi vòng qua phố, hàng vạn người theo sau, lân sư rồng múa suốt đoạn đường, các gia đình người Hoa đặt bàn cúng trước cửa và phát nước miễn phí cho người đi lễ. Thành phố nhỏ ngày đó không còn chỗ chen.",
     facts: [
       "Lễ rước kiệu Bà rằm tháng Giêng là lễ hội lớn nhất Bình Dương.",
-      "Miếu do bốn bang người Hoa ở Thủ Dầu Một cùng xây dựng.",
-      "Kiến trúc mang đậm phong cách đền miếu Hoa Nam truyền thống.",
-      "Người dân đến vay lộc đầu năm và trả lễ cuối năm tại miếu.",
+      "Miếu do bốn bang người Hoa ở Thủ Dầu Một cùng xây.",
+      "Kiến trúc theo lối đền miếu Hoa Nam truyền thống.",
+      "Người dân lên miếu vay lộc đầu năm và trả lễ cuối năm.",
     ],
     travelTips: [
-      "Đến vào rằm tháng Giêng để xem lễ rước kiệu Bà hoành tráng.",
-      "Ăn mặc lịch sự, kín đáo khi vào dâng hương trong miếu.",
+      "Muốn xem rước kiệu thì đến từ sáng rằm tháng Giêng và gửi xe xa trung tâm: các đường quanh miếu đóng hết, đi bộ vào.",
+      "Vào dâng hương mặc kín đáo; ngày lễ nhang đốt rất nhiều, dễ bị khói, trẻ nhỏ nên đứng ngoài sân.",
     ],
     bestTime: "Rằm tháng Giêng âm lịch (mùa lễ hội)",
     visitDuration: "1–2 giờ",
@@ -176,18 +176,18 @@ export const southeastDestinations: Destination[] = [
     lng: 106.6219,
     lat: 11.0331,
     summary:
-      "Khu du lịch khổng lồ kết hợp đền thờ, vườn thú, biển nhân tạo và công viên giải trí bậc nhất miền Nam.",
+      "Tổ hợp giải trí khổng lồ ở Bình Dương: đền dát vàng, núi giả, vườn thú, biển nhân tạo và trò chơi, tất cả trong một khuôn viên.",
     story:
-      "Khu du lịch Đại Nam (Lạc Cảnh Đại Nam Văn Hiến) là một trong những tổ hợp giải trí lớn nhất Việt Nam, trải rộng hàng trăm hecta giữa Bình Dương. Nơi đây quy tụ đủ mọi sắc thái: đền thờ Đại Nam Quốc Tự nguy nga dát vàng, dãy núi Ngũ Hành Sơn nhân tạo, vườn thú safari với cả nghìn loài, biển nhân tạo nhân tạo rộng nhất nước và khu trò chơi cảm giác mạnh. Một ngày ở Đại Nam có thể vừa chiêm bái tâm linh, vừa cho trẻ con vui chơi, vừa tắm biển nhân tạo, khiến đây thành điểm đến gia đình lý tưởng dịp cuối tuần và lễ tết.",
+      "Đại Nam, tên đầy đủ là Lạc Cảnh Đại Nam Văn Hiến, là một thứ rất khó mô tả cho người chưa đi: hàng trăm hecta ở Bình Dương, trong đó có một ngôi đền dát vàng thờ vua Hùng và các danh nhân, một dãy núi Ngũ Hành Sơn xây bằng bê tông, vườn thú safari, biển nhân tạo có sóng rộng nhất nước, trường đua, và khu trò chơi cảm giác mạnh, tất cả cạnh nhau. Người lớn trong nhà đi lễ đền, trẻ con tắm biển giả và chơi trò chơi, rồi cả nhà gặp lại ăn trưa; vì thế dịp lễ tết chỗ này đông kinh khủng. Đẹp hay không tùy mắt mỗi người, nhưng về quy mô thì Việt Nam không có chỗ thứ hai giống vậy, và đi một lần để biết cũng đáng.",
     facts: [
-      "Đại Nam là một trong những khu du lịch có diện tích lớn nhất Việt Nam.",
-      "Biển nhân tạo tại đây từng được ghi nhận là lớn nhất nước.",
-      "Đền Đại Nam Quốc Tự được dát vàng và xây bằng vật liệu quý.",
+      "Đại Nam là một trong những khu du lịch rộng nhất Việt Nam.",
+      "Biển nhân tạo ở đây từng được ghi nhận là lớn nhất nước.",
+      "Đền Đại Nam Quốc Tự dát vàng, xây bằng vật liệu quý.",
       "Vườn thú safari nuôi nhiều loài quý hiếm trong môi trường bán hoang dã.",
     ],
     travelTips: [
-      "Mua vé combo trọn gói để tiết kiệm khi chơi nhiều khu.",
-      "Đi sớm và mang đồ bơi nếu muốn trải nghiệm khu biển nhân tạo.",
+      "Định chơi từ hai khu trở lên thì mua vé combo ngay ở cổng, rẻ hơn hẳn mua lẻ từng khu bên trong.",
+      "Đến lúc mở cửa và mang đồ bơi sẵn: khu biển nhân tạo đông dần từ trưa, và nắng Bình Dương giữa ngày không có bóng cây che.",
     ],
     bestTime: "Tháng 11 đến tháng 4 (mùa khô, trời mát)",
     visitDuration: "1 ngày",
@@ -209,18 +209,18 @@ export const southeastDestinations: Destination[] = [
     lng: 107.1833,
     lat: 12.1833,
     summary:
-      "Khu rừng nguyên sinh giáp biên giới Campuchia, giàu đa dạng sinh học với thác nước, suối ngầm và văn hóa người S'tiêng.",
+      "Rừng nguyên sinh ở góc bắc Bình Phước sát biên giới Campuchia, gần như không có khách; đi phải có kiểm lâm dẫn.",
     story:
-      "Vườn quốc gia Bù Gia Mập nằm ở vùng cực bắc Bình Phước, giáp biên giới Campuchia, là vạt rừng nguyên sinh hiếm hoi còn giữ được vẻ hoang sơ của Đông Nam Bộ. Rừng ở đây xanh thẫm quanh năm, ẩn chứa nhiều loài thú quý, chim, bướm và cây gỗ cổ thụ. Du khách ưa khám phá có thể trekking xuyên rừng, lội suối, ngắm những thác nước và hang ngầm còn nguyên nét thiên nhiên. Vùng đệm là nơi cư trú của đồng bào S'tiêng và M'nông với văn hóa cồng chiêng, rượu cần độc đáo. Bù Gia Mập là điểm đến cho ai khao khát một chuyến đi thực sự gần gũi với rừng già.",
+      "Bù Gia Mập là kiểu vườn quốc gia chưa làm du lịch: không có đường bê tông, không có biển chỉ, chỉ có trạm kiểm lâm và rừng. Nó nằm ở góc cực bắc Bình Phước, một bên giáp Campuchia, một bên giáp Đắk Nông, là vạt rừng già còn nguyên của Đông Nam Bộ. Vào rừng là theo lối kiểm lâm đi tuần: lội suối, băng qua những gốc gỗ quý vài trăm năm, nghe vượn hú buổi sáng, gặp bướm nhiều hơn gặp người. Có thác và hang ngầm trong rừng nhưng phải người của vườn dẫn mới tới được. Vùng đệm quanh rừng là làng người S'tiêng và M'nông; tối về có thể ngủ lại trong làng, uống rượu cần và nghe cồng chiêng nếu đúng dịp. Đây là chuyến đi cho người muốn vào rừng thật, không phải đi chụp ảnh.",
     facts: [
       "Bù Gia Mập giáp biên giới Campuchia và tỉnh Đắk Nông.",
       "Vườn bảo tồn nhiều loài linh trưởng và chim quý hiếm.",
-      "Vùng đệm là địa bàn sinh sống của người S'tiêng và M'nông.",
-      "Rừng còn giữ nhiều cây gỗ quý cổ thụ hàng trăm năm tuổi.",
+      "Vùng đệm là nơi sinh sống của người S'tiêng và M'nông.",
+      "Rừng còn nhiều cây gỗ quý cổ thụ hàng trăm năm tuổi.",
     ],
     travelTips: [
-      "Liên hệ ban quản lý vườn để có kiểm lâm dẫn đường trekking.",
-      "Chuẩn bị đồ chống vắt, nước uống và giày lội suối chắc chắn.",
+      "Gọi ban quản lý vườn trước vài ngày để xếp kiểm lâm dẫn đường; không có người dẫn thì không được vào và cũng không nên vào.",
+      "Mang đồ chống vắt, nhiều nước, và giày lội suối buộc chắc chân: lối đi cắt qua suối nhiều lần, giày rời là mất.",
     ],
     bestTime: "Tháng 11 đến tháng 4 (mùa khô, an toàn khi đi rừng)",
     visitDuration: "1–2 ngày",
@@ -241,18 +241,18 @@ export const southeastDestinations: Destination[] = [
     lng: 107.1167,
     lat: 11.8833,
     summary:
-      "Quần thể trảng cỏ rộng mênh mông giữa rừng, gắn với đời sống và truyền thuyết của đồng bào M'nông ở Bình Phước.",
+      "Khoảng hai mươi trảng cỏ phẳng mở ra giữa rừng Bù Đăng, có hồ nước ở giữa; chỗ cắm trại của dân Bình Phước và đất của người M'nông.",
     story:
-      "Trảng cỏ Bù Lạch là một quần thể gồm khoảng hai mươi trảng cỏ lớn nhỏ nằm xen giữa những cánh rừng ở huyện Bù Đăng, Bình Phước. Điều kỳ lạ là giữa rừng già lại trải ra những thảm cỏ xanh mượt phẳng lì như sân golf tự nhiên, ôm lấy hồ nước trong vắt soi bóng mây trời. Người M'nông bản địa lưu truyền nhiều truyền thuyết về sự hình thành huyền bí của các trảng cỏ này. Du khách đến đây để cắm trại, dã ngoại, ngắm hoàng hôn buông trên thảo nguyên thu nhỏ và trải nghiệm nét văn hóa mộc mạc của buôn làng M'nông quanh vùng.",
+      "Đi trong rừng Bù Đăng rồi đột nhiên cây hết, trước mặt là một bãi cỏ phẳng rộng như sân bóng, cỏ ngắn đều như có người cắt, giữa bãi là hồ nước. Qua một vạt rừng nữa lại một bãi khác. Bù Lạch có khoảng hai mươi trảng như vậy nối nhau, và vì sao giữa rừng rậm lại có những khoảng trống cỏ mọc kiểu đó thì người M'nông có cách giải thích của họ, bằng truyền thuyết. Dân Bình Phước lên đây cuối tuần dựng lều, nướng đồ ăn và ngồi chờ mặt trời xuống sau rặng cây bên kia hồ; sáng ra sương phủ trắng cỏ. Quanh đó là buôn M'nông, vào chơi được nếu có người quen dẫn. Chưa có dịch vụ gì, nên mọi thứ tự mang và tự dọn.",
     facts: [
       "Bù Lạch gồm khoảng 20 trảng cỏ lớn nhỏ nối nhau giữa rừng.",
-      "Giữa trảng cỏ có hồ nước tự nhiên trong vắt quanh năm.",
-      "Người M'nông gắn nhiều truyền thuyết với sự hình thành trảng cỏ.",
-      "Cỏ ở đây xanh mượt, phẳng lì như thảo nguyên tự nhiên.",
+      "Giữa trảng cỏ có hồ nước tự nhiên, trong quanh năm.",
+      "Người M'nông có nhiều truyền thuyết về sự hình thành trảng cỏ.",
+      "Cỏ ở đây ngắn đều và phẳng, như thảo nguyên tự nhiên.",
     ],
     travelTips: [
-      "Mang lều và đồ ăn để cắm trại, ngắm hoàng hôn trên trảng cỏ.",
-      "Thuê người địa phương dẫn đường vì lối vào khá hoang sơ.",
+      "Mang lều, đồ ăn và nước đủ cho cả đêm, trong trảng không có quán; cắm trại ở đây đáng nhất là lúc hoàng hôn và sớm sương.",
+      "Nhờ người địa phương dẫn vào: đường đất rẽ nhiều ngả không có biển, mùa mưa lầy, xe máy phổ thông khó đi.",
     ],
     bestTime: "Tháng 11 đến tháng 3 (cỏ xanh, trời mát)",
     visitDuration: "Nửa ngày đến 1 ngày",
@@ -274,18 +274,18 @@ export const southeastDestinations: Destination[] = [
     lng: 106.1719,
     lat: 11.3833,
     summary:
-      "Ngọn núi cao nhất Nam Bộ, 'nóc nhà' miền Đông với hệ thống chùa linh thiêng, cáp treo hiện đại và biển mây huyền ảo.",
+      "Núi cao nhất Nam Bộ, 986m, mọc một mình giữa đồng bằng Tây Ninh; chùa Bà ở lưng núi, tượng Phật đồng trên đỉnh, cáp treo lên cả hai.",
     story:
-      "Núi Bà Đen cao 986 mét, là đỉnh núi cao nhất Nam Bộ và được mệnh danh là 'nóc nhà' của vùng đất này. Núi gắn với truyền thuyết về nàng Lý Thị Thiên Hương (Bà Đen) trinh tiết, linh thiêng, nên sườn núi là nơi quần tụ nhiều ngôi chùa cổ thu hút hành hương quanh năm. Ngày nay, hệ thống cáp treo hiện đại đưa du khách lên tận đỉnh, nơi đặt tượng Phật Bà Tây Bổ Đà Sơn bằng đồng cao nhất châu Á và quảng trường rộng lớn. Những sớm mai, biển mây trắng cuồn cuộn dưới chân khiến đỉnh Bà Đen như chốn bồng lai giữa miền Đông nắng gió.",
+      "Từ xa mấy chục cây số đã thấy Bà Đen, vì quanh nó chỉ có đồng bằng; cái núi 986 mét đứng một mình thế nên dân miền Đông gọi là nóc nhà của mình. Người Nam Bộ lên đây đi lễ từ xưa: chuyện kể nàng Lý Thị Thiên Hương chết trên núi giữ trinh tiết rồi hiển linh, dân lập chùa thờ Bà ở lưng chừng, và tháng Giêng cả miền kéo về hội xuân, xưa thì cuốc bộ lên mấy tiếng, nay thì cáp treo chạy vài phút. Trên đỉnh giờ là một quảng trường rộng với tượng Phật Bà Tây Bổ Đà Sơn bằng đồng cao nhất châu Á, đứng đó nhìn xuống thấy đồng ruộng phẳng trải tới tận chân trời. Những sáng mùa khô, mây đọng dưới chân núi còn đỉnh thì nắng, nên người ta canh lên sớm để đứng trên mây. Phần hành hương và phần công viên hiện đại ở cùng một ngọn núi, hợp hay lệch là tùy người xem.",
     facts: [
-      "Núi Bà Đen cao 986 mét, là đỉnh cao nhất Nam Bộ.",
+      "Núi Bà Đen cao 986 mét, đỉnh cao nhất Nam Bộ.",
       "Tượng Phật Bà Tây Bổ Đà Sơn trên đỉnh là tượng Phật bằng đồng cao nhất châu Á.",
-      "Hệ thống cáp treo tại đây từng lập nhiều kỷ lục thế giới.",
-      "Hội xuân Núi Bà Đen diễn ra suốt tháng Giêng âm lịch.",
+      "Hệ thống cáp treo ở đây từng lập nhiều kỷ lục thế giới.",
+      "Hội xuân Núi Bà Đen kéo dài suốt tháng Giêng âm lịch.",
     ],
     travelTips: [
-      "Lên đỉnh vào sáng sớm để có cơ hội ngắm biển mây tuyệt đẹp.",
-      "Mua vé cáp treo khứ hồi và mang áo khoác vì đỉnh núi se lạnh.",
+      "Muốn thấy biển mây thì phải đi chuyến cáp treo đầu giờ sáng mùa khô; sau 8h mây tan, và không phải sáng nào cũng có.",
+      "Mua vé cáp khứ hồi ngay từ dưới, trên đỉnh gió lớn và lạnh hơn chân núi rõ rệt, mang áo khoác dù dưới đang nắng.",
     ],
     bestTime: "Tháng 11 đến tháng 4 và mùa lễ hội tháng Giêng",
     visitDuration: "Nửa ngày đến 1 ngày",
@@ -306,18 +306,18 @@ export const southeastDestinations: Destination[] = [
     lng: 106.1281,
     lat: 11.3036,
     summary:
-      "Thánh địa trung tâm của đạo Cao Đài, công trình tôn giáo rực rỡ với kiến trúc giao thoa Đông – Tây độc nhất vô nhị.",
+      "Trung tâm của đạo Cao Đài, tôn giáo sinh ra ở Việt Nam năm 1926; một tòa thánh nửa nhà thờ nửa chùa, màu sắc chói, và lễ bốn lần mỗi ngày.",
     story:
-      "Tòa Thánh Cao Đài Tây Ninh là trung tâm tôn giáo của đạo Cao Đài, một tôn giáo bản địa ra đời tại Việt Nam đầu thế kỷ 20. Công trình đồ sộ với hai tháp chuông cao vút, mái ngói uốn lượn, sắc màu rực rỡ và những hoa văn rồng, hoa sen, Thiên Nhãn phủ khắp nội thất. Đặc biệt, kiến trúc giao thoa độc đáo giữa đền chùa Á Đông và nhà thờ phương Tây, mang vẻ đẹp huyền ảo khó nơi nào sánh được. Mỗi ngày bốn buổi, các tín đồ áo dài trắng cùng làm lễ trang nghiêm trong tiếng nhạc lễ, tạo nên khung cảnh thiêng liêng thu hút đông đảo du khách tới chiêm ngưỡng.",
+      "Cao Đài là tôn giáo người Việt tự lập ra năm 1926, thờ Thượng Đế dưới hình một con mắt và nhận cả Phật, Lão, Khổng lẫn Chúa và các danh nhân Tây phương làm thánh, và Tòa Thánh Tây Ninh là nơi thể hiện tất cả những điều đó bằng kiến trúc. Nhìn từ ngoài thì là nhà thờ hai tháp chuông; vào trong lại là đền Á Đông, cột quấn rồng xanh hồng, trần vẽ mây trời, hoa sen và Thiên Nhãn khắp nơi, màu nào cũng đậm, không chừa chỗ trống. Khởi công năm 1933, xây mất nhiều năm bằng tiền và công của tín đồ. Mỗi ngày bốn lễ, đáng xem nhất là lễ trưa: tín đồ áo dài trắng xếp hàng theo phẩm trật, chức sắc áo vàng, xanh, đỏ, nhạc lễ cổ chơi trực tiếp, khách được lên hành lang tầng trên nhìn xuống. Dù không quan tâm tôn giáo cũng nên xem một lần.",
     facts: [
       "Đạo Cao Đài là tôn giáo bản địa lớn của Việt Nam, lập năm 1926.",
-      "Tòa Thánh khởi công năm 1933 và hoàn thành sau nhiều năm xây dựng.",
+      "Tòa Thánh khởi công năm 1933, xây trong nhiều năm mới hoàn thành.",
       "Biểu tượng Thiên Nhãn (con mắt) xuất hiện khắp công trình.",
-      "Lễ đại đàn diễn ra bốn lần mỗi ngày với nghi thức trang nghiêm.",
+      "Lễ đại đàn diễn ra bốn lần mỗi ngày.",
     ],
     travelTips: [
-      "Đến dự lễ trưa (12:00) để xem nghi thức cúng đông tín đồ nhất.",
-      "Ăn mặc lịch sự, tháo giày và giữ trật tự khi vào bên trong điện.",
+      "Canh lễ trưa 12:00, đông tín đồ và đủ phẩm phục nhất; đến trước 15 phút để được chỉ chỗ lên hành lang tầng trên xem.",
+      "Tháo giày trước khi vào điện, mặc kín vai và gối, không nói chuyện và không đi vào lối giữa dành cho tín đồ; chụp ảnh được nhưng không dùng đèn.",
     ],
     bestTime: "Quanh năm, đẹp nhất mùa khô tháng 11–4",
     visitDuration: "1–2 giờ",
@@ -333,45 +333,45 @@ export const southeastProvinces: Record<string, ProvinceEditorial> = {
   "ba-ria-vung-tau": {
     slug: "ba-ria-vung-tau",
     summary:
-      "Tỉnh ven biển miền Đông với thành phố biển Vũng Tàu sầm uất và quần đảo Côn Đảo hoang sơ huyền thoại.",
+      "Biển gần Sài Gòn nhất: Vũng Tàu cho chuyến đi trong ngày, Côn Đảo ngoài khơi cho chuyến đi vừa viếng vừa nghỉ.",
     story:
-      "Bà Rịa – Vũng Tàu là cửa ngõ biển của miền Đông Nam Bộ, nơi thành phố Vũng Tàu hào sảng đón du khách bằng những bãi tắm dài, hải sản tươi ngon và tượng Chúa Kitô sừng sững trên núi. Ngoài khơi, quần đảo Côn Đảo vừa thiêng liêng với di tích lịch sử, vừa nguyên sơ với biển xanh và rùa biển. Đây là vùng đất của biển cả, dầu khí và những chuyến nghỉ dưỡng cuối tuần thân quen của người phương Nam.",
+      "Bà Rịa - Vũng Tàu là biển của người Sài Gòn theo nghĩa đen: cuối tuần xe nối nhau xuống Vũng Tàu tắm Bãi Sau, ăn bánh khọt, leo tượng Chúa rồi về trong ngày. Tỉnh sống bằng dầu khí và cảng, nên Vũng Tàu không hoang sơ mà là một thành phố biển đang làm việc. Ngoài khơi là Côn Đảo, một thế giới khác: nhà tù cũ, nghĩa trang Hàng Dương, và những bãi biển không người với rùa lên đẻ mùa hè. Hai nơi cùng một tỉnh nhưng gần như không liên quan gì nhau, và nên đi riêng.",
     bestTime: "Tháng 11 đến tháng 4 (mùa khô, biển êm)",
     specialties: ["Bánh khọt Vũng Tàu", "Hải sản tươi sống", "Mứt hạt bàng Côn Đảo"],
   },
   "dong-nai": {
     slug: "dong-nai",
     summary:
-      "Vùng đất công nghiệp năng động bên sông Đồng Nai, ẩn chứa rừng quốc gia Cát Tiên và những thác nước sinh thái xanh mát.",
+      "Tỉnh công nghiệp sát Sài Gòn, nhưng chạy thêm vài giờ là vào rừng già Cát Tiên; gần hơn có thác Giang Điền và vườn trái cây.",
     story:
-      "Đồng Nai là tỉnh công nghiệp sầm uất bậc nhất phía Nam, nhưng vẫn giữ được những mảng xanh quý giá. Vườn quốc gia Cát Tiên với rừng nguyên sinh và khu dự trữ sinh quyển là điểm đến hàng đầu cho người yêu thiên nhiên. Bên cạnh đó, những thác nước như Giang Điền, các khu du lịch sinh thái và dòng sông Đồng Nai hiền hòa tạo nên không gian dã ngoại lý tưởng cho người dân Sài Gòn mỗi dịp cuối tuần.",
+      "Phần Đồng Nai mà người ta thấy từ quốc lộ là khu công nghiệp và Biên Hòa, nên ít ai nghĩ tới đây để chơi. Nhưng đi lên phía bắc tỉnh thì khác hẳn: Vườn quốc gia Cát Tiên là mảng rừng nguyên sinh lớn nhất còn lại ở Nam Bộ, có voi, bò tót, vượn, và là nơi gần nhất để người Sài Gòn ngủ một đêm trong rừng thật. Gần thành phố hơn có thác Giang Điền cho các gia đình dã ngoại cuối tuần, và vùng Long Khánh mùa hè vào vườn hái chôm chôm, sầu riêng ăn tại gốc. Bưởi Tân Triều ở ven sông Đồng Nai là thứ mang về làm quà mà không ai chê.",
     bestTime: "Tháng 12 đến tháng 5 (mùa khô)",
     specialties: ["Bưởi Tân Triều", "Chôm chôm Long Khánh", "Gỏi cá Biên Hòa"],
   },
   "binh-duong": {
     slug: "binh-duong",
     summary:
-      "Thủ phủ công nghiệp miền Đông với lễ hội chùa Bà Thiên Hậu sôi động và khu du lịch Đại Nam khổng lồ.",
+      "Tỉnh công nghiệp giáp Sài Gòn, đáng ghé vì lễ rước Bà rằm tháng Giêng ở Thủ Dầu Một, làng gốm sơn mài cũ và khu Đại Nam khổng lồ.",
     story:
-      "Bình Dương là một trong những trung tâm công nghiệp và đô thị phát triển nhanh nhất Việt Nam, nhưng vẫn đậm chất văn hóa truyền thống. Thủ Dầu Một nổi tiếng với nghề gốm sứ, sơn mài lâu đời và miếu Bà Thiên Hậu, nơi diễn ra lễ rước kiệu rằm tháng Giêng tưng bừng nhất miền Đông. Khu du lịch Đại Nam quy mô khổng lồ là điểm vui chơi giải trí gia đình hấp dẫn, hòa quyện giữa tâm linh, thiên nhiên và giải trí hiện đại.",
+      "Bình Dương là nhà máy và khu công nghiệp nối nhau từ ranh Sài Gòn lên, và không ai đi du lịch Bình Dương theo nghĩa thường. Nhưng có ba lý do để ghé. Rằm tháng Giêng, Thủ Dầu Một rước kiệu Bà Thiên Hậu qua phố, hàng vạn người theo sau, lễ hội lớn nhất miền Đông và còn rất thật, chưa bị đóng gói. Lái Thiêu còn các lò gốm, xưởng sơn mài làm nghề từ thời người Hoa vào lập ấp, vào xem được và mua đồ tại lò. Và Đại Nam, tổ hợp đền dát vàng cộng vườn thú cộng biển nhân tạo mà cả nước không có cái thứ hai. Mùa hè thì thêm vườn trái cây Lái Thiêu, măng cụt và sầu riêng ăn ngay dưới gốc.",
     bestTime: "Tháng 11 đến tháng 4 (mùa khô) và rằm tháng Giêng",
     specialties: ["Gốm sứ Lái Thiêu", "Sơn mài truyền thống", "Trái cây Lái Thiêu"],
   },
   "binh-phuoc": {
     slug: "binh-phuoc",
     summary:
-      "Tỉnh biên giới với rừng nguyên sinh Bù Gia Mập, những trảng cỏ kỳ thú và văn hóa S'tiêng, M'nông đậm đà.",
+      "Tỉnh đồi điều và vườn tiêu trên đường từ miền Đông lên Tây Nguyên, ít khách; có rừng Bù Gia Mập, trảng cỏ Bù Lạch và các làng S'tiêng, M'nông.",
     story:
-      "Bình Phước nằm ở vùng biên giới Tây Nam, là cửa ngõ nối Đông Nam Bộ với Tây Nguyên và Campuchia. Đây là xứ sở của những đồi điều, vườn tiêu bạt ngàn và những cánh rừng nguyên sinh quý giá như Bù Gia Mập. Thiên nhiên hoang sơ với trảng cỏ Bù Lạch, thác ghềnh, suối rừng cùng đời sống văn hóa cồng chiêng của đồng bào S'tiêng, M'nông tạo nên bản sắc riêng cho vùng đất biên cương trầm mặc mà cuốn hút này.",
+      "Bình Phước là tỉnh người ta đi xuyên qua trên đường Sài Gòn lên Đắk Nông hay sang Campuchia, hai bên đường là đồi điều và vườn tiêu nối nhau, đất đỏ, nhà thưa. Không có điểm du lịch nào nổi tiếng, và chính vì vậy mà những chỗ có được còn nguyên: Vườn quốc gia Bù Gia Mập ở góc bắc tỉnh phải có kiểm lâm dẫn mới vào, trảng cỏ Bù Lạch là nơi dân trong tỉnh lên cắm trại chứ chưa có tour, và các làng S'tiêng, M'nông quanh đó còn đánh cồng chiêng trong lễ của họ chứ không diễn cho khách. Mùa điều, tháng hai tháng ba, cả tỉnh thơm mùi hạt rang; hạt điều mua ở đây rẻ và tươi hơn bất cứ đâu.",
     bestTime: "Tháng 11 đến tháng 4 (mùa khô)",
     specialties: ["Hạt điều rang muối", "Tiêu Lộc Ninh", "Cơm lam, rượu cần S'tiêng"],
   },
   "tay-ninh": {
     slug: "tay-ninh",
     summary:
-      "Vùng đất tâm linh miền Đông với 'nóc nhà Nam Bộ' Núi Bà Đen và Tòa Thánh Cao Đài rực rỡ độc đáo.",
+      "Tỉnh biên giới nơi người miền Nam đi lễ: Núi Bà Đen cao nhất Nam Bộ và Tòa Thánh Cao Đài, cộng bánh tráng phơi sương và muối tôm.",
     story:
-      "Tây Ninh là tỉnh biên giới Tây Nam nổi danh là trung tâm tâm linh của miền Đông Nam Bộ. Núi Bà Đen – đỉnh cao nhất Nam Bộ – thu hút hàng triệu lượt hành hương và du khách mỗi năm với chùa chiền linh thiêng và cáp treo hiện đại. Tòa Thánh Cao Đài, trung tâm của một tôn giáo bản địa độc đáo, mang vẻ đẹp kiến trúc giao thoa Đông – Tây có một không hai. Tây Ninh còn nổi tiếng với bánh tráng phơi sương và muối tôm đậm đà.",
+      "Tây Ninh là đồng bằng phẳng chạy tới biên giới Campuchia, nắng và khô, với một ngọn núi đứng một mình giữa đó. Núi Bà Đen là nơi người miền Nam đi lễ đầu năm, hàng triệu người mỗi mùa, xưa cuốc bộ lên chùa Bà ở lưng núi, nay cáp treo lên tận đỉnh có tượng Phật đồng. Cách đó không xa là Tòa Thánh Cao Đài, nơi một tôn giáo người Việt lập ra năm 1926 xây cho mình một thánh đường nửa nhà thờ nửa chùa, màu sắc chói, lễ bốn lần mỗi ngày với tín đồ áo trắng xếp hàng, đáng xem cả với người không theo đạo nào. Hai điểm đi gọn trong một ngày từ Sài Gòn. Trên đường về ghé Trảng Bàng ăn bánh canh và mua bánh tráng phơi sương, muối tôm, hai thứ Tây Ninh làm ngon hơn bất cứ đâu.",
     bestTime: "Tháng 11 đến tháng 4 và mùa lễ hội tháng Giêng",
     specialties: ["Bánh tráng phơi sương Trảng Bàng", "Muối tôm Tây Ninh", "Bánh canh Trảng Bàng"],
   },

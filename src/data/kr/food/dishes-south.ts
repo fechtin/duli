@@ -31,7 +31,7 @@ export const krSouthDishes: Dish[] = [
   },
   {
     id: "kr-oritang", name: "Vịt hầm Gwangju (oritang)", nameEn: "Gwangju Duck Soup", emoji: "🦆",
-    summary: "Vịt hầm với rau thơm và bột gạo, nước dùng sánh — món tự hào của bàn ăn Gwangju.",
+    summary: "Vịt hầm với rau thơm và bột gạo, nước dùng sánh — món chính mà người Gwangju nhắc tới trước tiên.",
     story: "Gwangju nổi tiếng vì mâm cơm nhiều món phụ, nhưng món chính được nhắc nhiều nhất là oritang. Vịt hầm mềm với hành tây, tỏi và các loại lá thơm, nước dùng thêm bột gạo cho sánh, chấm cùng nước tương mù tạt. Ăn xong, phần nước còn lại dùng để nấu cháo hoặc mì.",
     originProvince: "gwangju", provinceSlugs: ["gwangju"],
     ingredients: ["Thịt vịt", "Bột gạo", "Hành tây", "Rau thơm", "Mù tạt"],
@@ -94,7 +94,7 @@ export const krSouthDishes: Dish[] = [
   },
   {
     id: "kr-andong-mackerel", name: "Cá thu muối Andong (gan-godeungeo)", nameEn: "Andong Salted Mackerel", emoji: "🐟",
-    summary: "Cá thu ướp muối trên đường gánh từ biển vào núi — một phương pháp bảo quản thành đặc sản.",
+    summary: "Cá thu ướp muối trên đường gánh từ biển vào núi — cách giữ cá khỏi hỏng ngày xưa, nay thành đặc sản.",
     story: "Andong nằm sâu trong đất liền, và ngày xưa cá từ biển đông gánh tới đây mất cả ngày đường. Người ta ướp muối dọc đường để cá không hỏng, và chính lớp muối cùng thời gian ấy làm thịt cá săn lại, đậm đà hơn hẳn cá tươi nướng. Nay cá thu muối Andong được làm theo quy trình chuẩn và bán khắp nước.",
     originProvince: "gyeongbuk", provinceSlugs: ["gyeongbuk"],
     ingredients: ["Cá thu", "Muối biển", "Dầu ăn"],
@@ -131,7 +131,7 @@ export const krSouthDishes: Dish[] = [
   {
     id: "kr-dwaeji-gukbap", name: "Canh xương heo Busan (dwaeji-gukbap)", nameEn: "Busan Pork Soup Rice", emoji: "🍚",
     summary: "Nước hầm xương heo trắng đục chan cơm, tự nêm bằng mắm tôm và hẹ — món của người tị nạn.",
-    story: "Trong Chiến tranh Triều Tiên, người tị nạn dồn về Busan và nấu canh từ xương heo — thứ rẻ nhất còn lại. Nước dùng ninh nhiều giờ tới khi trắng như sữa, chan lên cơm, thêm thịt luộc thái mỏng. Mỗi bàn có mắm tôm, hẹ băm và bột ớt để tự nêm theo khẩu vị. Đây là món ăn định danh Busan.",
+    story: "Trong Chiến tranh Triều Tiên, người tị nạn dồn về Busan và nấu canh từ xương heo — thứ rẻ nhất còn lại. Nước dùng ninh nhiều giờ tới khi trắng như sữa, chan lên cơm, thêm thịt luộc thái mỏng. Mỗi bàn có mắm tôm, hẹ băm và bột ớt để tự nêm theo khẩu vị. Hỏi dân Busan món nào là của họ, câu trả lời gần như luôn là món này.",
     originProvince: "busan", provinceSlugs: ["busan"],
     ingredients: ["Xương heo", "Thịt heo luộc", "Cơm", "Hẹ băm", "Mắm tôm"],
     flavor: "Béo dịu, đậm, mặn tuỳ nêm", bestTime: "Quanh năm",
@@ -140,7 +140,7 @@ export const krSouthDishes: Dish[] = [
   {
     id: "kr-milmyeon", name: "Mì lạnh bột mì Busan (milmyeon)", nameEn: "Busan Milmyeon", emoji: "🥶",
     summary: "Phiên bản Busan của mì lạnh: sợi bột mì mềm hơn, nước dùng ngọt hơn, đá bào phủ trên.",
-    story: "Người tị nạn miền Bắc mang theo món naengmyeon làm từ kiều mạch, nhưng ở Busan thời chiến chỉ có bột mì viện trợ, nên họ làm sợi bằng bột mì — milmyeon ra đời từ đó. Nước dùng ninh xương pha thuốc bắc, uống ngọt và thơm, chan đá bào; ăn kèm tương ớt trộn và một lát thịt luộc.",
+    story: "Người tị nạn miền Bắc mang theo món naengmyeon làm từ kiều mạch, nhưng ở Busan thời chiến chỉ có bột mì viện trợ, nên họ làm sợi bằng bột mì — milmyeon ra đời từ đó. Nước dùng ninh xương pha thuốc bắc, vị ngọt và thơm, chan đá bào lên trên; ăn kèm tương ớt trộn và một lát thịt luộc.",
     originProvince: "busan", provinceSlugs: ["busan"],
     ingredients: ["Sợi bột mì", "Nước dùng xương", "Đá bào", "Dưa chuột", "Tương ớt trộn"],
     flavor: "Ngọt mát, cay nhẹ", bestTime: "Mùa hè",

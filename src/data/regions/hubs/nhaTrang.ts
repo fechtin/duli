@@ -49,7 +49,7 @@ export const nhaTrangDestinations: Destination[] = [
     lat: 12.2469,
     summary: "Nhà thờ đá xám kiểu gothic trên một mỏm đồi, xây bằng đá phá từ chính quả đồi đó.",
     story:
-      "Người ta gọi nó là nhà thờ Núi vì nó đứng trên một mỏm đá cao giữa thành phố, và cách xây cũng đúng như vậy: để có mặt bằng, người ta phá bớt chính quả đồi, rồi dùng đá lấy ra đó xây nhà thờ. Công trình hoàn thành đầu thập niên 1930, theo lối gothic Pháp với vòm nhọn và cửa kính màu, nhưng toàn bộ mặt ngoài để trần màu đá xám chứ không tô trát — nên nhìn nó nặng và mộc hơn hẳn các nhà thờ cùng thời. Trên tường phía trước gắn kín những bảng đá nhỏ khắc tên người đã khuất. Từ sân nhà thờ nhìn xuống là ga Nha Trang và mái nhà thành phố.",
+      "Người ta gọi là nhà thờ Núi vì nó đứng trên một mỏm đá cao giữa thành phố, và cách xây cũng đúng như vậy: để có mặt bằng, người ta phá bớt chính quả đồi, rồi dùng đá lấy ra đó xây nhà thờ. Công trình hoàn thành đầu thập niên 1930, theo lối gothic Pháp với vòm nhọn và cửa kính màu, nhưng toàn bộ mặt ngoài để trần màu đá xám chứ không tô trát — nên nhìn nó nặng và mộc hơn hẳn các nhà thờ cùng thời. Trên tường phía trước gắn kín những bảng đá nhỏ khắc tên người đã khuất. Từ sân nhà thờ nhìn xuống là ga Nha Trang và mái nhà thành phố.",
     facts: [
       "Nhà thờ hoàn thành vào đầu thập niên 1930, theo phong cách gothic Pháp.",
       "Đá xây nhà thờ được lấy từ chính quả đồi bị phá để tạo mặt bằng.",
@@ -121,7 +121,7 @@ export const nhaTrangDestinations: Destination[] = [
       "Khu vực gần đó còn có Hòn Vợ, một cụm đá nhỏ hơn.",
     ],
     travelTips: [
-      "Đến lúc bình minh — đây là hướng đông và gần như không có ai vào giờ đó.",
+      "Đến lúc bình minh — mỏm đá quay hướng đông và giờ đó gần như không có ai.",
       "Đá trơn khi ướt và không có lan can ở nhiều chỗ; đi cẩn thận nếu vừa mưa.",
     ],
     bestTime: "Bình minh, tháng 1 đến tháng 8",

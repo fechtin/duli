@@ -124,7 +124,7 @@ export const southCentralCoastDepthDestinations: Destination[] = [
       "Có thang máy lên Thủy Sơn cho khách ngại leo bậc đá.",
     ],
     travelTips: [
-      "Đi sáng sớm: cột nắng trong động Huyền Không đẹp nhất khoảng 10–11h.",
+      "Căn giờ có mặt trong động Huyền Không khoảng 10–11h, lúc cột nắng rọi thẳng xuống tượng Phật; các hang khác đi trước hoặc sau.",
       "Mua vé thang máy nếu ngại leo, nhưng nên xuống bộ để đi hết các hang.",
     ],
     bestTime: "Tháng 2 đến tháng 8",

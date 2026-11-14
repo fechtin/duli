@@ -14,7 +14,7 @@ export const jejuDestinations: Destination[] = [
     lat: 33.3617,
     summary: "Ngọn núi cao nhất Hàn Quốc — một núi lửa đã tắt với hồ miệng núi nằm ngay trên đỉnh.",
     story:
-      "Cả đảo Jeju thực chất là sườn của Hallasan; đứng ở đâu trên đảo bạn cũng thấy đỉnh núi ẩn hiện sau mây. Đường lên đỉnh Baengnokdam mất khoảng chín tiếng cả đi lẫn về, xuyên qua rừng lá rộng, rồi rừng lùn, rồi trảng cỏ trống lộng gió. Trên cùng là hồ miệng núi lửa — theo truyền thuyết là nơi tiên cưỡi hươu trắng xuống uống nước. Mùa xuân, đỗ quyên nở tím cả sườn núi; mùa đông, tuyết dày khiến Hallasan thành điểm leo tuyết được yêu thích nhất nước.",
+      "Cả đảo Jeju thực chất là sườn của Hallasan; đứng ở đâu trên đảo bạn cũng thấy đỉnh núi ẩn hiện sau mây. Đường lên đỉnh Baengnokdam mất khoảng chín tiếng cả đi lẫn về, xuyên qua rừng lá rộng, rồi rừng lùn, rồi trảng cỏ trống lộng gió. Trên cùng là hồ miệng núi lửa — theo truyền thuyết là nơi tiên cưỡi hươu trắng xuống uống nước. Mùa xuân, đỗ quyên nở tím cả sườn núi; mùa đông, tuyết dày khiến Hallasan thành ngọn núi người Hàn đổ đi leo tuyết nhiều nhất.",
     facts: [
       "Cao 1.947m, là đỉnh cao nhất Hàn Quốc.",
       "Là một phần Di sản Thiên nhiên Thế giới UNESCO 'Đảo núi lửa và hang dung nham Jeju'.",

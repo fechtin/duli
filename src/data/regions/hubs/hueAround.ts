@@ -85,7 +85,7 @@ export const hueAroundDestinations: Destination[] = [
       "Thuận An là cửa biển của Huế — chỗ nước từ phá Tam Giang đổ ra Biển Đông, và cũng là bãi tắm gần thành phố nhất, chỉ hơn mười cây số. Bãi cát ở đây thô hơn và sóng mạnh hơn các bãi miền Trung khác, nên nó ít có dáng bãi tắm nghỉ dưỡng mà giống một bãi biển của dân địa phương: chiều đến, người Huế chạy xe máy ra tắm, ăn hải sản ở các quán dựng tạm trên cát rồi về. Cửa Thuận An trong lịch sử là điểm phòng thủ trọng yếu của kinh thành, và cũng chính là nơi hạm đội Pháp đổ bộ năm 1883 trước khi triều đình phải ký hoà ước.",
     facts: [
       "Thuận An là nơi phá Tam Giang thông ra Biển Đông.",
-      "Đây là bãi tắm gần trung tâm Huế nhất, cách khoảng hơn 10km.",
+      "Đây là bãi tắm gần trung tâm Huế nhất, cách chỉ hơn 10km.",
       "Cửa biển từng là điểm phòng thủ trọng yếu của kinh thành Huế.",
       "Hạm đội Pháp đổ bộ tại cửa Thuận An năm 1883.",
     ],

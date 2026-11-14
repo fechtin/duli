@@ -23,7 +23,7 @@ export const chungnamDestinations: Destination[] = [
     ],
     travelTips: [
       "Ghé Bảo tàng Quốc gia Gongju để xem hiện vật gốc từ ngôi mộ.",
-      "Lễ hội văn hoá Bách Tế tổ chức vào tháng 9–10 tại Gongju và Buyeo.",
+      "Xếp lịch được vào tháng 9–10 thì trùng lễ hội văn hoá Bách Tế ở Gongju và Buyeo, đông hơn nhưng đáng.",
       "Đi bộ vòng tường thành Gongsanseong mất khoảng một giờ.",
     ],
     bestTime: "Tháng 9–10 (lễ hội Bách Tế)",
@@ -90,7 +90,7 @@ export const chungnamDestinations: Destination[] = [
     ],
     travelTips: [
       "Vào cửa miễn phí, mở tới tối và thành lên đèn rất đẹp.",
-      "Có các hoạt động trải nghiệm bắn cung, mặc cổ phục cho khách.",
+      "Trong thành có chỗ bắn cung và mặc thử cổ phục, hợp với nhà có trẻ con.",
       "Kết hợp với chùa đá Maae Buddha ở Seosan gần đó.",
     ],
     bestTime: "Tháng 4–6 và 9–11",
@@ -156,7 +156,7 @@ export const chungnamDestinations: Destination[] = [
     ],
     travelTips: [
       "Đi lên am Jeonghyesa mất khoảng 40 phút leo dốc, cảnh nhìn ra rất đáng.",
-      "Có templestay cuối tuần cho khách nước ngoài.",
+      "Muốn ở lại thì chùa có templestay cuối tuần cho khách nước ngoài, đăng ký trước.",
       "Kết hợp với Haemieupseong cách đó khoảng 30 phút xe.",
     ],
     bestTime: "Tháng 4–6 và 10–11",

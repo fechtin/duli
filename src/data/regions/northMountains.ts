@@ -15,18 +15,18 @@ export const northMountainsDestinations: Destination[] = [
     lng: 106.7227,
     lat: 22.8536,
     summary:
-      "Thác nước biên giới hùng vĩ bậc nhất Đông Nam Á, nước đổ tầng tầng giữa núi đá vôi và ruộng lúa xanh.",
+      "Thác ba tầng trên sông Quây Sơn, đường biên giới chạy ngay giữa dòng; ngồi bè tre là ra tới chân thác.",
     story:
-      "Nằm nơi địa đầu Tổ quốc, Thác Bản Giốc đổ xuống ba tầng nước trắng xóa giữa khung cảnh núi non trùng điệp của Cao Bằng. Vào mùa nước, dòng Quây Sơn cuộn chảy rộng tới hàng trăm mét, tung bọt mịt mù trong nắng tạo nên cầu vồng lung linh. Du khách thường ngồi bè tre lướt sát chân thác, cảm nhận hơi nước mát lạnh phả vào mặt. Quanh thác là những thửa ruộng bậc thang, bản làng người Tày, Nùng yên bình. Bình minh và hoàng hôn nơi đây đẹp đến nao lòng, khiến Bản Giốc trở thành biểu tượng của vùng non nước Cao Bằng.",
+      "Bản Giốc nằm đúng trên đường biên: sông Quây Sơn chảy xuống thành thác, nửa bờ bên này là Cao Bằng, nửa bờ bên kia là Trung Quốc, bè tre hai nước đi lẫn với nhau dưới chân thác. Nước đổ ba tầng, mùa nhiều nước thì tràn rộng ra hàng trăm mét, đứng cách xa vẫn bị hơi nước táp vào mặt, và nắng chiếu vào đám bụi nước đó hay cho cầu vồng. Người ta lên bè tre để đến sát chân thác, ồn và ướt nhưng đáng. Quanh thác là ruộng bậc thang và bản người Tày, người Nùng, nên cảnh đẹp nhất là lúc lúa chín, thác trắng trên nền vàng. Đi về trong ngày từ thành phố Cao Bằng được, nhưng ở lại một đêm thì sáng ra thác vắng hẳn.",
     facts: [
-      "Là thác nước tự nhiên lớn nhất Đông Nam Á và lớn thứ tư thế giới nằm trên đường biên giới.",
-      "Dòng sông Quây Sơn tạo thành thác, chia ranh giới tự nhiên giữa Việt Nam và Trung Quốc.",
-      "Thác cao khoảng 30m, trải rộng trên 200m với ba tầng nước.",
-      "Nằm trong Công viên địa chất toàn cầu UNESCO Non nước Cao Bằng.",
+      "Là thác tự nhiên lớn nhất Đông Nam Á, và là thác biên giới lớn thứ tư thế giới.",
+      "Thác do sông Quây Sơn tạo thành; dòng sông cũng là ranh giới tự nhiên giữa Việt Nam và Trung Quốc.",
+      "Thác cao khoảng 30m, rộng trên 200m, đổ xuống ba tầng.",
+      "Thuộc Công viên địa chất toàn cầu UNESCO Non nước Cao Bằng.",
     ],
     travelTips: [
-      "Đi vào tháng 9–10 khi nước nhiều và lúa chín vàng quanh thác.",
-      "Thuê bè tre để tới gần chân thác và chụp ảnh đẹp nhất.",
+      "Đi tháng 9–10: nước nhiều nhất trong năm mà lúa quanh thác đang chín vàng.",
+      "Lên bè tre ra chân thác, nhưng bọc máy ảnh và điện thoại lại vì càng gần càng ướt.",
     ],
     bestTime: "Tháng 9 đến tháng 10",
     visitDuration: "Nửa ngày",
@@ -49,18 +49,18 @@ export const northMountainsDestinations: Destination[] = [
     lng: 106.7081,
     lat: 22.8419,
     summary:
-      "Hang động đá vôi kỳ ảo dài hàng cây số với vô vàn nhũ đá hình thù độc đáo, ngay cạnh Thác Bản Giốc.",
+      "Hang đá vôi dài hơn hai cây số trong núi bản Gun, nhũ đá còn nguyên và mát lạnh; cách Bản Giốc vài cây số.",
     story:
-      "Ẩn mình trong lòng núi bản Gun, Động Ngườm Ngao mở ra một thế giới ngầm huyền bí với những khối nhũ đá rủ xuống lấp lánh như châu báu. Tên gọi theo tiếng Tày nghĩa là 'hang hổ', gắn với truyền thuyết xưa từng có hổ trú ngụ. Đi sâu vào lòng động, du khách gặp những măng đá hình cây tơ hồng, đài sen úp ngược, ruộng bậc thang thu nhỏ được kiến tạo qua hàng triệu năm. Không khí mát lạnh, tiếng nước nhỏ tí tách vang vọng tạo cảm giác lạc vào chốn tiên cảnh. Hệ thống đèn nghệ thuật làm nổi bật vẻ kỳ vĩ của từng phiến đá.",
+      "Ngườm Ngao tiếng Tày là 'hang hổ', người bản Gun kể xưa có hổ ở trong đó, giờ thì chỉ còn tiếng nước nhỏ tí tách và cái lạnh hang đá khiến bạn phải khoác thêm áo dù ngoài trời đang nắng. Hang dài hơn hai cây số, nhưng đoạn mở cho khách đi vừa sức một buổi, đèn chiếu đủ sáng để thấy từng khối nhũ: có khối trông như cây tơ hồng, có khối như đài sen úp ngược, có mảng đá chảy thành bậc như ruộng bậc thang thu nhỏ. Nhũ đá ở đây còn khá nguyên, không bị sờ đến đen bóng như nhiều hang nổi tiếng khác, có lẽ vì chỗ này xa và khách đến thưa hơn. Đi Bản Giốc thì ghé luôn, hai nơi cách nhau vài cây số, vào hang xong nghỉ chân mát hẳn.",
     facts: [
       "Tên 'Ngườm Ngao' theo tiếng Tày nghĩa là động hổ.",
-      "Tổng chiều dài hệ thống hang khoảng 2.144m.",
-      "Được phát hiện năm 1921 và đưa vào khai thác du lịch từ năm 1996.",
+      "Hệ thống hang dài tổng cộng khoảng 2.144m.",
+      "Hang được phát hiện năm 1921, mở cho khách tham quan từ năm 1996.",
       "Thuộc Công viên địa chất toàn cầu UNESCO Non nước Cao Bằng.",
     ],
     travelTips: [
-      "Mang giày chống trượt vì nền động ẩm ướt.",
-      "Kết hợp tham quan cùng Thác Bản Giốc chỉ cách vài cây số.",
+      "Nền hang ẩm và trơn, đi giày bám tốt; trong hang lạnh hơn ngoài khá nhiều, mang thêm áo.",
+      "Ghép với Bản Giốc trong cùng buổi, hai nơi cách nhau chỉ vài cây số.",
     ],
     bestTime: "Quanh năm",
     visitDuration: "1 - 2 giờ",
@@ -80,18 +80,18 @@ export const northMountainsDestinations: Destination[] = [
     lng: 105.6181,
     lat: 22.4022,
     summary:
-      "Hồ nước ngọt tự nhiên lớn nhất Việt Nam, mặt nước xanh ngắt ôm trọn núi rừng nguyên sinh Vườn quốc gia Ba Bể.",
+      "Hồ nước ngọt tự nhiên lớn nhất nước, nằm giữa rừng Vườn quốc gia Ba Bể; đi thuyền độc mộc, ngủ nhà sàn người Tày.",
     story:
-      "Giữa đại ngàn Bắc Kạn, Hồ Ba Bể trải dài như một dải lụa xanh phẳng lặng được bao bọc bởi những vách núi đá vôi và rừng nguyên sinh. Đây là hồ nước ngọt tự nhiên trên núi lớn nhất nước, hình thành cách đây hơn 200 triệu năm. Ngồi thuyền độc mộc lướt trên mặt hồ, du khách nghe tiếng chèo khua nhẹ, ngắm Ao Tiên, đảo Bà Góa và động Puông kỳ vĩ. Hai bên bờ là bản làng người Tày với những nếp nhà sàn cổ kính. Hoàng hôn buông, mặt hồ nhuộm vàng cam, đàn cò bay về tổ tạo nên khung cảnh thanh bình hiếm có.",
+      "Ba Bể là ba hồ nối nhau giữa núi đá vôi và rừng già Bắc Kạn, nước phẳng và xanh thẫm, vách núi dựng thẳng xuống mặt nước nên thuyền đi sát bờ mà vẫn thấy mình nhỏ. Cách đi hồ đúng điệu là thuyền độc mộc của người Tày, chèo tay, không có tiếng máy, chỉ nghe mái chèo khua; thuyền đưa qua Ao Tiên, đảo Bà Góa và vào động Puông, chỗ sông Năng chui xuyên qua cả quả núi. Hai bên bờ là bản người Tày nhà sàn, nhiều nhà làm homestay, cơm tối có cá hồ và rau rừng. Chiều muộn mặt hồ ngả vàng cam và cò bay về, lúc đó mà còn ở trên thuyền thì không muốn về bờ. Đây là chỗ nên dành hai ngày, đi một ngày thì chỉ kịp lướt qua.",
     facts: [
-      "Là một trong 20 hồ nước ngọt tự nhiên đẹp nhất thế giới.",
-      "Diện tích mặt hồ khoảng 650 ha, độ sâu trung bình 20–25m.",
+      "Được xếp vào nhóm 20 hồ nước ngọt tự nhiên đẹp nhất thế giới.",
+      "Mặt hồ rộng khoảng 650 ha, sâu trung bình 20–25m.",
       "Nằm trong Vườn quốc gia Ba Bể, khu Ramsar thứ ba của Việt Nam.",
-      "Được tạo bởi ba nhánh sông nên có tên 'Ba Bể'.",
+      "Tên 'Ba Bể' vì hồ do ba nhánh sông hợp thành.",
     ],
     travelTips: [
-      "Đi thuyền độc mộc do người Tày chèo để khám phá lòng hồ.",
-      "Nghỉ homestay nhà sàn ở bản Pác Ngòi để trải nghiệm văn hóa địa phương.",
+      "Đi thuyền độc mộc chèo tay của người Tày thay cho thuyền máy: êm hơn và vào được những góc thuyền lớn không tới.",
+      "Ngủ homestay nhà sàn ở bản Pác Ngòi một đêm, ăn cơm với gia chủ, sáng sớm hồ còn sương.",
     ],
     bestTime: "Tháng 4 đến tháng 11",
     visitDuration: "1 - 2 ngày",
@@ -114,18 +114,18 @@ export const northMountainsDestinations: Destination[] = [
     lng: 106.7558,
     lat: 21.8567,
     summary:
-      "Động đá vôi linh thiêng giữa lòng thành phố Lạng Sơn, nổi tiếng với chùa cổ trong hang và 'Đệ nhất bát cảnh xứ Lạng'.",
+      "Chùa trong hang đá ngay giữa thành phố Lạng Sơn, có từ thời Lê; người xưa xếp vào bát cảnh xứ Lạng.",
     story:
-      "Nằm trong dãy núi đá vôi ngay giữa phố phường Lạng Sơn, Động Tam Thanh từ lâu được mệnh danh là 'Đệ nhất bát cảnh xứ Lạng'. Bước qua cổng đá, du khách lạc vào không gian linh thiêng với ngôi chùa Tam Thanh được tạc thẳng vào vách hang từ thời Lê. Bên trong, tượng Phật A Di Đà khắc nổi trên đá, hồ Âm Ti nước trong vắt quanh năm và những khối thạch nhũ buông rủ huyền ảo. Qua khe núi, du khách phóng tầm mắt ngắm 'cửa trời' đón ánh sáng tự nhiên. Tiếng chuông chùa ngân vang trong động tạo nên cảm giác tĩnh tại, thiêng liêng giữa lòng thành phố biên cương.",
+      "Động Tam Thanh lạ ở chỗ nó nằm ngay trong phố: đi từ chợ ra vài bước đã thấy quả núi đá vôi, leo lên mấy chục bậc là vào hang. Trong hang là chùa Tam Thanh, có từ thời Lê, không dựng thêm mái mà dùng luôn vòm đá làm chùa; bàn thờ, bia ma nhai và tượng Phật A Di Đà khắc nổi trên vách đều bám vào thế của hang. Đi sâu hơn có hồ Âm Ti nước trong, người ở đây bảo chưa thấy cạn bao giờ, và một khe hở trên trần gọi là 'cửa trời' để nắng rọi xuống thành một vệt. Buổi sáng vệt nắng đó rõ nhất. Người xưa xếp chỗ này vào 'Trấn doanh bát cảnh' của xứ Lạng, mà hai cảnh khác trong tám cảnh, núi Tô Thị và thành nhà Mạc, cũng ngay sát bên, đi bộ sang được.",
     facts: [
       "Được người xưa xếp vào 'Trấn doanh bát cảnh' của xứ Lạng.",
-      "Chùa Tam Thanh trong động được xây dựng từ thời nhà Lê.",
-      "Có bức phù điêu tượng Phật A Di Đà tạc vào vách đá cao gần 2m.",
-      "Trong động có hồ Âm Ti nước không bao giờ cạn.",
+      "Chùa Tam Thanh trong động có từ thời nhà Lê.",
+      "Trên vách đá có phù điêu tượng Phật A Di Đà cao gần 2m.",
+      "Trong động có hồ Âm Ti, nước không bao giờ cạn.",
     ],
     travelTips: [
-      "Ghé thăm cùng nàng Tô Thị và thành nhà Mạc ngay gần đó.",
-      "Đi buổi sáng để ánh sáng từ 'cửa trời' đẹp nhất.",
+      "Núi Tô Thị và thành nhà Mạc ngay cạnh, đi bộ sang được; gộp cả ba vào một buổi.",
+      "Đi buổi sáng, nắng rọi qua 'cửa trời' xuống lòng động rõ nhất.",
     ],
     bestTime: "Quanh năm",
     visitDuration: "1 - 2 giờ",
@@ -148,18 +148,18 @@ export const northMountainsDestinations: Destination[] = [
     lng: 107.0228,
     lat: 21.8581,
     summary:
-      "Đỉnh núi mây phủ quanh năm, nơi hiếm hoi miền Bắc có băng tuyết mùa đông và những đồi đào, chè cổ thụ.",
+      "Núi hơn 1.500m sát biên giới Lạng Sơn, mây mù gần quanh năm, mùa đông có khi đóng băng; đỉnh còn biệt thự Pháp bỏ hoang.",
     story:
-      "Cao hơn 1.500m so với mực nước biển, Mẫu Sơn là vùng núi mây mù bao phủ quanh năm nơi biên giới Lạng Sơn. Mùa đông, nhiệt độ có khi xuống dưới 0 độ, băng giá phủ trắng cây cối tạo nên cảnh tượng kỳ ảo hiếm thấy ở miền Bắc. Trên đỉnh núi còn dấu tích những biệt thự nghỉ dưỡng cổ thời Pháp rêu phong giữa biển mây. Người Dao đỏ sinh sống nơi đây gìn giữ nghề thuốc tắm lá truyền thống và những vườn đào, chè cổ thụ. Du khách lên Mẫu Sơn để săn mây, ngắm bình minh và thưởng thức gà sáu cựa, rượu Mẫu Sơn nồng ấm.",
+      "Mẫu Sơn là cả một vùng núi chứ không phải một đỉnh, chừng tám chục ngọn, cao nhất hơn 1.500m, và gần như lúc nào lên cũng gặp mây. Người Pháp từng xây biệt thự nghỉ mát trên đỉnh, giờ còn lại mấy khối tường đá rêu phủ, đứng trong sương trông khá ma mị, chụp ảnh thì đẹp mà ở lâu thì lạnh. Mùa đông nhiệt độ có khi xuống dưới 0 độ, cành cây và bờ rào đóng băng trắng, dân Hà Nội kéo lên xem vì đây là một trong vài nơi miền Bắc có cảnh đó. Người Dao đỏ sống ở các bản quanh núi, nấu rượu men lá và làm thuốc tắm bằng lá rừng, lên tới đỉnh lạnh run thì một thùng nước lá nóng là đúng thứ cần. Ăn ở đây có gà sáu cựa và rượu Mẫu Sơn, uống một chén cho ấm thì được, uống nhiều thì đường xuống núi ngoằn ngoèo.",
     facts: [
-      "Gồm khoảng 80 ngọn núi lớn nhỏ, đỉnh cao nhất hơn 1.500m.",
-      "Là một trong số ít nơi miền Bắc xuất hiện băng tuyết vào mùa đông.",
-      "Nổi tiếng với rượu Mẫu Sơn ủ men lá của người Dao.",
-      "Còn lưu giữ phế tích biệt thự nghỉ dưỡng từ thời Pháp thuộc.",
+      "Vùng núi gồm khoảng 80 ngọn lớn nhỏ, đỉnh cao nhất hơn 1.500m.",
+      "Một trong số ít nơi ở miền Bắc có băng tuyết vào mùa đông.",
+      "Có rượu Mẫu Sơn ủ men lá của người Dao.",
+      "Trên đỉnh còn phế tích biệt thự nghỉ dưỡng thời Pháp.",
     ],
     travelTips: [
-      "Mang áo ấm dày kể cả mùa hè vì đỉnh núi rất lạnh.",
-      "Trải nghiệm tắm lá thuốc của người Dao đỏ để thư giãn.",
+      "Mang áo ấm dày kể cả mùa hè: trên đỉnh lạnh và ẩm hơn dưới chân núi rất nhiều.",
+      "Tắm lá thuốc của người Dao đỏ sau khi đi lạnh cả ngày, nhất là vào mùa đông.",
     ],
     bestTime: "Tháng 12 đến tháng 2",
     visitDuration: "1 ngày",
@@ -181,18 +181,18 @@ export const northMountainsDestinations: Destination[] = [
     lng: 105.2738,
     lat: 21.5704,
     summary:
-      "Thủ đô kháng chiến giữa rừng Tuyên Quang, nơi gắn liền cây đa Tân Trào, lán Nà Nưa và Quốc dân Đại hội năm 1945.",
+      "Làng nhỏ giữa rừng cọ Tuyên Quang, nơi tháng 8 năm 1945 cách mạng họp Quốc dân Đại hội và xuất quân dưới gốc đa.",
     story:
-      "Giữa đại ngàn Tuyên Quang, Tân Trào được khắc ghi như 'Thủ đô khu giải phóng' của cách mạng Việt Nam. Dưới bóng cây đa Tân Trào cổ thụ, Việt Nam Giải phóng quân từng làm lễ xuất quân tiến về giải phóng Thái Nguyên năm 1945. Cách đó không xa là lán Nà Nưa đơn sơ bằng tre nứa, nơi Chủ tịch Hồ Chí Minh sống và làm việc trong những ngày tiền khởi nghĩa. Đình Tân Trào lưu dấu Quốc dân Đại hội lịch sử. Đến đây, du khách lặng mình giữa rừng cọ, đồi chè, lắng nghe câu chuyện hào hùng của một thời dựng nước giữa núi rừng Việt Bắc.",
+      "Tân Trào là một làng người Tày giữa rừng cọ, và trong vài tháng của năm 1945 nó là trung tâm của cả nước: Quốc dân Đại hội họp ở đình Tân Trào, Việt Nam Giải phóng quân làm lễ xuất quân dưới gốc đa đầu làng để tiến về Thái Nguyên, còn Hồ Chí Minh ở trong một cái lán tre nứa trên sườn đồi Nà Nưa. Những thứ đó vẫn ở đúng chỗ cũ: cây đa đã già và được chống đỡ, cái lán nhỏ hơn bạn tưởng, đình làng mái cọ vẫn là đình của dân. Các điểm nằm rải trong một thung lũng ruộng và đồi chè, đi giữa chúng khá dễ chịu. Ai học sử Việt Nam đều biết tên Tân Trào, nhưng đến đây mới thấy toàn bộ câu chuyện lớn ấy diễn ra trong một không gian nhỏ và yên đến thế nào.",
     facts: [
-      "Là nơi diễn ra Quốc dân Đại hội tháng 8 năm 1945.",
-      "Cây đa Tân Trào là nơi Việt Nam Giải phóng quân làm lễ xuất quân.",
-      "Lán Nà Nưa là nơi Bác Hồ ở và làm việc năm 1945.",
+      "Nơi họp Quốc dân Đại hội tháng 8 năm 1945.",
+      "Dưới cây đa Tân Trào, Việt Nam Giải phóng quân làm lễ xuất quân.",
+      "Lán Nà Nưa là nơi Hồ Chí Minh ở và làm việc năm 1945.",
       "Được xếp hạng Di tích quốc gia đặc biệt.",
     ],
     travelTips: [
-      "Thuê hướng dẫn viên để hiểu trọn vẹn câu chuyện lịch sử.",
-      "Kết hợp tham quan các điểm trong cụm di tích bằng xe điện.",
+      "Nên có hướng dẫn viên: các di tích đều giản dị, không có người kể thì chỉ thấy cây đa và cái lán.",
+      "Các điểm trong khu nằm cách nhau một quãng; có xe điện chạy nối, nhưng đi bộ giữa ruộng và rừng cọ cũng đáng.",
     ],
     bestTime: "Quanh năm",
     visitDuration: "Nửa ngày",
@@ -213,18 +213,18 @@ export const northMountainsDestinations: Destination[] = [
     lng: 105.3839,
     lat: 22.3389,
     summary:
-      "Dòng thác trắng mềm mại đổ từ đỉnh núi Pắc Ban, ẩn mình giữa rừng nguyên sinh và hồ thủy điện xanh ngắt Nà Hang.",
+      "Thác nhiều tầng đổ từ núi Pắc Ban xuống bên hồ thủy điện Nà Hang, có vũng tắm được; đi cùng chuyến thuyền trên hồ.",
     story:
-      "Nép mình dưới chân núi Pắc Ban giữa khu bảo tồn thiên nhiên Nà Hang, Thác Mơ tuôn chảy như dải lụa trắng vắt ngang sườn núi xanh thẫm. Đi qua con đường rừng rợp bóng cây, du khách bắt gặp dòng nước mát lành đổ qua nhiều tầng đá, tạo nên những hồ nước trong vắt để tắm mát. Truyền thuyết kể về đôi trai gái yêu nhau hóa thành dòng thác, khiến nơi đây thêm phần thơ mộng. Kết hợp đi thuyền trên hồ thủy điện Nà Hang xanh biếc, ngắm những vách núi soi bóng nước, hành trình tới Thác Mơ là một trải nghiệm thiên nhiên trong trẻo, đậm chất núi rừng Tuyên Quang.",
+      "Thác Mơ ở ngay mép hồ thủy điện Nà Hang, nên hầu hết người ta đến bằng thuyền: đi một vòng hồ ngắm vách đá vôi dựng đứng soi xuống nước, qua núi Pắc Tạ, rồi cập bến đi bộ vào thác. Nước từ núi Pắc Ban chảy xuống qua nhiều tầng đá, mỗi tầng tạo một vũng nước trong, mùa hè nhảy xuống tắm thì lạnh rùng mình nhưng ai cũng tắm. Người địa phương kể chuyện đôi trai gái yêu nhau không thành hoá thành thác, chuyện kiểu đó thác nào ở Tây Bắc cũng có một bản, nhưng ở đây tên 'Thác Mơ' nghe hợp. Mùa khô thác gầy đi khá nhiều, nên nếu mục đích là xem thác thì đi mùa mưa; nếu mục đích là đi thuyền trên hồ thì mùa nào cũng được.",
     facts: [
-      "Thác bắt nguồn từ đỉnh núi Pắc Ban cao gần 1.000m.",
+      "Thác bắt nguồn từ núi Pắc Ban, cao gần 1.000m.",
       "Nằm trong Khu bảo tồn thiên nhiên Nà Hang - Lâm Bình.",
-      "Gắn với truyền thuyết tình yêu đôi trai gái hóa dòng thác.",
-      "Thường kết hợp với tour du thuyền hồ thủy điện Nà Hang.",
+      "Gắn với truyền thuyết đôi trai gái yêu nhau hoá thành dòng thác.",
+      "Thường đi chung với chuyến thuyền trên hồ thủy điện Nà Hang.",
     ],
     travelTips: [
-      "Đi vào mùa mưa để thác nhiều nước và hùng vĩ nhất.",
-      "Kết hợp du thuyền ngắm hồ Nà Hang và núi Pắc Tạ.",
+      "Đi mùa mưa (hè) nếu muốn xem thác đầy nước; mùa khô thác mỏng đi nhiều.",
+      "Ghép vào chuyến thuyền trên hồ Nà Hang: thuyền qua núi Pắc Tạ rồi cập bến ngay chân thác.",
     ],
     bestTime: "Tháng 5 đến tháng 9",
     visitDuration: "Nửa ngày",
@@ -246,18 +246,18 @@ export const northMountainsDestinations: Destination[] = [
     lng: 105.69698,
     lat: 21.58158,
     summary:
-      "Hồ nước thơ mộng với hàng chục hòn đảo nhỏ, gắn liền huyền thoại nàng Công - chàng Cốc và những đồi chè bát ngát.",
+      "Hồ đập sông Công dưới chân Tam Đảo, gần chín chục đảo nhỏ; ven hồ là đồi chè, trong khu du lịch là chuyện nàng Công chàng Cốc.",
     story:
-      "Hồ Núi Cốc trải rộng mênh mông dưới chân dãy Tam Đảo, mặt nước xanh êm điểm xuyết hàng chục đảo nhỏ nhấp nhô như tranh thủy mặc. Hồ gắn liền truyền thuyết tình yêu bi thương của nàng Công và chàng Cốc, nước mắt nàng chảy thành dòng sông Công tạo nên hồ. Du khách lên thuyền dạo quanh các đảo Cò, đảo Núi Cái, ghé khu du lịch với động Huyền Thoại Cung và những công trình mô phỏng câu chuyện tình. Bao quanh hồ là đồi chè Thái Nguyên ngút ngàn, nơi sản sinh thứ trà thơm nức tiếng. Buổi sớm sương giăng trên mặt hồ tạo nên khung cảnh huyền ảo, lãng mạn.",
+      "Hồ Núi Cốc là hồ chặn sông Công, rộng và nhiều đảo đến mức đi thuyền ra giữa hồ ngoảnh lại không thấy bờ, đảo Cò, đảo Núi Cái cứ nhấp nhô trên nền dãy Tam Đảo. Người Thái Nguyên gắn cái hồ với chuyện nàng Công chàng Cốc: hai người yêu nhau không lấy được nhau, nàng khóc thành sông Công, chàng hoá thành núi Cốc, và khu du lịch bên hồ dựng cả một động Huyền Thoại Cung cùng nhiều công trình để kể lại chuyện ấy, kiểu công viên văn hoá thập niên trước, hợp với gia đình có trẻ con hơn là người đi tìm thiên nhiên. Thứ đáng đi hơn là chính mặt hồ buổi sớm có sương và những đồi chè viền quanh. Chè Tân Cương ngay gần, đi hồ xong ghé uống chén trà là trọn một ngày.",
     facts: [
-      "Là hồ nhân tạo hình thành từ đập sông Công, hoàn thành năm 1978.",
-      "Lòng hồ có hơn 89 hòn đảo lớn nhỏ.",
-      "Gắn với huyền thoại tình yêu nàng Công - chàng Cốc.",
-      "Nằm gần vùng chè đặc sản Tân Cương nổi tiếng.",
+      "Hồ nhân tạo hình thành từ đập chặn sông Công, hoàn thành năm 1978.",
+      "Trong lòng hồ có hơn 89 hòn đảo lớn nhỏ.",
+      "Gắn với truyền thuyết nàng Công - chàng Cốc.",
+      "Nằm gần vùng chè Tân Cương.",
     ],
     travelTips: [
-      "Đi thuyền dạo quanh các đảo nhỏ trên hồ.",
-      "Kết hợp thưởng trà tại các đồi chè Tân Cương lân cận.",
+      "Thuê thuyền đi một vòng quanh các đảo vào buổi sáng, lúc còn sương và chưa nóng.",
+      "Về ngang Tân Cương uống trà và mua chè ngay tại hộ làm chè, đường cùng hướng về thành phố.",
     ],
     bestTime: "Tháng 4 đến tháng 9",
     visitDuration: "Nửa ngày đến 1 ngày",
@@ -278,18 +278,18 @@ export const northMountainsDestinations: Destination[] = [
     lng: 105.7619,
     lat: 21.5500,
     summary:
-      "Vùng đất 'đệ nhất danh trà' với những đồi chè xanh mướt uốn lượn, nơi sản sinh trà Thái Nguyên trứ danh cả nước.",
+      "Vùng chè ngon nhất Thái Nguyên, đồi chè thấp uốn lượn ngay ngoại ô thành phố; vào nhà dân xem sao chè và uống thử.",
     story:
-      "Cách thành phố Thái Nguyên không xa, Tân Cương hiện ra với những đồi chè xanh mướt trải dài, uốn lượn mềm mại như sóng dưới ánh nắng ban mai. Đây là cái nôi của trà Thái Nguyên, thứ 'đệ nhất danh trà' với hương cốm thanh tao và vị chát dịu hậu ngọt đặc trưng. Du khách dạo bước giữa các luống chè, ngắm những người nông dân khéo léo hái búp non, rồi ghé thăm xưởng sao trà để tận mắt chứng kiến quy trình thủ công truyền thống. Một chén trà nóng nhâm nhi giữa đồi chè bát ngát, gió mát lành thổi qua, là trải nghiệm bình yên khó quên nơi miền trung du Thái Nguyên.",
+      "Tân Cương cách thành phố Thái Nguyên một quãng ngắn, chè trồng từ những năm 1920, và với người miền Bắc thì chữ 'chè Thái' gần như đồng nghĩa với chữ chè ngon. Đồi ở đây thấp, luống chè xén tròn uốn theo sườn, sáng sớm sương còn đọng và người hái đã ra đồi, họ chỉ hái một tôm hai lá non trên cùng. Chè Tân Cương pha ra có mùi cốm non, uống chát rồi ngọt lại ở cổ, ai quen uống chè khác nếm là nhận ra ngay. Hay nhất là vào nhà dân làm chè: xem họ sao chè trên tôn nóng bằng tay, vò, rồi lên hương, sau đó ngồi uống chén trà của chính nhà đó và mua ngay tại chỗ, không qua tay ai. Có một Không gian văn hoá trà để xem cho có hệ thống, nhưng cái đáng nhớ vẫn là ngồi uống trong sân nhà người trồng.",
     facts: [
-      "Tân Cương được mệnh danh là vùng 'đệ nhất danh trà' của Việt Nam.",
-      "Cây chè được trồng tại đây từ những năm 1920.",
-      "Trà Tân Cương nổi tiếng với hương cốm và vị chát hậu ngọt.",
-      "Có Không gian văn hóa trà giới thiệu nghề làm trà truyền thống.",
+      "Tân Cương được gọi là vùng 'đệ nhất danh trà' của Việt Nam.",
+      "Chè được trồng ở đây từ những năm 1920.",
+      "Trà Tân Cương có mùi cốm và vị chát hậu ngọt đặc trưng.",
+      "Có Không gian văn hóa trà giới thiệu nghề làm trà.",
     ],
     travelTips: [
-      "Đến sáng sớm để ngắm đồi chè còn đọng sương.",
-      "Ghé hộ làm trà để xem sao trà và mua trà chính gốc.",
+      "Đến sáng sớm: đồi chè còn sương và đúng giờ người dân ra hái.",
+      "Vào thẳng hộ làm chè xem sao chè bằng tay rồi mua tại đó, chè đúng gốc và rẻ hơn ngoài cửa hàng.",
     ],
     bestTime: "Tháng 3 đến tháng 5",
     visitDuration: "Nửa ngày",
@@ -311,18 +311,18 @@ export const northMountainsDestinations: Destination[] = [
     lng: 105.3239,
     lat: 21.3658,
     summary:
-      "Khu di tích thiêng liêng thờ các Vua Hùng trên núi Nghĩa Lĩnh, cội nguồn dân tộc và nơi diễn ra Giỗ Tổ Hùng Vương.",
+      "Chuỗi đền thờ các Vua Hùng trên núi Nghĩa Lĩnh, nơi cả nước về Giỗ Tổ mùng 10 tháng 3 âm lịch.",
     story:
-      "Tọa lạc trên núi Nghĩa Lĩnh, Khu di tích Đền Hùng là nơi cội nguồn thiêng liêng của dân tộc Việt, thờ các Vua Hùng đã có công dựng nước. Từ chân núi, du khách leo qua hàng trăm bậc đá rợp bóng cây cổ thụ, lần lượt viếng Đền Hạ, Đền Trung, Đền Thượng rồi tới Lăng Vua Hùng. Mỗi ngôi đền cổ kính phủ rêu phong là một dấu son trong truyền thuyết dựng nước. Vào ngày mùng 10 tháng 3 âm lịch, hàng triệu người con đất Việt hành hương về đây dự Giỗ Tổ, dâng hương tưởng nhớ tổ tiên. Câu ca 'Dù ai đi ngược về xuôi, nhớ ngày Giỗ Tổ mùng mười tháng ba' vang vọng ngàn đời.",
+      "Người Việt coi các Vua Hùng là tổ tiên chung, và Đền Hùng là chỗ để về thắp hương cho tổ tiên ấy, nên khách ở đây phần lớn là người Việt đi lễ chứ không phải đi xem. Đền xếp dọc đường lên núi Nghĩa Lĩnh: Đền Hạ, Đền Trung, Đền Thượng rồi Lăng Vua Hùng trên cao, đi hết là vài trăm bậc đá dưới tán cây già, mỏi chân nhưng mát. Bản thân các đền không đồ sộ, cái đáng xem là cả dòng người lên núi và cách họ đi, chậm, trang nghiêm, nhiều người mang lễ. Ngày mùng 10 tháng 3 âm lịch là Giỗ Tổ, nghỉ lễ cả nước, hàng triệu người đổ về, đông đến mức chen chân, nhưng đó cũng là lúc chỗ này sống thật nhất. Câu 'Dù ai đi ngược về xuôi, nhớ ngày Giỗ Tổ mùng mười tháng ba' ai lớn lên ở Việt Nam cũng thuộc.",
     facts: [
       "Thờ 18 đời Vua Hùng, được coi là quốc tổ của người Việt.",
       "Tín ngưỡng thờ cúng Hùng Vương được UNESCO ghi danh Di sản văn hóa phi vật thể năm 2012.",
-      "Giỗ Tổ Hùng Vương diễn ra ngày mùng 10 tháng 3 âm lịch hằng năm.",
-      "Khu di tích trải trên núi Nghĩa Lĩnh với hệ thống Đền Hạ, Trung, Thượng.",
+      "Giỗ Tổ Hùng Vương vào ngày mùng 10 tháng 3 âm lịch hằng năm.",
+      "Các đền Hạ, Trung, Thượng xếp dọc đường lên núi Nghĩa Lĩnh.",
     ],
     travelTips: [
-      "Đến dịp Giỗ Tổ mùng 10/3 âm lịch để dự lễ hội lớn nhất.",
-      "Mặc trang phục lịch sự và chuẩn bị sức khỏe để leo bậc đá.",
+      "Đi đúng Giỗ Tổ mùng 10/3 âm lịch nếu muốn xem lễ lớn, nhưng chuẩn bị tinh thần rất đông; muốn yên tĩnh thì đi những ngày khác trong tháng 3 âm.",
+      "Mặc kín đáo vì đây là nơi thờ cúng; đi giày thoải mái, lên hết các đền là vài trăm bậc đá.",
     ],
     bestTime: "Tháng 3 âm lịch",
     visitDuration: "Nửa ngày",
@@ -345,18 +345,18 @@ export const northMountainsDestinations: Destination[] = [
     lng: 106.7250,
     lat: 21.1789,
     summary:
-      "Sườn tây dãy Yên Tử với hệ thống chùa chiền, cáp treo lên chùa Đồng và con đường hoằng dương Phật pháp của Phật hoàng Trần Nhân Tông.",
+      "Đường lên chùa Đồng từ sườn Bắc Giang của Yên Tử: cáp treo xuyên rừng, chùa mới xây, lối cũ của Trần Nhân Tông.",
     story:
-      "Nằm trên sườn tây dãy núi Yên Tử thuộc Bắc Giang, Khu du lịch tâm linh Tây Yên Tử là cửa ngõ tìm về cõi Phật giữa rừng già nguyên sinh. Đây chính là con đường mà Phật hoàng Trần Nhân Tông cùng các thiền sư xưa kia hoằng dương Phật pháp, dựng nên hệ thống chùa tháp dọc sườn núi. Du khách đi cáp treo vượt rừng trúc, suối thác để lên chùa Thượng, chùa Đồng linh thiêng trên đỉnh non thiêng. Không gian chùa Hạ, chùa Trung mới được tôn tạo nguy nga giữa thiên nhiên hùng vĩ. Hành hương Tây Yên Tử, lòng người như lắng lại giữa tiếng chuông chùa và mây núi bồng bềnh.",
+      "Yên Tử có hai mặt. Mặt đông bên Quảng Ninh là lối hành hương quen thuộc, đông và nhiều hàng quán; mặt tây bên Bắc Giang mới mở sau, rừng còn dày hơn và người thưa hơn hẳn. Theo sử thì chính con đường phía tây này là lối Trần Nhân Tông và các thiền sư Trúc Lâm đi lại khi dựng chùa tháp trên núi, nên phía Bắc Giang gọi đây là 'con đường hoằng dương Phật pháp'. Chùa Hạ, chùa Trung ở đây xây mới, to và còn mới màu, ai thích chùa cổ sẽ thấy hơi lạ; cái đáng giá là đoạn cáp treo lướt trên rừng trúc và suối, và khi lên tới gần đỉnh thì vẫn là chùa Đồng chung với bên kia núi. Đi ngày trong tuần, ngoài mùa lễ, có lúc cả cabin chỉ có mình.",
     facts: [
       "Là sườn tây của dãy Yên Tử, gắn với Thiền phái Trúc Lâm.",
-      "Gắn liền hành trình tu hành của Phật hoàng Trần Nhân Tông.",
-      "Có tuyến cáp treo đưa du khách lên gần đỉnh chùa Đồng.",
-      "Nằm trong quần thể di tích và danh thắng Yên Tử.",
+      "Gắn với hành trình tu hành của Phật hoàng Trần Nhân Tông.",
+      "Có cáp treo đưa khách lên gần đỉnh, nơi có chùa Đồng.",
+      "Thuộc quần thể di tích và danh thắng Yên Tử.",
     ],
     travelTips: [
-      "Đi lễ hội xuân Tây Yên Tử khai hội đầu năm âm lịch.",
-      "Kết hợp đi cáp treo và leo bộ để cảm nhận trọn vẹn không gian.",
+      "Lễ hội xuân Tây Yên Tử khai hội đầu năm âm lịch, đông và náo nhiệt; muốn vắng thì đi sau rằm tháng Giêng.",
+      "Đi cáp treo một chiều, chiều còn lại leo bộ qua rừng trúc; xuống bộ nhẹ hơn lên.",
     ],
     bestTime: "Tháng 1 đến tháng 3 âm lịch",
     visitDuration: "1 ngày",
@@ -377,18 +377,18 @@ export const northMountainsDestinations: Destination[] = [
     lng: 106.3197,
     lat: 21.2542,
     summary:
-      "Cổ tự nghìn năm, chốn tổ của Thiền phái Trúc Lâm, nơi lưu giữ kho mộc bản được UNESCO ghi danh Di sản tư liệu.",
+      "Chùa cổ bên sông Thương, nơi ba vị tổ Trúc Lâm dạy tăng đồ; giữ hơn 3.000 bản khắc kinh bằng gỗ thị được UNESCO ghi danh.",
     story:
-      "Bên dòng sông Thương hiền hòa, Chùa Vĩnh Nghiêm uy nghi tọa lạc như chốn tổ của Thiền phái Trúc Lâm Yên Tử. Ngôi cổ tự có lịch sử gần nghìn năm này từng là trung tâm Phật giáo lớn, nơi ba vị Tổ Trúc Lâm là Trần Nhân Tông, Pháp Loa và Huyền Quang tu hành, đào tạo tăng đồ. Kiến trúc chùa cổ kính với những nếp nhà gỗ lim, tượng Phật trầm mặc dưới tán cây cổ thụ. Đặc biệt, chùa còn lưu giữ kho mộc bản hơn 3.000 bản khắc kinh Phật bằng gỗ thị, được UNESCO công nhận Di sản tư liệu ký ức thế giới. Vĩnh Nghiêm là nơi tìm về cội nguồn văn hóa, tâm linh dân tộc.",
+      "Vĩnh Nghiêm là chùa làng theo nghĩa tốt nhất: thấp, trải ngang, mái ngói và cột gỗ lim đã lên màu, sân rộng dưới cây cổ thụ, không có gì xây mới quá tay. Chùa có từ thời Lý, nhưng tên tuổi gắn với thời Trần, khi Trần Nhân Tông, Pháp Loa và Huyền Quang, ba vị tổ của Thiền phái Trúc Lâm, lấy đây làm nơi đào tạo sư và in kinh, nên người ta gọi là chốn tổ. Thứ quý nhất của chùa nằm trong một nhà kho: hơn ba nghìn tấm gỗ thị khắc ngược chữ Hán và chữ Nôm để in kinh, đã vài trăm năm mà nét còn sắc, UNESCO ghi danh là di sản tư liệu. Nhìn một tấm mộc bản rồi hình dung người thợ khắc từng chữ ngược, mới hiểu vì sao người ta giữ nó kỹ đến thế. Đi ghép với Tây Yên Tử là hợp lý, cùng một câu chuyện Trúc Lâm.",
     facts: [
-      "Được mệnh danh là chốn tổ của Thiền phái Trúc Lâm.",
-      "Kho mộc bản chùa Vĩnh Nghiêm được UNESCO ghi danh Di sản tư liệu năm 2012.",
-      "Lưu giữ hơn 3.000 mộc bản khắc kinh Phật bằng gỗ thị.",
-      "Có lịch sử khởi dựng từ thời Lý, được mở mang dưới thời Trần.",
+      "Được gọi là chốn tổ của Thiền phái Trúc Lâm.",
+      "Mộc bản chùa Vĩnh Nghiêm được UNESCO ghi danh Di sản tư liệu năm 2012.",
+      "Chùa giữ hơn 3.000 mộc bản khắc kinh Phật bằng gỗ thị.",
+      "Khởi dựng từ thời Lý, mở mang dưới thời Trần.",
     ],
     travelTips: [
-      "Tham quan nhà lưu giữ mộc bản để hiểu giá trị di sản.",
-      "Ghé vào dịp lễ hội chùa Vĩnh Nghiêm rằm tháng 2 âm lịch.",
+      "Xin vào nhà lưu giữ mộc bản và nhờ sư hoặc người trông chùa giảng, nhìn không thôi thì chỉ thấy những tấm gỗ.",
+      "Lễ hội chùa vào rằm tháng 2 âm lịch, có rước và đông người làng; ngày thường chùa rất vắng.",
     ],
     bestTime: "Quanh năm",
     visitDuration: "1 - 2 giờ",
@@ -408,18 +408,18 @@ export const northMountainsDestinations: Destination[] = [
     lng: 104.0900,
     lat: 21.7167,
     summary:
-      "Kỳ quan ruộng bậc thang vàng óng mùa lúa chín, di tích quốc gia đặc biệt do người Mông tạo tác qua bao thế hệ.",
+      "Ruộng bậc thang của người Mông phủ kín sườn núi Yên Bái; hai mùa đáng đi là nước đổ tháng 5–6 và lúa chín tháng 9–10.",
     story:
-      "Vắt mình trên những sườn núi cao của Yên Bái, ruộng bậc thang Mù Cang Chải là bản trường ca lao động do người Mông tạo nên qua hàng trăm năm. Mùa nước đổ tháng 5–6, từng thửa ruộng lấp lánh ánh trời như những tấm gương khổng lồ. Đến mùa lúa chín tháng 9–10, cả vùng La Pán Tẩn, Chế Cu Nha, Dế Xu Phình rực lên sắc vàng óng ả tầng tầng lớp lớp, đẹp đến ngỡ ngàng. Du khách trekking giữa các thửa ruộng, ngắm 'mâm xôi' tròn trịa nổi tiếng, hòa mình vào nhịp sống bản làng vùng cao. Mù Cang Chải mùa lúa chín là điểm hẹn của bao tay máy và lữ khách yêu thiên nhiên.",
+      "Ruộng ở Mù Cang Chải không nằm dưới thung lũng mà bò lên tận gần đỉnh núi, người Mông xẻ từng bậc trên sườn dốc qua hàng trăm năm, mỗi bậc chỉ rộng vài bước chân. Có hai lúc đáng đi. Tháng 5–6 là mùa nước đổ: ruộng vừa cày, ngập nước chờ cấy, cả sườn núi thành hàng nghìn tấm gương phản chiếu trời. Tháng 9–10 là lúa chín: La Pán Tẩn, Chế Cu Nha, Dế Xu Phình vàng từ chân lên đỉnh, và lúc đó đường vào kín xe, homestay phải đặt trước. Quả đồi 'mâm xôi' ở La Pán Tẩn là chỗ ai cũng chụp, tròn và xếp bậc đều như người ta cố ý, đến nơi mới tin là ruộng thật. Nếu rời được đám đông ở điểm ngắm, đi bộ xuống bản thì đó mới là lúc thấy người ta gặt, đập lúa và gùi lúa lên dốc.",
     facts: [
       "Ruộng bậc thang Mù Cang Chải là Di tích quốc gia đặc biệt.",
-      "Do đồng bào dân tộc Mông canh tác qua nhiều thế hệ.",
-      "Đồi 'mâm xôi' ở La Pán Tẩn là điểm chụp ảnh nổi tiếng.",
+      "Do người Mông khai phá và canh tác qua nhiều thế hệ.",
+      "Đồi 'mâm xôi' ở La Pán Tẩn là điểm chụp ảnh được biết đến nhiều nhất.",
       "Đẹp nhất vào mùa nước đổ và mùa lúa chín.",
     ],
     travelTips: [
-      "Đi tháng 9–10 để ngắm lúa chín vàng rực cả thung lũng.",
-      "Vượt đèo Khau Phạ - một trong tứ đại đỉnh đèo - trên đường tới.",
+      "Đi tháng 9–10 cho mùa lúa chín, nhưng đặt chỗ ngủ sớm vì cuối tuần mùa này rất đông; tháng 5–6 mùa nước đổ vắng hơn nhiều.",
+      "Đường từ Nghĩa Lộ vào vượt đèo Khau Phạ, một trong tứ đại đỉnh đèo; đi ban ngày, trời quang, để còn nhìn được thung lũng dưới chân đèo.",
     ],
     bestTime: "Tháng 9 đến tháng 10",
     visitDuration: "1 - 2 ngày",
@@ -442,18 +442,18 @@ export const northMountainsDestinations: Destination[] = [
     lng: 104.9000,
     lat: 21.9667,
     summary:
-      "Một trong ba hồ nước nhân tạo lớn nhất Việt Nam với hơn 1.300 hòn đảo xanh, được ví như 'Hạ Long trên núi'.",
+      "Hồ thủy điện đầu tiên của miền Bắc, hơn 1.300 đảo phủ cây xanh; đi thuyền cả ngày, ngủ bản người Dao, Tày ven hồ.",
     story:
-      "Hình thành từ công trình thủy điện đầu tiên của miền Bắc, Hồ Thác Bà trải rộng mênh mông với hơn 1.300 hòn đảo lớn nhỏ phủ kín màu xanh, được ví như 'vịnh Hạ Long trên núi'. Mặt hồ phẳng lặng phản chiếu mây trời, len lỏi giữa những dãy núi đá vôi và rừng cây bạt ngàn. Du khách lênh đênh trên thuyền khám phá động Thủy Tiên huyền ảo, đền Thác Bà linh thiêng, hay ghé bản làng người Dao, Tày, Cao Lan ven hồ. Bình minh trên hồ, sương mờ giăng mặt nước, tiếng chim rừng vọng lại tạo nên khung cảnh thanh bình, thơ mộng hiếm nơi nào có được giữa miền núi Yên Bái.",
+      "Thác Bà là hồ của nhà máy thủy điện đầu tiên miền Bắc, có từ đầu thập niên 1970, và khác với các hồ thủy điện khác, đảo ở đây không phải đá trọc mà là đồi đất phủ kín cây, hơn một nghìn ba trăm hòn, nhìn từ thuyền cứ như những quả đồi bị nước dâng lên cắt chân. Vì thế hồ xanh một màu khá êm, không gắt. Thuyền đưa vào động Thủy Tiên trong một quả núi đá vôi, qua đền Thác Bà, rồi ghé bản người Dao, Tày, Cao Lan ven hồ, nơi dân sống bằng cá lồng và vài nhà bắt đầu làm homestay. Hồ rộng nhưng khách ít, hầu như không có đoàn lớn, nên bạn thường có cả một khoảng nước cho riêng mình. Sáng sớm sương phủ mặt hồ và tiếng chim trong rừng là thứ bạn nhớ về sau.",
     facts: [
-      "Là một trong ba hồ nước nhân tạo lớn nhất Việt Nam.",
-      "Hình thành khi xây Nhà máy thủy điện Thác Bà năm 1971.",
-      "Có hơn 1.300 hòn đảo lớn nhỏ trên mặt hồ.",
-      "Được ví là 'Hạ Long trên núi' của vùng Tây Bắc.",
+      "Một trong ba hồ nhân tạo lớn nhất Việt Nam.",
+      "Hình thành khi xây Nhà máy thủy điện Thác Bà, năm 1971.",
+      "Trên mặt hồ có hơn 1.300 hòn đảo lớn nhỏ.",
+      "Người trong vùng gọi là 'Hạ Long trên núi'.",
     ],
     travelTips: [
-      "Thuê thuyền khám phá các đảo và động Thủy Tiên.",
-      "Nghỉ homestay ven hồ để ngắm bình minh và hoàng hôn.",
+      "Thuê thuyền đi trọn ngày: vào động Thủy Tiên, qua đền Thác Bà và ghé một bản ven hồ, đi nửa ngày thì chỉ kịp một trong ba.",
+      "Ngủ homestay ven hồ một đêm; bình minh trên hồ là lúc đáng xem nhất và không thể bắt kịp nếu đi từ thành phố Yên Bái.",
     ],
     bestTime: "Tháng 8 đến tháng 11",
     visitDuration: "1 ngày",
@@ -475,18 +475,18 @@ export const northMountainsDestinations: Destination[] = [
     lng: 103.7733,
     lat: 22.3528,
     summary:
-      "Một trong tứ đại đỉnh đèo Tây Bắc, cung đường mây phủ ngoạn mục nối Lai Châu với Sa Pa qua đỉnh Hoàng Liên Sơn.",
+      "Đèo dài gần 50km vượt Hoàng Liên Sơn ở gần 2.000m, nối Sa Pa với Lai Châu; đứng đỉnh đèo nhìn mây tràn qua yên núi.",
     story:
-      "Vắt qua đỉnh Hoàng Liên Sơn ở độ cao gần 2.000m, Đèo Ô Quy Hồ là một trong 'tứ đại đỉnh đèo' hùng vĩ nhất Tây Bắc, nối liền Lai Châu và Lào Cai. Cung đường dài gần 50km uốn lượn quanh co bên vách núi dựng đứng, một bên là vực sâu thăm thẳm, một bên là rừng già nguyên sinh. Người ta còn gọi đây là 'đèo Mây' bởi quanh năm mây mù bao phủ, tạo nên biển mây bồng bềnh mê hoặc. Từ đỉnh đèo phía Lai Châu, du khách phóng tầm mắt ngắm trọn dãy Hoàng Liên Sơn trùng điệp, săn mây, đón hoàng hôn rực rỡ. Mùa đông, đỉnh đèo đôi khi phủ băng tuyết trắng xóa.",
+      "Từ Sa Pa đi về phía Lai Châu, đường cứ lên dần rồi bất ngờ trèo qua yên núi Hoàng Liên Sơn ở độ cao gần 2.000m, đó là đỉnh Ô Quy Hồ. Cả con đèo dài gần 50km, một bên vách đá, một bên vực và rừng, cua tay áo nối nhau, xe khách và xe tải đi chậm rì mà xe máy thì vèo vèo, hai bên đều phải cẩn thận. Dân gọi là đèo Mây vì mây hầu như lúc nào cũng có, có khi đang đi trời quang mà qua đỉnh đèo là ngập trong mây trắng, ướt cả áo; đứng ở đỉnh đèo phía Lai Châu vào buổi chiều, nếu may thì thấy mây dồn dưới chân như biển và mặt trời lặn phía xa. Mùa đông đỉnh đèo có lúc đóng băng, dân Sa Pa đổ lên xem. Nhiều người nói đây là con đèo đẹp nhất trong tứ đại đỉnh đèo, có lẽ vì nó cao nhất và vì bạn thấy rõ mình đang đổi từ sườn núi này sang sườn núi kia.",
     facts: [
-      "Là một trong tứ đại đỉnh đèo của vùng núi Tây Bắc.",
-      "Đỉnh đèo cao gần 2.000m, dài khoảng 50km.",
-      "Còn được gọi là 'đèo Mây' vì quanh năm mây phủ.",
-      "Nối liền hai tỉnh Lai Châu và Lào Cai qua dãy Hoàng Liên Sơn.",
+      "Một trong tứ đại đỉnh đèo của vùng núi Tây Bắc.",
+      "Đỉnh đèo cao gần 2.000m, cả đèo dài khoảng 50km.",
+      "Còn gọi là 'đèo Mây' vì gần như quanh năm có mây phủ.",
+      "Nối hai tỉnh Lai Châu và Lào Cai, vượt qua dãy Hoàng Liên Sơn.",
     ],
     travelTips: [
-      "Dừng ở Cổng Trời phía Lai Châu để săn mây và ngắm cảnh.",
-      "Lái xe cẩn thận vì đường đèo nhiều khúc cua nguy hiểm.",
+      "Dừng ở Cổng Trời phía Lai Châu vào buổi chiều, lúc mây hay dồn về và dễ gặp hoàng hôn trên biển mây.",
+      "Đi xe máy thì nhớ phanh và áo ấm: đèo dài, nhiều cua tay áo và trên đỉnh lạnh hơn Sa Pa; sương mù dày thì đi chậm và bật đèn.",
     ],
     bestTime: "Tháng 9 đến tháng 4",
     visitDuration: "Nửa ngày",
@@ -507,18 +507,18 @@ export const northMountainsDestinations: Destination[] = [
     lng: 103.6228,
     lat: 22.4419,
     summary:
-      "Bản làng người Mông xanh sạch đẹp giữa núi rừng Lai Châu, nổi tiếng với du lịch cộng đồng, hoa địa lan và thác Trái Tim.",
+      "Bản người Mông trên 1.500m dưới chân Hoàng Liên Sơn, tự dọn mình sạch và trồng địa lan để làm du lịch; có thác Trái Tim và chợ phiên.",
     story:
-      "Nằm cheo leo trên độ cao hơn 1.500m dưới chân dãy Hoàng Liên Sơn, Sin Suối Hồ là bản làng người Mông được mệnh danh đẹp như cổ tích. Từ một bản nghèo, người dân nơi đây đã cùng nhau làm du lịch cộng đồng, biến bản thành điểm đến xanh - sạch - đẹp nức tiếng. Những nếp nhà gỗ pơ mu nép mình giữa vườn hoa địa lan, đào, mận khoe sắc. Du khách trekking tới thác Trái Tim thơ mộng, ghé chợ phiên rực rỡ sắc màu thổ cẩm, thưởng thức ẩm thực bản địa và nghỉ trong homestay ấm cúng. Người Mông hiền hậu, mến khách khiến hành trình tới Sin Suối Hồ thêm phần ấm áp, đáng nhớ.",
+      "Sin Suối Hồ đáng đi vì chuyện của nó. Chừng hai chục năm trước đây là một bản Mông nghèo và nhiều người nghiện; rồi cả bản bàn nhau bỏ rượu, bỏ thuốc phiện, dọn sạch đường bản, mỗi nhà trồng địa lan trước cửa và đón khách về ở. Giờ đi vào bản thấy đường lát đá sạch, không rác, thùng rác đan bằng tre, nhà gỗ pơ mu kê trên dốc, chậu địa lan xếp hàng, mùa xuân thì đào, mận nở trắng hồng quanh nhà. Từ bản đi bộ một đoạn qua rừng là tới thác Trái Tim, gọi thế vì chỗ nước đổ xuống tạo hình trái tim, thơ mộng vừa đủ. Chợ phiên cuối tuần họp ngay trong bản, có thổ cẩm, rau rừng và thịt treo gác bếp. Người Mông ở đây chủ động nói chuyện với khách hơn những bản khác, có lẽ vì họ tự hào về cái họ đã làm được, và cảm giác đó lan sang người đến.",
     facts: [
-      "Bản của người Mông nằm ở độ cao hơn 1.500m.",
-      "Được vinh danh là Làng du lịch cộng đồng ASEAN.",
-      "Nổi tiếng với nghề trồng hoa địa lan và thác Trái Tim.",
-      "Là điểm du lịch cộng đồng xanh - sạch - đẹp tiêu biểu của Lai Châu.",
+      "Bản của người Mông, ở độ cao hơn 1.500m.",
+      "Được trao giải Làng du lịch cộng đồng ASEAN.",
+      "Được biết đến nhờ nghề trồng hoa địa lan và thác Trái Tim.",
+      "Là bản du lịch cộng đồng xanh, sạch tiêu biểu của Lai Châu.",
     ],
     travelTips: [
-      "Ghé vào chợ phiên cuối tuần để trải nghiệm văn hóa Mông.",
-      "Đi mùa xuân để ngắm hoa địa lan và hoa đào nở rộ.",
+      "Canh đúng ngày chợ phiên cuối tuần: cả bản đổ ra chợ, mua được thổ cẩm và đồ ăn người Mông ngay tại chỗ.",
+      "Đi tháng 12 đến tháng 3: địa lan nở và đào, mận nở theo, nhưng rất lạnh về đêm, mang đủ áo.",
     ],
     bestTime: "Tháng 12 đến tháng 3",
     visitDuration: "1 ngày",
@@ -538,18 +538,18 @@ export const northMountainsDestinations: Destination[] = [
     lng: 105.0533,
     lat: 20.6597,
     summary:
-      "Thung lũng xanh mướt với bản làng người Thái, nhà sàn, ruộng lúa và điệu xòe rộn ràng giữa lòng Hòa Bình.",
+      "Thung lũng ruộng phẳng của người Thái trắng, nhà sàn giữa hàng cau; đạp xe quanh bản Lác, tối ngủ nhà sàn xem xòe.",
     story:
-      "Sau khi vượt đèo Thung Khe mây phủ, Thung lũng Mai Châu hiện ra như bức tranh thanh bình với những thửa ruộng xanh mướt trải dài dưới chân núi. Đây là vùng đất của người Thái trắng, nơi những nếp nhà sàn truyền thống ẩn mình giữa hàng cau, lũy tre. Du khách đạp xe quanh bản Lác, bản Pom Coọng, ghé thăm các khung dệt thổ cẩm rực rỡ và thưởng thức cơm lam, rượu cần. Khi đêm xuống, bên ánh lửa bập bùng, điệu xòe Thái uyển chuyển cùng tiếng khèn, tiếng trống khiến lòng người ngất ngây. Mai Châu mộc mạc, hiếu khách là chốn dừng chân lý tưởng để tận hưởng nhịp sống chậm rãi vùng cao.",
+      "Qua đèo Thung Khe, chỗ lúc nào cũng có sương và hàng bán ngô nướng, đường đổ xuống và cả thung lũng Mai Châu nằm phẳng dưới chân: ruộng lúa vuông vức, núi vây quanh, bản nhà sàn lợp lá cọ lác đác giữa hàng cau và bụi tre. Đây là đất người Thái trắng, bản Lác và bản Pom Coọng làm du lịch từ rất sớm nên nhà sàn nào cũng có chỗ cho khách ngủ, dưới sàn là khung dệt và bàn bày thổ cẩm. Thứ đáng làm nhất là thuê xe đạp rồi đi lung tung qua các bản, đường làng phẳng, ruộng hai bên, trẻ con chào. Tối ăn cơm lam, gà nướng, uống rượu cần rồi xem đội văn nghệ của bản múa xòe, hơi theo kịch bản vì đã diễn nhiều năm, nhưng đến đoạn mời khách vào vòng xòe thì vui thật. Mai Châu gần Hà Nội, đi cuối tuần được, nên đông vào thứ bảy, ngày thường thì yên.",
     facts: [
-      "Là quê hương của đồng bào dân tộc Thái trắng.",
-      "Bản Lác là điểm du lịch cộng đồng lâu đời và nổi tiếng nhất.",
-      "Nổi tiếng với nghề dệt thổ cẩm truyền thống.",
-      "Đường vào thung lũng phải qua đèo Thung Khe (đèo Đá Trắng).",
+      "Quê của người Thái trắng.",
+      "Bản Lác là bản làm du lịch cộng đồng lâu đời và được biết đến nhiều nhất.",
+      "Có nghề dệt thổ cẩm truyền thống.",
+      "Đường vào thung lũng phải qua đèo Thung Khe, còn gọi là đèo Đá Trắng.",
     ],
     travelTips: [
-      "Thuê xe đạp dạo quanh các bản để cảm nhận nhịp sống.",
-      "Nghỉ homestay nhà sàn và xem biểu diễn múa xòe buổi tối.",
+      "Thuê xe đạp ở bản, đi lúc chiều muộn khi nắng dịu; đường giữa các bản phẳng và ngắn, đi chậm mới thấy.",
+      "Ngủ nhà sàn một đêm và xem xòe tối ở bản; đi ngày thường thay vì thứ bảy nếu không muốn đụng các đoàn từ Hà Nội.",
     ],
     bestTime: "Tháng 9 đến tháng 11",
     visitDuration: "1 - 2 ngày",
@@ -570,18 +570,18 @@ export const northMountainsDestinations: Destination[] = [
     lng: 105.1500,
     lat: 20.7833,
     summary:
-      "Hồ thủy điện rộng lớn ôm trọn núi non sông Đà, được ví như 'Hạ Long thu nhỏ' với đền Thác Bờ linh thiêng.",
+      "Hồ thủy điện trên sông Đà, mặt nước len giữa hàng trăm đảo đá vôi; đi thuyền một buổi là tới đền Thác Bờ.",
     story:
-      "Trải dài trên dòng sông Đà hùng vĩ, Hồ Hòa Bình là hồ nhân tạo rộng lớn hình thành từ công trình thủy điện Hòa Bình. Mặt hồ xanh thẳm len lỏi giữa hàng trăm hòn đảo và những dãy núi đá vôi trùng điệp, tạo nên cảnh sắc được ví như 'vịnh Hạ Long thu nhỏ' giữa núi rừng Tây Bắc. Du khách lên thuyền dạo hồ, viếng đền Thác Bờ linh thiêng thờ Bà Chúa Thác, khám phá động Thác Bờ với nhũ đá kỳ ảo. Ven hồ, các bản làng người Mường, Thái cùng những điểm du lịch cộng đồng mời gọi du khách nghỉ dưỡng. Bình minh và hoàng hôn trên hồ Hòa Bình mang vẻ đẹp tĩnh lặng, thơ mộng đắm say lòng người.",
+      "Hồ Hòa Bình có từ khi người ta chặn sông Đà làm thủy điện, và cái hồ nhân tạo ấy giờ rộng đến mức đi thuyền cả buổi vẫn chưa hết. Nước xanh thẫm luồn giữa các dãy đá vôi và hàng trăm đảo nhỏ, nên dân trong vùng gọi là Hạ Long của Tây Bắc, cũng không ngoa lắm. Thuyền nào cũng ghé đền Thác Bờ thờ Bà Chúa Thác, chỗ người đi sông đời nào cũng dừng thắp hương, rồi vào động Thác Bờ xem nhũ đá. Dọc bờ là bản người Mường, người Thái làm du lịch cộng đồng: ngủ nhà sàn, ăn cá sông nướng, sáng ra sương còn phủ trên mặt hồ. Đó cũng là lúc đẹp nhất để lên thuyền.",
     facts: [
       "Hình thành từ Nhà máy thủy điện Hòa Bình trên sông Đà.",
-      "Được ví như 'vịnh Hạ Long thu nhỏ' của vùng Tây Bắc.",
-      "Có đền Thác Bờ và động Thác Bờ nổi tiếng linh thiêng.",
-      "Ven hồ là các bản làng người Mường, Thái.",
+      "Người trong vùng gọi là 'vịnh Hạ Long thu nhỏ' của Tây Bắc.",
+      "Có đền Thác Bờ và động Thác Bờ, nơi người đi sông ghé lễ.",
+      "Ven hồ là các bản người Mường, Thái.",
     ],
     travelTips: [
-      "Đi thuyền tham quan đền và động Thác Bờ.",
-      "Kết hợp nghỉ dưỡng tại các khu du lịch cộng đồng ven hồ.",
+      "Lên thuyền từ sáng sớm: mặt hồ còn sương, trời chưa nắng và đền Thác Bờ chưa đông.",
+      "Nếu có thời gian, ngủ lại một đêm ở nhà sàn ven hồ thay vì đi về trong ngày.",
     ],
     bestTime: "Tháng 9 đến tháng 12",
     visitDuration: "1 ngày",
@@ -597,90 +597,90 @@ export const northMountainsProvinces: Record<string, ProvinceEditorial> = {
   "cao-bang": {
     slug: "cao-bang",
     summary:
-      "Vùng non nước biên cương với công viên địa chất toàn cầu, thác hùng vĩ, hang động kỳ ảo và bản làng Tày, Nùng.",
+      "Tỉnh biên giới xa nhất Đông Bắc: thác Bản Giốc, hang Ngườm Ngao, núi đá vôi và sông xanh trong công viên địa chất UNESCO, bản Tày, Nùng dọc đường.",
     story:
-      "Cao Bằng là miền đất địa đầu Tổ quốc nổi tiếng với Công viên địa chất toàn cầu UNESCO Non nước Cao Bằng. Nơi đây có Thác Bản Giốc hùng vĩ bậc nhất Đông Nam Á, Động Ngườm Ngao huyền bí cùng vô số núi đá vôi, hồ nước và bản làng dân tộc Tày, Nùng yên bình. Cao Bằng còn là cái nôi cách mạng với di tích Pác Bó lịch sử, mảnh đất giàu bản sắc văn hóa và cảnh quan thiên nhiên tươi đẹp.",
+      "Cao Bằng xa, từ Hà Nội đi gần trọn một ngày đường, và chính vì xa nên nó còn giữ được nhiều. Cả tỉnh gần như nằm trong Công viên địa chất toàn cầu UNESCO Non nước Cao Bằng: núi đá vôi mọc thẳng từ ruộng, sông Quây Sơn xanh màu ngọc chảy qua bản Tày, bản Nùng rồi đổ xuống thành thác Bản Giốc ngay trên đường biên, cách đó vài cây số là hang Ngườm Ngao mát lạnh. Người đi lần đầu thường chỉ nhắm Bản Giốc, nhưng đoạn đường vòng qua các bản và những quả núi lẻ giữa đồng mới là cái khiến người ta quay lại. Cao Bằng cũng là nơi cách mạng bắt đầu, với Pác Bó, nên khách Việt về đây vừa đi chơi vừa đi thăm sử.",
     bestTime: "Tháng 9 đến tháng 10",
     specialties: ["Bánh cuốn Cao Bằng", "Hạt dẻ Trùng Khánh", "Vịt quay 7 vị", "Bánh khảo"],
   },
   "bac-kan": {
     slug: "bac-kan",
     summary:
-      "Tỉnh núi rừng yên bình với Hồ Ba Bể - hồ nước ngọt tự nhiên lớn nhất Việt Nam và Vườn quốc gia nguyên sinh.",
+      "Tỉnh nhỏ, ít khách, gần như chỉ có một lý do để đến và lý do đó đủ lớn: hồ Ba Bể giữa rừng già.",
     story:
-      "Bắc Kạn là tỉnh miền núi Đông Bắc nổi bật với Hồ Ba Bể - viên ngọc xanh giữa đại ngàn và là hồ nước ngọt tự nhiên trên núi lớn nhất nước. Vườn quốc gia Ba Bể với rừng nguyên sinh, hang động, thác nước cùng văn hóa người Tày tạo nên điểm đến sinh thái hấp dẫn. Đến Bắc Kạn, du khách được hòa mình vào thiên nhiên trong lành, ngồi thuyền độc mộc và trải nghiệm cuộc sống bản làng bình dị.",
+      "Bắc Kạn là tỉnh người ta đi xuyên qua trên đường lên Cao Bằng, trừ khi họ rẽ vào Ba Bể, và ai rẽ vào thì thường ở lại lâu hơn dự định. Hồ Ba Bể là hồ nước ngọt tự nhiên trên núi lớn nhất nước, nằm giữa Vườn quốc gia Ba Bể với rừng già, hang động và thác nước quanh hồ; cách đi hồ là thuyền độc mộc của người Tày, cách ngủ là nhà sàn trong bản ven hồ. Ngoài Ba Bể, tỉnh không có gì ồn ào để khoe, đường vắng, thị xã nhỏ, và đó chính là cái dễ chịu của nó. Mang theo đồ ăn vặt và tiền mặt, trong vùng hồ không có nhiều dịch vụ.",
     bestTime: "Tháng 4 đến tháng 11",
     specialties: ["Cá nướng Ba Bể", "Tôm chua", "Bánh trứng kiến", "Miến dong Bắc Kạn"],
   },
   "lang-son": {
     slug: "lang-son",
     summary:
-      "Xứ Lạng biên cương với động đá linh thiêng, đỉnh Mẫu Sơn mây phủ, chợ cửa khẩu sầm uất và bản sắc dân tộc đậm đà.",
+      "Thành phố biên giới có chùa trong hang ngay giữa phố, chợ hàng Trung Quốc, vịt quay lá mắc mật và núi Mẫu Sơn mây mù ở trên đầu.",
     story:
-      "Lạng Sơn là tỉnh biên giới Đông Bắc với phong cảnh hữu tình và bề dày lịch sử. Vùng đất xứ Lạng nổi tiếng với Động Tam Thanh, nàng Tô Thị, thành nhà Mạc cùng đỉnh Mẫu Sơn mây mù quanh năm có băng tuyết mùa đông. Các chợ cửa khẩu Tân Thanh, Đông Kinh sầm uất thu hút du khách mua sắm. Văn hóa Tày, Nùng, Dao với những làn điệu sli, lượn làm nên nét quyến rũ riêng của xứ Lạng.",
+      "Lạng Sơn là tỉnh biên giới gần Hà Nội nhất, đi cao tốc một buổi là tới, nên nó vừa là chỗ đi chơi vừa là chỗ đi buôn. Thành phố nhỏ nhưng lạ: núi đá vôi mọc ngay trong phố, trong núi là chùa Tam Thanh, trên núi là tượng đá nàng Tô Thị và thành nhà Mạc, đi bộ hết trong một buổi sáng. Chợ Đông Kinh và chợ cửa khẩu Tân Thanh đầy hàng Trung Quốc, người Hà Nội lên mua sắm cuối tuần, chen chúc và mặc cả ồn ào, xem cho biết cũng vui. Lên cao hơn là Mẫu Sơn, mây mù và mùa đông có băng. Ăn ở Lạng Sơn đáng nhớ không kém cảnh: vịt quay lá mắc mật, khâu nhục, phở chua. Người Tày, Nùng ở đây còn hát sli, hát lượn trong hội đầu năm, nghe ngoài chợ hội thì tình cờ mới gặp.",
     bestTime: "Tháng 9 đến tháng 12",
     specialties: ["Vịt quay lá mắc mật", "Phở chua Lạng Sơn", "Khâu nhục", "Bánh cuốn trứng"],
   },
   "tuyen-quang": {
     slug: "tuyen-quang",
     summary:
-      "Thủ đô kháng chiến với di tích Tân Trào lịch sử, hồ thủy điện Nà Hang thơ mộng và những cánh rừng nguyên sinh.",
+      "Tỉnh của Tân Trào năm 1945, hồ thủy điện Nà Hang vách đá vôi và lễ hội đèn Trung thu khổng lồ của thành phố.",
     story:
-      "Tuyên Quang là vùng đất cách mạng được mệnh danh 'Thủ đô khu giải phóng' với cụm di tích lịch sử Tân Trào, cây đa Tân Trào và lán Nà Nưa gắn liền những ngày tiền khởi nghĩa năm 1945. Bên cạnh giá trị lịch sử, Tuyên Quang còn quyến rũ bởi hồ thủy điện Nà Hang xanh biếc, Thác Mơ thơ mộng và Khu bảo tồn thiên nhiên với rừng nguyên sinh trùng điệp. Lễ hội Thành Tuyên rước đèn khổng lồ độc đáo cũng là điểm nhấn không thể bỏ lỡ.",
+      "Tuyên Quang có hai nửa khác hẳn nhau. Nửa phía nam là Tân Trào, làng người Tày giữa rừng cọ nơi năm 1945 cách mạng đặt 'Thủ đô khu giải phóng', với cây đa và cái lán Nà Nưa mà sách giáo khoa nào cũng có. Nửa phía bắc là Nà Hang, Lâm Bình: hồ thủy điện xanh len giữa vách đá vôi dựng đứng, Thác Mơ đổ xuống bên hồ, rừng trong khu bảo tồn còn dày, khách ít và đi thuyền cả ngày có khi không gặp thuyền khác. Riêng thành phố Tuyên Quang mỗi dịp Trung thu lại rước những chiếc đèn khổng lồ hình rồng, cá, thuyền do từng tổ dân phố tự làm, to bằng cả chiếc xe tải, trẻ con lẫn người lớn đều ra đường, đi đúng dịp thì đáng xem hơn bất cứ cảnh nào trong tỉnh.",
     bestTime: "Tháng 5 đến tháng 11",
     specialties: ["Thịt trâu gác bếp", "Cá lăng sông Lô", "Bánh gai Chiêm Hóa", "Rượu ngô"],
   },
   "thai-nguyen": {
     slug: "thai-nguyen",
     summary:
-      "Vùng đất 'đệ nhất danh trà' với những đồi chè bát ngát, Hồ Núi Cốc huyền thoại và di tích ATK lịch sử.",
+      "Tỉnh của chè: đồi chè Tân Cương ngay ngoại ô, hồ Núi Cốc nhiều đảo và vùng ATK Định Hóa thời kháng chiến.",
     story:
-      "Thái Nguyên là tỉnh trung du nổi danh khắp nước với những đồi chè Tân Cương xanh mướt, cái nôi của 'đệ nhất danh trà' Việt Nam. Nơi đây còn có Hồ Núi Cốc gắn liền truyền thuyết tình yêu nàng Công - chàng Cốc, hang Phượng Hoàng kỳ vĩ và khu di tích ATK Định Hóa lịch sử. Thái Nguyên hài hòa giữa cảnh sắc thiên nhiên thanh bình, văn hóa trà đặc sắc và truyền thống cách mạng, là điểm đến hấp dẫn của vùng Việt Bắc.",
+      "Nói Thái Nguyên thì người miền Bắc nghĩ ngay đến chè, và đúng là cả tỉnh xoay quanh cây chè: đồi chè Tân Cương sát thành phố, nhà nào cũng sao chè, đi đâu cũng được mời một chén trà chát đến tê lưỡi rồi ngọt lại. Ngoài chè, hồ Núi Cốc dưới chân Tam Đảo là chỗ đi thuyền và nghe chuyện nàng Công chàng Cốc, hang Phượng Hoàng là chỗ leo lên chui xuống mát rượi, còn ATK Định Hóa là vùng núi rừng nơi chính phủ kháng chiến đóng suốt những năm chống Pháp, các lán và nhà tưởng niệm rải trong rừng cọ. Thái Nguyên cách Hà Nội không xa, hợp để đi một ngày hoặc làm chặng dừng trên đường lên Bắc Kạn, Cao Bằng, và dù đi kiểu nào thì cũng nên về với vài gói chè trong túi.",
     bestTime: "Tháng 3 đến tháng 9",
     specialties: ["Trà Tân Cương", "Cơm lam", "Bánh chưng Bờ Đậu", "Tương nếp Úc Kỳ"],
   },
   "phu-tho": {
     slug: "phu-tho",
     summary:
-      "Vùng đất Tổ cội nguồn dân tộc với Đền Hùng linh thiêng, hát Xoan di sản và những đồi cọ, đồi chè trung du.",
+      "Đất Tổ: Đền Hùng trên núi Nghĩa Lĩnh, hát Xoan trong các làng quanh đền, và vùng trung du đồi cọ đồi chè đặc trưng.",
     story:
-      "Phú Thọ là vùng đất Tổ thiêng liêng, cội nguồn của dân tộc Việt Nam với Khu di tích Đền Hùng nơi thờ các Vua Hùng dựng nước. Hằng năm, hàng triệu người con đất Việt hành hương về dự Giỗ Tổ Hùng Vương. Phú Thọ còn lưu giữ hát Xoan - di sản văn hóa phi vật thể của nhân loại, cùng cảnh sắc trung du với đồi cọ, đồi chè và những lễ hội truyền thống đậm đà bản sắc. Đây là điểm đến gắn với hành trình tìm về nguồn cội.",
+      "Phú Thọ với người Việt trước hết là Đền Hùng, nơi thờ các Vua Hùng mà cả nước coi là tổ tiên chung, và mỗi năm cứ đến mùng 10 tháng 3 âm lịch thì hàng triệu người đổ về leo núi Nghĩa Lĩnh thắp hương. Nhưng đi ngoài dịp đó mới thấy cái khác của tỉnh này: vùng trung du đồi thấp nối nhau, cọ mọc thành rừng, chè phủ sườn đồi, làng xóm nằm giữa, là cảnh rất quen trong tranh và thơ miền Bắc mà ít nơi còn giữ nguyên như ở đây. Các làng quanh Đền Hùng còn hát Xoan, lối hát thờ có từ thời Hùng Vương theo truyền thuyết, UNESCO ghi danh, và nếu đến đúng hội làng thì được nghe hát trong đình chứ không phải trên sân khấu. Phú Thọ gần Hà Nội, đi về trong ngày được, hợp cho một ngày đi chậm.",
     bestTime: "Tháng 3 âm lịch",
     specialties: ["Bưởi Đoan Hùng", "Thịt chua Thanh Sơn", "Bánh tai", "Cọ ỏm"],
   },
   "bac-giang": {
     slug: "bac-giang",
     summary:
-      "Vùng đất giàu di sản tâm linh với Tây Yên Tử, chùa Vĩnh Nghiêm chốn tổ Trúc Lâm và những vườn vải thiều Lục Ngạn trứ danh.",
+      "Sườn tây Yên Tử, chùa Vĩnh Nghiêm với kho mộc bản, và Lục Ngạn, nơi vải thiều chín đỏ cả huyện vào tháng 6.",
     story:
-      "Bắc Giang là tỉnh trung du Đông Bắc giàu giá trị lịch sử và tâm linh. Nơi đây có Khu du lịch Tây Yên Tử gắn với con đường hoằng dương Phật pháp của Phật hoàng Trần Nhân Tông, chùa Vĩnh Nghiêm chốn tổ Thiền phái Trúc Lâm lưu giữ mộc bản được UNESCO ghi danh. Bắc Giang còn nổi tiếng với vải thiều Lục Ngạn ngọt lịm, những vườn cây trĩu quả và các lễ hội truyền thống đặc sắc, là điểm đến của hành trình về nguồn cội văn hóa.",
+      "Bắc Giang là tỉnh người ta hay đi qua chứ ít khi đi đến, và điều đó đang đổi. Chuyện Phật giáo Trúc Lâm bên này núi Yên Tử kể theo một lối khác với bên Quảng Ninh: chùa Vĩnh Nghiêm bên sông Thương là nơi ba vị tổ đào tạo sư và giữ hơn ba nghìn tấm mộc bản khắc kinh, còn Tây Yên Tử là con đường lên chùa Đồng từ phía rừng còn thưa người. Nhưng với dân miền Bắc thì Bắc Giang trước hết là vải thiều Lục Ngạn: tháng 6 cả huyện đỏ rực, xe thồ vải xếp hàng dài trên đường, mua một chùm ăn ngay tại vườn mới hiểu vì sao người ta chịu đi xa thế vì một thứ quả. Ngoài hai thứ đó còn mỳ Chũ, bánh đa Kế và rượu làng Vân, đủ để một ngày đi Bắc Giang thành chuyến đi ăn.",
     bestTime: "Tháng 1 đến tháng 3 âm lịch",
     specialties: ["Vải thiều Lục Ngạn", "Mỳ Chũ", "Bánh đa Kế", "Rượu làng Vân"],
   },
   "yen-bai": {
     slug: "yen-bai",
     summary:
-      "Miền Tây Bắc kỳ vĩ với ruộng bậc thang Mù Cang Chải vàng óng, hồ Thác Bà nghìn đảo và sắc màu văn hóa vùng cao.",
+      "Ruộng bậc thang Mù Cang Chải hai mùa nước đổ và lúa chín, hồ Thác Bà nghìn đảo, chè Shan tuyết Suối Giàng và suối nóng của người Thái.",
     story:
-      "Yên Bái là tỉnh miền núi Tây Bắc nổi danh với ruộng bậc thang Mù Cang Chải - di tích quốc gia đặc biệt và là kỳ quan do người Mông tạo nên. Mùa lúa chín, cả vùng nhuộm vàng óng ả đẹp ngỡ ngàng. Yên Bái còn có Hồ Thác Bà với hơn 1.300 hòn đảo xanh, đồi chè Suối Giàng, suối khoáng nóng và sắc màu văn hóa của người Mông, Thái, Tày. Đây là điểm đến lý tưởng cho những ai yêu thiên nhiên hùng vĩ và bản sắc vùng cao.",
+      "Yên Bái là tỉnh của Mù Cang Chải, và tháng 9–10 cả tỉnh sống theo mùa lúa ấy: xe từ Hà Nội nối nhau qua đèo Khau Phạ, homestay kín chỗ, người Mông gặt trên những bậc ruộng mà họ xẻ vào sườn núi qua hàng trăm năm. Nhưng Yên Bái còn một nửa khác ít người đi: hồ Thác Bà với hơn một nghìn ba trăm đảo phủ cây, vắng và êm; Suối Giàng với những cây chè Shan tuyết cổ thụ mọc trên núi cao, phải trèo lên cây mà hái; các suối khoáng nóng ở vùng người Thái, tắm trong bồn gỗ sau một ngày đường đèo. Trên đường từ Nghĩa Lộ vào Mù Cang Chải, dừng ở Tú Lệ ăn cốm và xôi nếp, đó là một trong những chặng dừng ngon nhất Tây Bắc.",
     bestTime: "Tháng 9 đến tháng 10",
     specialties: ["Cốm Tú Lệ", "Thịt trâu gác bếp", "Chè Shan tuyết Suối Giàng", "Cá nướng hồ Thác Bà"],
   },
   "lai-chau": {
     slug: "lai-chau",
     summary:
-      "Vùng biên viễn hoang sơ với tứ đại đỉnh đèo Ô Quy Hồ, bản du lịch cộng đồng Sin Suối Hồ và những đỉnh núi cao chót vót.",
+      "Tỉnh xa và vắng nhất Tây Bắc: đèo Ô Quy Hồ, bản Mông Sin Suối Hồ, các đỉnh Pu Ta Leng, Bạch Mộc Lương Tử cho dân leo núi.",
     story:
-      "Lai Châu là tỉnh biên giới Tây Bắc còn giữ nét hoang sơ, hùng vĩ với những dãy núi cao và bản làng dân tộc thiểu số. Nơi đây có Đèo Ô Quy Hồ - một trong tứ đại đỉnh đèo, bản Sin Suối Hồ xanh sạch đẹp của người Mông, cùng những đỉnh núi Pu Ta Leng, Bạch Mộc Lương Tử hấp dẫn dân leo núi. Văn hóa các dân tộc Thái, Mông, Dao, Hà Nhì với chợ phiên, lễ hội đặc sắc làm nên sức hút riêng của miền đất biên viễn này.",
+      "Lai Châu là phần Tây Bắc còn lại sau khi khách đã dừng ở Sa Pa: qua đỉnh đèo Ô Quy Hồ, đường đổ xuống phía Lai Châu và xe cộ thưa đi ngay. Tỉnh toàn núi cao và bản ở lưng chừng, người Thái dưới thấp, người Mông, Dao, Hà Nhì trên cao, chợ phiên họp theo ngày trong tuần ở các xã, mỗi chợ một kiểu váy áo. Sin Suối Hồ là bản Mông tự thay đổi mình để đón khách, sạch và nhiều địa lan, là chỗ dễ đến nhất. Còn lại là đất của dân leo núi: Pu Ta Leng, Bạch Mộc Lương Tử là những cuộc đi hai ba ngày trong rừng rêu, ngủ lều, sáng ra đứng trên biển mây, muốn đi cần porter người bản địa dẫn. Dịch vụ ở Lai Châu còn ít, giá rẻ, đường dài; đi Lai Châu là chấp nhận ngồi xe nhiều để đổi lấy sự vắng.",
     bestTime: "Tháng 9 đến tháng 4",
     specialties: ["Lam nhọ", "Cá bống vùi tro", "Xôi tím", "Rượu ngô Sùng Phài"],
   },
   "hoa-binh": {
     slug: "hoa-binh",
     summary:
-      "Cửa ngõ Tây Bắc với thung lũng Mai Châu thơ mộng, hồ Hòa Bình kỳ vĩ và cái nôi của nền Văn hóa Hòa Bình cổ.",
+      "Tỉnh đầu tiên khi rời Hà Nội lên Tây Bắc: đất Mường, thung lũng Mai Châu của người Thái, hồ thủy điện sông Đà và suối nóng Kim Bôi.",
     story:
-      "Hòa Bình là cửa ngõ vùng Tây Bắc, quê hương của đồng bào Mường cùng nền Văn hóa Hòa Bình nổi tiếng trong khảo cổ học. Nơi đây có thung lũng Mai Châu thanh bình với bản làng người Thái, nhà sàn và điệu xòe say đắm; hồ Hòa Bình rộng lớn được ví như 'Hạ Long thu nhỏ' cùng đền Thác Bờ linh thiêng. Hòa Bình hấp dẫn du khách bởi cảnh sắc núi rừng, suối khoáng nóng Kim Bôi và bản sắc văn hóa Mường, Thái đậm đà.",
+      "Hòa Bình bắt đầu ngay khi rời Hà Nội: đồng bằng hết, đường bắt đầu lên dốc, nhà sàn xuất hiện hai bên. Đây là đất của người Mường, dân tộc gần người Việt nhất về ngôn ngữ và cũng là tên của một nền văn hoá đồ đá mà giới khảo cổ gọi theo tỉnh này. Khách đến Hòa Bình phần lớn vì hai nơi: Mai Châu, thung lũng người Thái với nhà sàn, xe đạp và tối xem xòe, đi cuối tuần từ Hà Nội vừa vặn; và hồ Hòa Bình trên sông Đà, đi thuyền ra đền Thác Bờ rồi ngủ bản ven hồ. Còn suối khoáng nóng Kim Bôi là chỗ người Hà Nội đưa bố mẹ đi ngâm nước nóng mùa đông. Hòa Bình không có cảnh gì khiến người ta sửng sốt, nó dễ chịu theo kiểu gần và chậm, hợp cho chuyến đi đầu tiên lên miền núi.",
     bestTime: "Tháng 9 đến tháng 12",
     specialties: ["Cơm lam", "Thịt lợn mán", "Cá nướng sông Đà", "Rượu cần Mường"],
   },

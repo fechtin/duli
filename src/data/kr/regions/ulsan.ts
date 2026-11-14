@@ -22,7 +22,7 @@ export const ulsanDestinations: Destination[] = [
       "Là một trong những điểm đón bình minh sớm nhất bán đảo.",
     ],
     travelTips: [
-      "Đi sớm để đón bình minh trên ghềnh đá.",
+      "Đến trước lúc mặt trời lên: ghềnh đá khi đó chưa có ai, và bình minh ở đây tới sớm hơn hầu hết đất liền.",
       "Đường ven biển trơn khi sóng lớn — bám lan can.",
       "Kết hợp với bãi Ilsan ngay bên cạnh.",
     ],
@@ -58,7 +58,7 @@ export const ulsanDestinations: Destination[] = [
     travelTips: [
       "Chiều tối là lúc chim về tổ, cảnh đáng xem nhất.",
       "Có đường xe đạp chạy suốt dọc sông.",
-      "Lễ hội pháo hoa và lễ hội hoa mùa xuân tổ chức ngay tại bãi sông.",
+      "Lễ hội hoa mùa xuân và lễ hội pháo hoa đều tổ chức ngay bãi sông này — xem lịch để đi trùng dịp, hoặc để tránh nếu muốn vắng.",
     ],
     bestTime: "Tháng 5–10",
     visitDuration: "1,5 giờ",

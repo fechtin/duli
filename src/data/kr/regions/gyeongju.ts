@@ -14,7 +14,7 @@ export const gyeongjuDestinations: Destination[] = [
     type: "unesco",
     lng: 129.332,
     lat: 35.79,
-    summary: "Kiệt tác kiến trúc Phật giáo Silla thế kỷ 8, với hai bậc thang đá dẫn lên 'cõi Phật'.",
+    summary: "Chùa Silla thế kỷ 8; nền đá, tháp và hai bậc thang đá dẫn lên 'cõi Phật' còn nguyên từ ngày dựng.",
     story:
       "Bulguksa nghĩa là 'chùa cõi Phật', và toàn bộ bố cục là một bài giảng bằng đá: bậc thang Cheongungyo–Baegungyo tượng trưng cho con đường từ cõi người lên cõi Phật, hai ngôi tháp Dabotap và Seokgatap đứng đối xứng trong sân với hai phong cách hoàn toàn khác nhau. Phần gỗ đã cháy trong chiến tranh Nhâm Thìn và được phục dựng, nhưng nền đá, bậc thang và tháp thì vẫn nguyên từ năm 751. Ngồi trên bậc đá ấy, bạn đang chạm vào thứ đã ở đó gần mười ba thế kỷ.",
     facts: [
@@ -50,7 +50,7 @@ export const gyeongjuDestinations: Destination[] = [
     lat: 35.795,
     summary: "Tượng Phật đá granite ngồi trong hang nhân tạo trên đỉnh núi, mặt hướng thẳng ra biển Đông.",
     story:
-      "Người Silla thế kỷ 8 đã xẻ từng khối granite, ghép thành một vòm hang tròn trên núi Toham, rồi đặt vào giữa bức tượng Phật cao ba mét rưỡi. Tượng ngồi quay mặt về phía đông, và vào ngày đông chí, tia nắng đầu tiên từ biển từng chiếu thẳng vào giữa trán. Kỹ thuật ghép đá và hệ thông gió tự nhiên tinh vi đến mức các nỗ lực trùng tu hiện đại từng làm hỏng cân bằng độ ẩm, buộc phải lắp kính bảo vệ. Bạn xem tượng qua lớp kính — vẫn đủ để thấy nét mặt bình thản đến kinh ngạc.",
+      "Người Silla thế kỷ 8 đã xẻ từng khối granite, ghép thành một vòm hang tròn trên núi Toham, rồi đặt vào giữa bức tượng Phật cao ba mét rưỡi. Tượng ngồi quay mặt về phía đông, và vào ngày đông chí, tia nắng đầu tiên từ biển từng chiếu thẳng vào giữa trán. Kỹ thuật ghép đá và lối thông gió tự nhiên tinh vi đến mức mấy đợt trùng tu thời hiện đại lại làm hỏng cân bằng độ ẩm, cuối cùng phải lắp kính che. Bạn xem tượng qua lớp kính — vẫn đủ để thấy nét mặt bình thản đến kinh ngạc.",
     facts: [
       "Hoàn thành khoảng năm 774, cùng thời với Bulguksa.",
       "Tượng Phật chính cao 3,5m, tạc từ granite.",
@@ -93,7 +93,7 @@ export const gyeongjuDestinations: Destination[] = [
     travelTips: [
       "Đi bộ hoặc thuê xe đạp là cách hay nhất để đi hết Gyeongju.",
       "Chiều muộn ánh sáng đẹp nhất cho ảnh các gò mộ.",
-      "Cạnh đó là hồ Donggung–Wolji, nên xem vào buổi tối khi lên đèn.",
+      "Cạnh đó là cung Donggung và ao Wolji, để dành sang buổi tối khi lên đèn.",
     ],
     bestTime: "Tháng 4 và 10–11",
     visitDuration: "1,5 giờ",
@@ -127,7 +127,7 @@ export const gyeongjuDestinations: Destination[] = [
     travelTips: [
       "Đi buổi tối để thấy đài được chiếu sáng giữa bãi cỏ.",
       "Tháng 9–10 có ruộng hoa nở ngay bên cạnh.",
-      "Kết hợp cùng Daereungwon và hồ Wolji trong một vòng đi bộ.",
+      "Kết hợp cùng Daereungwon và ao Wolji trong một vòng đi bộ.",
     ],
     bestTime: "Tháng 9–10",
     visitDuration: "45 phút",
@@ -217,7 +217,7 @@ export const gyeongjuDestinations: Destination[] = [
     lat: 35.8455,
     summary: "Tháp gạch đá cổ nhất Hàn Quốc, đứng cạnh bãi đất trống từng là ngôi chùa lớn nhất Đông Á.",
     story:
-      "Hai công trình cạnh nhau kể cùng một câu chuyện theo hai cách. Tháp Bunhwangsa dựng năm 634 bằng đá andesite cắt thành viên như gạch — kỹ thuật học từ Trung Hoa — nay chỉ còn ba tầng trong số chín tầng ban đầu, bốn góc có sư tử đá canh. Cách đó vài trăm mét là Hwangnyongsa: một bãi cỏ mênh mông với những phiến đá kê chân cột xếp thành hàng. Nơi này từng có ngôi tháp gỗ chín tầng cao tám mươi mét, cao nhất Đông Á thời ấy, cho tới khi quân Mông Cổ đốt sạch năm 1238. Đứng giữa những phiến đá kê cột mà hình dung chiều cao ấy là trải nghiệm mạnh hơn nhiều so với xem một công trình còn nguyên.",
+      "Hai công trình cạnh nhau kể cùng một câu chuyện theo hai cách. Tháp Bunhwangsa dựng năm 634 bằng đá andesite cắt thành viên như gạch — kỹ thuật học từ Trung Hoa — nay chỉ còn ba tầng trong số chín tầng ban đầu, bốn góc có sư tử đá canh. Cách đó vài trăm mét là Hwangnyongsa: một bãi cỏ mênh mông với những phiến đá kê chân cột xếp thành hàng. Nơi này từng có ngôi tháp gỗ chín tầng cao tám mươi mét, cao nhất Đông Á thời ấy, cho tới khi quân Mông Cổ đốt sạch năm 1238. Đứng giữa những phiến đá kê cột mà hình dung ra chiều cao ấy, thấy thấm hơn nhiều so với xem một công trình còn nguyên.",
     facts: [
       "Tháp Bunhwangsa dựng năm 634, là tháp đá còn lại cổ nhất Hàn Quốc.",
       "Tháp ban đầu có chín tầng, nay chỉ còn ba.",
@@ -227,7 +227,7 @@ export const gyeongjuDestinations: Destination[] = [
     travelTips: [
       "Đi cả hai nơi cùng lúc — chúng chỉ cách nhau vài phút đi bộ.",
       "Nền Hwangnyongsa không có bóng râm, tránh giữa trưa mùa hè.",
-      "Có trung tâm diễn giải với mô hình phục dựng tháp chín tầng gần đó.",
+      "Gần đó có nhà trưng bày với mô hình phục dựng tháp chín tầng — xem trước rồi ra nền chùa dễ hình dung hơn.",
     ],
     bestTime: "Tháng 4–6 và 9–11",
     visitDuration: "1,5 giờ",

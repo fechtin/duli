@@ -23,7 +23,7 @@ export const chungbukDestinations: Destination[] = [
     ],
     travelTips: [
       "Đi thuyền hoặc lên đài quan sát Danyang Gangbyeon để nhìn toàn cảnh.",
-      "Buổi tối ba mỏm đá được chiếu sáng rất đẹp.",
+      "Ở lại tới tối: ba mỏm đá lên đèn, nhìn từ bờ khác hẳn ban ngày.",
       "Kết hợp hang Gosu và cầu treo Mancheonha trong cùng ngày.",
     ],
     bestTime: "Tháng 4–6 và 9–11",
@@ -90,7 +90,7 @@ export const chungbukDestinations: Destination[] = [
     ],
     travelTips: [
       "Có xe bus nhỏ đưa khách từ bãi xe lên cổng chùa.",
-      "Chùa cấm chụp ảnh ở một số khu vực hành lễ.",
+      "Một số khu hành lễ cấm chụp ảnh — để ý biển báo trước khi giơ máy.",
       "Kết hợp với Dodamsambong trong cùng chuyến Danyang.",
     ],
     bestTime: "Tháng 5–6 và 9–10",
@@ -122,7 +122,7 @@ export const chungbukDestinations: Destination[] = [
       "Bảo tàng xây trên nền chùa Heungdeoksa, phát hiện năm 1985.",
     ],
     travelTips: [
-      "Có workshop in thử bằng khuôn chữ, phù hợp cho trẻ em.",
+      "Đừng bỏ qua xưởng in thử bằng khuôn chữ — trẻ con rất thích.",
       "Thuyết minh tiếng Anh cần đăng ký trước.",
       "Cheongju cách Seoul khoảng 1,5 giờ tàu.",
     ],

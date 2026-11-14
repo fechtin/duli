@@ -67,7 +67,7 @@ export const hoiAnOldTownDestinations: Destination[] = [
     ],
     travelTips: [
       "Đây là nhà đang có người ở — hỏi trước khi chụp ảnh vào khu vực sinh hoạt.",
-      "Nhà nằm trong nhóm điểm mà vé phố cổ cho chọn; cân nhắc chọn nơi này nếu chỉ vào được một nhà cổ.",
+      "Vé phố cổ chỉ cho vào một số điểm tuỳ chọn; nếu chỉ vào được một nhà cổ thì chọn nhà này.",
     ],
     bestTime: "Buổi sáng, khi chưa đông đoàn khách",
     visitDuration: "30 - 45 phút",
@@ -190,7 +190,7 @@ export const hoiAnOldTownDestinations: Destination[] = [
     summary:
       "Quán trà im lặng do người khiếm thính phục vụ — gọi đồ bằng khối gỗ khắc chữ, không nói một lời.",
     story:
-      "Bước vào đây, việc đầu tiên bạn nhận ra là âm thanh biến mất. Quán do nhân viên khiếm thính phục vụ và cả không gian được thiết kế quanh sự im lặng đó: trên bàn có một khay khối gỗ khắc chữ — 'thêm nước nóng', 'tính tiền', 'cảm ơn' — bạn đẩy khối gỗ tương ứng ra thay cho lời gọi. Trà và cà phê được bày trên khay gỗ với đồng hồ cát đo đúng thời gian hãm. Quán thuộc một doanh nghiệp xã hội hoạt động ở Hội An từ đầu những năm 2000, tạo việc làm cho người khuyết tật, và có một xưởng thủ công riêng ở gần đó. Giữa một phố cổ ồn ào bậc nhất Việt Nam, hai mươi phút ngồi im ở đây là một trải nghiệm khó quên.",
+      "Bước vào đây, việc đầu tiên bạn nhận ra là âm thanh biến mất. Quán do nhân viên khiếm thính phục vụ và cả không gian được thiết kế quanh sự im lặng đó: trên bàn có một khay khối gỗ khắc chữ — 'thêm nước nóng', 'tính tiền', 'cảm ơn' — bạn đẩy khối gỗ tương ứng ra thay cho lời gọi. Trà và cà phê được bày trên khay gỗ với đồng hồ cát đo đúng thời gian hãm. Quán thuộc một doanh nghiệp xã hội hoạt động ở Hội An từ đầu những năm 2000, tạo việc làm cho người khuyết tật, và có một xưởng thủ công riêng ở gần đó. Giữa một phố cổ ồn ào bậc nhất Việt Nam, hai mươi phút ngồi im ở đây hoá ra lại là thứ nhớ lâu nhất.",
     facts: [
       "Quán do nhân viên khiếm thính phục vụ; khách gọi đồ bằng các khối gỗ khắc chữ đặt sẵn trên bàn.",
       "Không gian quán được giữ im lặng như một phần của trải nghiệm.",

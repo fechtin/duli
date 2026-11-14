@@ -221,7 +221,7 @@ export const daNangOuterDestinations: Destination[] = [
     summary:
       "'Thiên hạ đệ nhất hùng quan' — con đèo vắt qua dãy Bạch Mã, một bên núi một bên biển.",
     story:
-      "Hải Vân là ranh giới thật sự của Việt Nam: dãy núi ăn ra biển ở đây chặn gió mùa đông bắc lại, nên bước qua đèo là bước sang một kiểu thời tiết khác — phía bắc mưa dầm thì phía nam vẫn nắng. Vua Minh Mạng cho xây cửa ải trên đỉnh năm 1826 và tự tay đề bốn chữ 'Thiên hạ đệ nhất hùng quan'; công trình đó nay vẫn đứng, đã được trùng tu, nhìn xuống hai phía vịnh. Từ khi hầm đường bộ Hải Vân thông xe, xe tải và xe khách đi hết dưới hầm, để lại con đèo gần như trống cho người muốn chạy chậm và dừng lại ở mỗi khúc cua. Đó là lý do nên đi đường đèo chứ không đi hầm.",
+      "Hải Vân là ranh giới khí hậu thật sự giữa hai miền: dãy núi ăn ra biển ở đây chặn gió mùa đông bắc lại, nên bước qua đèo là bước sang một kiểu thời tiết khác — phía bắc mưa dầm thì phía nam vẫn nắng. Vua Minh Mạng cho xây cửa ải trên đỉnh năm 1826 và tự tay đề bốn chữ 'Thiên hạ đệ nhất hùng quan'; công trình đó nay vẫn đứng, đã được trùng tu, nhìn xuống hai phía vịnh. Từ khi hầm đường bộ Hải Vân thông xe, xe tải và xe khách đi hết dưới hầm, để lại con đèo gần như trống cho người muốn chạy chậm và dừng lại ở mỗi khúc cua. Đó là lý do nên đi đường đèo chứ không đi hầm.",
     facts: [
       "Đèo dài khoảng 21km, đỉnh cao gần 500m, là ranh giới giữa Đà Nẵng và Thừa Thiên Huế.",
       "Hải Vân Quan trên đỉnh đèo được xây năm 1826 dưới thời vua Minh Mạng.",

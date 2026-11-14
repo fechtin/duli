@@ -81,7 +81,7 @@ export const haLongDestinations: Destination[] = [
     lat: 20.859,
     summary: "Đảo nhỏ có bãi tắm hình lưỡi liềm và bốn trăm bậc lên đỉnh ngắm toàn vịnh.",
     story:
-      "Đảo mang tên Gherman Titov, nhà du hành vũ trụ Liên Xô, người đã tới đây cùng Chủ tịch Hồ Chí Minh năm 1962 và được đặt tên cho hòn đảo này. Đảo rất nhỏ với một bãi cát hình lưỡi liềm ôm lấy chân núi, nhưng lý do ai cũng lên đây là cầu thang: gần bốn trăm bậc dốc chạy lên đỉnh, và từ vọng lâu trên cùng là góc nhìn toàn cảnh vịnh Hạ Long nổi tiếng nhất — hàng trăm hòn đảo đá vôi trải ra tứ phía với những chiếc du thuyền trắng đậu rải rác bên dưới. Leo hết bốn trăm bậc trong cái nóng ẩm là việc nặng; nên leo vào sáng sớm hoặc chiều muộn.",
+      "Đảo mang tên Gherman Titov, nhà du hành vũ trụ Liên Xô tới đây cùng Chủ tịch Hồ Chí Minh năm 1962. Đảo rất nhỏ với một bãi cát hình lưỡi liềm ôm lấy chân núi, nhưng lý do ai cũng lên đây là cầu thang: gần bốn trăm bậc dốc chạy lên đỉnh, và từ vọng lâu trên cùng là góc nhìn toàn cảnh vịnh Hạ Long nổi tiếng nhất — hàng trăm hòn đảo đá vôi trải ra tứ phía với những chiếc du thuyền trắng đậu rải rác bên dưới. Leo hết bốn trăm bậc trong cái nóng ẩm là việc nặng; nên leo vào sáng sớm hoặc chiều muộn.",
     facts: [
       "Đảo mang tên nhà du hành vũ trụ Liên Xô Gherman Titov, người tới đây năm 1962.",
       "Đảo có một bãi cát hình lưỡi liềm ôm lấy chân núi.",
@@ -179,7 +179,7 @@ export const haLongDestinations: Destination[] = [
     lat: 21.0714,
     summary: "Thương cảng quốc tế đầu tiên của Đại Việt, lập từ năm 1149, nay là cửa ngõ ra Bái Tử Long.",
     story:
-      "Năm 1149, vua Lý Anh Tông cho lập trang Vân Đồn để đón thuyền buôn nước ngoài — đó là thương cảng quốc tế đầu tiên trong lịch sử Đại Việt, và suốt nhiều thế kỷ sau, gốm sứ, hương liệu và tơ lụa đi qua đây trên đường tới Trung Hoa, Nhật Bản và các nước phương Nam. Các cuộc khai quật ở khu vực này vẫn tìm được gốm sứ nhiều thời kỳ. Ngày nay Vân Đồn là một huyện đảo với sân bay riêng, bãi biển và các bến tàu ra Quan Lạn, Cô Tô cùng vịnh Bái Tử Long. Nó vừa là một điểm đến, vừa là cửa ngõ để đi tiếp ra các đảo ngoài.",
+      "Năm 1149, vua Lý Anh Tông cho lập trang Vân Đồn để đón thuyền buôn nước ngoài — đó là thương cảng quốc tế đầu tiên trong lịch sử Đại Việt, và suốt nhiều thế kỷ sau, gốm sứ, hương liệu và tơ lụa đi qua đây trên đường tới Trung Hoa, Nhật Bản và các nước phương Nam. Các cuộc khai quật ở khu vực này vẫn tìm được gốm sứ nhiều thời kỳ. Ngày nay Vân Đồn là một huyện đảo với sân bay riêng, bãi biển và các bến tàu ra Quan Lạn, Cô Tô cùng vịnh Bái Tử Long. Vân Đồn vừa là một điểm đến, vừa là cửa ngõ đi tiếp ra các đảo ngoài.",
     facts: [
       "Trang Vân Đồn được lập năm 1149 dưới thời vua Lý Anh Tông.",
       "Đây là thương cảng quốc tế đầu tiên trong lịch sử Đại Việt.",

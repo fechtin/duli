@@ -24,7 +24,7 @@ export const krNorthDishes: Dish[] = [
   {
     id: "kr-tteokbokki", name: "Bánh gạo cay (tteokbokki)", nameEn: "Tteokbokki", emoji: "🌶️",
     summary: "Thanh bánh gạo dai đẫm sốt ớt ngọt cay, món ăn đường phố quốc dân của Hàn Quốc.",
-    story: "Tteokbokki nguyên bản trong cung là món xào nước tương, không cay. Phiên bản sốt gochujang đỏ rực ra đời ở chợ Sindang những năm 1950 và lan ra cả nước. Bánh gạo nấu cùng chả cá, trứng luộc, hành, và người ta luôn gọi thêm đĩa chiên để nhúng vào sốt.",
+    story: "Tteokbokki nguyên bản trong cung là món xào nước tương, không cay. Phiên bản sốt gochujang đỏ rực ra đời ở chợ Sindang những năm 1950 và lan ra cả nước. Bánh gạo nấu cùng chả cá, trứng luộc, hành, và gần như ai cũng gọi thêm một đĩa đồ chiên để chấm vào sốt.",
     originProvince: "seoul", provinceSlugs: ["seoul", "gyeonggi", "incheon"],
     ingredients: ["Bánh gạo tteok", "Tương ớt gochujang", "Chả cá", "Trứng luộc", "Hành lá"],
     flavor: "Cay ngọt, dẻo dai", bestTime: "Chiều tối",
@@ -68,8 +68,8 @@ export const krNorthDishes: Dish[] = [
   },
   {
     id: "kr-suwon-galbi", name: "Sườn nướng Suwon (galbi)", nameEn: "Suwon Galbi", emoji: "🥩",
-    summary: "Sườn bò tảng lớn ướp nhạt, nướng than để vị thịt tự nói — kiểu galbi riêng của Suwon.",
-    story: "Suwon từng có chợ bò lớn nhất vùng thủ đô do vua Jeongjo lập ra để nuôi thành Hwaseong. Galbi ở đây ướp nhạt hơn nơi khác, miếng sườn to bản, chỉ nêm muối là chính, nướng than cho cháy cạnh. Ăn kèm canh sườn và cơm hấp trong nồi đá.",
+    summary: "Sườn bò miếng to bản, ướp nhạt rồi nướng than, ăn là ăn vị thịt — kiểu galbi riêng của Suwon.",
+    story: "Suwon từng có chợ bò lớn nhất vùng thủ đô, do vua Jeongjo lập ra để cấp bò cho vùng thành Hwaseong. Galbi ở đây ướp nhạt hơn nơi khác, miếng sườn to bản, nêm muối là chính, nướng than cho cháy cạnh; không có lớp sốt ngọt che đi vị thịt. Ăn kèm canh sườn và cơm hấp trong nồi đá.",
     originProvince: "gyeonggi", provinceSlugs: ["gyeonggi"],
     ingredients: ["Sườn bò", "Muối", "Dầu mè", "Hành lá", "Nước tương chấm"],
     flavor: "Ngọt thịt, khói than", bestTime: "Tối",
@@ -177,7 +177,7 @@ export const krNorthDishes: Dish[] = [
   {
     id: "kr-hobakjuk", name: "Cháo bí đỏ (hobakjuk)", nameEn: "Pumpkin Porridge", emoji: "🎃",
     summary: "Cháo bí đỏ vàng óng, sánh mịn, điểm những viên bánh gạo nhỏ.",
-    story: "Chungnam là vùng trồng bí đỏ lớn, và cháo bí là món ăn nhẹ dành cho người ốm, người già hoặc bữa sáng nhẹ. Bí hấp chín, nghiền mịn, nấu với bột gạo nếp cho sánh, thả thêm những viên bánh gạo nhỏ gọi là saealsim. Vị ngọt tự nhiên, gần như không cần thêm đường.",
+    story: "Chungnam là vùng trồng bí đỏ lớn, và cháo bí là món nhẹ bụng người ta nấu cho người ốm, người già, hoặc để ăn sáng. Bí hấp chín, nghiền mịn, nấu với bột gạo nếp cho sánh, thả thêm những viên bánh gạo nhỏ gọi là saealsim. Vị ngọt tự nhiên, gần như không cần thêm đường.",
     originProvince: "chungnam", provinceSlugs: ["chungnam", "sejong"],
     ingredients: ["Bí đỏ", "Bột gạo nếp", "Bánh gạo nhỏ", "Đậu đỏ", "Muối"],
     flavor: "Ngọt dịu, sánh mịn", bestTime: "Mùa thu đông",

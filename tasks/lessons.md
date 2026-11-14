@@ -349,3 +349,26 @@ literal lồng nhau là đúng cái bẫy đã ăn ở đợt sửa file i18n.
 `check:content`, `check:zh`, `check:provinces` — `deploy.yml` không chạy cái nào, kể cả `npm test`.
 Chúng chỉ chạy khi có người nhớ gõ. Thêm job `verify` chặn trước deploy là mảnh giữ cho mọi thứ
 phía trên không mục lại sau vài tháng.
+
+## 047 — Biên tập 1,4 MB tiếng Việt bằng 20 agent mà không hỏng một mảng nào
+
+Yêu cầu "sửa cho tự nhiên như người bản xứ" nghe là việc văn chương, nhưng rủi ro thật nằm ở
+dữ liệu: `facts[]`/`travelTips[]`/`reasons[]` căn index với 4 bản dịch, `visitDuration`/
+`openingHours` bị trip engine parse, `specialties` join theo tên gốc với thẻ món. Ba thứ giữ cho
+443 entry sửa xong mà typecheck/test/guard xanh ngay lần đầu:
+
+- **Khảo sát chất lượng trước khi chia việc.** Đọc mẫu 8 file cho thấy hai lớp rõ rệt: lớp gốc
+  (regions/*.ts, provinceContent, food) giọng tờ gấp cần viết lại; lớp mới (hubs/depth/tours/KR)
+  đã đúng giọng. Brief cho hai lớp khác nhau ("viết lại hẳn" vs "rà, đừng sửa để cho có") — lớp
+  mới kết quả chỉ 3–12 chỉnh/nhóm, đúng như dự đoán; nếu brief chung thì agent sẽ sửa cho có.
+- **Brief phải có ví dụ trước/sau lấy từ chính repo + chỉ tới 5 entry mẫu đã đúng giọng.** Mọi
+  agent đều hội tụ về cùng một giọng mà không cần sửa lại.
+- **Đo bất biến bằng script, không bằng lời hứa của agent.** `compare-structure.mjs` import bản
+  HEAD (git archive) và bản working tree, so sâu mọi trường trừ các trường văn bản, đếm độ dài
+  mảng. Chạy được giữa lúc agent đang sửa — biết sớm nếu ai phá cấu trúc.
+- **Bảo agent báo "fact nghi sai, không tự sửa" và "chỗ tôi không chắc có vượt ràng buộc".**
+  Thu về ~40 fact đáng đối chiếu (lịch sống lệch tháng, phim quay nhầm đảo, Metasequoia gọi là
+  ngân hạnh…) mà một lượt review văn phong bình thường sẽ không bao giờ lộ ra.
+
+Bẫy đã tránh: `find -newermt '-120 minutes'` không chạy trên máy này (bfs), dùng `stat -f %Sm`;
+grep zsh với `--include=*.ts` phải quote glob.

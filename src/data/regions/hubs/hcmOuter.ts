@@ -52,7 +52,7 @@ export const hcmOuterDestinations: Destination[] = [
       "Landmark 81 cao hơn bốn trăm sáu mươi mét và bỏ xa mọi thứ khác trên nền trời Sài Gòn — từ bất cứ đâu trong thành phố, kể cả từ Thủ Đức hay bên kia sông, bạn cũng thấy nó. Thiết kế lấy ý từ một bó tre: các khối cao thấp không đều bó sát vào nhau rồi vút lên, nên nhìn nghiêng toà nhà không phải một hộp mà là một chùm. Đài quan sát chiếm ba tầng trên đỉnh, có cả khoảng sân ngoài trời — thứ mà Bitexco không có. Từ đây nhìn xuống, sông Sài Gòn uốn quanh như một dải bạc, và về đêm cả thành phố trải ra không thấy rìa.",
     facts: [
       "Toà nhà cao hơn 460m với 81 tầng, là công trình cao nhất Việt Nam.",
-      "Thiết kế lấy ý tưởng từ hình ảnh một bó tre bó lại với nhau.",
+      "Thiết kế lấy ý tưởng từ hình ảnh một bó tre.",
       "Đài quan sát chiếm ba tầng trên đỉnh và có khu vực ngoài trời.",
       "Toà nhà nằm ở quận Bình Thạnh, bên bờ sông Sài Gòn.",
     ],

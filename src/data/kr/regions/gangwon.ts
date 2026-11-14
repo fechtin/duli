@@ -56,7 +56,7 @@ export const gangwonDestinations: Destination[] = [
       "Tàu KTX từ Seoul tới Gangneung mất khoảng 2 giờ.",
     ],
     travelTips: [
-      "Đi tàu KTX từ ga Seoul, rất tiện và nhanh.",
+      "Từ Seoul đi tàu KTX là tiện nhất; sáng đi tối về trong ngày vẫn thong thả.",
       "Tháng 4 có hoa anh đào nở quanh hồ Gyeongpo.",
       "Ghé chợ Jungang Gangneung ăn bánh cá và mực nhồi.",
     ],
@@ -413,7 +413,7 @@ export const gangwonDestinations: Destination[] = [
     lat: 37.14946,
     summary: "Ngọn núi thiêng có đàn tế trời trên đỉnh, mùa đông cây thuỷ tùng đóng băng thành rừng pha lê.",
     story:
-      "Taebaeksan là núi thiêng trong tín ngưỡng Hàn Quốc: trên đỉnh có Cheonjedan, đàn đá tế trời tương truyền có từ thời Dangun, và đến giờ mỗi tháng 10 vẫn có lễ tế chính thức. Nhưng lý do đông người leo nhất lại là mùa đông. Núi đón gió biển ẩm nên tuyết bám dày, và những cây thuỷ tùng cổ thụ trên sườn — nhiều cây đã chết đứng hàng trăm năm mà không đổ — bị băng bao kín thành các hình thù trắng xoá. Đường lên từ Danggol mất khoảng hai tiếng và không quá dốc, nên đây được coi là ngọn núi tuyết dễ chinh phục nhất cho người mới.",
+      "Taebaeksan là núi thiêng trong tín ngưỡng Hàn Quốc: trên đỉnh có Cheonjedan, đàn đá tế trời tương truyền có từ thời Dangun, và đến giờ mỗi tháng 10 vẫn có lễ tế chính thức. Nhưng lý do đông người leo nhất lại là mùa đông. Núi đón gió biển ẩm nên tuyết bám dày, và những cây thuỷ tùng cổ thụ trên sườn — nhiều cây đã chết đứng hàng trăm năm mà không đổ — bị băng bao kín thành các hình thù trắng xoá. Đường lên từ Danggol mất khoảng hai tiếng và không quá dốc, nên đây được coi là ngọn núi tuyết dễ leo nhất cho người mới.",
     facts: [
       "Đỉnh Janggunbong cao 1.567m, là một trong những núi cao nhất Hàn Quốc.",
       "Đàn tế trời Cheonjedan trên đỉnh vẫn được dùng cho lễ tế hằng năm.",

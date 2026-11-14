@@ -50,7 +50,7 @@ export const northwestDepthDestinations: Destination[] = [
     summary:
       "Hồ nước giữa rừng trên đường vào Mường Phăng, gần sở chỉ huy chiến dịch Điện Biên Phủ.",
     story:
-      "Pá Khoang nằm trong một thung lũng kín giữa rừng, trên con đường dẫn vào Mường Phăng — nơi đặt sở chỉ huy chiến dịch Điện Biên Phủ năm 1954. Mặt hồ chia thành nhiều nhánh len giữa các đồi thấp phủ rừng, sáng sớm thường có sương mỏng đọng lại thành từng dải trên nước. Quanh hồ là bản của người Thái đen và người Khơ Mú, sống bằng ruộng bậc thang và đánh cá. Đi thuyền ra giữa hồ rồi vào rừng Mường Phăng, du khách gặp lán làm việc của Đại tướng Võ Nguyên Giáp còn dựng nguyên dưới tán cây — một kiểu du lịch mà thiên nhiên và lịch sử nằm cạnh nhau chỉ vài cây số.",
+      "Pá Khoang nằm trong một thung lũng kín giữa rừng, trên con đường dẫn vào Mường Phăng — nơi đặt sở chỉ huy chiến dịch Điện Biên Phủ năm 1954. Mặt hồ chia thành nhiều nhánh len giữa các đồi thấp phủ rừng, sáng sớm thường có sương mỏng đọng lại thành từng dải trên nước. Quanh hồ là bản của người Thái đen và người Khơ Mú, sống bằng ruộng bậc thang và đánh cá. Đi thuyền ra giữa hồ rồi vào rừng Mường Phăng là gặp lán làm việc của Đại tướng Võ Nguyên Giáp còn dựng nguyên dưới tán cây — thiên nhiên và lịch sử nằm cạnh nhau chỉ vài cây số.",
     facts: [
       "Hồ nằm trên đường vào khu di tích Mường Phăng, cách thành phố Điện Biên Phủ khoảng 20km.",
       "Mặt hồ chia thành nhiều nhánh giữa các đồi rừng.",
@@ -58,7 +58,7 @@ export const northwestDepthDestinations: Destination[] = [
       "Rừng Mường Phăng gần hồ là nơi đặt sở chỉ huy chiến dịch Điện Biên Phủ.",
     ],
     travelTips: [
-      "Kết hợp hồ với di tích Mường Phăng trong cùng một buổi.",
+      "Ghép hồ với di tích Mường Phăng trong cùng một buổi — hai nơi nằm trên cùng con đường vào.",
       "Đi sáng sớm để thấy sương đọng trên mặt hồ.",
     ],
     bestTime: "Tháng 9 đến tháng 12",
@@ -92,7 +92,7 @@ export const northwestDepthDestinations: Destination[] = [
     ],
     travelTips: [
       "Đi mùa hè nếu muốn tắm; mùa mưa lũ nước xiết và bậc đá trơn.",
-      "Kết hợp thung lũng Mai Châu chỉ cách khoảng 15km.",
+      "Ghé trên đường vào thung lũng Mai Châu — chỉ cách khoảng 15km, không cần dành riêng một buổi.",
     ],
     bestTime: "Tháng 5 đến tháng 9",
     visitDuration: "1 - 2 giờ",

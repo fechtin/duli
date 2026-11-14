@@ -187,7 +187,7 @@ export const daLatAroundDestinations: Destination[] = [
     ],
     travelTips: [
       "Muốn săn mây thì xuất phát từ Đà Lạt khoảng 4 giờ sáng — tới nơi lúc trời còn tối.",
-      "Trên đồi rất lạnh và gió lúc rạng sáng; mặc ấm hơn mức bạn nghĩ là cần.",
+      "Rạng sáng trên đồi rất lạnh và gió; mặc ấm hơn mức bạn tưởng.",
     ],
     bestTime: "Tháng 10 đến tháng 3, rạng sáng để săn mây",
     visitDuration: "Nửa ngày",

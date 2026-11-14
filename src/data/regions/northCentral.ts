@@ -15,18 +15,18 @@ export const northCentralDestinations: Destination[] = [
     lng: 105.6038,
     lat: 20.0773,
     summary:
-      "Tòa thành đá đồ sộ cuối thế kỷ 14, kỳ quan kiến trúc quân sự được UNESCO vinh danh giữa vùng quê xứ Thanh.",
+      "Tòa thành đá cuối thế kỷ 14 giữa đồng quê xứ Thanh, bốn cổng vòm ghép từ những khối đá hàng chục tấn vẫn đứng nguyên; di sản UNESCO mà khách còn thưa.",
     story:
-      "Được vua Hồ Quý Ly cho xây dựng năm 1397, Thành nhà Hồ là tòa thành đá hiếm hoi còn lại ở Đông Nam Á. Những khối đá xanh nặng hàng chục tấn được ghép khít nhau không cần chất kết dính, dựng nên bốn cổng vòm uy nghi sừng sững qua hơn sáu thế kỷ mưa nắng. Đứng dưới cổng Nam, du khách như chạm vào tài hoa của cha ông và những toan tính cải cách táo bạo một thời. Năm 2011, UNESCO ghi danh nơi đây là Di sản Văn hóa Thế giới, khẳng định giá trị độc đáo của một biểu tượng quyền lực và trí tuệ Đại Việt.",
+      "Hồ Quý Ly cho xây tòa thành này năm 1397, và sử chép là chỉ trong vài tháng — khó tin khi đứng dưới cổng Nam nhìn những khối đá xanh nặng hàng chục tấn xếp khít lên nhau, không vôi không vữa, hơn sáu thế kỷ vẫn chưa xô lệch. Đây là tòa thành đá hiếm hoi còn lại ở Đông Nam Á, kinh đô của một triều đại rất ngắn nhưng nhiều toan tính cải cách táo bạo. Bên trong tường thành giờ phần lớn là ruộng và nhà dân, nên cảm giác không giống đi thăm di tích mà giống đi dạo một làng quê có tường đá bao quanh. UNESCO ghi danh nơi này là Di sản Văn hóa Thế giới năm 2011, nhưng khách vẫn thưa; muốn đứng một mình dưới cổng đá chụp ảnh cũng không khó.",
     facts: [
-      "Được xây trong khoảng 3 tháng đầu năm 1397.",
+      "Xây trong khoảng 3 tháng đầu năm 1397.",
       "Tường thành ghép từ những phiến đá nặng tới 20 tấn.",
-      "UNESCO công nhận Di sản Văn hóa Thế giới năm 2011.",
-      "Từng là kinh đô của nhà Hồ trong giai đoạn ngắn ngủi.",
+      "UNESCO ghi danh Di sản Văn hóa Thế giới năm 2011.",
+      "Kinh đô của nhà Hồ trong giai đoạn ngắn ngủi của triều đại này.",
     ],
     travelTips: [
-      "Đi sớm buổi sáng để chụp ảnh cổng đá trong nắng dịu.",
-      "Kết hợp thuê xe điện tham quan vành đai thành và đàn tế Nam Giao.",
+      "Đi buổi sáng sớm: nắng còn dịu để chụp cổng đá, và chưa nóng nếu đi bộ dọc tường thành.",
+      "Thuê xe điện ở cổng để đi hết vành đai thành và sang đàn tế Nam Giao — đi bộ thì khá xa.",
     ],
     bestTime: "Tháng 10 đến tháng 4",
     visitDuration: "Nửa ngày",
@@ -47,18 +47,18 @@ export const northCentralDestinations: Destination[] = [
     lng: 105.9069,
     lat: 19.7497,
     summary:
-      "Bãi biển trứ danh xứ Thanh với bờ cát thoải, sóng êm và không khí lễ hội rộn ràng suốt mùa hè.",
+      "Bãi tắm quen nhất của người miền Bắc: cát thoải, sóng êm, hè nào cũng đông kín từ sáng đến tối.",
     story:
-      "Sầm Sơn từ lâu đã là điểm nghỉ mát yêu thích của người dân miền Bắc, nơi bãi cát trải dài thoai thoải và làn nước trong xanh mời gọi. Từ thời Pháp thuộc, vùng biển này đã được chọn làm nơi an dưỡng nhờ khí hậu mát lành. Bình minh trên hòn Trống Mái, dạo chân lên đền Độc Cước linh thiêng tựa lưng vào núi Trường Lệ, rồi thưởng thức hải sản tươi rói bên bờ sóng, tất cả tạo nên một Sầm Sơn vừa náo nhiệt vừa đậm đà bản sắc. Mỗi độ hè về, các lễ hội biển lại thắp sáng cả một vùng trời.",
+      "Người Pháp chọn Sầm Sơn làm nơi nghỉ mát từ đầu thế kỷ trước, và hơn trăm năm sau nó vẫn là bãi biển mà người miền Bắc đổ về mỗi dịp hè. Bãi cát dài, thoai thoải, lội ra xa vẫn chưa sâu nên hợp với gia đình có trẻ con. Cuối bãi là núi Trường Lệ với hòn Trống Mái — hai tảng đá chụm vào nhau mà người ta kể thành chuyện tình — và đền Độc Cước tựa lưng vào núi, thờ vị thần tự xẻ đôi thân mình để vừa giữ biển vừa giữ làng. Sầm Sơn không phải chỗ để tìm yên tĩnh: hè là loa, là hàng quán, là lễ hội biển; nhưng ngồi ăn hải sản bên bờ sóng lúc chiều xuống thì vẫn rất ra chất một bãi biển miền Bắc.",
     facts: [
-      "Bãi biển dài khoảng 9km với cát mịn thoai thoải.",
-      "Hòn Trống Mái gắn với truyền thuyết tình yêu nổi tiếng.",
-      "Đền Độc Cước thờ vị thần tự xẻ đôi thân mình cứu dân.",
-      "Được người Pháp khai thác du lịch từ năm 1906.",
+      "Bãi biển dài khoảng 9km, cát mịn, độ dốc thoải.",
+      "Hòn Trống Mái là hai tảng đá chụm vào nhau, gắn với một truyền thuyết tình yêu.",
+      "Đền Độc Cước thờ vị thần tự xẻ đôi thân mình để cứu dân.",
+      "Người Pháp bắt đầu khai thác du lịch ở đây từ năm 1906.",
     ],
     travelTips: [
-      "Tắm biển vào sáng sớm hoặc chiều muộn để tránh nắng gắt.",
-      "Thỏa thuận giá hải sản trước khi gọi món tại các quán ven biển.",
+      "Tắm sáng sớm hoặc chiều muộn; giữa trưa nắng gắt và bãi cũng đông nhất.",
+      "Hỏi giá và cân hải sản trước mặt mình trước khi gọi — quán ven biển mùa hè hay tính rộng tay.",
     ],
     bestTime: "Tháng 5 đến tháng 8",
     visitDuration: "1 - 2 ngày",
@@ -78,18 +78,18 @@ export const northCentralDestinations: Destination[] = [
     lng: 105.3711,
     lat: 20.2542,
     summary:
-      "Dòng suối kỳ lạ nơi hàng nghìn con cá thần quây quần dưới chân núi đá vôi, gắn với tín ngưỡng người Mường.",
+      "Đoạn suối ngắn dưới chân núi đá vôi, cá chép lớn bơi dày đến mức che kín đáy; người Mường gọi là cá thần, không ai bắt.",
     story:
-      "Ẩn mình dưới chân núi Trường Sinh ở huyện Cẩm Thủy, suối cá thần Cẩm Lương khiến bao du khách kinh ngạc bởi hàng nghìn con cá to lớn bơi lượn dày đặc trong làn nước trong vắt. Người Mường nơi đây tin rằng đàn cá là thần giữ bình yên cho bản làng, nên không ai dám đánh bắt. Cá ở đây thân tròn, vây hồng, có con nặng tới vài cân, ung dung sống qua bao đời. Bên dòng suối mát lành còn có hang động kỳ thú và những nếp nhà sàn mộc mạc, tạo nên một bức tranh thiên nhiên và văn hóa hài hòa, bình yên đến lạ.",
+      "Suối chảy ra từ một hang trong núi Trường Sinh ở Cẩm Thủy, và chỉ trong đoạn ngắn đầu nguồn, cá chép thân tròn vây hồng bơi dày đến độ nhìn xuống không thấy đáy. Có con nặng vài cân, lượn sát bờ, không sợ người. Người Mường trong bản tin đàn cá giữ bình yên cho làng, nên bao đời nay không ai bắt, không ai ăn; khách đến chỉ đứng xem. Lạ là đàn cá chỉ quanh quẩn đúng khúc suối ấy, đi xa hơn một chút là hết. Quanh suối còn có hang trong núi và vài nếp nhà sàn của bản Mường — xem cá xong ghé bản ăn cơm lam là vừa một buổi.",
     facts: [
-      "Ước tính có hàng nghìn con cá sinh sống trong đoạn suối ngắn.",
-      "Người Mường coi đàn cá là cá thần, tuyệt đối không đánh bắt.",
-      "Cá thuộc họ cá chép, có con nặng vài kilôgam.",
-      "Suối chảy ra từ một hang động trong lòng núi đá vôi.",
+      "Hàng nghìn con cá sống dồn trong một đoạn suối ngắn.",
+      "Người Mường coi đây là cá thần, tuyệt đối không đánh bắt.",
+      "Cá thuộc họ cá chép, con lớn nặng vài kilôgam.",
+      "Suối chảy ra từ một hang trong lòng núi đá vôi.",
     ],
     travelTips: [
-      "Mang giày chống trượt vì lối đi ven suối khá ẩm.",
-      "Ghé bản Mường gần đó để thưởng thức cơm lam và rượu cần.",
+      "Lối đi ven suối lúc nào cũng ẩm và trơn, đi giày có đế bám.",
+      "Ghé bản Mường ngay cạnh ăn cơm lam, uống rượu cần — gộp cùng một buổi với suối cá là vừa.",
     ],
     bestTime: "Tháng 3 đến tháng 9",
     visitDuration: "Nửa ngày",
@@ -109,18 +109,18 @@ export const northCentralDestinations: Destination[] = [
     lng: 105.5611,
     lat: 18.6797,
     summary:
-      "Làng Sen, làng Hoàng Trù - nơi Chủ tịch Hồ Chí Minh sinh ra và lớn lên, điểm hành hương thiêng liêng của triệu trái tim.",
+      "Làng Sen và làng Hoàng Trù ở Nam Đàn, nơi Chủ tịch Hồ Chí Minh sinh ra và sống những năm đầu đời; hai nếp nhà tranh còn giữ gần như nguyên.",
     story:
-      "Về Kim Liên, huyện Nam Đàn, ta như được trở lại tuổi thơ của Bác Hồ kính yêu. Trong ngôi nhà tranh đơn sơ ở làng Hoàng Trù, cậu bé Nguyễn Sinh Cung cất tiếng khóc chào đời; còn ở làng Sen, mái nhà lá giản dị in dấu những năm tháng Người sống cùng cha. Khung cửi, võng đay, chiếc phản gỗ mộc mạc vẫn còn đó, gợi nhắc nếp sống thanh bạch của một gia đình nhà Nho yêu nước. Hàng năm, hàng triệu người con đất Việt tìm về đây, lặng đứng bên giếng Cốc, cây đa, mái nhà xưa, để tưởng nhớ và tri ân vị lãnh tụ vĩ đại của dân tộc.",
+      "Kim Liên ở huyện Nam Đàn có hai cụm: làng Hoàng Trù, nơi cậu bé Nguyễn Sinh Cung ra đời trong một ngôi nhà tranh; và làng Sen, nơi Người sống cùng cha mấy năm thiếu thời. Cả hai nhà đều nhỏ, mái lá, bên trong vẫn còn khung cửi, võng đay, chiếc phản gỗ — đồ đạc của một gia đình nhà Nho nghèo ở nông thôn xứ Nghệ cuối thế kỷ 19. Nhìn những thứ ấy dễ hiểu hơn nhiều so với đọc sách. Giếng Cốc, cây đa trong làng vẫn được giữ như xưa. Mỗi năm hàng triệu người về đây, đông nhất là dịp sinh nhật Người giữa tháng 5, khi làng Sen vào hội.",
     facts: [
       "Gồm hai cụm di tích chính: làng Sen và làng Hoàng Trù.",
-      "Là nơi Chủ tịch Hồ Chí Minh sinh năm 1890.",
-      "Được công nhận là Di tích Quốc gia đặc biệt.",
-      "Đón hàng triệu lượt khách hành hương mỗi năm.",
+      "Chủ tịch Hồ Chí Minh sinh ở đây năm 1890.",
+      "Được xếp hạng Di tích Quốc gia đặc biệt.",
+      "Mỗi năm đón hàng triệu lượt khách về thăm.",
     ],
     travelTips: [
-      "Ăn mặc lịch sự, giữ trật tự khi tham quan khu di tích.",
-      "Đến vào dịp 19/5 để hòa mình vào lễ hội Làng Sen.",
+      "Đây là nơi tưởng niệm: mặc kín đáo, nói nhỏ, không chen chụp ảnh trong nhà.",
+      "Dịp 19/5 làng Sen vào hội, đông và nhiều hoạt động; muốn vắng thì đi ngày thường.",
     ],
     bestTime: "Tháng 4 đến tháng 5",
     visitDuration: "Nửa ngày",
@@ -141,18 +141,18 @@ export const northCentralDestinations: Destination[] = [
     lng: 105.7178,
     lat: 18.8047,
     summary:
-      "Bãi biển sầm uất bậc nhất xứ Nghệ với cát trắng, nước trong và đặc sản mực nhảy trứ danh.",
+      "Bãi biển đông nhất xứ Nghệ: cát trắng trải hơn chục cây số, và mực nhảy vừa kéo lên khỏi nước đã lên bếp hấp.",
     story:
-      "Cửa Lò là viên ngọc du lịch của Nghệ An, nơi bờ cát trắng mịn trải dài hơn mười cây số ôm lấy biển xanh lồng lộng gió. Buổi sớm, ngư dân trở về với những khoang thuyền đầy ắp, mang theo món mực nhảy tươi roi rói khiến thực khách mê mẩn. Du khách có thể chèo thuyền ra đảo Lan Châu, ngắm đảo Ngư xa xa, hay thong dong dạo bộ trên con đường ven biển lộng gió lúc hoàng hôn. Về đêm, các khu phố ẩm thực và quảng trường lại bừng sáng, mang đến một Cửa Lò vừa thơ mộng vừa náo nhiệt, xứng danh điểm đến mùa hè được yêu thích nhất miền Trung.",
+      "Cửa Lò là nơi người Nghệ An đi tắm biển, nên mùa hè lúc nào cũng đông và thật như một bãi biển của dân địa phương. Cát trắng kéo dài hơn mười cây số, nước trong. Thứ đáng dậy sớm nhất ở đây là lúc thuyền câu mực về bến: mực còn nhảy trong khoang, mang lên bếp hấp ngay tại chỗ, ngọt đến mức ăn xong khó mà gọi mực ở nơi khác là tươi. Sát bờ có đảo Lan Châu, nước ròng lội ra được; xa hơn là đảo Ngư nằm chắn ngoài khơi. Chiều tối đường ven biển lộng gió, người đi dạo đông, hàng quán và quảng trường sáng đèn đến khuya.",
     facts: [
-      "Bãi biển dài hơn 10km, cát trắng mịn và nước trong.",
-      "Mực nhảy Cửa Lò là đặc sản nổi tiếng khắp cả nước.",
-      "Đảo Lan Châu nằm sát bờ, nối liền lúc thủy triều xuống.",
+      "Bãi biển dài hơn 10km, cát trắng mịn, nước trong.",
+      "Mực nhảy Cửa Lò nổi tiếng khắp cả nước.",
+      "Đảo Lan Châu nằm sát bờ, thủy triều xuống là nối liền với đất liền.",
       "Được quy hoạch thành đô thị du lịch biển từ năm 1994.",
     ],
     travelTips: [
-      "Thưởng thức mực nhảy hấp ngay tại bến cá lúc sáng sớm.",
-      "Đặt phòng trước vào cuối tuần hè vì lượng khách rất đông.",
+      "Ra bến cá lúc sáng sớm ăn mực nhảy hấp ngay tại chỗ — để qua buổi là mực không còn nhảy nữa.",
+      "Cuối tuần hè phòng hết rất nhanh, đặt trước; nếu được, đi giữa tuần cho vắng.",
     ],
     bestTime: "Tháng 5 đến tháng 8",
     visitDuration: "1 - 2 ngày",
@@ -174,18 +174,18 @@ export const northCentralDestinations: Destination[] = [
     lng: 104.8833,
     lat: 18.9667,
     summary:
-      "Khu rừng nguyên sinh rộng lớn miền Tây Nghệ An với thác Khe Kèm hùng vĩ và hệ sinh thái đa dạng bậc nhất.",
+      "Rừng nguyên sinh hơn chín mươi nghìn hecta trên dãy Trường Sơn phía tây Nghệ An: có sao la, có thác Khe Kèm cao hơn trăm mét, có bản Đan Lai sống tách biệt.",
     story:
-      "Trải dài trên dãy Trường Sơn hùng vĩ, Vườn quốc gia Pù Mát là kho báu xanh của miền Tây xứ Nghệ với hơn chín mươi nghìn hecta rừng nguyên sinh. Nơi đây là mái nhà của sao la quý hiếm, voi rừng, vượn đen và vô vàn loài thực vật cổ thụ. Du khách có thể men theo dòng sông Giăng trong vắt bằng thuyền, đắm mình dưới thác Khe Kèm trắng xóa đổ từ độ cao hơn trăm mét, hay ghé thăm bản người Đan Lai sống biệt lập giữa đại ngàn. Tiếng chim rừng, hương cây cỏ và làn nước mát lạnh nơi đây mang đến trải nghiệm hoang sơ, thanh tịnh hiếm có cho những ai yêu thiên nhiên.",
+      "Pù Mát nằm phía tây Nghệ An, trên dãy Trường Sơn, và lớn đến mức phần người đi được chỉ là một mẩu ở rìa. Đây là một trong rất ít nơi trên thế giới ghi nhận sao la, nhưng đừng mong thấy nó: thứ bạn gặp sẽ là tiếng vượn gọi buổi sáng, cây cổ thụ, và dòng sông Giăng trong vắt chạy xuyên rừng. Người ta thường đi thuyền ngược sông Giăng vào bản của người Đan Lai, tộc người sống biệt lập trong vùng lõi, rồi quay ra tắm thác Khe Kèm — dải nước trắng đổ từ độ cao hơn trăm mét, nước lạnh ngay cả giữa hè. Càng vào sâu càng ít người, và đó là lý do để đi.",
     facts: [
-      "Diện tích vùng lõi hơn 94.000 hecta rừng nguyên sinh.",
-      "Là nơi cư trú của sao la, loài thú quý hiếm bậc nhất thế giới.",
-      "Thác Khe Kèm cao hơn 100m, được ví như nàng tiên giữa rừng.",
-      "Thuộc Khu dự trữ sinh quyển miền Tây Nghệ An của UNESCO.",
+      "Vùng lõi rộng hơn 94.000 hecta rừng nguyên sinh.",
+      "Là nơi cư trú của sao la, một trong những loài thú hiếm nhất thế giới.",
+      "Thác Khe Kèm cao hơn 100m, đổ thẳng một dải giữa rừng.",
+      "Thuộc Khu dự trữ sinh quyển miền Tây Nghệ An do UNESCO công nhận.",
     ],
     travelTips: [
-      "Đi cùng hướng dẫn viên bản địa khi vào sâu trong rừng.",
-      "Mang theo áo mưa và giày leo núi cho hành trình khám phá.",
+      "Vào sâu trong rừng phải có người dẫn đường bản địa — đường mòn không có biển chỉ, và cũng chỉ họ mới đưa bạn vào được bản Đan Lai.",
+      "Mang áo mưa và giày đi rừng kể cả mùa khô: đường trong rừng lúc nào cũng ẩm.",
     ],
     bestTime: "Tháng 9 đến tháng 12",
     visitDuration: "1 - 2 ngày",
@@ -207,18 +207,18 @@ export const northCentralDestinations: Destination[] = [
     lng: 105.785,
     lat: 18.5283,
     summary:
-      "Ngôi chùa cổ linh thiêng trên đỉnh Hồng Lĩnh, được mệnh danh Hoan Châu đệ nhất danh lam của xứ Nghệ Tĩnh.",
+      "Chùa cổ từ thời Trần nằm lưng chừng núi Hồng Lĩnh, xưa được gọi là Hoan Châu đệ nhất danh lam; lên bằng bậc đá hoặc cáp treo.",
     story:
-      "Tọa lạc trên lưng chừng đỉnh Hương Tích thuộc dãy Hồng Lĩnh, ngôi chùa cổ này gắn liền với truyền thuyết về công chúa Diệu Thiện tu hành đắc đạo thành Phật Bà Quan Âm. Được dựng từ thời nhà Trần, chùa ẩn mình giữa rừng cây cổ thụ, mây trắng vờn quanh, mang vẻ u tịch và linh thiêng. Hành trình lên chùa đưa du khách qua suối Hương Tuyền róc rách, am Thánh Mẫu và những bậc đá rêu phong. Từ trên cao nhìn xuống, cả vùng quê Hà Tĩnh hiện ra trùng điệp xanh ngát. Mỗi độ xuân về, lễ hội chùa Hương Tích lại thu hút hàng vạn Phật tử và du khách hành hương.",
+      "Chùa Hương Tích nằm lưng chừng đỉnh Hương Tích trên dãy Hồng Lĩnh, có từ thời Trần và gắn với chuyện công chúa Diệu Thiện bỏ cung đi tu rồi thành Phật Bà Quan Âm. Đường lên đi qua suối Hương Tuyền, am Thánh Mẫu và những bậc đá phủ rêu dưới tán cây cổ thụ; càng lên cao mây càng sát đầu, và chùa hiện ra u tịch chứ không hoành tráng. Đứng ở sân chùa nhìn xuống thấy cả dải đồng quê Hà Tĩnh. Sau Tết chùa vào hội, người hành hương lên hàng vạn, đông nhất quanh ngày chính hội 18 tháng 2 âm lịch.",
     facts: [
-      "Được xây dựng từ thời nhà Trần, thế kỷ 13.",
-      "Gắn với truyền thuyết công chúa Diệu Thiện hóa Phật Bà.",
-      "Mệnh danh là Hoan Châu đệ nhất danh lam.",
-      "Lễ hội chính diễn ra vào ngày 18 tháng 2 âm lịch.",
+      "Dựng từ thời nhà Trần, thế kỷ 13.",
+      "Gắn với tích công chúa Diệu Thiện tu hành thành Phật Bà Quan Âm.",
+      "Xưa được tôn là Hoan Châu đệ nhất danh lam.",
+      "Chính hội vào ngày 18 tháng 2 âm lịch.",
     ],
     travelTips: [
-      "Đi cáp treo nếu ngại leo bộ đoạn dốc lên chùa.",
-      "Tránh ngày khai hội nếu không thích cảnh đông đúc chen lấn.",
+      "Đoạn dốc lên chùa khá dài; ngại leo thì đi cáp treo, nhưng đi bộ mới qua được suối Hương Tuyền và am Thánh Mẫu.",
+      "Ngày khai hội và ngày chính hội chen nhau trên bậc đá; muốn yên thì đi ngày thường trong mùa hội.",
     ],
     bestTime: "Tháng 1 đến tháng 3 âm lịch",
     visitDuration: "Nửa ngày",
@@ -238,18 +238,18 @@ export const northCentralDestinations: Destination[] = [
     lng: 106.0356,
     lat: 18.1306,
     summary:
-      "Bãi biển hoang sơ tựa cây đàn trời, nơi sóng và gió hòa thành bản nhạc du dương bên bờ cát mịn Hà Tĩnh.",
+      "Bãi biển dài hơn ba cây số ở Hà Tĩnh, vắng và thoải, tên nghĩa là đàn trời; có núi để leo và mực một nắng để mang về.",
     story:
-      "Cái tên Thiên Cầm gợi nhắc tiếng đàn trời, bởi tương truyền vua Hồ Quý Ly khi qua đây đã nghe gió biển và sóng vỗ vào vách núi tạo nên âm thanh tựa khúc nhạc thiêng. Bãi biển trải dài hơn ba cây số với làn cát trắng mịn, nước trong xanh và độ dốc thoải an toàn. Khác với những bãi biển náo nhiệt, Thiên Cầm vẫn giữ nét hoang sơ, bình yên hiếm có. Du khách có thể leo núi Thiên Cầm ngắm toàn cảnh, viếng chùa Cầm Sơn cổ kính, rồi thưởng thức mực một nắng và cá trích nướng thơm lừng. Một điểm dừng chân lý tưởng cho những ai tìm kiếm sự thư thái.",
+      "Thiên Cầm nghĩa là đàn trời. Tương truyền Hồ Quý Ly qua đây nghe gió và sóng dội vào vách núi mà đặt tên; đứng trên núi lúc gió lên bạn sẽ hiểu vì sao. Bãi dài hơn ba cây số, cát mịn, dốc thoải, sóng nhỏ — và quan trọng nhất là vắng. Không có dãy loa, không có bãi dù xếp sát nhau như các bãi biển lớn hơn trong vùng. Người ta ra đây để tắm sáng, ngủ trưa, rồi chiều leo núi Thiên Cầm vào chùa Cầm Sơn và đợi mặt trời xuống biển. Dọc bãi là quầy hải sản bán mực một nắng, và cá trích nướng ăn nóng tại chỗ.",
     facts: [
-      "Tên gọi nghĩa là đàn trời, gắn với vua Hồ Quý Ly.",
-      "Bãi biển dài hơn 3km, cát mịn và sóng êm.",
-      "Núi Thiên Cầm có chùa Cầm Sơn cổ kính.",
-      "Mực một nắng là đặc sản nổi tiếng của vùng.",
+      "Tên gọi nghĩa là đàn trời, gắn với chuyện vua Hồ Quý Ly qua đây.",
+      "Bãi dài hơn 3km, cát mịn, sóng êm.",
+      "Trên núi Thiên Cầm có chùa Cầm Sơn.",
+      "Mực một nắng là đặc sản của vùng.",
     ],
     travelTips: [
-      "Mua mực một nắng làm quà tại các quầy hải sản địa phương.",
-      "Leo núi Thiên Cầm buổi chiều để ngắm hoàng hôn trên biển.",
+      "Mua mực một nắng ở các quầy hải sản ngay bãi; hỏi loại mới phơi, mang về để ngăn đá được lâu.",
+      "Leo núi Thiên Cầm từ giữa chiều: lên tới chùa Cầm Sơn là vừa lúc mặt trời xuống biển.",
     ],
     bestTime: "Tháng 5 đến tháng 8",
     visitDuration: "1 ngày",
@@ -269,18 +269,18 @@ export const northCentralDestinations: Destination[] = [
     lng: 105.73878,
     lat: 18.39956,
     summary:
-      "Tọa độ lửa thời chống Mỹ, nơi mười nữ thanh niên xung phong anh dũng hy sinh, trở thành biểu tượng bất tử.",
+      "Ngã ba trên đường Trường Sơn nơi mười nữ thanh niên xung phong hy sinh năm 1968; nay là khu tưởng niệm với mười ngôi mộ, tháp chuông và bảo tàng.",
     story:
-      "Ngã ba Đồng Lộc là nơi máu lửa của tuyến đường Trường Sơn huyền thoại, từng hứng chịu hàng nghìn tấn bom đạn trong những năm chống Mỹ ác liệt. Tại chính nơi đây, ngày 24 tháng 7 năm 1968, mười cô gái thanh niên xung phong tuổi đôi mươi đã ngã xuống khi đang san lấp hố bom, giữ cho mạch máu giao thông không bao giờ ngừng chảy. Khu di tích hôm nay lặng lẽ với mười ngôi mộ trắng, tháp chuông ngân vang và bảo tàng ghi dấu một thời hoa lửa. Đến đây, mỗi người con đất Việt đều cúi đầu xúc động trước sự hy sinh cao cả của những đóa hoa bất tử Đồng Lộc.",
+      "Ngã ba Đồng Lộc là nút giao trên tuyến đường Trường Sơn mà bom trút xuống ngày này qua ngày khác suốt những năm chống Mỹ, vì đứt chỗ này là đứt đường vào Nam. Ngày 24 tháng 7 năm 1968, bom rơi trúng chỗ mười cô gái thanh niên xung phong tuổi đôi mươi đang san lấp hố bom; không ai trong số họ còn sống. Khu di tích hôm nay yên tĩnh đến lạ: mười ngôi mộ trắng xếp hàng, tháp chuông, nhà bia, và một bảo tàng kể lại chuyện của các cô và của con đường. Đi hết bảo tàng rồi quay ra đứng trước mười ngôi mộ, chuyện xảy ra ở đây nặng hơn hẳn so với khi mới bước vào — đáng đến cả với người không hay đi di tích chiến tranh.",
     facts: [
-      "Là trọng điểm đánh phá trên tuyến đường Trường Sơn.",
+      "Là trọng điểm bị đánh phá trên tuyến đường Trường Sơn.",
       "Mười nữ thanh niên xung phong hy sinh ngày 24/7/1968.",
       "Được xếp hạng Di tích Lịch sử Quốc gia đặc biệt.",
-      "Có tháp chuông cao 37m và nhà bia tưởng niệm.",
+      "Khu di tích có tháp chuông cao 37m và nhà bia tưởng niệm.",
     ],
     travelTips: [
-      "Dâng hương tưởng niệm và giữ thái độ trang nghiêm.",
-      "Kết hợp tham quan bảo tàng để hiểu rõ lịch sử nơi đây.",
+      "Đây là nơi viếng mộ: mặc kín đáo, nói nhỏ, dâng hương ở khu mộ mười cô trước khi đi các nơi khác.",
+      "Dành thời gian cho bảo tàng, đừng chỉ ghé mộ rồi về — câu chuyện trong đó mới làm khu di tích có nghĩa.",
     ],
     bestTime: "Quanh năm",
     visitDuration: "Nửa ngày",
@@ -302,18 +302,18 @@ export const northCentralDestinations: Destination[] = [
     lng: 107.1889,
     lat: 16.7506,
     summary:
-      "Chứng tích 81 ngày đêm khốc liệt mùa hè 1972, nơi yên nghỉ của hàng nghìn chiến sĩ giữa lòng đất thiêng.",
+      "Nơi diễn ra 81 ngày đêm mùa hè 1972; giữa thành nay chỉ còn cỏ, một đài tưởng niệm hình ngôi mộ chung và dòng Thạch Hãn chảy bên.",
     story:
-      "Thành cổ Quảng Trị là biểu tượng bất khuất của lịch sử dân tộc, nơi diễn ra trận chiến 81 ngày đêm rực lửa mùa hè năm 1972. Trên mảnh đất chỉ rộng vài cây số vuông, hàng vạn tấn bom đạn đã trút xuống, và biết bao người con ưu tú đã ngã xuống để giữ từng tấc đất. Người ta nói rằng mỗi nắm đất nơi đây đều thấm máu các anh, nên giữa lòng thành nay chỉ có một đài tưởng niệm hình ngôi mộ tập thể, không bia, không tên. Đến Thành cổ, du khách lặng người thắp nén hương, thả hoa xuống dòng Thạch Hãn, tưởng nhớ những người lính trẻ đã hóa thân thành bất tử.",
+      "Thành cổ Quảng Trị được xây từ thời Gia Long đầu thế kỷ 19, nhưng điều người ta đến đây để nhớ là mùa hè 1972: 81 ngày đêm bom đạn trút xuống một khoảnh đất chỉ vài cây số vuông, cho đến khi gần như không còn gì nguyên. Rất nhiều người lính nằm lại ngay trong đất này, không tìm được, không gọi được tên, nên giữa thành bây giờ không có tượng đài kiểu thường gặp — chỉ một nấm mộ chung đắp cao, không bia, không tên, và cỏ xanh trải khắp. Người đến thắp một nén hương, đi một vòng dấu tích tường thành, rồi ra bờ Thạch Hãn thả hoa xuống dòng sông mà người ở đây gọi là dòng sông hoa. Chỗ này nên đi chậm và im.",
     facts: [
-      "Diễn ra trận chiến 81 ngày đêm năm 1972.",
-      "Được xây dựng từ thời vua Gia Long đầu thế kỷ 19.",
-      "Đài tưởng niệm trung tâm là ngôi mộ tập thể không tên.",
-      "Dòng Thạch Hãn bên cạnh được coi là dòng sông hoa.",
+      "Nơi diễn ra trận chiến 81 ngày đêm mùa hè 1972.",
+      "Thành được xây từ thời vua Gia Long, đầu thế kỷ 19.",
+      "Đài tưởng niệm giữa thành là một ngôi mộ chung, không bia, không tên.",
+      "Dòng Thạch Hãn chảy bên thành được gọi là dòng sông hoa.",
     ],
     travelTips: [
-      "Thả hoa đăng xuống sông Thạch Hãn để tưởng niệm các liệt sĩ.",
-      "Nên có thuyết minh viên để cảm nhận trọn vẹn câu chuyện lịch sử.",
+      "Mang theo một bó hoa nhỏ để thả xuống sông Thạch Hãn sau khi viếng thành.",
+      "Nên nhờ thuyết minh viên của khu di tích; không có người kể, thành chỉ là một bãi cỏ — câu chuyện mới là thứ bạn đến để nghe.",
     ],
     bestTime: "Quanh năm",
     visitDuration: "Nửa ngày",
@@ -336,18 +336,18 @@ export const northCentralDestinations: Destination[] = [
     lng: 107.111,
     lat: 17.073,
     summary:
-      "Làng hầm kỳ vĩ trong lòng đất, nơi cả cộng đồng kiên cường sống và chiến đấu suốt những năm mưa bom bão đạn.",
+      "Cả một làng chuyển xuống sống dưới lòng đất đỏ Vĩnh Linh suốt những năm bom: hầm ba tầng dài gần hai cây số, có cả nhà hộ sinh.",
     story:
-      "Địa đạo Vịnh Mốc là kỳ tích của ý chí con người Quảng Trị, một ngôi làng nằm sâu trong lòng đất đỏ bazan vùng Vĩnh Linh. Suốt những năm bom đạn ác liệt, người dân nơi đây đã đào hệ thống hầm dài gần hai cây số với ba tầng sâu, đủ chỗ cho hàng trăm người sinh sống. Trong lòng đất ấy có giếng nước, nhà hộ sinh nơi mười bảy em bé chào đời, hội trường, trạm xá và cả những căn hộ gia đình. Bước vào địa đạo mát lạnh, du khách không khỏi cảm phục sức sống mãnh liệt và tinh thần bất khuất của một dân tộc, biến lòng đất thành pháo đài giữ làng giữ nước.",
+      "Khi bom đánh Vĩnh Linh dữ quá, dân Vịnh Mốc không bỏ làng mà đào làng xuống đất. Từ 1965 đến 1967 họ moi vào đất đỏ bazan một hệ thống hầm ba tầng dài gần hai cây số, đủ cho hàng trăm người ở: có giếng nước, hội trường, trạm xá, từng ô nhỏ cho từng gia đình, và một nhà hộ sinh — mười bảy em bé đã ra đời dưới đó. Đi trong địa đạo bây giờ, lối hầm hẹp và mát lạnh, bạn phải khom lưng và sẽ tự hỏi người ta sống thế nào ở đây suốt mấy năm. Hầm còn gần như nguyên, không bị làm mới cho khách, nên cảm giác thật hơn nhiều so với tưởng tượng.",
     facts: [
-      "Hệ thống hầm dài gần 2km, chia làm ba tầng sâu.",
-      "Có 17 em bé được sinh ra ngay trong lòng địa đạo.",
-      "Đào trong điều kiện bom đạn từ năm 1965 đến 1967.",
-      "Là Di tích Lịch sử Quốc gia đặc biệt tiêu biểu.",
+      "Hệ thống hầm dài gần 2km, chia làm ba tầng.",
+      "17 em bé đã ra đời ngay trong lòng địa đạo.",
+      "Đào dưới bom từ năm 1965 đến 1967.",
+      "Là Di tích Lịch sử Quốc gia đặc biệt.",
     ],
     travelTips: [
-      "Mang theo đèn pin và mặc đồ gọn nhẹ khi xuống hầm.",
-      "Đi cùng hướng dẫn viên để nghe câu chuyện về làng hầm.",
+      "Trong hầm thấp và tối: mang đèn pin, mặc đồ gọn, đi giày kín; người cao phải khom gần hết đường.",
+      "Nên đi cùng hướng dẫn viên — cùng một lối hầm, có người kể thì khác hẳn.",
     ],
     bestTime: "Tháng 2 đến tháng 8",
     visitDuration: "Nửa ngày",
@@ -369,18 +369,18 @@ export const northCentralDestinations: Destination[] = [
     lng: 107.3389,
     lat: 17.1583,
     summary:
-      "Hòn đảo tiền tiêu xanh ngắt giữa biển khơi, kết hợp vẻ đẹp hoang sơ với những trang sử hào hùng giữ đảo.",
+      "Đảo nhỏ cách bờ Quảng Trị khoảng ba mươi cây số, từng là chốt tiền tiêu thời chiến; nay có rừng, san hô và rất ít khách.",
     story:
-      "Cồn Cỏ là hòn đảo tiền tiêu thiêng liêng của Tổ quốc, nằm cách đất liền Quảng Trị khoảng ba mươi cây số. Từng là chiến địa anh hùng trong kháng chiến chống Mỹ, đảo nhỏ này đã kiên cường bám trụ giữa muôn trùng bom đạn, đi vào câu hát ngợi ca. Ngày nay, Cồn Cỏ khoác lên mình màu xanh tươi mát của rừng nguyên sinh và làn nước biển trong vắt ôm lấy những rạn san hô rực rỡ. Du khách có thể lặn ngắm san hô, dạo quanh ngọn hải đăng cổ, đạp xe vòng quanh đảo và thưởng thức cua đá, ốc biển tươi ngon. Một viên ngọc hoang sơ đang dần mở cửa đón những ai ưa khám phá.",
+      "Cồn Cỏ nằm cách bờ Quảng Trị chừng ba mươi cây số, bé đến mức đạp xe một vòng là hết đảo. Thời chống Mỹ, nó là chốt tiền tiêu hứng bom suốt nhiều năm và đi vào bài hát; dấu tích thời đó vẫn còn rải rác. Nhưng điều giữ chân người ta bây giờ là thứ khác: rừng nguyên sinh phủ gần hết đảo, nước trong nhìn thấy đáy, rạn san hô ngay gần bờ, và một ngọn hải đăng cũ để leo lên lúc chiều. Tối ăn cua đá, ốc biển của dân đảo. Dịch vụ còn ít, khách còn thưa — và chính vì thế mà đảo còn giữ được như bây giờ.",
     facts: [
       "Cách đất liền khoảng 30km, là đảo tiền tiêu của Quảng Trị.",
-      "Diện tích chỉ khoảng 2,3 km vuông nhưng giàu sinh thái.",
-      "Có rừng nguyên sinh và rạn san hô đa dạng.",
+      "Diện tích chỉ khoảng 2,3 km vuông nhưng hệ sinh thái phong phú.",
+      "Có rừng nguyên sinh và rạn san hô đa dạng quanh đảo.",
       "Được phong tặng danh hiệu Anh hùng trong kháng chiến.",
     ],
     travelTips: [
-      "Đặt tàu cao tốc và lưu trú trước vì dịch vụ trên đảo còn hạn chế.",
-      "Mang theo đồ lặn để khám phá rạn san hô quanh đảo.",
+      "Đặt tàu cao tốc và chỗ ngủ từ đất liền trước khi ra; dịch vụ trên đảo còn ít, không có chỗ để xoay.",
+      "Mang kính và ống thở của mình: san hô ngay gần bờ, nhưng trên đảo không chắc có đồ cho thuê.",
     ],
     bestTime: "Tháng 4 đến tháng 7",
     visitDuration: "1 - 2 ngày",
@@ -396,36 +396,36 @@ export const northCentralProvinces: Record<string, ProvinceEditorial> = {
   "thanh-hoa": {
     slug: "thanh-hoa",
     summary:
-      "Vùng đất địa linh nhân kiệt xứ Thanh, hội tụ di sản thành đá, bãi biển sầm uất và suối cá thần kỳ bí.",
+      "Xứ Thanh có một tòa thành đá di sản, một bãi biển cả miền Bắc đổ về mỗi hè, và một dòng suối đầy cá không ai dám bắt.",
     story:
-      "Thanh Hóa là mảnh đất giàu trầm tích lịch sử, quê hương của nhiều triều đại và anh hùng dân tộc. Nơi đây sở hữu Thành nhà Hồ - di sản thế giới bằng đá độc nhất vô nhị, bãi biển Sầm Sơn rộn ràng cùng suối cá thần Cẩm Lương huyền bí. Từ đồng bằng trù phú đến miền núi đại ngàn, xứ Thanh luôn níu chân du khách bởi bề dày văn hóa và thiên nhiên đa dạng, hào sảng.",
+      "Thanh Hóa nằm ở chỗ giáp nối giữa miền Bắc và miền Trung, là quê của nhiều vua và nhiều triều đại, nên đi đâu cũng vướng vào lịch sử. Thứ đáng đi nhất là Thành nhà Hồ — tòa thành đá cuối thế kỷ 14 nằm giữa đồng, ít khách, được UNESCO ghi danh. Hè thì Sầm Sơn đông như hội, đúng kiểu bãi biển của người miền Bắc. Còn ngược lên miền núi là suối cá thần Cẩm Lương, nơi cá chép bơi dày đặc dưới chân núi mà người Mường không ai đánh bắt. Ba nơi ba kiểu, đi gộp một chuyến được.",
     bestTime: "Tháng 4 đến tháng 9",
     specialties: ["Nem chua Thanh Hóa", "Bánh gai Tứ Trụ", "Hải sản Sầm Sơn", "Cơm lam"],
   },
   "nghe-an": {
     slug: "nghe-an",
     summary:
-      "Quê hương Bác Hồ kính yêu, vùng đất nắng gió ân tình với biển Cửa Lò và đại ngàn Pù Mát hùng vĩ.",
+      "Quê Bác Hồ, bãi Cửa Lò với mực nhảy, và rừng Pù Mát mênh mông phía tây — đất rộng, nắng gắt, người thẳng tính.",
     story:
-      "Nghệ An là vùng đất rộng lớn, đậm chất ân tình của con người xứ Nghệ. Tự hào là quê hương Chủ tịch Hồ Chí Minh, nơi đây gìn giữ khu di tích Kim Liên thiêng liêng. Từ bãi biển Cửa Lò sầm uất với mực nhảy trứ danh đến rừng nguyên sinh Pù Mát đa dạng sinh học, Nghệ An mang trong mình cả chiều sâu lịch sử lẫn vẻ đẹp thiên nhiên khoáng đạt, mời gọi bước chân lữ khách.",
+      "Nghệ An rộng và nắng; người xứ Nghệ nói giọng nặng, thẳng tính và quý khách. Phần lớn người đến đây vì làng Sen ở Nam Đàn, nơi Chủ tịch Hồ Chí Minh ra đời, nhưng nên dành thêm thời gian cho hai thứ khác hẳn nhau: Cửa Lò, bãi biển dài hơn mười cây số nơi sáng sớm mực nhảy lên bếp hấp ngay tại bến; và Pù Mát, khu rừng nguyên sinh phía tây lớn đến mức còn sao la, còn bản người Đan Lai sống biệt lập trong vùng lõi. Biển và rừng ở hai đầu tỉnh, nên hoặc chọn một, hoặc ở lâu.",
     bestTime: "Tháng 4 đến tháng 8",
     specialties: ["Cháo lươn Vinh", "Mực nhảy Cửa Lò", "Cam Vinh", "Bánh mướt"],
   },
   "ha-tinh": {
     slug: "ha-tinh",
     summary:
-      "Miền quê núi Hồng sông La, nơi giao hòa giữa danh lam cổ tự, biển hoang sơ và những trang sử bi tráng.",
+      "Dải đất hẹp giữa núi Hồng và sông La: chùa cổ trên núi, bãi Thiên Cầm vắng, và ngã ba Đồng Lộc để cúi đầu.",
     story:
-      "Hà Tĩnh là dải đất hẹp miền Trung gắn liền với núi Hồng Lĩnh và dòng sông La thơ mộng. Vùng đất hiếu học này tự hào với chùa Hương Tích linh thiêng, bãi biển Thiên Cầm êm đềm và ngã ba Đồng Lộc thấm đẫm những trang sử bi hùng. Người Hà Tĩnh chân chất, mến khách, gìn giữ kho tàng dân ca ví giặm được UNESCO vinh danh, làm say lòng bao du khách phương xa.",
+      "Hà Tĩnh hẹp, một bên núi Hồng Lĩnh một bên biển, ở giữa là sông La và những làng quê sinh ra nhiều người học giỏi. Khách đến vì ba lý do khác hẳn nhau: leo Hồng Lĩnh lên chùa Hương Tích có từ thời Trần; nằm nghỉ ở Thiên Cầm, bãi biển dài mà vắng hơn hẳn các bãi lớn quanh vùng; và dừng ở Ngã ba Đồng Lộc thắp hương cho mười cô gái thanh niên xung phong. Nếu gặp đêm có hát ví giặm — thứ dân ca UNESCO đã ghi danh — thì ngồi lại nghe; người Hà Tĩnh chân chất và hát rất thật.",
     bestTime: "Tháng 4 đến tháng 8",
     specialties: ["Kẹo cu đơ", "Bưởi Phúc Trạch", "Mực một nắng Thiên Cầm", "Bánh đa vừng"],
   },
   "quang-tri": {
     slug: "quang-tri",
     summary:
-      "Mảnh đất thiêng của những chứng tích chiến tranh hào hùng, từ Thành cổ, địa đạo đến đảo tiền tiêu Cồn Cỏ.",
+      "Vùng đất chiến tranh đi qua: Thành cổ, làng hầm Vịnh Mốc, đảo Cồn Cỏ — những nơi đến để lặng người hơn là để chơi.",
     story:
-      "Quảng Trị là vùng đất thiêng liêng, nơi ghi dấu biết bao trang sử bi tráng và hào hùng của dân tộc. Từ Thành cổ với 81 ngày đêm rực lửa, làng hầm Vịnh Mốc kỳ vĩ đến hòn đảo anh hùng Cồn Cỏ, mỗi địa danh đều là một bản hùng ca. Vượt lên đau thương, người Quảng Trị hôm nay kiên cường dựng xây cuộc sống mới, biến mảnh đất lửa năm xưa thành điểm đến tri ân đầy xúc động và ý nghĩa.",
+      "Ở Quảng Trị, những chỗ đáng đến nhất đều là chứng tích chiến tranh: Thành cổ với nấm mộ chung không tên sau 81 ngày đêm 1972, địa đạo Vịnh Mốc nơi cả làng sống ba tầng dưới đất, đảo Cồn Cỏ từng là chốt tiền tiêu ngoài khơi. Đi Quảng Trị không giống đi chơi; bạn sẽ gặp người đến thắp hương nhiều hơn người đến chụp ảnh. Nhưng chính người Quảng Trị lại sống rất bình thản trên mảnh đất ấy, và Cồn Cỏ bây giờ có rừng, có san hô, có cua đá — một chỗ để kết chuyến bằng vài ngày nhẹ nhõm.",
     bestTime: "Tháng 2 đến tháng 8",
     specialties: ["Bún hến Mai Xá", "Cháo bột Kẻ Diên", "Cua đá Cồn Cỏ", "Tiêu Cùa"],
   },

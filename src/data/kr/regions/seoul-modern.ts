@@ -91,7 +91,7 @@ export const seoulModernDestinations: Destination[] = [
     ],
     travelTips: [
       "Cuối tuần đông nghịt — đi tối thứ Năm hoặc thứ Sáu dễ chọn chỗ hơn.",
-      "Tiện lợi hơn cả: mua chiếu và đồ ăn ở cửa hàng tiện lợi ngay cạnh bãi cỏ.",
+      "Chiếu và đồ ăn mua ngay ở cửa hàng tiện lợi cạnh bãi cỏ, khỏi mang từ nhà.",
       "Mang áo khoác mỏng, gió sông về đêm khá lạnh kể cả mùa hè.",
     ],
     bestTime: "Tháng 4 (hoa anh đào) và tháng 9–10",
@@ -287,7 +287,7 @@ export const seoulModernDestinations: Destination[] = [
     summary:
       "Trường đua ngựa và nhà máy nước cũ biến thành công viên rộng, có cả đàn hươu sống thả trong khu rừng nhỏ.",
     story:
-      "Trước năm 2005, khu đất này lần lượt là bãi săn của vua Joseon, trường đua ngựa, rồi nhà máy lọc nước. Thành phố gộp tất cả thành một công viên rộng gần một trăm hecta chia làm năm khu: rừng cây, vườn ven sông Hàn, đầm lầy sinh thái, khu thể thao và một vườn hươu nơi đàn hươu sao đi lại tự do sau hàng rào thấp. Các bể lắng của nhà máy nước cũ được giữ nguyên và trồng cây bên trong, thành một khu vườn chìm rất lạ. Cuối tuần dân Seongsu-dong — khu nhà xưởng cũ nay đầy quán cà phê rang xay — kéo sang đây trải bạt, và mùa thu hàng cây ngân hạnh dọc lối chính vàng rực.",
+      "Trước năm 2005, khu đất này lần lượt là bãi săn của vua Joseon, trường đua ngựa, rồi nhà máy lọc nước. Thành phố gộp tất cả thành một công viên rộng hơn một trăm hecta chia làm năm khu: rừng cây, vườn ven sông Hàn, đầm lầy sinh thái, khu thể thao và một vườn hươu nơi đàn hươu sao đi lại tự do sau hàng rào thấp. Các bể lắng của nhà máy nước cũ được giữ nguyên và trồng cây bên trong, thành một khu vườn chìm rất lạ. Cuối tuần dân Seongsu-dong — khu nhà xưởng cũ nay đầy quán cà phê rang xay — kéo sang đây trải bạt, và mùa thu hàng cây ngân hạnh dọc lối chính vàng rực.",
     facts: [
       "Mở cửa năm 2005 trên nền trường đua ngựa và nhà máy lọc nước cũ.",
       "Rộng khoảng 116 hecta, chia thành năm khu chức năng.",

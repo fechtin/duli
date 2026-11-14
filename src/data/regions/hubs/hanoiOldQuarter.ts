@@ -118,7 +118,7 @@ export const hanoiOldQuarterDestinations: Destination[] = [
     summary:
       "Đoạn đường sắt chạy xuyên giữa hai dãy nhà, cách hiên nhà chưa đầy một mét.",
     story:
-      "Tuyến đường sắt Bắc – Nam đi thẳng qua khu dân cư cũ ở đây, và nhà cửa đã mọc sát tới mức đoàn tàu lướt qua chỉ cách bậc cửa vài gang tay. Người sống hai bên coi đó là chuyện thường: họ phơi quần áo trên đường ray, kê bàn uống nước giữa hai thanh tà vẹt, rồi nghe còi báo thì thu dọn trong vài chục giây và đứng nép vào tường. Cảnh ấy lan khắp mạng xã hội, kéo theo hàng loạt quán cà phê mở dọc đường ray — và kéo theo cả những đợt chính quyền dẹp vì mất an toàn. Đây là điểm đến mà tình trạng thay đổi liên tục: có lúc mở, có lúc rào chắn hoàn toàn.",
+      "Tuyến đường sắt Bắc – Nam đi thẳng qua khu dân cư cũ ở đây, và nhà cửa đã mọc sát tới mức đoàn tàu lướt qua chỉ cách bậc cửa vài gang tay. Người sống hai bên coi đó là chuyện thường: họ phơi quần áo trên đường ray, kê bàn uống nước giữa hai thanh tà vẹt, rồi nghe còi báo thì thu dọn trong vài chục giây và đứng nép vào tường. Cảnh ấy lan khắp mạng xã hội, kéo theo hàng loạt quán cà phê mở dọc đường ray — và kéo theo cả những đợt chính quyền dẹp vì mất an toàn. Vì thế chỗ này lúc mở lúc đóng: có đợt vào thoải mái, có đợt rào chắn kín cả hai đầu.",
     facts: [
       "Đoạn đường sắt thuộc tuyến Bắc – Nam, chạy xuyên qua khu dân cư trong nội thành.",
       "Khoảng cách từ đoàn tàu tới hiên nhà hai bên chỉ tính bằng gang tay.",
@@ -193,7 +193,7 @@ export const hanoiOldQuarterDestinations: Destination[] = [
     ],
     travelTips: [
       "Đây là nhà thờ đang hoạt động — tránh vào tham quan trong giờ lễ.",
-      "Ngồi trà chanh ở phố Nhà Thờ lúc chiều muộn là trải nghiệm gắn liền với nơi này.",
+      "Ngồi trà chanh vỉa hè phố Nhà Thờ lúc chiều muộn; nửa cái thú của nơi này nằm ở đó chứ không ở bên trong nhà thờ.",
     ],
     bestTime: "Chiều muộn; đông đặc vào đêm Giáng sinh",
     visitDuration: "30 - 45 phút",
@@ -221,7 +221,7 @@ export const hanoiOldQuarterDestinations: Destination[] = [
     facts: [
       "Nhà hát hoàn thành năm 1911, lấy Opéra Garnier ở Paris làm hình mẫu.",
       "Công trình theo phong cách Beaux-Arts, tường vàng nhạt viền trắng.",
-      "Tháng Tám năm 1945, quảng trường trước nhà hát là nơi diễn ra sự kiện lịch sử của Cách mạng Tháng Tám.",
+      "Tháng Tám 1945, quảng trường trước nhà hát là nơi diễn ra cuộc mít tinh lớn của Cách mạng Tháng Tám.",
       "Khán phòng bên trong giữ nguyên dáng chữ U với đèn chùm pha lê và ghế nhung đỏ.",
     ],
     travelTips: [

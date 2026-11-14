@@ -4,8 +4,8 @@ import type { Dish } from "@/lib/types";
 export const southDishes: Dish[] = [
   {
     id: "banh-mi", name: "Bánh mì", nameEn: "Banh mi", emoji: "🥖",
-    summary: "Ổ bánh giòn rụm kẹp pa tê, thịt nguội, đồ chua và rau thơm — biểu tượng đường phố Việt Nam.",
-    story: "Từ baguette Pháp, người Sài Gòn biến bánh mì thành bữa ăn trọn vẹn cầm tay. Ở Hội An, bánh mì Phượng và Madam Khánh khiến du khách xếp hàng mỗi ngày.",
+    summary: "Ổ bánh vỏ giòn, ruột xốp, kẹp pa tê, thịt nguội, đồ chua, rau mùi và ớt — bữa sáng cầm tay bán ở mọi góc đường.",
+    story: "Từ baguette Pháp, người Sài Gòn làm ổ bánh ngắn hơn, vỏ mỏng giòn, ruột rỗng xốp để nhồi cho đầy: quét pa tê, xếp thịt nguội, nhét đồ chua, rau mùi, vài lát ớt. Mỗi xe bánh mì một kiểu nhân, mua sáng sớm lúc bánh mới ra lò là giòn nhất; cầm ổ bánh ăn ngay trên xe là chuyện thường ngày. Ở Hội An, hai tiệm Phượng và Madam Khánh đông đến mức khách xếp hàng mỗi ngày, nhưng ổ bánh ở xe đẩy góc đường Sài Gòn chẳng kém là bao.",
     originProvince: "ho-chi-minh", provinceSlugs: ["ho-chi-minh", "quang-nam"],
     ingredients: ["Bánh mì", "Pa tê", "Thịt nguội", "Đồ chua", "Rau mùi", "Ớt"],
     flavor: "Giòn vỏ, béo pa tê, chua ngọt hài hòa", bestTime: "Sáng",
@@ -13,8 +13,8 @@ export const southDishes: Dish[] = [
   },
   {
     id: "com-tam", name: "Cơm tấm", nameEn: "Com tam (broken rice)", emoji: "🍚",
-    summary: "Cơm hạt tấm với sườn nướng mật ong cháy cạnh, bì, chả trứng và mỡ hành — hồn Sài Gòn trên một dĩa.",
-    story: "Từ hạt gạo vỡ của người lao động, cơm tấm thành món ăn mọi giờ của Sài Gòn. Sườn ướp ngọt nướng trên than, nước mắm kẹo sánh là điểm quyết định.",
+    summary: "Cơm nấu từ gạo tấm, trên dĩa là miếng sườn nướng cháy cạnh, bì, chả trứng, mỡ hành — chan nước mắm kẹo sánh ngọt.",
+    story: "Gạo tấm là hạt gạo vỡ, xưa là gạo rẻ của người lao động; nấu lên hạt nhỏ, tơi và hút nước mắm rất tốt, đó chính là cái hay của cơm tấm. Sườn ướp ngọt nướng than ngay trước quán, mùi khói là thứ kéo khách lúc đêm; bên cạnh là bì, chả trứng, mỡ hành, và chén nước mắm kẹo pha đặc, ngọt, rưới hết lên dĩa rồi trộn. Người Sài Gòn ăn cơm tấm giờ nào cũng được, nhưng dĩa cơm ở xe vỉa hè lúc khuya mới đúng không khí.",
     originProvince: "ho-chi-minh", provinceSlugs: ["ho-chi-minh"],
     ingredients: ["Gạo tấm", "Sườn nướng", "Bì", "Chả trứng", "Mỡ hành", "Nước mắm kẹo"],
     flavor: "Ngọt khói, mặn mà, béo mỡ hành", bestTime: "Mọi giờ, đặc biệt đêm",
@@ -23,7 +23,7 @@ export const southDishes: Dish[] = [
   {
     id: "banh-xeo", name: "Bánh xèo", nameEn: "Banh xeo (sizzling pancake)", emoji: "🥞",
     summary: "Vỏ bột gạo nghệ chiên giòn 'xèo' trên chảo nóng, nhân tôm thịt giá, cuốn rau chấm mắm.",
-    story: "Tiếng 'xèo' khi đổ bột xuống chảo là tên gọi của món. Miền Tây đổ bánh to vàng ươm nước cốt dừa; miền Trung đổ bánh nhỏ giòn tan.",
+    story: "Tên món là tiếng 'xèo' khi đổ bột xuống chảo nóng. Miền Tây đổ bánh to bằng cả cái chảo, bột pha nước cốt dừa và nghệ nên vàng và béo, nhân tôm, thịt ba chỉ, giá; miền Trung đổ bánh nhỏ bằng bàn tay, giòn tan. Cách ăn giống nhau: xé miếng bánh, cuốn với rau sống, chấm nước mắm pha. Bánh phải ăn ngay khi vừa ra chảo, để vài phút là ỉu, nên quán ngon là quán đổ liên tục chứ không đổ sẵn.",
     originProvince: "can-tho", provinceSlugs: ["can-tho", "ho-chi-minh"],
     ingredients: ["Bột gạo", "Nghệ", "Nước cốt dừa", "Tôm", "Thịt ba chỉ", "Giá"],
     flavor: "Giòn, béo dừa, tươi rau sống", bestTime: "Chiều",
@@ -31,8 +31,8 @@ export const southDishes: Dish[] = [
   },
   {
     id: "hu-tieu", name: "Hủ tiếu Mỹ Tho", nameEn: "Hu tieu (My Tho noodle soup)", emoji: "🍲",
-    summary: "Sợi hủ tiếu dai trong, nước lèo xương ngọt thanh, tôm thịt lòng heo — niềm tự hào miền Tây.",
-    story: "Theo chân người Hoa xuống miền Tây, hủ tiếu bén rễ ở Mỹ Tho với sợi bánh làm từ gạo Gò Cát nổi tiếng dai ngon. Có thể ăn nước hoặc khô trộn xì dầu.",
+    summary: "Sợi hủ tiếu dai và trong, nước lèo xương heo ngọt thanh, bên trên tôm, thịt, lòng heo — ăn nước hay ăn khô đều được.",
+    story: "Theo chân người Hoa xuống miền Tây, hủ tiếu bén rễ ở Mỹ Tho với sợi bánh làm từ gạo Gò Cát, dai và trong hơn hủ tiếu nơi khác, trụng nước sôi không bở. Nước lèo chỉ ninh xương heo, trong và ngọt, thả tôm, thịt, rắc hẹ và tỏi phi; gọi 'khô' thì sợi trộn xì dầu để riêng, nước lèo kèm chén bên cạnh. Người Mỹ Tho ăn hủ tiếu buổi sáng; đi miền Tây qua Mỹ Tho thì dừng ăn một tô trước khi đi tiếp.",
     originProvince: "tien-giang", provinceSlugs: ["tien-giang", "ho-chi-minh"],
     ingredients: ["Hủ tiếu", "Xương heo", "Tôm", "Thịt", "Hẹ", "Tỏi phi"],
     flavor: "Ngọt thanh, sợi dai, thơm tỏi phi", bestTime: "Sáng",
@@ -40,7 +40,7 @@ export const southDishes: Dish[] = [
   },
   {
     id: "ca-phe-sua-da", name: "Cà phê sữa đá", nameEn: "Vietnamese iced milk coffee", emoji: "🧊",
-    summary: "Robusta phin đậm chảy từng giọt xuống sữa đặc, thêm đá — nhịp sống chậm giữa Sài Gòn vội vã.",
+    summary: "Cà phê robusta pha phin, nhỏ từng giọt xuống lớp sữa đặc, khuấy đều rồi đổ vào ly đá — ly cà phê sáng của cả Sài Gòn.",
     story: "Chiếc phin nhôm là nghi thức: chờ cà phê nhỏ giọt, khuấy đều với sữa đặc, đổ vào ly đá. Những quán cà phê vợt gần trăm năm ở Sài Gòn vẫn pha theo cách cũ.",
     originProvince: "ho-chi-minh", provinceSlugs: ["ho-chi-minh", "lam-dong"],
     ingredients: ["Cà phê robusta", "Sữa đặc", "Đá"],
@@ -68,7 +68,7 @@ export const southDishes: Dish[] = [
   {
     id: "goi-buoi-tan-trieu", name: "Gỏi bưởi Tân Triều", nameEn: "Tan Trieu pomelo salad", emoji: "🍊",
     summary: "Tép bưởi Tân Triều mọng tách múi trộn tôm thịt, rau thơm — chua ngọt thanh mát đất Đồng Nai.",
-    story: "Cù lao Tân Triều ven sông Đồng Nai trồng bưởi ngon nức tiếng hơn trăm năm. Người làng đãi khách bằng gỏi bưởi: tép bưởi ráo mà mọng, trộn tôm luộc, thịt ba chỉ, đậu phộng — chua ngọt tự nhiên không cần nhiều gia vị.",
+    story: "Cù lao Tân Triều ven sông Đồng Nai trồng bưởi từ hơn trăm năm, bưởi ở đây tép ráo mà mọng, tách múi không nát. Người làng đãi khách bằng gỏi bưởi: tách tép bưởi, trộn với tôm luộc, thịt ba chỉ thái mỏng, rau thơm, rắc đậu phộng; vị chua ngọt là của bưởi, nên gia vị chỉ nêm rất ít. Ăn trong vườn bưởi, cạnh sông, buổi trưa nóng là hợp nhất.",
     originProvince: "dong-nai", provinceSlugs: ["dong-nai"],
     ingredients: ["Bưởi Tân Triều", "Tôm", "Ba chỉ", "Rau thơm", "Đậu phộng"],
     flavor: "Chua ngọt thanh, bùi đậu phộng", bestTime: "Trưa",
@@ -77,7 +77,7 @@ export const southDishes: Dish[] = [
   {
     id: "banh-beo-bi", name: "Bánh bèo bì Búng", nameEn: "Banh beo bi (Binh Duong rice cakes)", emoji: "🍥",
     summary: "Bánh bèo đổ dày kiểu Nam Bộ phủ bì thính vàng ươm, đậu xanh, chan mắm ớt chua ngọt.",
-    story: "Ở chợ Búng (Thuận An), món bánh bèo bì đã truyền qua bốn thế hệ. Khác bánh bèo Huế, bánh đổ dày nguyên khuôn, phủ bì heo trộn thính thơm lừng và đậu xanh tán — dân dã đúng chất Bình Dương.",
+    story: "Ở chợ Búng (Thuận An), món bánh bèo bì đã truyền qua bốn thế hệ. Khác bánh bèo Huế mỏng nhỏ từng chén, bánh ở đây đổ dày nguyên khuôn rồi cắt miếng, phủ bì heo trộn thính thơm và đậu xanh tán, chan mắm ớt chua ngọt. Ăn xế chiều ngay khu chợ, một dĩa là no bụng, giá chợ quê.",
     originProvince: "binh-duong", provinceSlugs: ["binh-duong"],
     ingredients: ["Bột gạo", "Bì heo", "Thính", "Đậu xanh", "Mắm ớt"],
     flavor: "Mềm béo, bùi thính, chua ngọt", bestTime: "Chiều",
@@ -86,7 +86,7 @@ export const southDishes: Dish[] = [
   {
     id: "hat-dieu-rang-muoi", name: "Hạt điều rang muối Bình Phước", nameEn: "Binh Phuoc salted cashews", emoji: "🌰",
     summary: "Hạt điều 'thủ phủ điều Việt Nam' rang củi còn vỏ lụa — giòn béo đậm vị đất đỏ miền Đông.",
-    story: "Bình Phước trồng gần một nửa diện tích điều cả nước. Hạt điều rang muối còn vỏ lụa giữ trọn vị béo bùi, nhấm nháp cùng tách trà là thức quà miền Đông Nam Bộ được ưa chuộng nhất.",
+    story: "Bình Phước trồng gần một nửa diện tích điều cả nước, chạy xe qua tỉnh đâu cũng thấy vườn điều. Hạt điều rang muối ở đây để nguyên lớp vỏ lụa mỏng màu nâu, rang củi với muối hột; bóc vỏ lụa ra hạt vàng, giòn, béo và mặn rất nhẹ, khác hẳn hạt điều bóc sẵn đóng hộp. Mua ở xưởng hay sạp ven đường, chọn loại hạt còn nguyên, ít vỡ, về nhấm với trà.",
     originProvince: "binh-phuoc", provinceSlugs: ["binh-phuoc"],
     ingredients: ["Hạt điều", "Muối hột"],
     flavor: "Giòn, béo bùi, mặn nhẹ", bestTime: "Chiều trà",
@@ -95,7 +95,7 @@ export const southDishes: Dish[] = [
   {
     id: "banh-trang-phoi-suong", name: "Bánh tráng phơi sương Trảng Bàng", nameEn: "Dew-wetted rice paper rolls", emoji: "🌯",
     summary: "Bánh tráng nướng rồi phơi sương đêm cho dẻo mềm, cuốn thịt luộc và rau rừng sông Vàm Cỏ.",
-    story: "Nghề làm bánh tráng phơi sương Trảng Bàng là di sản văn hóa phi vật thể quốc gia: bánh nướng phồng rồi hứng sương khuya cho mềm dẻo lạ lùng. Cuốn thịt heo luộc với hơn 20 loại rau rừng, chấm mắm nêm pha — đặc sản Tây Ninh đãi khách phương xa.",
+    story: "Người Trảng Bàng nướng bánh tráng cho phồng rồi đem phơi ngoài trời lúc khuya, sương đêm thấm vào làm bánh mềm dẻo mà không ướt; nghề này đã được công nhận di sản văn hóa phi vật thể quốc gia. Bánh dẻo nên không cần nhúng nước, trải ra cuốn thịt heo luộc với rau rừng — hơn 20 loại lá hái ven sông Vàm Cỏ, nhiều loại chỉ người địa phương gọi được tên — chấm mắm nêm pha hoặc muối tôm Tây Ninh. Quán cuốn bánh tráng tập trung ngay thị trấn Trảng Bàng, tiện dừng trên đường từ Sài Gòn lên Tây Ninh.",
     originProvince: "tay-ninh", provinceSlugs: ["tay-ninh"],
     ingredients: ["Bánh tráng phơi sương", "Thịt heo luộc", "Rau rừng", "Mắm nêm", "Muối tôm Tây Ninh"],
     flavor: "Dẻo mềm, tươi rau rừng", bestTime: "Trưa",
@@ -103,8 +103,8 @@ export const southDishes: Dish[] = [
   },
   {
     id: "lau-mam", name: "Lẩu mắm miền Tây", nameEn: "Fermented fish hotpot", emoji: "🍲",
-    summary: "Nồi lẩu nâu sóng sánh từ mắm cá linh cá sặc Châu Đốc, nhúng cá, tôm và cả rổ bông điên điển.",
-    story: "Lẩu mắm là 'bản giao hưởng' của mùa nước nổi: mắm Châu Đốc nấu rục lọc lấy nước, thêm sả ớt, cá basa, tôm, và mâm rau đồng có khi hơn 20 loại — bông điên điển, bông súng, rau đắng. Đậm đà đúng hồn miền Tây.",
+    summary: "Nồi lẩu nâu sóng sánh nấu từ mắm cá linh, cá sặc Châu Đốc, nhúng cá, tôm và cả rổ rau đồng có bông điên điển.",
+    story: "Lẩu mắm là món của mùa nước nổi: mắm Châu Đốc nấu rục, lọc bỏ xương lấy nước, thêm sả ớt, nước lèo nâu đậm mùi mắm — nặng mùi với người lạ, nhưng ăn vào thì mặn ngọt chứ không tanh. Thả cá basa, tôm vào nồi, rồi nhúng rau: mâm rau đồng có khi hơn 20 loại, bông điên điển, bông súng, rau đắng, mỗi loại nhúng vừa chín tới. Món ăn tối, đông người, nhúng từ từ; gọi lẩu mắm cho hai người là phí.",
     originProvince: "an-giang", provinceSlugs: ["an-giang", "can-tho", "long-an"],
     ingredients: ["Mắm cá linh", "Cá basa", "Tôm", "Bông điên điển", "Rau đồng"],
     flavor: "Đậm mắm, ngọt cá, tươi rau đồng", bestTime: "Tối",
@@ -122,7 +122,7 @@ export const southDishes: Dish[] = [
   {
     id: "bun-nuoc-leo", name: "Bún nước lèo", nameEn: "Bun nuoc leo (Khmer noodle soup)", emoji: "🍜",
     summary: "Nước lèo trong veo nấu mắm bò hóc với ngải bún, ăn cùng cá lóc, heo quay, bắp chuối.",
-    story: "Món giao thoa Kinh–Khmer–Hoa của Sóc Trăng, Trà Vinh: mắm bò hóc nấu khéo cho nước lèo trong mà thơm đậm, củ ngải bún khử tanh. Thêm miếng heo quay giòn — tô bún đại diện cho cả vùng đất ba dân tộc.",
+    story: "Món của Sóc Trăng, Trà Vinh, nơi người Kinh, Khmer, Hoa sống chung và mỗi bên góp một thứ vào tô: mắm bò hóc của người Khmer nấu khéo cho nước lèo trong mà đậm, củ ngải bún khử mùi tanh, heo quay của người Hoa, cá lóc đồng, và bắp chuối thái mỏng. Mùi mắm bò hóc khá nặng, nhưng nước lèo trong và thanh hơn người ta tưởng; ăn một tô là phân biệt được với bún mắm miền Tây nấu bằng mắm cá linh.",
     originProvince: "soc-trang", provinceSlugs: ["soc-trang", "tra-vinh"],
     ingredients: ["Mắm bò hóc", "Ngải bún", "Cá lóc", "Heo quay", "Bắp chuối"],
     flavor: "Đậm mắm mà thanh, thơm ngải bún", bestTime: "Trưa",
@@ -131,7 +131,7 @@ export const southDishes: Dish[] = [
   {
     id: "banh-pia", name: "Bánh pía Sóc Trăng", nameEn: "Banh pia (durian mooncakes)", emoji: "🥮",
     summary: "Bánh ngàn lớp vỏ mềm, nhân sầu riêng đậu xanh trứng muối — ngọt béo 'tan chảy' xứ Sóc Trăng.",
-    story: "Người Triều Châu ở Vũng Thơm mang theo nghề làm bánh từ thế kỷ 17. Lớp vỏ mỏng như lụa xếp ngàn lớp, nhân sầu riêng thật quyện trứng muối — hộp bánh pía là món quà miền Tây thơm 'dậy cả xe khách'.",
+    story: "Người Triều Châu ở Vũng Thơm mang nghề làm bánh theo từ thế kỷ 17. Vỏ bánh cán mỏng xếp nhiều lớp, bóp nhẹ là tách lớp như lụa; nhân sầu riêng thật trộn đậu xanh, giữa có lòng đỏ trứng muối, ngọt béo lẫn chút mặn. Mùi sầu riêng nặng, mở hộp trên xe khách là cả xe biết — nhưng đó cũng là lý do bánh pía là món quà miền Tây hay được mua nhất. Cắt bánh làm bốn, ăn với trà đậm cho đỡ ngọt.",
     originProvince: "soc-trang", provinceSlugs: ["soc-trang"],
     ingredients: ["Bột mì ngàn lớp", "Sầu riêng", "Đậu xanh", "Trứng muối"],
     flavor: "Ngọt béo sầu riêng, mặn trứng muối", bestTime: "Chiều trà",
@@ -158,7 +158,7 @@ export const southDishes: Dish[] = [
   {
     id: "chao-long-cai-tac", name: "Cháo lòng Cái Tắc", nameEn: "Cai Tac pork offal porridge", emoji: "🥣",
     summary: "Cháo rang vàng nấu lòng heo tươi kiểu chợ Cái Tắc — kèm dĩa lòng dồi và rau đắng đất.",
-    story: "Chợ Cái Tắc (Hậu Giang) nổi danh nửa thế kỷ với cháo lòng: gạo rang trước khi nấu cho hạt cháo nở bung thơm, lòng heo tươi mỗi sáng, ăn kèm rau đắng đất và giá sống — tô cháo miền Tây 'chuẩn không cần chỉnh'.",
+    story: "Chợ Cái Tắc (Hậu Giang) có cháo lòng nổi tiếng từ nửa thế kỷ nay, khác cháo lòng nơi khác ở chỗ gạo được rang vàng trước khi nấu, nên hạt cháo nở bung và thơm mùi gạo rang. Lòng heo tươi mỗi sáng, dồi tự dồn, bày riêng một dĩa; ăn kèm rau đắng đất và giá sống bỏ thẳng vào tô cháo nóng. Quán mở sáng ngay khu chợ, xe đi miền Tây qua Cái Tắc hay dừng ăn một tô rồi đi tiếp.",
     originProvince: "hau-giang", provinceSlugs: ["hau-giang"],
     ingredients: ["Gạo rang", "Lòng heo", "Dồi", "Rau đắng đất", "Giá sống"],
     flavor: "Thơm gạo rang, đắng nhẹ rau đồng", bestTime: "Sáng",
@@ -166,8 +166,8 @@ export const southDishes: Dish[] = [
   },
   {
     id: "bun-bo-cay", name: "Bún bò cay Bạc Liêu", nameEn: "Bac Lieu spicy beef noodles", emoji: "🌶️",
-    summary: "Tô bún đỏ rực nấu sa tế ớt với bắp bò mềm — cay xé nhưng ai đến Bạc Liêu cũng phải thử.",
-    story: "Chỉ Bạc Liêu mới có bún bò nấu kiểu cà ri cay: bò hầm mềm trong nước sốt sa tế ớt đỏ óng, ăn kèm muối hột ớt vắt tắc. Vừa ăn vừa hít hà giữa xứ 'công tử Bạc Liêu' — trải nghiệm khó quên.",
+    summary: "Tô bún đỏ rực nấu sa tế ớt với bắp bò hầm mềm — cay thật sự, người Bạc Liêu ăn từ sáng sớm.",
+    story: "Chỉ Bạc Liêu mới nấu bún bò kiểu này, gần giống cà ri cay: bắp bò hầm mềm trong nước sốt sa tế ớt đỏ óng, hơi sệt, chan lên bún, chấm thêm muối hột ớt vắt tắc. Cay xé, vừa ăn vừa hít hà, nhưng cái cay có vị bò hầm ngọt đi kèm nên ăn hết tô vẫn muốn húp nốt. Người địa phương ăn sáng; ai không chịu cay thì nhờ quán bớt sa tế, chứ đừng bỏ qua.",
     originProvince: "bac-lieu", provinceSlugs: ["bac-lieu"],
     ingredients: ["Bắp bò", "Sa tế ớt", "Bún", "Muối hột ớt", "Tắc"],
     flavor: "Cay đậm, ngọt bò hầm", bestTime: "Sáng",
@@ -175,8 +175,8 @@ export const southDishes: Dish[] = [
   },
   {
     id: "cua-ca-mau", name: "Cua Cà Mau", nameEn: "Ca Mau mud crab", emoji: "🦀",
-    summary: "Cua biển rừng ngập mặn chắc thịt ngọt lừ — hấp bia, rang me hay nấu lẩu đều 'đỉnh' đất Mũi.",
-    story: "Rừng đước Năm Căn cho con cua Cà Mau gạch son thịt chắc nức tiếng cả nước. Cua hấp sả chấm muối tiêu chanh giữ trọn vị ngọt, cầu kỳ hơn có cua rang me, bánh canh cua — về đất Mũi là phải ăn cua.",
+    summary: "Cua biển sống dưới rừng đước Năm Căn, thịt chắc, gạch son — hấp sả chấm muối tiêu chanh là cách ăn đơn giản nhất và đúng nhất.",
+    story: "Cua Cà Mau lớn lên dưới rừng đước Năm Căn, nước lợ nhiều thức ăn nên con cua chắc thịt, gạch son đầy mai; cua nơi khác cùng cỡ cầm lên nhẹ tay hơn. Người Cà Mau ăn cua đơn giản: hấp với sả, bẻ ra chấm muối tiêu chanh, thịt ngọt rõ không cần gì thêm; cầu kỳ hơn thì rang me hoặc nấu bánh canh cua. Mua cua ở chợ chọn con cầm nặng tay, bấm yếm thấy cứng; cua buộc dây to là đang trả tiền cho dây.",
     originProvince: "ca-mau", provinceSlugs: ["ca-mau"],
     ingredients: ["Cua biển Năm Căn", "Sả", "Muối tiêu chanh", "Me"],
     flavor: "Ngọt thịt, béo gạch son", bestTime: "Tối",

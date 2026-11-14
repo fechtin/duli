@@ -47,7 +47,7 @@ export const centralHighlandsDepthDestinations: Destination[] = [
     lng: 107.9167,
     lat: 11.89,
     summary:
-      "Hơn bốn mươi hòn đảo nổi trên mặt hồ giữa rừng — 'vịnh Hạ Long của Tây Nguyên'.",
+      "Hơn bốn mươi hòn đảo nổi trên mặt hồ thuỷ điện giữa rừng; sáng sớm mây phủ kín nước, chỉ còn đỉnh đảo nhô lên.",
     story:
       "Khi hồ thuỷ điện Đồng Nai 3 tích nước, những đỉnh đồi trong thung lũng Tà Đùng biến thành hàng chục hòn đảo xanh nổi trên mặt nước — cảnh tượng khiến nơi này được gọi là vịnh Hạ Long của Tây Nguyên. Nhưng vườn quốc gia không chỉ có mặt hồ: phía sau là khối rừng thường xanh trên núi cao, nơi cư trú của vượn đen má vàng và nhiều loài chim đặc hữu của cao nguyên Nam Trường Sơn. Điểm ngắm đẹp nhất là các mỏm đồi ven đường tỉnh, nơi buổi sáng sớm mây thấp phủ kín mặt nước và chỉ còn các đỉnh đảo nhô lên.",
     facts: [

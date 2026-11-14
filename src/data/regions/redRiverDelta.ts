@@ -15,18 +15,18 @@ export const redRiverDeltaDestinations: Destination[] = [
     lng: 107.0489,
     lat: 20.7281,
     summary:
-      "Hòn đảo lớn nhất vịnh Lan Hạ với rừng nguyên sinh, bãi tắm trong xanh và những vịnh đá vôi kỳ vĩ.",
+      "Đảo lớn nhất quần đảo Cát Bà, giữa là rừng quốc gia còn voọc, quanh bờ là vịnh Lan Hạ với hàng trăm đảo đá vôi để chèo kayak.",
     story:
-      "Cát Bà là viên ngọc xanh của Hải Phòng, nơi rừng quốc gia ôm lấy biển và những dãy núi đá vôi nhô lên giữa làn nước ngọc bích. Đảo nổi tiếng với loài voọc Cát Bà quý hiếm chỉ còn vài chục cá thể trên thế giới. Du khách có thể chèo kayak luồn lách qua vịnh Lan Hạ, leo lên đỉnh Ngự Lâm ngắm toàn cảnh, hay thả mình trên những bãi cát trắng mịn. Năm 2023, quần thể vịnh Hạ Long - Cát Bà được UNESCO vinh danh Di sản Thiên nhiên Thế giới, khẳng định vẻ đẹp vượt thời gian của vùng đất này.",
+      "Cát Bà là đảo lớn nhất của Hải Phòng, phần giữa là rừng quốc gia, quanh bờ là vịnh Lan Hạ với các đảo đá vôi dựng đứng trên mặt nước xanh. Trong rừng còn loài voọc Cát Bà, cả thế giới chỉ còn vài chục con, nên gặp được là chuyện may chứ không lên lịch được. Việc đáng làm nhất ở đây là lên kayak luồn qua các khe đá trong vịnh Lan Hạ, ghé những bãi cát nhỏ kẹp giữa hai vách núi mà đứng từ bờ không nhìn thấy. Có sức thì leo đỉnh Ngự Lâm trong rừng quốc gia, lên tới nơi nhìn được cả đảo và vịnh một lượt. Từ năm 2023, Hạ Long và Cát Bà được UNESCO ghi chung vào một hồ sơ di sản thiên nhiên thế giới, nên lượng khách ra đảo đã khác trước.",
     facts: [
       "Là đảo lớn nhất trong quần đảo Cát Bà gồm 367 hòn đảo lớn nhỏ.",
-      "Rừng quốc gia Cát Bà là nơi cư trú của voọc Cát Bà cực kỳ nguy cấp.",
-      "Được UNESCO công nhận Di sản Thiên nhiên Thế giới năm 2023.",
-      "Vịnh Lan Hạ có hơn 130 bãi tắm nhỏ ẩn mình giữa núi đá vôi.",
+      "Rừng quốc gia Cát Bà là nơi sống của voọc Cát Bà, loài đang cực kỳ nguy cấp.",
+      "Quần thể Hạ Long - Cát Bà được UNESCO ghi danh Di sản Thiên nhiên Thế giới năm 2023.",
+      "Vịnh Lan Hạ có hơn 130 bãi cát nhỏ nằm kẹp giữa các đảo đá vôi.",
     ],
     travelTips: [
-      "Đặt tour kayak buổi sáng sớm để tránh nắng và đông đúc.",
-      "Mang giày bám tốt nếu muốn leo đỉnh Ngự Lâm hoặc trekking trong rừng quốc gia.",
+      "Chèo kayak từ sáng sớm: nắng chưa gắt và vịnh chưa đông thuyền.",
+      "Leo đỉnh Ngự Lâm hay đi rừng quốc gia thì cần giày đế bám, đường đá vôi trơn và sắc.",
     ],
     bestTime: "Tháng 4 đến tháng 9",
     visitDuration: "2 ngày 1 đêm",
@@ -47,18 +47,18 @@ export const redRiverDeltaDestinations: Destination[] = [
     lng: 106.79548,
     lat: 20.68728,
     summary:
-      "Bãi biển truyền thống của miền Bắc với hàng phi lao rì rào, sóng êm và lễ hội chọi trâu nức tiếng.",
+      "Bãi tắm quen của người Hải Phòng hơn trăm năm nay: ba khu bãi dưới hàng phi lao, hải sản sát mép nước và hội chọi trâu tháng 8 âm lịch.",
     story:
-      "Đồ Sơn là điểm nghỉ mát quen thuộc của người Hải Phòng và du khách miền Bắc suốt hơn một thế kỷ. Bán đảo nhô ra biển với ba khu bãi tắm trải dài dưới hàng phi lao xanh, từng là nơi nghỉ dưỡng của vua Bảo Đại và giới thượng lưu thời Pháp. Nơi đây còn nổi tiếng với lễ hội chọi trâu diễn ra mùng 9 tháng 8 âm lịch, một di sản văn hóa phi vật thể quốc gia đầy khí thế. Buổi chiều, du khách dạo bến Nghiêng lịch sử, thưởng thức hải sản tươi rói và ngắm hoàng hôn buông xuống cửa biển.",
+      "Đồ Sơn là chỗ người Hải Phòng ra biển từ hơn một thế kỷ nay, từ thời người Pháp lên đây nghỉ mát và vua Bảo Đại có biệt thự riêng trên đồi. Bán đảo nhô ra biển, chia thành ba khu bãi I, II, III nối nhau dưới hàng phi lao, mỗi khu một kiểu nhưng khu nào cũng có hàng hải sản ngay sát bãi. Mùng 9 tháng 8 âm lịch cả vùng đổ về xem chọi trâu, hội này đã được ghi là di sản văn hóa phi vật thể quốc gia và ồn ào đúng kiểu đất cảng. Ngày thường, chiều xuống ra bến Nghiêng, nơi những người lính Pháp cuối cùng lên tàu rời miền Bắc năm 1955, gọi mấy món hải sản rồi ngồi xem mặt trời lặn xuống cửa biển.",
     facts: [
       "Lễ hội chọi trâu Đồ Sơn là Di sản văn hóa phi vật thể quốc gia.",
-      "Từng là khu nghỉ dưỡng của vua Bảo Đại với biệt thự trên đồi.",
+      "Vua Bảo Đại từng có biệt thự nghỉ mát trên đồi Đồ Sơn.",
       "Bến Nghiêng là nơi lính Pháp cuối cùng rút khỏi miền Bắc năm 1955.",
-      "Bãi biển chia thành ba khu I, II, III với cảnh quan khác nhau.",
+      "Bãi tắm chia thành ba khu I, II, III nối nhau dọc bán đảo.",
     ],
     travelTips: [
-      "Đến vào dịp lễ hội chọi trâu tháng 8 âm lịch để cảm nhận không khí náo nhiệt.",
-      "Thưởng thức hải sản tại các nhà hàng ven bãi II để có giá hợp lý nhất.",
+      "Muốn xem chọi trâu thì canh mùng 9 tháng 8 âm lịch, nhưng đặt phòng trước và chuẩn bị tinh thần chen chúc.",
+      "Ăn hải sản ở các quán ven bãi II, giá mềm hơn các khu khác; hỏi giá trước khi gọi.",
     ],
     bestTime: "Tháng 5 đến tháng 8",
     visitDuration: "1 ngày",
@@ -80,18 +80,18 @@ export const redRiverDeltaDestinations: Destination[] = [
     lng: 105.9686,
     lat: 21.1239,
     summary:
-      "Ngôi đền cổ thờ tám vị vua nhà Lý, kiến trúc bề thế giữa vùng đất Kinh Bắc địa linh nhân kiệt.",
+      "Đền thờ tám vua nhà Lý ở làng Đình Bảng, quê Lý Công Uẩn; thủy đình trên hồ bán nguyệt là chỗ hát quan họ mỗi dịp hội.",
     story:
-      "Đền Đô, hay Cổ Pháp điện, là nơi thờ phụng tám vị vua triều Lý, vương triều khai mở nền văn minh Đại Việt rực rỡ. Tọa lạc tại làng Đình Bảng, đền được xây dựng từ thời Lý Công Uẩn và trùng tu qua nhiều thế kỷ với lối kiến trúc đăng đối, mái cong uy nghi soi bóng xuống hồ bán nguyệt. Mỗi độ rằm tháng ba âm lịch, lễ hội Đền Đô tưng bừng tái hiện cảnh vua Lý Thái Tổ rời đô về Thăng Long. Đây là nơi hội tụ tinh hoa văn hóa Kinh Bắc, gắn liền với những làn quan họ ngọt ngào say đắm lòng người.",
+      "Đền Đô, tên cũ là Cổ Pháp điện, thờ cả tám vị vua triều Lý và đặt ngay ở làng Đình Bảng, nơi Lý Công Uẩn sinh ra. Đền có từ thời ông, nhưng cái bạn thấy hôm nay là kết quả của nhiều lần trùng tu qua các thế kỷ: bố cục đăng đối, các lớp mái cong nối nhau, phía trước là hồ bán nguyệt với nhà thủy đình soi bóng xuống nước. Rằm tháng ba âm lịch, hội Đền Đô diễn lại cảnh Lý Thái Tổ dời đô về Thăng Long, và trên thủy đình các liền anh liền chị hát quan họ, thứ không ở đâu nghe đúng chỗ hơn đất Kinh Bắc. Ngày thường đền vắng, sân rộng, đi chậm một vòng rồi ngồi bên hồ là vừa.",
     facts: [
       "Thờ tám vị vua triều Lý, bắt đầu từ Lý Thái Tổ Lý Công Uẩn.",
-      "Còn được gọi là Cổ Pháp điện, thuộc làng Đình Bảng cổ kính.",
+      "Tên cũ là Cổ Pháp điện, nằm ở làng Đình Bảng.",
       "Lễ hội Đền Đô diễn ra ngày 15 tháng 3 âm lịch hằng năm.",
-      "Nhà Thủy đình trên hồ bán nguyệt là nơi diễn xướng quan họ.",
+      "Nhà Thủy đình trên hồ bán nguyệt là nơi hát quan họ.",
     ],
     travelTips: [
-      "Kết hợp nghe hát quan họ vào dịp lễ hội tháng ba âm lịch.",
-      "Ghé thăm đình Đình Bảng gần đó để thưởng lãm kiến trúc gỗ tuyệt mỹ.",
+      "Đi đúng rằm tháng ba âm lịch thì nghe được quan họ trên thủy đình, nhưng đền rất đông; ngày thường vắng và dễ xem kiến trúc hơn.",
+      "Đình Đình Bảng ở ngay cùng làng, kiến trúc gỗ rất đáng xem; ghép hai nơi trong một buổi.",
     ],
     bestTime: "Tháng 3 đến tháng 4 âm lịch",
     visitDuration: "Nửa ngày",
@@ -112,18 +112,18 @@ export const redRiverDeltaDestinations: Destination[] = [
     lng: 106.0631,
     lat: 21.0561,
     summary:
-      "Làng nghề tranh dân gian trứ danh bên dòng sông Đuống, lưu giữ hồn Việt qua từng bản khắc gỗ.",
+      "Làng tranh khắc gỗ bên sông Đuống: giấy quét điệp vỏ sò, màu tự chế từ lá, hoa và than, mỗi màu một bản khắc in chồng lên nhau.",
     story:
-      "Làng Đông Hồ nằm bên bờ sông Đuống thơ mộng, là cái nôi của dòng tranh dân gian độc đáo bậc nhất Việt Nam. Tranh Đông Hồ được in trên giấy điệp lấp lánh vỏ sò, màu sắc hoàn toàn từ thiên nhiên: đỏ son, vàng hoa hòe, xanh lá chàm, đen than lá tre. Những bức Đám cưới chuột, Lợn đàn, Gà đại cát không chỉ đẹp mà còn gửi gắm triết lý nhân sinh và ước vọng no ấm của người nông dân. Trải qua bao thăng trầm, các nghệ nhân nơi đây vẫn miệt mài giữ lửa nghề. Nghề làm tranh Đông Hồ đang được đề nghị UNESCO ghi danh Di sản văn hóa phi vật thể cần bảo vệ khẩn cấp.",
+      "Đông Hồ nằm bên bờ sông Đuống, và thứ làm tranh ở đây khác hẳn là vật liệu: giấy quét một lớp điệp nghiền từ vỏ sò pha hồ nếp nên mặt giấy lấp lánh; màu không mua mà tự chế, đỏ từ son, vàng từ hoa hòe, xanh từ lá chàm, đen từ than lá tre. Mỗi màu một bản khắc gỗ, in chồng lần lượt, nên một bức Đám cưới chuột hay Lợn đàn đi qua tay thợ nhiều lượt mới xong. Tranh xưa bán rộ dịp Tết, nhà nông mua về treo cầu một năm no đủ, nên tranh gà, tranh lợn bao giờ cũng nhiều nhất. Nghề trải qua nhiều lúc thưa vắng, nay những gia đình còn làm vẫn mở cửa cho khách vào xem và in thử; nghề đã được ghi là di sản phi vật thể quốc gia và đang làm hồ sơ xin UNESCO đưa vào danh mục cần bảo vệ khẩn cấp.",
     facts: [
       "Tranh được in trên giấy điệp làm từ vỏ sò nghiền pha hồ nếp.",
-      "Màu sắc hoàn toàn từ nguyên liệu thiên nhiên truyền thống.",
+      "Màu đều tự chế từ nguyên liệu tự nhiên: son, hoa hòe, lá chàm, than lá tre.",
       "Mỗi bức tranh cần nhiều bản khắc gỗ, mỗi bản một màu riêng.",
       "Nghề tranh Đông Hồ là Di sản văn hóa phi vật thể quốc gia.",
     ],
     travelTips: [
-      "Ghé nhà nghệ nhân để tự tay in thử một bức tranh làm kỷ niệm.",
-      "Mua tranh trực tiếp tại làng để ủng hộ các gia đình giữ nghề.",
+      "Vào nhà nghệ nhân xin in thử một bức: tự đặt giấy lên bản khắc, mang về làm kỷ niệm.",
+      "Mua tranh ngay tại nhà nghệ nhân thay vì ở cửa hàng lưu niệm, tiền về đúng người còn làm nghề.",
     ],
     bestTime: "Tháng 11 đến tháng 1 (cận Tết)",
     visitDuration: "Nửa ngày",
@@ -143,18 +143,18 @@ export const redRiverDeltaDestinations: Destination[] = [
     lng: 106.3892,
     lat: 21.1336,
     summary:
-      "Quần thể di tích quốc gia đặc biệt gắn với Trần Hưng Đạo và Nguyễn Trãi, ẩn mình giữa rừng thông xanh.",
+      "Hai cụm di tích đi chung một ngày: đền Kiếp Bạc thờ Trần Hưng Đạo bên Lục Đầu Giang, chùa Côn Sơn dưới rừng thông gắn với Nguyễn Trãi.",
     story:
-      "Côn Sơn - Kiếp Bạc là quần thể di tích linh thiêng bậc nhất xứ Đông, nơi lưu dấu hai vị anh hùng dân tộc. Đền Kiếp Bạc thờ Hưng Đạo Đại Vương Trần Quốc Tuấn, người ba lần đánh tan quân Nguyên Mông, tọa lạc bên dòng Lục Đầu Giang hùng vĩ. Cách đó không xa, chùa Côn Sơn nép mình dưới rừng thông bạt ngàn, gắn với danh nhân văn hóa thế giới Nguyễn Trãi cùng câu thơ Côn Sơn suối chảy rì rầm. Mỗi mùa thu, lễ hội Kiếp Bạc và lễ hội Côn Sơn thu hút hàng vạn người về dâng hương, tưởng nhớ công đức tiền nhân giữa khung cảnh non nước hữu tình.",
+      "Côn Sơn và Kiếp Bạc là hai nơi khác nhau, cách nhau một đoạn đường, nhưng người ta luôn đi chung một ngày. Kiếp Bạc là đền thờ Trần Quốc Tuấn, vị tướng ba lần đánh lui quân Nguyên Mông, đặt ngay bên ngã sông Lục Đầu Giang, chỗ sáu con sông gặp nhau. Côn Sơn là ngôi chùa nằm dưới rừng thông, gắn với Nguyễn Trãi, người viết câu Côn Sơn suối chảy rì rầm; từ chùa có đường bậc đá lên Bàn Cờ Tiên trên đỉnh, đứng đó nhìn thấy cả vùng. Hội mùa xuân Côn Sơn và hội mùa thu Kiếp Bạc vào rằm tháng tám âm lịch kéo hàng vạn người về, đông đến mức đi lễ là chính chứ không ngắm được gì; ngày thường thì ngược lại, rừng thông vắng và nghe được tiếng suối thật.",
     facts: [
       "Đền Kiếp Bạc thờ Hưng Đạo Đại Vương Trần Quốc Tuấn.",
-      "Chùa Côn Sơn gắn liền với danh nhân văn hóa Nguyễn Trãi.",
+      "Chùa Côn Sơn gắn với Nguyễn Trãi, danh nhân văn hóa thế giới.",
       "Được xếp hạng Di tích quốc gia đặc biệt năm 2012.",
       "Lễ hội mùa thu Kiếp Bạc diễn ra rằm tháng tám âm lịch.",
     ],
     travelTips: [
-      "Leo bộ lên Bàn Cờ Tiên trên đỉnh núi Côn Sơn để ngắm toàn cảnh.",
-      "Về dự lễ hội mùa xuân và mùa thu để cảm nhận không khí linh thiêng.",
+      "Từ chùa Côn Sơn có đường bậc đá lên Bàn Cờ Tiên trên đỉnh; đi sớm cho mát, trên đó nhìn được cả vùng.",
+      "Hội xuân (tháng giêng) và hội thu (rằm tháng tám) rất đông; muốn yên tĩnh thì tránh hai dịp đó, muốn xem rước lễ thì đi đúng ngày.",
     ],
     bestTime: "Tháng 1 và tháng 8 âm lịch",
     visitDuration: "1 ngày",
@@ -177,18 +177,18 @@ export const redRiverDeltaDestinations: Destination[] = [
     lng: 106.2272,
     lat: 20.7144,
     summary:
-      "Hòn đảo giữa hồ An Dương là thiên đường của hàng vạn cánh cò vạc, điểm sinh thái độc đáo của đồng bằng.",
+      "Hai gò đất giữa hồ An Dương, nơi hàng vạn cò vạc về ngủ mỗi tối; chèo thuyền nan quanh đảo lúc chiều muộn là đúng giờ.",
     story:
-      "Giữa lòng hồ An Dương xanh biếc, Đảo Cò Chi Lăng Nam hiện lên như một ốc đảo của tự nhiên, nơi trú ngụ của hàng vạn con cò, vạc, diệc, mòng két. Hình thành từ những trận lụt vỡ đê hàng thế kỷ trước, hai gò đất nổi dần trở thành chốn an cư cho đàn chim trời. Bình minh và hoàng hôn là khoảnh khắc kỳ diệu nhất, khi từng đàn cò trắng rợp trời bay về tổ tạo nên bức tranh thiên nhiên sống động. Du khách lên thuyền nan lướt nhẹ quanh đảo, lắng nghe tiếng chim ríu rít và hít hà bầu không khí trong lành hiếm có giữa đồng bằng Bắc Bộ.",
+      "Giữa hồ An Dương có hai gò đất nổi lên từ những lần vỡ đê hàng trăm năm trước, không ai canh tác nên cây mọc kín, rồi cò vạc kéo về làm tổ. Giờ trên đó có khoảng vạn rưỡi con cò, vài nghìn con vạc cùng diệc, mòng két, cây nào cũng trĩu tổ. Sáng sớm và chiều muộn là lúc cả đàn bay đi hoặc bay về cùng lúc, trời trắng cánh chim và tiếng kêu át hết tiếng người. Khách lên thuyền nan chèo chậm quanh đảo, giữ khoảng cách để chim không hoảng; giữa vùng ruộng lúa Hải Dương mà có một chỗ như thế, kể ra khó tin.",
     facts: [
-      "Nơi cư trú của khoảng 15.000 con cò và 5.000 con vạc.",
-      "Hình thành tự nhiên từ những lần vỡ đê hàng trăm năm trước.",
+      "Khoảng 15.000 con cò và 5.000 con vạc sống trên đảo.",
+      "Đảo hình thành tự nhiên từ những lần vỡ đê hàng trăm năm trước.",
       "Có tới chín loài cò và ba loài vạc cùng nhiều loài chim nước.",
       "Được công nhận là Di tích danh thắng cấp quốc gia.",
     ],
     travelTips: [
-      "Đi thuyền lúc bình minh hoặc hoàng hôn để ngắm cò bay rợp trời.",
-      "Mang ống nhòm và máy ảnh tele để quan sát chim mà không làm chúng hoảng sợ.",
+      "Lên thuyền lúc bình minh hoặc chiều muộn, khi cả đàn cùng bay đi hoặc bay về; giữa trưa đảo gần như trống.",
+      "Mang ống nhòm hoặc ống kính tele; thuyền giữ khoảng cách với đảo nên không có thì chỉ thấy chấm trắng.",
     ],
     bestTime: "Tháng 9 đến tháng 4",
     visitDuration: "Nửa ngày",
@@ -210,18 +210,18 @@ export const redRiverDeltaDestinations: Destination[] = [
     lng: 106.0699,
     lat: 20.66806,
     summary:
-      "Thương cảng sầm uất một thời với câu Thứ nhất Kinh Kỳ, thứ nhì Phố Hiến, nay là quần thể di tích cổ kính.",
+      "Thương cảng thế kỷ XVII trên sông Hồng, nay là cụm đền chùa cổ rải trong phố Hưng Yên; đi mùa nhãn thì vừa xem di tích vừa ăn nhãn lồng.",
     story:
-      "Phố Hiến từng là thương cảng phồn hoa bậc nhất Đàng Ngoài thế kỷ XVII, nơi thuyền buôn Trung Hoa, Nhật Bản, Hà Lan tấp nập cập bến trên dòng sông Hồng. Câu ca Thứ nhất Kinh Kỳ, thứ nhì Phố Hiến đã khắc ghi vị thế của vùng đất này trong tâm thức người Việt. Dạo bước qua phố cổ Hưng Yên hôm nay, du khách gặp lại dấu xưa qua đền Mây, chùa Chuông, Văn Miếu Xích Đằng và đền Mẫu rêu phong. Mỗi mùa hè, hương nhãn lồng tiến vua tỏa ngát khắp phố phường, gợi nhớ thời vàng son của một đô thị cổ giàu bản sắc giao thoa Đông Tây.",
+      "Thế kỷ XVII, thuyền buôn Trung Hoa, Nhật Bản, Hà Lan ngược sông Hồng ghé Phố Hiến buôn bán, đông đến mức người xưa xếp hạng Thứ nhất Kinh Kỳ, thứ nhì Phố Hiến. Thời ấy qua lâu rồi, Phố Hiến giờ là một góc thành phố Hưng Yên yên tĩnh, nhưng hơn trăm di tích lớn nhỏ còn nằm rải trong phố: đền Mây, chùa Chuông, Văn Miếu Xích Đằng, đền Mẫu, nơi này cách nơi kia một quãng đi bộ hay đạp xe. Không có gì hào nhoáng, cái hay là đi chậm, vào từng nơi, thấy dấu của một đô thị buôn bán từng có người Hoa, người Nhật, người Hà Lan qua lại. Tháng 7, tháng 8 là mùa nhãn lồng, loại nhãn ngày xưa đem tiến vua, các vườn quanh thành phố vào vụ cùng lúc.",
     facts: [
       "Từng là thương cảng quốc tế sầm uất nhất Đàng Ngoài thế kỷ XVII.",
       "Quần thể di tích Phố Hiến gồm hơn 100 di tích lớn nhỏ.",
-      "Nổi tiếng với đặc sản nhãn lồng từng được tiến vua.",
-      "Văn Miếu Xích Đằng là biểu tượng hiếu học của vùng đất.",
+      "Nhãn lồng Hưng Yên là đặc sản, xưa từng dùng tiến vua.",
+      "Văn Miếu Xích Đằng là nơi tôn vinh truyền thống hiếu học của vùng.",
     ],
     travelTips: [
-      "Tham quan cụm di tích bằng xe đạp để khám phá trọn vẹn phố cổ.",
-      "Đến mùa hè để thưởng thức nhãn lồng Hưng Yên chính gốc.",
+      "Các di tích rải trong phố, cách nhau vài quãng ngắn; mượn xe đạp hoặc đi bộ, không cần xe máy.",
+      "Đi tháng 7 - 8 trúng vụ nhãn lồng, mua ở vườn quanh thành phố thay vì ở chợ dọc đường.",
     ],
     bestTime: "Tháng 7 đến tháng 8 (mùa nhãn)",
     visitDuration: "1 ngày",
@@ -244,18 +244,18 @@ export const redRiverDeltaDestinations: Destination[] = [
     lng: 106.0533,
     lat: 20.6433,
     summary:
-      "Ngôi chùa cổ được mệnh danh Phố Hiến đệ nhất danh lam với cầu đá, vườn tháp và tượng pháp tinh xảo.",
+      "Chùa thời Hậu Lê, xưa được gọi là Phố Hiến đệ nhất danh lam; vào bằng cầu đá qua ao mắt rồng, mười tám pho La Hán dọc hành lang.",
     story:
-      "Chùa Chuông, tên chữ Kim Chung Tự, được người xưa ca tụng là Phố Hiến đệ nhất danh lam, ngôi chùa đẹp nhất chốn thương cảng phồn hoa. Truyền thuyết kể rằng một quả chuông vàng trôi dạt theo dòng nước về đây, dân làng lập chùa thờ phụng nên thành tên. Bước qua cây cầu đá xanh bắc ngang ao mắt rồng, du khách lạc vào không gian thanh tịnh với hành lang La Hán mười tám pho tượng sống động và cây hương đá khắc chữ Hán cổ. Kiến trúc nội công ngoại quốc hài hòa cùng những mảng chạm khắc gỗ tinh xảo khiến chùa Chuông trở thành viên ngọc kiến trúc Phật giáo quý giá của vùng đất Hưng Yên.",
+      "Chùa Chuông, tên chữ Kim Chung Tự, là ngôi chùa người Phố Hiến xưa gọi là đệ nhất danh lam, nghĩa là đẹp nhất của cả thương cảng. Tên chùa đến từ một truyền thuyết: có quả chuông vàng trôi theo nước dạt về làng, dân vớt lên lập chùa thờ. Lối vào là cây cầu đá bắc qua ao mắt rồng, qua cầu là sân, dọc hành lang hai bên xếp mười tám pho La Hán, mỗi ông một nét mặt, nhìn không ông nào giống ông nào; giữa sân có cây hương đá khắc chữ Hán. Chùa dựng theo lối nội công ngoại quốc, các mảng chạm gỗ còn khá nguyên. Sáng sớm trong tuần chùa gần như vắng, đó là lúc đáng đến.",
     facts: [
       "Tên chữ là Kim Chung Tự, nghĩa là chùa Chuông Vàng.",
       "Được xây dựng từ thời Hậu Lê thế kỷ XV.",
-      "Có hành lang mười tám vị La Hán chạm khắc sống động.",
-      "Cầu đá và ao mắt rồng tạo nên lối vào độc đáo.",
+      "Hành lang hai bên đặt mười tám pho tượng La Hán, mỗi pho một nét mặt.",
+      "Lối vào chùa là cây cầu đá bắc qua ao mắt rồng.",
     ],
     travelTips: [
-      "Kết hợp tham quan cùng cụm di tích Phố Hiến trong một buổi.",
-      "Ghé vào sáng sớm để tận hưởng không gian tĩnh lặng, thanh tịnh.",
+      "Chùa nằm trong cụm Phố Hiến; ghép với Văn Miếu Xích Đằng và đền Mẫu là vừa một buổi sáng.",
+      "Đi sáng sớm trong tuần, chùa vắng; ngày rằm, mùng một đông người lễ.",
     ],
     bestTime: "Quanh năm",
     visitDuration: "1-2 giờ",
@@ -275,9 +275,9 @@ export const redRiverDeltaDestinations: Destination[] = [
     lng: 105.81068,
     lat: 20.56434,
     summary:
-      "Ngôi chùa lớn bậc nhất thế giới, tọa lạc giữa hồ nước mênh mông và núi đá vôi trùng điệp ở Hà Nam.",
+      "Quần thể chùa rất lớn ở Hà Nam, tựa núi Thất Tinh nhìn ra hồ Lục Nhạc; từ cổng vào điện chính phải đi thuyền hoặc xe điện.",
     story:
-      "Chùa Tam Chúc được mệnh danh là ngôi chùa lớn nhất thế giới, trải rộng trên vùng non nước kỳ vĩ phía nam Hà Nam. Quần thể tựa lưng vào núi Thất Tinh, mặt hướng ra hồ Lục Nhạc với sáu hòn đảo đá nổi như sáu chiếc chuông trời. Trục thần đạo nối tiếp từ cổng Tam Quan, vườn Cột Kinh, điện Quan Âm, điện Pháp Chủ đến điện Tam Thế nguy nga, nơi đặt ba pho tượng Phật bằng đồng nặng hàng trăm tấn. Tương truyền đây là vùng đất gắn với truyền thuyết Tiền Lục Nhạc, Hậu Thất Tinh huyền bí. Hành hương về Tam Chúc, lòng người như lắng lại giữa khung cảnh thiên nhiên hùng vĩ và không gian tâm linh thanh tịnh.",
+      "Tam Chúc được giới thiệu là ngôi chùa lớn nhất thế giới, và nếu tính theo diện tích thì cũng không oan: từ cổng Tam Quan vào tới điện Tam Thế là một quãng xa, phải đi thuyền qua hồ hoặc xe điện. Chùa tựa lưng vào núi Thất Tinh, mặt quay ra hồ Lục Nhạc có sáu hòn đảo đá nổi giữa nước, nên dân gian mới có câu tiền Lục Nhạc, hậu Thất Tinh. Các điện xếp trên một trục thẳng lên dần theo sườn núi: vườn Cột Kinh với 32 cột đá khắc kinh, điện Quan Âm, điện Pháp Chủ, trên cùng là điện Tam Thế với ba pho tượng đồng mỗi pho chừng 80 tấn. Mọi thứ ở đây đều cỡ lớn, hợp với người thích quy mô hơn người tìm một ngôi chùa cũ yên tĩnh; sáng sớm, lúc sương còn trên hồ và xe điện chưa xếp hàng, là lúc chỗ này đẹp nhất.",
     facts: [
       "Được xem là một trong những ngôi chùa lớn nhất thế giới.",
       "Điện Tam Thế đặt ba pho tượng Phật đồng nặng khoảng 80 tấn mỗi pho.",
@@ -285,8 +285,8 @@ export const redRiverDeltaDestinations: Destination[] = [
       "Hồ Lục Nhạc có sáu hòn đảo đá tự nhiên giữa lòng hồ.",
     ],
     travelTips: [
-      "Đi thuyền hoặc xe điện để di chuyển giữa các điện trong quần thể rộng lớn.",
-      "Đến sớm buổi sáng để tránh nắng và đông đúc, kịp ngắm sương trên hồ.",
+      "Từ cổng vào điện chính rất xa, mua vé thuyền hoặc xe điện ngay ở cổng; đi bộ hết quần thể là chuyện cả ngày.",
+      "Có mặt lúc mở cửa buổi sáng: sương còn trên hồ, chưa phải xếp hàng xe điện; cuối tuần mùa lễ hội đầu năm cực đông.",
     ],
     bestTime: "Tháng 1 đến tháng 3 (mùa lễ hội)",
     visitDuration: "1 ngày",
@@ -307,18 +307,18 @@ export const redRiverDeltaDestinations: Destination[] = [
     lng: 106.1747,
     lat: 20.4561,
     summary:
-      "Khu di tích thờ các vua Trần và Trần Hưng Đạo, nổi danh với lễ khai ấn đầu xuân thu hút hàng vạn người.",
+      "Đền thờ mười bốn vua Trần dựng trên đất phát tích của dòng họ; nổi tiếng nhất vì đêm khai ấn 14 tháng Giêng, hàng vạn người chen nhau xin ấn.",
     story:
-      "Đền Trần Nam Định là nơi thờ phụng mười bốn vị hoàng đế nhà Trần cùng các quan lại có công, dựng trên nền Thái miếu xưa của hương Tức Mặc, quê hương phát tích vương triều. Quần thể gồm ba ngôi đền chính: đền Thiên Trường, đền Cố Trạch và đền Trùng Hoa, mang đậm dấu ấn kiến trúc cổ với cổng ngũ môn uy nghi và những hàng cây cổ thụ rợp bóng. Nổi tiếng nhất là lễ khai ấn đêm 14 rạng sáng 15 tháng Giêng, khi hàng vạn người về xin ấn cầu mong công danh, tài lộc một năm hanh thông. Đền Trần không chỉ là chốn linh thiêng mà còn là biểu tượng hào khí Đông A bất diệt của dân tộc.",
+      "Đền Trần đặt ở Tức Mặc, nơi dòng họ Trần phát tích trước khi lên làm vua, dựng trên nền Thái miếu xưa. Quần thể có ba đền Thiên Trường, Cố Trạch, Trùng Hoa, thờ mười bốn vị hoàng đế nhà Trần cùng Trần Hưng Đạo và các quan có công; qua cổng ngũ môn là sân rộng dưới tán cây cổ thụ, ngày thường rất yên. Yên cho tới đêm 14 tháng Giêng: lễ khai ấn bắt đầu rạng sáng 15, hàng vạn người đổ về xin ấn cầu công danh, chen chúc đến mức năm nào báo cũng viết. Người đi lễ lâu năm thường về vào các ngày sau đó, vẫn xin được ấn mà không phải chen, và còn thấy được đền trong dáng vẻ bình thường của nó.",
     facts: [
-      "Thờ mười bốn vị vua triều Trần tại nền Thái miếu cổ.",
+      "Thờ mười bốn vị vua triều Trần, dựng trên nền Thái miếu cũ.",
       "Lễ khai ấn diễn ra đêm 14 rạng sáng 15 tháng Giêng âm lịch.",
       "Vùng Tức Mặc là quê hương phát tích của nhà Trần.",
       "Quần thể gồm ba đền: Thiên Trường, Cố Trạch và Trùng Hoa.",
     ],
     travelTips: [
-      "Tránh chen lấn đêm khai ấn, có thể xin ấn vào các ngày sau đó.",
-      "Kết hợp thăm chùa Phổ Minh gần kề với tháp cổ thời Trần.",
+      "Đêm khai ấn chen lấn rất dữ; không cần có mặt đúng đêm, các ngày sau vẫn xin được ấn mà thong thả hơn nhiều.",
+      "Chùa Phổ Minh với tháp cổ thời Trần ở ngay gần, vắng hơn nhiều mà đáng xem không kém; đừng bỏ qua.",
     ],
     bestTime: "Tháng Giêng âm lịch",
     visitDuration: "Nửa ngày",
@@ -339,18 +339,18 @@ export const redRiverDeltaDestinations: Destination[] = [
     lng: 106.31425,
     lat: 20.12983,
     summary:
-      "Tàn tích nhà thờ ven biển bị sóng biển bào mòn, mang vẻ đẹp hoang hoải đầy mê hoặc với giới nhiếp ảnh.",
+      "Phần còn lại của một nhà thờ bị biển lấn, tháp chuông trơ giữa bãi cát; người chụp ảnh đến từ trước bình minh.",
     story:
-      "Nhà thờ đổ Hải Lý là di tích nhà thờ Trái Tim đổ, chứng nhân lặng lẽ của cuộc chiến giữa con người và biển cả. Được xây dựng đầu thế kỷ XX, nhà thờ từng là nơi sinh hoạt của giáo dân vùng Xương Điền, nhưng nạn xâm thực biển khiến cả làng phải lùi sâu vào đất liền, bỏ lại ngôi thánh đường trơ trọi giữa bãi cát. Tháp chuông rêu phong sừng sững trước sóng gió, lúc ẩn lúc hiện theo con nước thủy triều, tạo nên khung cảnh vừa hoang tàn vừa thi vị. Bình minh và hoàng hôn nơi đây trở thành điểm hẹn lý tưởng của những tay máy săn tìm khoảnh khắc đẹp ma mị giữa trời nước bao la.",
+      "Đầu thế kỷ XX, giáo dân Xương Điền xây nhà thờ Trái Tim gần bờ biển. Rồi biển lấn dần vào, cả làng phải dời sâu vào trong, bỏ lại nhà thờ đứng một mình trên bãi. Sóng ăn mất tường, mất mái, giờ còn tháp chuông bám rêu và mấy mảng tường; nước lên thì sóng vỗ tận chân tháp, nước rút thì lộ cả bãi cát quanh chân. Người ta đến đây chủ yếu để chụp ảnh, nên từ lúc trời còn tối đã có người đứng chờ mặt trời lên. Hơn một thế kỷ gió biển mà tháp vẫn đứng; nhìn nó mỏng mảnh thế, không nghĩ nó bền đến vậy.",
     facts: [
       "Nguyên là nhà thờ Trái Tim, xây đầu thế kỷ XX.",
-      "Bị bỏ hoang do nạn xâm thực biển nuốt dần làng Xương Điền.",
-      "Tháp chuông cổ vẫn đứng vững giữa sóng gió sau hơn một thế kỷ.",
+      "Bị bỏ hoang vì biển lấn dần vào làng Xương Điền.",
+      "Tháp chuông vẫn đứng giữa sóng gió sau hơn một thế kỷ.",
       "Là điểm chụp ảnh bình minh nổi tiếng của Nam Định.",
     ],
     travelTips: [
-      "Canh thủy triều rút để có thể ra sát chân nhà thờ chụp ảnh.",
-      "Đến lúc bình minh để bắt trọn khoảnh khắc ánh sáng đẹp nhất.",
+      "Xem giờ thủy triều trước: nước rút mới ra được sát chân tháp, nước lên thì chỉ đứng trên bờ nhìn.",
+      "Có mặt trước lúc mặt trời mọc; sáng ra là giờ ánh sáng đẹp nhất, và lúc đó bãi còn vắng.",
     ],
     bestTime: "Tháng 10 đến tháng 4",
     visitDuration: "1-2 giờ",
@@ -372,9 +372,9 @@ export const redRiverDeltaDestinations: Destination[] = [
     lng: 106.2972,
     lat: 20.3606,
     summary:
-      "Ngôi chùa cổ gần 400 năm với gác chuông gỗ ba tầng tuyệt mỹ, kiệt tác kiến trúc Phật giáo Việt Nam.",
+      "Chùa gỗ từ năm 1632 bên sông Hồng, còn gần nguyên; gác chuông ba tầng dựng toàn bằng mộng gỗ, không một chiếc đinh.",
     story:
-      "Chùa Keo, tên chữ Thần Quang Tự, là một trong những ngôi cổ tự đẹp và còn nguyên vẹn nhất Việt Nam, tọa lạc bên dòng sông Hồng hiền hòa. Được xây dựng năm 1632 thời Hậu Lê, chùa thờ Phật và Thiền sư Không Lộ, người có công chữa bệnh cho vua Lý. Điểm nhấn tuyệt mỹ là gác chuông gỗ ba tầng cao gần mười hai mét, dựng hoàn toàn bằng mộng gỗ không dùng đinh, mái cong vút như cánh chim sắp bay. Toàn bộ quần thể với hàng trăm gian nhà gỗ lim sắp xếp đăng đối là minh chứng cho tài hoa của người thợ xưa. Lễ hội chùa Keo mùa thu với những nghi thức cổ truyền độc đáo luôn thu hút đông đảo du khách thập phương.",
+      "Chùa Keo, tên chữ Thần Quang Tự, dựng năm 1632 thời Hậu Lê bên sông Hồng, và là một trong rất ít chùa gỗ cổ ở Việt Nam còn gần như nguyên dạng. Chùa thờ Phật và thiền sư Không Lộ, người được kể là đã chữa bệnh cho vua Lý Thần Tông. Thứ ai cũng đứng lại xem là gác chuông ba tầng cao gần mười hai mét, dựng hoàn toàn bằng mộng gỗ lắp khít vào nhau, không có một chiếc đinh; ngước lên thấy các lớp mái cong chồng nhau mà vẫn nhẹ. Cả quần thể hàng trăm gian nhà gỗ lim xếp đăng đối hai bên trục, đi hết một vòng mới thấy thợ xưa tính toán kỹ đến đâu. Hội chùa Keo mùa thu, rằm tháng chín âm lịch, còn giữ các nghi thức cổ và rất đông.",
     facts: [
       "Tên chữ Thần Quang Tự, xây dựng năm 1632 thời Hậu Lê.",
       "Gác chuông gỗ ba tầng dựng bằng mộng gỗ không dùng một chiếc đinh.",
@@ -382,8 +382,8 @@ export const redRiverDeltaDestinations: Destination[] = [
       "Là Di tích quốc gia đặc biệt với gần 400 năm tuổi.",
     ],
     travelTips: [
-      "Về dự lễ hội chùa Keo mùa thu rằm tháng chín âm lịch.",
-      "Quan sát kỹ kết cấu gác chuông để cảm nhận tài hoa nghề mộc cổ.",
+      "Hội mùa thu rằm tháng chín âm lịch là lúc xem được các nghi thức cổ, nhưng rất đông; muốn ngắm kiến trúc thì đi ngày thường.",
+      "Đứng dưới gác chuông ngước lên nhìn các mộng gỗ khớp nhau; đó là chỗ đáng dành thời gian nhất, đừng chỉ chụp từ xa.",
     ],
     bestTime: "Tháng 9 âm lịch (mùa lễ hội)",
     visitDuration: "Nửa ngày",
@@ -404,18 +404,18 @@ export const redRiverDeltaDestinations: Destination[] = [
     lng: 106.5836,
     lat: 20.2392,
     summary:
-      "Bãi biển hoang sơ trong khu dự trữ sinh quyển, với rừng phi lao, rừng ngập mặn và bình minh tuyệt đẹp.",
+      "Dải cát bồi vươn ra biển trong khu dự trữ sinh quyển sông Hồng: bãi phẳng dài, rừng phi lao, rừng ngập mặn, gần như chưa có dịch vụ.",
     story:
-      "Cồn Vành là dải đất bồi hoang sơ vươn ra biển Đông, nằm trong Khu dự trữ sinh quyển châu thổ sông Hồng được UNESCO công nhận. Khác với những bãi tắm ồn ào, nơi đây giữ trọn vẻ mộc mạc với bãi cát phẳng lì trải dài hàng cây số, rừng phi lao vi vu trong gió và những cánh rừng ngập mặn xanh ngắt. Cồn Vành là thiên đường của các loài chim di cư và là nơi mưu sinh của ngư dân với nghề cào ngao, bắt còng. Du khách về đây để cắm trại, đón bình minh rực rỡ trên biển, thưởng thức hải sản tươi ngon và tận hưởng không gian trong lành, yên bình hiếm có của miền quê lúa Thái Bình.",
+      "Cồn Vành là dải đất phù sa sông Hồng bồi ra biển, nằm trong khu dự trữ sinh quyển châu thổ sông Hồng mà UNESCO công nhận. Bãi cát phẳng kéo dài hàng cây số, sau lưng là rừng phi lao, hai bên là rừng ngập mặn; mùa chim di cư, bãi triều đầy chim đậu. Dân ở đây sống bằng cào ngao, bắt còng ngoài bãi lúc nước xuống, khách xin đi theo xem cũng được. Dịch vụ gần như không có gì, đó vừa là cái dở vừa là cái hay: người về đây là để dựng lều, ngủ một đêm nghe sóng, dậy sớm xem mặt trời lên từ biển, rồi mua hải sản dân vừa cào về mà nướng.",
     facts: [
       "Nằm trong Khu dự trữ sinh quyển châu thổ sông Hồng của UNESCO.",
-      "Có hệ sinh thái rừng ngập mặn và rừng phi lao phong phú.",
+      "Có rừng ngập mặn và rừng phi lao bao quanh bãi.",
       "Là điểm dừng chân của nhiều loài chim di cư quý hiếm.",
-      "Bãi cát phẳng dài, thích hợp cắm trại và đón bình minh.",
+      "Bãi cát phẳng dài, hợp để cắm trại và đón bình minh.",
     ],
     travelTips: [
-      "Mang theo lều và đồ dùng cá nhân vì dịch vụ nơi đây còn hoang sơ.",
-      "Dậy sớm đón bình minh và trải nghiệm cào ngao cùng ngư dân.",
+      "Mang lều, nước và đồ ăn riêng; ở đây gần như không có dịch vụ, muốn gì phải tự chuẩn bị.",
+      "Dậy trước lúc mặt trời lên; sau đó ra bãi triều theo dân cào ngao, hỏi họ giờ nước xuống từ tối hôm trước.",
     ],
     bestTime: "Tháng 4 đến tháng 8",
     visitDuration: "1 ngày",
@@ -437,18 +437,18 @@ export const redRiverDeltaDestinations: Destination[] = [
     lng: 105.6447,
     lat: 21.4561,
     summary:
-      "Thị trấn nghỉ mát trên mây ở độ cao 900m, khí hậu mát lành quanh năm với sương mù bảng lảng huyền ảo.",
+      "Thị trấn nghỉ mát người Pháp mở trên dãy Tam Đảo ở độ cao gần 900m; mát quanh năm, mây kéo qua phố bất cứ lúc nào, cuối tuần rất đông.",
     story:
-      "Tam Đảo là thị trấn nghỉ dưỡng nằm vắt vẻo trên dãy núi cùng tên ở độ cao gần 900 mét, được người Pháp khám phá và xây dựng từ đầu thế kỷ XX. Quanh năm mây mù bao phủ, khí hậu se lạnh khiến nơi đây được ví như Đà Lạt của miền Bắc. Du khách lên Tam Đảo để trốn cái nóng oi ả, dạo bước trên những con dốc quanh co, chinh phục 1.300 bậc thang xuống Thác Bạc, hay check-in nhà thờ đá cổ kính phủ rêu phong. Khi màn sương buông xuống, cả thị trấn chìm trong không gian mờ ảo, lãng mạn như chốn bồng lai. Đặc sản su su xanh mướt và những bữa lẩu gà nóng hổi càng làm chuyến đi thêm trọn vẹn.",
+      "Tam Đảo là thị trấn nhỏ nằm trên dãy núi cùng tên ở độ cao gần 900 mét, người Pháp mở làm nơi nghỉ mát từ năm 1904. Lên đây rõ nhất là nhiệt độ: dưới chân núi nóng, lên tới thị trấn phải khoác thêm áo, và mây kéo qua đường bất cứ lúc nào, có khi vừa nắng xong chốc lát đã không thấy nhà đối diện. Thị trấn bé, vài con dốc đi quanh là hết; thứ còn lại từ thời cũ là nhà thờ đá nay phủ rêu, còn muốn vận động thì có 1.300 bậc xuống Thác Bạc, xuống thì dễ mà leo lên là thở. Bữa tối ở đây hầu như bàn nào cũng có su su luộc hoặc xào, thứ rau mọc đầy quanh thị trấn, và một nồi lẩu gà cho ấm.",
     facts: [
       "Nằm ở độ cao gần 900m, khí hậu mát mẻ quanh năm.",
       "Được người Pháp xây dựng làm khu nghỉ dưỡng từ năm 1904.",
-      "Nhà thờ đá Tam Đảo là biểu tượng kiến trúc cổ kính.",
-      "Đặc sản su su Tam Đảo nổi tiếng xanh non, giòn ngọt.",
+      "Nhà thờ đá là công trình cổ đáng xem nhất của thị trấn.",
+      "Su su là đặc sản của Tam Đảo, ngọn xanh non, ăn giòn ngọt.",
     ],
     travelTips: [
-      "Mang theo áo ấm vì nhiệt độ ban đêm có thể xuống rất thấp.",
-      "Đi giữa tuần để tránh đông đúc và đặt phòng giá tốt hơn.",
+      "Mang áo khoác dù đi giữa mùa hè; tối trên thị trấn lạnh hẳn so với dưới chân núi.",
+      "Đi giữa tuần: cuối tuần xe nối đuôi lên dốc, phòng vừa hết vừa đắt.",
     ],
     bestTime: "Tháng 4 đến tháng 10",
     visitDuration: "2 ngày 1 đêm",
@@ -469,18 +469,18 @@ export const redRiverDeltaDestinations: Destination[] = [
     lng: 105.58586,
     lat: 21.46701,
     summary:
-      "Thiền viện lớn dưới chân Tam Đảo, chốn tu hành thanh tịnh gắn với khu danh thắng Tây Thiên linh thiêng.",
+      "Thiền viện lớn dưới chân Tam Đảo theo dòng thiền Trúc Lâm; cùng khu còn có đền Thượng thờ Quốc Mẫu, lên bằng cáp treo hoặc đi bộ qua rừng.",
     story:
-      "Thiền viện Trúc Lâm Tây Thiên tọa lạc dưới chân núi Tam Đảo, là một trong những thiền viện lớn nhất Việt Nam, nơi kế thừa và phát huy dòng thiền Trúc Lâm Yên Tử do Phật hoàng Trần Nhân Tông sáng lập. Quần thể uy nghi với chính điện, lầu chuông, lầu trống và vườn tượng nằm giữa rừng núi xanh mát, không gian tĩnh lặng đưa lòng người vào cõi an nhiên. Tây Thiên còn được xem là một trong những cái nôi của Phật giáo Việt Nam, gắn với truyền thuyết Quốc Mẫu Tây Thiên Lăng Thị Tiêu. Hành hương lên đền Thượng qua những bậc đá rêu phong giữa rừng già, du khách vừa vãn cảnh vừa cảm nhận chiều sâu tâm linh ngàn năm của vùng đất thiêng.",
+      "Tây Thiên thực ra là hai thứ nằm cạnh nhau dưới chân núi Tam Đảo. Một là thiền viện Trúc Lâm Tây Thiên, thuộc hàng lớn nhất nước, tiếp nối dòng thiền Trúc Lâm Yên Tử mà Phật hoàng Trần Nhân Tông lập ra; chính điện, lầu chuông, lầu trống và vườn tượng đặt giữa rừng, sân rộng và rất yên nếu đến ngoài mùa hội. Hai là khu danh thắng Tây Thiên với đền Thượng thờ Quốc Mẫu Lăng Thị Tiêu, nằm cao hơn trong rừng già; lên đó có cáp treo, hoặc đi bộ theo đường bậc đá cũ bám rêu, mất sức nhưng đáng. Vùng này được coi là một trong những nơi Phật giáo bén rễ sớm nhất ở Việt Nam, nên mùa lễ hội đầu năm người đi lễ về rất đông; người đi quen thường ghé thiền viện trước rồi mới lên đền.",
     facts: [
       "Là một trong những thiền viện lớn nhất cả nước.",
       "Kế thừa dòng thiền Trúc Lâm do Phật hoàng Trần Nhân Tông khai sáng.",
       "Khu danh thắng Tây Thiên gắn với tín ngưỡng thờ Quốc Mẫu.",
-      "Có thể đi cáp treo lên đền Thượng giữa rừng nguyên sinh.",
+      "Lên đền Thượng giữa rừng nguyên sinh có cáp treo.",
     ],
     travelTips: [
-      "Kết hợp đi cáp treo lên Tây Thiên để tiết kiệm sức khi viếng đền Thượng.",
-      "Mặc trang phục kín đáo, lịch sự khi vào khu vực thiền viện.",
+      "Lên đền Thượng bằng cáp treo, xuống đi bộ theo đường bậc đá qua rừng: đỡ sức mà vẫn được đi rừng.",
+      "Thiền viện là nơi tu học thật, mặc kín đáo và nói nhỏ; đừng coi đây là chỗ check-in.",
     ],
     bestTime: "Tháng 2 đến tháng 4 (mùa lễ hội)",
     visitDuration: "Nửa ngày",
@@ -496,72 +496,72 @@ export const redRiverDeltaProvinces: Record<string, ProvinceEditorial> = {
   "hai-phong": {
     slug: "hai-phong",
     summary:
-      "Thành phố cảng năng động với đảo Cát Bà, vịnh Lan Hạ và những bãi biển truyền thống bên hoa phượng đỏ.",
+      "Thành phố cảng lớn nhất miền Bắc, từ đây ra Cát Bà và vịnh Lan Hạ; ở lại trong phố thì ăn bánh đa cua, bánh mì cay.",
     story:
-      "Hải Phòng là thành phố hoa phượng đỏ, cửa ngõ ra biển lớn của miền Bắc với cảng biển sầm uất bậc nhất cả nước. Nơi đây hội tụ vẻ đẹp của biển đảo Cát Bà, vịnh Lan Hạ thơ mộng cùng những bãi tắm Đồ Sơn quen thuộc. Ẩm thực đường phố Hải Phòng nức tiếng với bánh đa cua, bánh mì cay, nem cua bể khiến thực khách say lòng. Người dân đất Cảng phóng khoáng, mến khách, tạo nên nét duyên riêng cho thành phố biển sôi động này.",
+      "Hải Phòng là cửa ngõ ra biển của miền Bắc, cảng lớn nhất vùng, và tính cách thành phố cũng đúng kiểu dân cảng: nói to, ăn khỏe, dễ bắt chuyện. Khách đến Hải Phòng phần lớn là để ra Cát Bà và vịnh Lan Hạ, hoặc đi Đồ Sơn cho gần; nhưng dành một buổi ở lại trong phố thì không phí, vì đồ ăn đường phố ở đây rất đáng: bánh đa cua buổi sáng, bánh mì cay mua cả chục cái cầm tay, nem cua bể chấm nước mắm. Đầu hè phượng nở đỏ dọc các phố cũ, đúng như tên gọi thành phố hoa phượng đỏ.",
     bestTime: "Tháng 4 đến tháng 9",
     specialties: ["Bánh đa cua", "Bánh mì cay", "Nem cua bể", "Hải sản Cát Bà"],
   },
   "bac-ninh": {
     slug: "bac-ninh",
     summary:
-      "Cái nôi của dân ca quan họ và vương triều Lý, vùng đất Kinh Bắc giàu di sản văn hóa và làng nghề.",
+      "Đất Kinh Bắc sát Hà Nội: quê quan họ, đất phát tích nhà Lý, và một loạt làng nghề đi được trong ngày.",
     story:
-      "Bắc Ninh là vùng đất Kinh Bắc địa linh nhân kiệt, quê hương của những làn điệu quan họ ngọt ngào đã được UNESCO ghi danh. Đây cũng là đất phát tích vương triều Lý với Đền Đô uy nghi thờ tám đời vua. Bắc Ninh còn nổi danh với những làng nghề truyền thống như tranh Đông Hồ, gốm Phù Lãng, đúc đồng Đại Bái. Về Bắc Ninh, du khách được đắm mình trong không gian văn hóa đậm đà bản sắc và nghe các liền anh liền chị say sưa hát canh.",
+      "Bắc Ninh ở ngay sát Hà Nội, đi về trong ngày thoải mái, nên hợp với kiểu đi theo chủ đề. Thích lịch sử thì về Đền Đô ở Đình Bảng, nơi thờ tám vua nhà Lý trên chính đất phát tích của triều này. Thích nghề thủ công thì có tranh Đông Hồ, gốm Phù Lãng, đúc đồng Đại Bái, mỗi làng một hướng. Và quan họ, thứ UNESCO đã ghi danh: nghe trên đĩa khác hẳn nghe liền anh liền chị hát canh trong một ngôi nhà ở làng, đối đáp từng câu; mùa hội đầu năm là lúc dễ gặp nhất.",
     bestTime: "Tháng 1 đến tháng 4 (mùa lễ hội)",
     specialties: ["Bánh phu thê Đình Bảng", "Tranh Đông Hồ", "Nem Bùi", "Dân ca quan họ"],
   },
   "hai-duong": {
     slug: "hai-duong",
     summary:
-      "Xứ Đông với quần thể Côn Sơn - Kiếp Bạc linh thiêng, đảo cò sinh thái và đặc sản bánh đậu xanh trứ danh.",
+      "Xứ Đông giữa Hà Nội và Hải Phòng: Côn Sơn - Kiếp Bạc, đảo cò Chi Lăng Nam, và bánh đậu xanh mua về làm quà.",
     story:
-      "Hải Dương là vùng đất xứ Đông giàu truyền thống lịch sử và văn hóa, nơi lưu dấu hai vị anh hùng Trần Hưng Đạo và Nguyễn Trãi qua quần thể Côn Sơn - Kiếp Bạc. Vùng đất này còn có Đảo Cò Chi Lăng Nam, điểm sinh thái độc đáo giữa đồng bằng. Hải Dương nổi tiếng với bánh đậu xanh thơm bùi, vải thiều Thanh Hà ngọt lịm và bánh gai Ninh Giang dẻo thơm. Sự kết hợp giữa di sản tâm linh, thiên nhiên trong lành và ẩm thực đặc sắc làm nên sức hút riêng của vùng quê này.",
+      "Hải Dương nằm giữa Hà Nội và Hải Phòng, xe đi qua suốt mà ít ai dừng, kể ra là thiệt. Có hai chỗ đáng dừng hẳn: Côn Sơn - Kiếp Bạc, nơi thờ Trần Hưng Đạo và gắn với Nguyễn Trãi, và đảo cò Chi Lăng Nam, một đảo chim thật giữa hồ, chiều muộn cò bay về trắng trời. Đồ ăn mang về thì bánh đậu xanh ai cũng biết, nhưng dân trong vùng sẽ bảo thêm bánh gai Ninh Giang và, nếu đúng mùa, vải thiều Thanh Hà hái tại vườn.",
     bestTime: "Tháng 1 đến tháng 4",
     specialties: ["Bánh đậu xanh", "Vải thiều Thanh Hà", "Bánh gai Ninh Giang", "Bánh đa Kẻ Sặt"],
   },
   "hung-yen": {
     slug: "hung-yen",
     summary:
-      "Vùng đất Phố Hiến vang bóng một thời, quê hương nhãn lồng tiến vua với nhiều di tích cổ kính.",
+      "Phố Hiến xưa là thương cảng thứ hai sau Kinh Kỳ; nay là một thành phố nhỏ nhiều đền chùa cổ, nổi nhất vì nhãn lồng.",
     story:
-      "Hưng Yên là vùng đất giàu trầm tích lịch sử, từng có thương cảng Phố Hiến sầm uất với câu Thứ nhất Kinh Kỳ, thứ nhì Phố Hiến. Ngày nay, Hưng Yên lưu giữ quần thể di tích Phố Hiến với hàng trăm đền chùa cổ kính cùng những nét văn hóa giao thoa Đông Tây độc đáo. Đặc biệt, nhãn lồng Hưng Yên từng được chọn tiến vua, vị ngọt thanh khó quên. Về Hưng Yên, du khách như ngược dòng thời gian tìm về một đô thị cổ trầm mặc bên dòng sông Hồng.",
+      "Hưng Yên là tỉnh ít người nghĩ đến khi đi chơi, nhưng thế kỷ XVII nơi này là Phố Hiến, thương cảng lớn thứ hai Đàng Ngoài sau Kinh Kỳ, thuyền buôn các nước ghé đỗ trên sông Hồng. Cảng xưa không còn, để lại hàng trăm đền chùa trong phố mang dấu của một thời buôn bán với nhiều nước. Thành phố nhỏ, đi bộ hay đạp xe một ngày là xem được phần lớn. Tháng 7, tháng 8 là vụ nhãn lồng, loại xưa chọn tiến vua; mua ăn tại vườn mới hiểu vì sao người ta khen.",
     bestTime: "Tháng 7 đến tháng 8 (mùa nhãn)",
     specialties: ["Nhãn lồng Hưng Yên", "Tương Bần", "Bún thang lươn", "Ếch om Phượng Tường"],
   },
   "ha-nam": {
     slug: "ha-nam",
     summary:
-      "Vùng đất tâm linh với chùa Tam Chúc kỳ vĩ, non nước hữu tình và những làng nghề truyền thống lâu đời.",
+      "Cửa ngõ phía nam đồng bằng Bắc Bộ, giờ được biết đến nhờ chùa Tam Chúc; ngoài đó còn làng trống Đọi Tam, lụa Nha Xá và cá kho làng Vũ Đại.",
     story:
-      "Hà Nam là cửa ngõ phía nam đồng bằng Bắc Bộ, vùng đất của núi non, sông nước và những công trình tâm linh đồ sộ. Nổi bật nhất là quần thể chùa Tam Chúc được mệnh danh ngôi chùa lớn nhất thế giới, tựa lưng vào núi mặt hướng ra hồ mênh mông. Hà Nam còn có những làng nghề trống Đọi Tam, lụa Nha Xá và đặc sản cá kho làng Vũ Đại nức tiếng. Phong cảnh hữu tình hòa quyện với chiều sâu văn hóa khiến Hà Nam ngày càng hấp dẫn du khách hành hương.",
+      "Hà Nam là tỉnh nhỏ ở cửa ngõ phía nam đồng bằng Bắc Bộ, trước đây khách chỉ đi ngang, từ khi có chùa Tam Chúc thì cuối tuần đầu năm xe nối đuôi về. Quần thể chùa này được giới thiệu là lớn nhất thế giới, tựa núi nhìn ra hồ, đi hết phải cả ngày. Nhưng Hà Nam còn những thứ nhỏ hơn mà thật hơn: làng trống Đọi Tam, làng lụa Nha Xá, và cá kho làng Vũ Đại, món mà nhắc đến Hà Nam là người ta nhắc đến.",
     bestTime: "Tháng 1 đến tháng 3 (mùa lễ hội)",
     specialties: ["Cá kho làng Vũ Đại", "Bánh cuốn Phủ Lý", "Chuối ngự Đại Hoàng", "Trống Đọi Tam"],
   },
   "nam-dinh": {
     slug: "nam-dinh",
     summary:
-      "Đất học thành Nam với Đền Trần lịch sử, nhà thờ đổ ven biển nên thơ và món phở bò trứ danh.",
+      "Thành Nam, đất phát tích nhà Trần và nơi được xem là gốc của phở bò; ven biển có nhà thờ đổ Hải Lý và các giáo đường lớn.",
     story:
-      "Nam Định là vùng đất thành Nam giàu truyền thống khoa bảng và là quê hương phát tích vương triều Trần hiển hách. Đền Trần với lễ khai ấn đầu xuân thu hút hàng vạn người về cầu may. Vùng ven biển Nam Định còn nổi tiếng với nhà thờ đổ Hải Lý hoang hoải và những giáo đường nguy nga mang dáng dấp châu Âu. Đặc biệt, Nam Định được xem là cái nôi của phở bò Việt Nam với hương vị đậm đà, tinh tế làm say lòng bao thực khách gần xa.",
+      "Nam Định có hai thứ người cả nước biết: Đền Trần với đêm khai ấn đầu năm đông nghẹt, và phở bò, món mà Nam Định được xem là nơi sinh ra. Nhưng phần đáng đi hơn lại ở vùng ven biển: xứ đạo lâu đời với những nhà thờ lớn kiểu châu Âu đứng giữa ruộng, và nhà thờ đổ Hải Lý, tháp chuông trơ giữa bãi biển sau khi biển lấn mất làng. Thành Nam cũng là đất học, truyền thống khoa bảng dày; đi trong phố cũ thấy một thành phố tỉnh lẻ chậm rãi hơn hẳn Hà Nội.",
     bestTime: "Tháng Giêng âm lịch (mùa lễ hội)",
     specialties: ["Phở bò Nam Định", "Bánh xíu páo", "Nem nắm Giao Thủy", "Kẹo Sìu Châu"],
   },
   "thai-binh": {
     slug: "thai-binh",
     summary:
-      "Quê hương năm tấn với chùa Keo cổ kính, biển Cồn Vành hoang sơ và những cánh đồng lúa thẳng cánh cò bay.",
+      "Quê lúa thuần đồng bằng: chùa Keo gỗ gần 400 năm, biển Cồn Vành gần như chưa khai thác, và ruộng chạy tới chân trời.",
     story:
-      "Thái Bình là quê lúa thanh bình của đồng bằng sông Hồng, nơi những cánh đồng vàng óng trải dài tận chân trời. Vùng đất này tự hào với chùa Keo gần 400 năm tuổi, kiệt tác kiến trúc gỗ với gác chuông ba tầng độc nhất vô nhị. Bờ biển Thái Bình còn có Cồn Vành hoang sơ nằm trong khu dự trữ sinh quyển sông Hồng. Người Thái Bình hiền hòa, chân chất, gìn giữ những giá trị văn hóa làng quê và các lễ hội cổ truyền đậm đà bản sắc Bắc Bộ.",
+      "Thái Bình là tỉnh đồng bằng đúng nghĩa, nhìn hướng nào cũng ruộng; ai muốn biết quê lúa Bắc Bộ trông thế nào thì đi đúng mùa lúa chín. Giữa đồng ấy có chùa Keo, ngôi chùa gỗ gần 400 năm còn gần nguyên, gác chuông ba tầng dựng toàn bằng mộng gỗ, một mình nó đáng một chuyến. Ngoài biển có Cồn Vành trong khu dự trữ sinh quyển sông Hồng, bãi dài, chưa có mấy dịch vụ, hợp cắm trại. Làng quê ở đây còn giữ hội làng đều, người hiền và chậm; không ai ghé Thái Bình để nghỉ dưỡng, và đó chính là lý do để ghé.",
     bestTime: "Tháng 4 đến tháng 9",
     specialties: ["Bánh cáy làng Nguyễn", "Canh cá Quỳnh Côi", "Gỏi nhệch", "Nem chạo Vị Thủy"],
   },
   "vinh-phuc": {
     slug: "vinh-phuc",
     summary:
-      "Cửa ngõ Tây Bắc Hà Nội với thị trấn mây Tam Đảo mát lành và khu danh thắng tâm linh Tây Thiên linh thiêng.",
+      "Ngay phía Tây Bắc Hà Nội, nơi đồng bằng gặp núi: Tam Đảo để trốn nóng, Tây Thiên để đi lễ, su su và gà đồi để ăn.",
     story:
-      "Vĩnh Phúc là vùng đất chuyển tiếp giữa đồng bằng và miền núi phía Bắc, nổi bật với thị trấn nghỉ mát Tam Đảo bồng bềnh trong mây. Quanh năm khí hậu mát mẻ, Tam Đảo trở thành điểm trốn nóng lý tưởng và là chốn check-in lãng mạn bậc nhất miền Bắc. Dưới chân núi là khu danh thắng Tây Thiên với thiền viện Trúc Lâm và tín ngưỡng thờ Quốc Mẫu ngàn năm. Vĩnh Phúc còn có đặc sản su su Tam Đảo, bánh trùng mật mía và các món gà đồi thơm ngon, níu chân du khách phương xa.",
+      "Vĩnh Phúc là chỗ đồng bằng bắt đầu nhô lên thành núi, ngay cửa ngõ Hà Nội, nên người Hà Nội coi đây là nơi trốn nóng cuối tuần. Lên Tam Đảo là lên cao gần 900 mét, mát hẳn, mây kéo qua phố liên tục; cuối tuần rất đông, giữa tuần vẫn dễ chịu. Dưới chân núi là Tây Thiên, một bên thiền viện Trúc Lâm, một bên đền Quốc Mẫu trong rừng, dân đi lễ đầu năm về đây rất nhiều. Ăn thì su su Tam Đảo luộc không cần gì thêm, gà đồi, và bánh trùng mật mía ít nơi khác có.",
     bestTime: "Tháng 4 đến tháng 10",
     specialties: ["Su su Tam Đảo", "Bánh trùng mật mía", "Gà đồi Tam Đảo", "Bò tái kiến đốt"],
   },

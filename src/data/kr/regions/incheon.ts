@@ -347,7 +347,7 @@ export const incheonProvince: ProvinceEditorial = {
   summary:
     "Cửa ngõ hàng không của Hàn Quốc, nơi cảng biển cũ, phố người Hoa và một thành phố lấn biển cùng tồn tại.",
   story:
-    "Phần lớn du khách chỉ biết Incheon qua sân bay, nhưng thành phố này là nơi Hàn Quốc mở cửa ra thế giới từ năm 1883. Cảng cũ để lại khu phố người Hoa với món jjajangmyeon trứ danh, những kho hàng gạch đỏ nay thành bảo tàng, và bến phà đi ra hàng chục hòn đảo ngoài khơi biển Hoàng Hải. Ở hướng ngược lại là Songdo — cả một thành phố mọc lên từ đất lấn biển, kính và kênh nước. Cuối tuần dân Seoul đổ về đây ăn hải sản và ngắm hoàng hôn.",
+    "Phần lớn du khách chỉ biết Incheon qua sân bay, nhưng thành phố này là nơi Hàn Quốc mở cửa ra thế giới từ năm 1883. Cảng cũ để lại khu phố người Hoa nơi món jjajangmyeon ra đời, những kho hàng gạch đỏ nay thành bảo tàng, và bến phà đi ra hàng chục hòn đảo ngoài khơi biển Hoàng Hải. Ở hướng ngược lại là Songdo — cả một thành phố mọc lên từ đất lấn biển, kính và kênh nước. Cuối tuần dân Seoul đổ về đây ăn hải sản và ngắm hoàng hôn.",
   bestTime: "Tháng 4–6 và 9–10",
   specialties: ["Jjajangmyeon", "Hải sản nướng", "Bánh gongalppang"],
 };

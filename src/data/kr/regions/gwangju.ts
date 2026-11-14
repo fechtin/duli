@@ -242,7 +242,7 @@ export const gwangjuProvince: ProvinceEditorial = {
   slug: "gwangju",
   summary: "Thành phố của phong trào dân chủ 1980, nay là trung tâm nghệ thuật và ẩm thực của miền tây nam.",
   story:
-    "Gwangju mang trong mình ký ức tháng 5 năm 1980, khi người dân xuống đường đòi dân chủ và bị đàn áp đẫm máu; tư liệu về những ngày đó nay nằm trong Ký ức Thế giới của UNESCO. Thành phố không né tránh quá khứ ấy — nó được kể ở quảng trường, nghĩa trang và bảo tàng. Song song, Gwangju là đất của nghệ thuật: Biennale Gwangju là triển lãm nghệ thuật đương đại lớn nhất châu Á, và bàn ăn ở đây nổi tiếng vì số lượng món phụ nhiều đến mức phải xếp chồng.",
+    "Ở Gwangju, tháng 5 năm 1980 chưa bao giờ là chuyện cũ: người dân xuống đường đòi dân chủ và bị đàn áp đẫm máu; tư liệu về những ngày đó nay nằm trong Ký ức Thế giới của UNESCO. Thành phố không né tránh quá khứ ấy — nó được kể ở quảng trường, nghĩa trang và bảo tàng. Song song, Gwangju là đất của nghệ thuật: Biennale Gwangju là triển lãm nghệ thuật đương đại lớn nhất châu Á, và bàn ăn ở đây nổi tiếng vì số lượng món phụ nhiều đến mức phải xếp chồng.",
   bestTime: "Tháng 4–6 và 9–11",
   specialties: ["Vịt hầm Gwangju", "Cơm bàn hanjeongsik", "Kimchi lá cải Gwangju"],
 };

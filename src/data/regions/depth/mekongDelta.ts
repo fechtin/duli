@@ -19,7 +19,7 @@ export const mekongDeltaDepthDestinations: Destination[] = [
     summary:
       "Ngọn cao nhất Thất Sơn, mát quanh năm, với hồ Thủy Liêm và tượng Phật Di Lặc khổng lồ trên đỉnh.",
     story:
-      "Giữa vùng đồng bằng phẳng lì của An Giang, Thất Sơn nhô lên như một cụm đảo đá, và Núi Cấm là ngọn cao nhất. Lên tới đỉnh, nhiệt độ hạ xuống thấy rõ — dân trong vùng gọi đây là Đà Lạt của miền Tây. Trên đỉnh là hồ Thủy Liêm rộng, quanh hồ có chùa Vạn Linh và chùa Phật Lớn, còn tượng Phật Di Lặc ngồi cười cao hơn ba mươi mét nhìn ra khắp đồng bằng, trong ngày trong có thể thấy tận biên giới Campuchia. Dọc đường lên là những vồ đá, hang động và am cốc gắn với đạo Bửu Sơn Kỳ Hương — vùng núi này vốn là đất của những giáo phái bản địa Nam Bộ.",
+      "Giữa vùng đồng bằng phẳng lì của An Giang, Thất Sơn nhô lên như một cụm đảo đá, và Núi Cấm là ngọn cao nhất. Lên tới đỉnh, nhiệt độ hạ xuống thấy rõ — dân trong vùng gọi đây là Đà Lạt của miền Tây. Trên đỉnh là hồ Thủy Liêm rộng, quanh hồ có chùa Vạn Linh và chùa Phật Lớn, còn tượng Phật Di Lặc ngồi cười cao hơn ba mươi mét nhìn ra khắp đồng bằng, ngày trời trong thấy tận biên giới Campuchia. Dọc đường lên là những vồ đá, hang động và am cốc gắn với đạo Bửu Sơn Kỳ Hương — vùng núi này vốn là đất của những giáo phái bản địa Nam Bộ.",
     facts: [
       "Là ngọn núi cao nhất trong dãy Thất Sơn của An Giang.",
       "Tên Khmer là Pnom ta piel; còn được gọi là Thiên Cấm Sơn.",
@@ -86,7 +86,7 @@ export const mekongDeltaDepthDestinations: Destination[] = [
     summary:
       "Sân chim ven sông Ba Lai hình thành từ năm 1986, khi cả đàn cò vạc tự di cư về đây làm tổ.",
     story:
-      "Sân chim Vàm Hồ không phải do người lập ra: tháng Năm năm 1986, đàn chim ở Cù lao Đất tự bỏ đi và chọn mảng rừng chà là ven sông Ba Lai này làm nơi ở mới. Từ đó tới nay, sáu mươi bảy hecta rừng ngập mặn trở thành một trong những sân chim còn nguyên vẹn nhất Bến Tre. Đi xuồng vào rạch nhỏ giữa rừng, du khách nghe tiếng chim vọng khắp tứ phía trước khi kịp nhìn thấy con nào; lên các chòi quan sát mới thấy trên ngọn chà là dày đặc tổ cò trắng, vạc, quắm. Hoàng hôn ở đây là màn đổi ca: cò về ngủ đúng lúc vạc bay đi kiếm ăn đêm.",
+      "Sân chim Vàm Hồ không phải do người lập ra: tháng Năm năm 1986, đàn chim ở Cù lao Đất tự bỏ đi và chọn mảng rừng chà là ven sông Ba Lai này làm nơi ở mới. Từ đó tới nay, sáu mươi bảy hecta rừng ngập mặn trở thành một trong những sân chim còn nguyên vẹn nhất Bến Tre. Đi xuồng vào rạch nhỏ giữa rừng, bạn nghe tiếng chim vọng khắp bốn phía trước khi kịp nhìn thấy con nào; lên các chòi quan sát mới thấy trên ngọn chà là dày đặc tổ cò trắng, vạc, quắm. Hoàng hôn ở đây là màn đổi ca: cò về ngủ đúng lúc vạc bay đi kiếm ăn đêm.",
     facts: [
       "Sân chim rộng khoảng 67 hecta, nằm dọc ven sông Ba Lai.",
       "Hình thành từ tháng 5/1986, khi đàn chim từ Cù lao Đất di cư tới.",
@@ -284,7 +284,7 @@ export const mekongDeltaDepthDestinations: Destination[] = [
     summary:
       "Hai khối đá cha con đứng giữa biển Hà Tiên, biểu tượng lâu đời của vùng Kiên Lương.",
     story:
-      "Hòn Phụ Tử từng là hai cột đá vôi đứng sát nhau giữa biển, được ví như người cha và đứa con — hình ảnh in trên vô số tấm bưu thiếp miền Nam suốt nhiều thập niên. Năm 2006, hòn Phụ đổ xuống biển sau một trận sóng lớn, để lại một mình hòn Tử; câu chuyện ấy khiến nơi này trở nên xúc động hơn là một thắng cảnh thuần túy. Quanh đó vẫn là dải bờ đá vôi lởm chởm đặc trưng của Kiên Lương, có chùa Hang xuyên trong lòng núi dẫn thẳng ra biển, và bãi Dương lặng sóng phía sau.",
+      "Hòn Phụ Tử từng là hai cột đá vôi đứng sát nhau giữa biển, được ví như người cha và đứa con — hình ảnh in trên vô số tấm bưu thiếp miền Nam suốt nhiều thập niên. Năm 2006, hòn Phụ đổ xuống biển sau một trận sóng lớn, để lại một mình hòn Tử; từ đó người ta ra đây vì câu chuyện nhiều hơn vì cảnh. Quanh đó vẫn là dải bờ đá vôi lởm chởm đặc trưng của Kiên Lương, có chùa Hang xuyên trong lòng núi dẫn thẳng ra biển, và bãi Dương lặng sóng phía sau.",
     facts: [
       "Nằm ở vùng biển Kiên Lương, thuộc quần thể thắng cảnh chùa Hang – Hòn Phụ Tử.",
       "Vốn gồm hai khối đá vôi được ví như cha và con.",
@@ -449,7 +449,7 @@ export const mekongDeltaDepthDestinations: Destination[] = [
     summary:
       "Văn miếu duy nhất còn lại ở Nam Bộ, dựng năm 1866 như một cách giữ chữ nghĩa khi đất đã mất.",
     story:
-      "Văn Thánh Miếu Vĩnh Long ra đời trong hoàn cảnh đặc biệt: khi ba tỉnh miền Tây sắp rơi vào tay Pháp, các nhà nho địa phương đứng ra dựng văn miếu như một tuyên ngôn rằng chữ nghĩa và đạo học vẫn còn. Khuôn viên rợp cây sao cổ thụ dẫn tới điện Đại Thành thờ Khổng Tử, phía trước là Văn Xương Các hai tầng bằng gỗ — nơi các sĩ phu từng tụ họp bình văn. Trong khu miếu còn bia đá do Phan Thanh Giản cho dựng, và bàn thờ ông cùng những người đã tuẫn tiết khi thành mất. Đây là văn miếu duy nhất còn lại của cả vùng Nam Bộ.",
+      "Văn Thánh Miếu Vĩnh Long ra đời trong hoàn cảnh đặc biệt: khi ba tỉnh miền Tây sắp rơi vào tay Pháp, các nhà nho địa phương đứng ra dựng văn miếu như một tuyên ngôn rằng chữ nghĩa và đạo học vẫn còn. Khuôn viên rợp cây sao cổ thụ dẫn tới điện Đại Thành thờ Khổng Tử, phía trước là Văn Xương Các hai tầng bằng gỗ — nơi các sĩ phu từng tụ họp bình văn. Trong khu miếu còn bia đá do Phan Thanh Giản cho dựng, và bàn thờ ông cùng những người đã tuẫn tiết khi thành mất. Chỗ này vắng, nhiều bóng cây, đứng đọc bia một lúc là hiểu người Vĩnh Long ngày đó muốn giữ lại điều gì.",
     facts: [
       "Được dựng năm 1866, là văn miếu duy nhất còn lại ở Nam Bộ.",
       "Điện Đại Thành thờ Khổng Tử; phía trước là Văn Xương Các hai tầng bằng gỗ.",

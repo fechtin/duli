@@ -23,7 +23,7 @@ export const gyeongnamDestinations: Destination[] = [
       "Chùa Haeinsa được dựng từ năm 802.",
     ],
     travelTips: [
-      "Khách không vào trong kho, chỉ xem qua song cửa — hãy đến khi đủ sáng.",
+      "Khách không được vào kho, chỉ nhìn mộc bản qua song cửa — đi lúc trời đã sáng rõ mới thấy được bên trong.",
       "Đi bus từ Daegu (Seobu) khoảng 1,5 giờ.",
       "Mùa thu lá đỏ trên đường lên núi Gayasan rất đẹp.",
     ],
@@ -91,7 +91,7 @@ export const gyeongnamDestinations: Destination[] = [
     ],
     travelTips: [
       "Đặt vé phà trước vào mùa cao điểm.",
-      "Phà có thể huỷ khi biển động — luôn có phương án dự phòng.",
+      "Phà hay huỷ khi biển động — đừng xếp Oedo vào ngày không thể dời.",
       "Kết hợp ghé Haegeumgang, khối đá ngoài khơi gần đó.",
     ],
     bestTime: "Tháng 4–6 và 9–10",
@@ -158,7 +158,7 @@ export const gyeongnamDestinations: Destination[] = [
     travelTips: [
       "Tháng 6 ruộng đổ nước, tháng 10 lúa chín — hai thời điểm đẹp nhất.",
       "Cần xe riêng; xe buýt tới làng rất thưa.",
-      "Có nhà nghỉ homestay ngay trong làng, đặt trước vào cuối tuần.",
+      "Trong làng có homestay; cuối tuần nên đặt trước.",
     ],
     bestTime: "Tháng 6 và tháng 10",
     visitDuration: "1,5–2 giờ",

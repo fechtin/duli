@@ -30,7 +30,7 @@ export const seoulDestinations: Destination[] = [
     travelTips: [
       "Thuê hanbok ở các cửa hiệu quanh ga Anguk để vừa miễn vé vừa có ảnh đẹp.",
       "Cung đóng cửa thứ Ba — hãy đổi sang Changdeokgung nếu lỡ lịch.",
-      "Đi sớm 9h sáng để chụp điện Geunjeongjeon khi chưa đông người.",
+      "Có mặt lúc mở cửa 9h để chụp điện Geunjeongjeon khi chưa đông người.",
     ],
     bestTime: "Tháng 4–5 (hoa xuân) và tháng 10–11 (lá phong)",
     visitDuration: "2–3 giờ",
@@ -133,11 +133,11 @@ export const seoulDestinations: Destination[] = [
       "Nhiều hanok mở cửa thành xưởng làm nút áo, nhuộm vải, trà đạo.",
     ],
     travelTips: [
-      "Tránh đến sau 17h — khu vực hạn chế khách để giữ yên tĩnh cho dân cư.",
+      "Khu Bukchon-ro 11-gil chỉ cho khách vào từ 10h đến 17h, ngoài giờ bị phạt — đây là luật, không phải lời nhắc.",
       "Ngõ số 8 (Bukchon-ro 11-gil) là góc chụp mái ngói kinh điển.",
       "Kết hợp với phố Samcheong-dong ngay bên cạnh để ăn trưa.",
     ],
-    bestTime: "Quanh năm, đẹp nhất vào sáng sớm",
+    bestTime: "Quanh năm, đẹp nhất ngay sau 10h sáng",
     visitDuration: "1–2 giờ",
     ticket: "",
     openingHours: "Từ 1/1/2026, khách du lịch chỉ được vào khu Bukchon-ro 11-gil trong khung 10:00–17:00; ra vào ngoài giờ đó bị phạt 100.000 KRW. Đây là quy định bắt buộc, không phải khuyến nghị",

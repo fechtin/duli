@@ -46,7 +46,7 @@ export const jeonbukDestinations: Destination[] = [
     type: "mountain",
     lng: 126.889,
     lat: 35.4855,
-    summary: "Được coi là nơi lá đỏ đẹp nhất Hàn Quốc, với đường hầm phong dài 100 mét.",
+    summary: "Nơi người Hàn coi là lá đỏ đẹp nhất nước, với đường hầm phong dài trăm mét dẫn vào chùa.",
     story:
       "Mỗi cuối tháng 10, cả nước đổ về Naejangsan. Con đường dẫn vào chùa Naejangsa có hàng phong trồng hai bên khép tán thành một đường hầm đỏ rực dài chừng trăm mét — bức ảnh mùa thu quen thuộc nhất của Hàn Quốc được chụp ở đây. Vòng núi hình móng ngựa bao quanh thung lũng, nên đứng ở đâu cũng thấy màu đỏ cam vàng xếp lớp. Cáp treo đưa khách lên đài quan sát nếu không muốn leo.",
     facts: [
@@ -124,7 +124,7 @@ export const jeonbukDestinations: Destination[] = [
     travelTips: [
       "Có xe điện chạy dọc khu mộ đá nếu ngại đi bộ.",
       "Kết hợp thành Gochang Eupseong và chùa Seonunsa trong ngày.",
-      "Gochang nổi tiếng với dâu tây và rượu bokbunja.",
+      "Ăn thử dâu tây và rượu bokbunja, hai thứ Gochang nổi tiếng.",
     ],
     bestTime: "Tháng 4–6 và 9–10",
     visitDuration: "2 giờ",
@@ -155,7 +155,7 @@ export const jeonbukDestinations: Destination[] = [
       "Trà hoa nở muộn, thường vào cuối tháng 4.",
     ],
     travelTips: [
-      "Hoa trà nở cuối tháng 4, muộn hơn hầu hết hoa xuân khác ở Hàn Quốc.",
+      "Hoa trà nở cuối tháng 4, muộn hơn hầu hết hoa xuân khác — đi sớm hơn là chỉ thấy nụ.",
       "Đường vào tượng Phật Ma nhai đi bộ thêm khoảng 30 phút từ chùa.",
       "Mùa thu lá đỏ ở đây cũng nổi tiếng không kém mùa hoa.",
     ],
@@ -322,7 +322,7 @@ export const jeonbukDestinations: Destination[] = [
     ],
     travelTips: [
       "Giữa tháng 11 là lúc ngân hạnh vàng nhất và cũng đông nhất.",
-      "Vào cửa miễn phí, mở cửa cả tuần.",
+      "Vào cửa miễn phí; thứ Hai đóng cửa, xem lại giờ mở trước khi đi.",
       "Cách làng hanok Jeonju khoảng 10 phút đi bộ.",
     ],
     bestTime: "Giữa tháng 11 (lá ngân hạnh vàng)",

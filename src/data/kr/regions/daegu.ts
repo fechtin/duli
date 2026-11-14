@@ -22,7 +22,7 @@ export const daeguDestinations: Destination[] = [
       "Nằm ngay ga Seomun Market của tàu điện tuyến 3.",
     ],
     travelTips: [
-      "Đi tối để trải nghiệm chợ đêm, ban ngày chủ yếu là hàng vải.",
+      "Chợ đêm chỉ họp cuối tuần, canh lịch cho đúng; ban ngày chủ yếu là hàng vải.",
       "Mang tiền mặt, đa số quầy ăn không nhận thẻ.",
       "Đồ ăn Daegu cay hơn Seoul — hỏi mức cay trước khi gọi.",
     ],
@@ -81,7 +81,7 @@ export const daeguDestinations: Destination[] = [
     lat: 35.862,
     summary: "Con hẻm dài 350 mét tưởng niệm người nhạc sĩ hát về nỗi buồn của cả một thế hệ.",
     story:
-      "Kim Gwang-seok mất năm 1996 khi mới 31 tuổi, để lại những bài hát mà người Hàn Quốc vẫn hát khi buồn. Tại con hẻm nơi ông lớn lên ở Daegu, tường được phủ tranh vẽ chân dung, lời bài hát, và loa nhỏ phát nhạc ông suốt ngày. Có tượng ông ngồi ôm đàn để khách ngồi cạnh chụp ảnh, có sân khấu nhỏ nơi nhạc sĩ trẻ hát live vào cuối tuần. Đây là loại điểm đến mà nếu bạn hiểu tiếng Hàn, sẽ đứng rất lâu.",
+      "Kim Gwang-seok mất năm 1996 khi mới 31 tuổi, để lại những bài hát mà người Hàn Quốc vẫn hát khi buồn. Tại con hẻm nơi ông lớn lên ở Daegu, tường được phủ tranh vẽ chân dung, lời bài hát, và loa nhỏ phát nhạc ông suốt ngày. Có tượng ông ngồi ôm đàn để khách ngồi cạnh chụp ảnh, có sân khấu nhỏ nơi nhạc sĩ trẻ hát live vào cuối tuần. Nếu bạn hiểu tiếng Hàn, chỗ này sẽ giữ bạn lại rất lâu.",
     facts: [
       "Con hẻm dài khoảng 350m ở khu Bangcheon, Daegu.",
       "Kim Gwang-seok (1964–1996) là biểu tượng của dòng nhạc folk Hàn Quốc.",

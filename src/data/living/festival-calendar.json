@@ -8,7 +8,7 @@
       "icon": "🏮",
       "mood": "festive",
       "destinationIds": ["hoi-an-old-town", "hue-imperial-city", "ha-noi-old-quarter", "ho-chi-minh-city"],
-      "description": "Lễ tết lớn nhất năm, cả nước đón xuân với hoa đào, bánh chưng và pháo hoa."
+      "description": "Lễ lớn nhất năm: nhà nào cũng gói bánh chưng, cắm hoa đào, đêm giao thừa ra đường xem pháo hoa."
     },
     {
       "id": "chua-huong",
@@ -18,7 +18,7 @@
       "icon": "⛩",
       "mood": "spiritual",
       "destinationIds": ["perfume-pagoda"],
-      "description": "Hành hương lớn nhất miền Bắc, hàng triệu phật tử về Chùa Hương."
+      "description": "Mùa hành hương lớn nhất miền Bắc, hàng triệu phật tử lần lượt về Chùa Hương suốt mùa xuân."
     },
     {
       "id": "festival-hue",
@@ -38,7 +38,7 @@
       "icon": "🎆",
       "mood": "spectacular",
       "destinationIds": ["da-nang-coast"],
-      "description": "Cuộc thi pháo hoa quốc tế hàng đầu châu Á, bên sông Hàn."
+      "description": "Các đội từ nhiều nước thi bắn pháo hoa bên sông Hàn — cuộc thi hàng đầu châu Á."
     },
     {
       "id": "trung-thu",
@@ -48,7 +48,7 @@
       "icon": "🌕",
       "mood": "festive",
       "destinationIds": ["hoi-an-old-town", "ha-noi-old-quarter"],
-      "description": "Hội An thắp ngàn đèn lồng, phố Hàng Mã Hà Nội rực rỡ."
+      "description": "Hội An treo đèn lồng khắp phố, Hàng Mã Hà Nội bày kín lồng đèn và đồ chơi."
     },
     {
       "id": "tam-giac-mach",
@@ -68,7 +68,7 @@
       "icon": "🌺",
       "mood": "festive",
       "destinationIds": ["da-lat-city"],
-      "description": "Lễ hội hoa lớn nhất Tây Nguyên, rực rỡ khắp thành phố sương mù."
+      "description": "Lễ hội hoa lớn nhất Tây Nguyên, hoa bày ra khắp đường phố Đà Lạt."
     },
     {
       "id": "giang-sinh",
@@ -78,7 +78,7 @@
       "icon": "🎄",
       "mood": "festive",
       "destinationIds": ["da-lat-city", "hoi-an-old-town", "ho-chi-minh-city"],
-      "description": "Đà Lạt lung linh trong sương, Hội An rực đèn lồng đêm Noel."
+      "description": "Đà Lạt lạnh se trong sương, Hội An đèn lồng, Sài Gòn đổ ra đường xem đèn đêm Noel."
     },
     {
       "id": "kate",
@@ -88,7 +88,7 @@
       "icon": "🎉",
       "mood": "cultural",
       "destinationIds": ["phan-rang-ninh-thuan"],
-      "description": "Lễ hội lớn nhất của người Chăm, tại tháp Po Klong Garai."
+      "description": "Lễ lớn nhất trong năm của người Chăm, tổ chức ở tháp Po Klong Garai."
     },
     {
       "id": "trang-an",

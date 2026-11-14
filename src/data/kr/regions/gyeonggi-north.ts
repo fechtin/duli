@@ -118,7 +118,7 @@ export const gyeonggiNorthDestinations: Destination[] = [
     summary:
       "Một ngôi làng Provence dựng trên sườn đồi Hàn Quốc, làm ra để tưởng nhớ Hoàng tử Bé.",
     story:
-      "Người sáng lập Petite France mê 'Hoàng tử Bé' đến mức mua bản quyền hình ảnh và dựng cả một ngôi làng Pháp trên sườn đồi nhìn xuống hồ Cheongpyeong: nhà mái ngói cam, cửa chớp xanh, quảng trường nhỏ với đài phun nước, và một bảo tàng nhỏ về Saint-Exupéry cùng bộ sưu tập hộp nhạc cổ có người biểu diễn theo giờ. Nó hoàn toàn là dàn dựng và không giấu điều đó — nhưng vào một chiều thu, đứng ở quảng trường nhìn xuống mặt hồ, khung cảnh vẫn có sức thuyết phục riêng. Nhiều phim và chương trình truyền hình Hàn quay ở đây nên du khách châu Á rất đông.",
+      "Người sáng lập Petite France mê 'Hoàng tử Bé' đến mức mua bản quyền hình ảnh và dựng cả một ngôi làng Pháp trên sườn đồi nhìn xuống hồ Cheongpyeong: nhà mái ngói cam, cửa chớp xanh, quảng trường nhỏ với đài phun nước, và một bảo tàng nhỏ về Saint-Exupéry cùng bộ sưu tập hộp nhạc cổ có người biểu diễn theo giờ. Tất cả đều là dựng cảnh và nơi này cũng chẳng giấu — nhưng một chiều thu đứng ở quảng trường nhìn xuống mặt hồ, biết là giả mà vẫn thấy ưng. Nhiều phim và chương trình truyền hình Hàn quay ở đây nên khách châu Á tới rất đông.",
     facts: [
       "Mở cửa năm 2008, lấy chủ đề từ 'Hoàng tử Bé' của Saint-Exupéry.",
       "Có bảo tàng hộp nhạc cổ với các buổi diễn theo giờ trong ngày.",

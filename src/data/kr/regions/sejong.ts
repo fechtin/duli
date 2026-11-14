@@ -14,7 +14,7 @@ export const sejongDestinations: Destination[] = [
     lat: 36.5045,
     summary: "Hồ nhân tạo lớn giữa thành phố hành chính mới, với sân khấu nổi hình chiếc lá.",
     story:
-      "Sejong được xây từ đầu để chia bớt gánh nặng thủ đô: các bộ ngành dời về đây từ năm 2012, và cả thành phố là một bản quy hoạch được thi công liền mạch. Trung tâm của nó là hồ nước rộng với năm hòn đảo nhỏ, đường chạy bộ vòng quanh và một sân khấu nổi. Kiến trúc ở đây rất khác phần còn lại của Hàn Quốc: toà nhà chính phủ dài hơn ba cây số, mái phủ cây xanh đi bộ được. Đây là chỗ để thấy Hàn Quốc thiết kế một thành phố khi được làm lại từ đầu.",
+      "Sejong được xây từ đầu để chia bớt gánh nặng thủ đô: các bộ ngành dời về đây từ năm 2012, và cả thành phố là một bản quy hoạch được thi công liền mạch. Trung tâm của nó là hồ nước rộng với năm hòn đảo nhỏ, đường chạy bộ vòng quanh và một sân khấu nổi. Kiến trúc ở đây rất khác phần còn lại của Hàn Quốc: toà nhà chính phủ dài hơn ba cây số, mái phủ cây xanh đi bộ được. Đây là chỗ để xem người Hàn thiết kế một thành phố ra sao khi được làm lại từ đầu.",
     facts: [
       "Sejong là thành phố tự trị đặc biệt, thành lập năm 2012.",
       "Hồ có diện tích mặt nước khoảng 32 hecta.",
@@ -176,7 +176,7 @@ export const sejongProvince: ProvinceEditorial = {
   slug: "sejong",
   summary: "Thành phố hành chính được xây mới hoàn toàn, nơi Hàn Quốc thử thiết kế lại một đô thị từ đầu.",
   story:
-    "Sejong ra đời từ một quyết định chính trị: dời phần lớn bộ ngành khỏi Seoul để giảm tải cho thủ đô. Kết quả là một thành phố hoàn toàn quy hoạch, đặt tên theo vị vua sáng tạo bảng chữ Hangeul. Toà nhà chính phủ dài hơn ba cây số với mái vườn đi bộ được, hồ nước lớn giữa trung tâm, vườn thực vật quốc gia và những khu nhà ở bố trí theo cụm. Không có phố cổ, không có chợ trăm tuổi — nhưng đây là chỗ để thấy Hàn Quốc hình dung tương lai đô thị của mình.",
+    "Sejong ra đời từ một quyết định chính trị: dời phần lớn bộ ngành khỏi Seoul để giảm tải cho thủ đô. Kết quả là một thành phố quy hoạch từ đầu đến cuối, đặt tên theo vị vua sáng tạo bảng chữ Hangeul. Toà nhà chính phủ dài hơn ba cây số với mái vườn đi bộ được, hồ nước lớn giữa trung tâm, vườn thực vật quốc gia và những khu nhà ở bố trí theo cụm. Không có phố cổ, không có chợ trăm tuổi — nhưng đây là chỗ để thấy Hàn Quốc hình dung tương lai đô thị của mình.",
   bestTime: "Tháng 4–6 và 9–10",
   specialties: ["Canh đậu tương Sejong", "Bánh gạo hấp", "Nấm địa phương"],
 };

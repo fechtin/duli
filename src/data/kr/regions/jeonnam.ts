@@ -19,7 +19,7 @@ export const jeonnamDestinations: Destination[] = [
       "Là một phần của Di sản Thế giới UNESCO 'Getbol — bãi triều Hàn Quốc' (2021).",
       "Bãi lau sậy rộng khoảng 3 km², một trong những bãi lớn nhất nước.",
       "Là nơi trú đông của sếu đen và nhiều loài chim di cư quý hiếm.",
-      "Vườn quốc gia vườn Suncheonman nằm ngay cạnh, mở từ 2013.",
+      "Vườn quốc gia Suncheonman nằm ngay cạnh, mở từ 2013.",
     ],
     travelTips: [
       "Lên đài quan sát Yongsan lúc hoàng hôn — leo khoảng 30 phút.",
@@ -147,7 +147,7 @@ export const jeonnamDestinations: Destination[] = [
     lat: 35.3375,
     summary: "Rừng tre trồng rộng 31 hecta với tám đường mòn, mát rượi kể cả giữa mùa hè.",
     story:
-      "Damyang nổi tiếng vì tre từ hàng trăm năm — đồ đan, đũa, quạt, cả món cơm hấp trong ống tre. Juknokwon là rừng tre trồng mở cho khách với tám lối đi mang những cái tên như 'đường của người yêu' hay 'đường suy tưởng'. Đi trong đó, tiếng lá tre cọ nhau tạo thành thứ âm thanh rất riêng, và nhiệt độ thấp hơn bên ngoài vài độ. Gần đó là hàng cây ngân hạnh Metasequoia dài hai cây số, một trong những con đường đẹp nhất Hàn Quốc.",
+      "Damyang nổi tiếng vì tre từ hàng trăm năm — đồ đan, đũa, quạt, cả món cơm hấp trong ống tre. Juknokwon là rừng tre trồng mở cho khách với tám lối đi mang những cái tên như 'đường của người yêu' hay 'đường suy tưởng'. Đi trong đó, tiếng lá tre cọ nhau tạo thành thứ âm thanh rất riêng, và nhiệt độ thấp hơn bên ngoài vài độ. Gần đó là hàng cây Metasequoia dài hai cây số, một trong những con đường đẹp nhất Hàn Quốc.",
     facts: [
       "Rừng tre trồng rộng khoảng 31 hecta với 8 tuyến đường mòn.",
       "Damyang là vùng tre nổi tiếng nhất Hàn Quốc.",
@@ -213,7 +213,7 @@ export const jeonnamDestinations: Destination[] = [
     lat: 34.9145,
     summary: "Toà thành Joseon còn nguyên tường bao, và bên trong vẫn là một ngôi làng có người ở thật.",
     story:
-      "Naganeupseong là thứ rất hiếm: một eupseong — thành bao quanh cả một thị trấn hành chính, không phải pháo đài quân sự — còn nguyên vẹn, và bên trong tường vẫn còn khoảng một trăm gia đình sinh sống. Bạn đi trên mặt tường thành cao bốn mét nhìn xuống những mái tranh xếp thành phố, khói bếp bốc lên buổi chiều, và người dân thật sự đang phơi ớt trước sân. Không có nhà nào được lắp cửa nhôm hay mái tôn. Đây là bối cảnh phim cổ trang quen thuộc, nhưng khác các phim trường ở chỗ nó chưa từng ngừng là một ngôi làng.",
+      "Naganeupseong là thứ rất hiếm: một eupseong — thành bao quanh cả một thị trấn hành chính, không phải pháo đài quân sự — còn nguyên vẹn, và bên trong tường vẫn còn khoảng một trăm gia đình sinh sống. Bạn đi trên mặt tường thành cao bốn mét nhìn xuống những mái tranh xếp thành từng dãy, khói bếp bốc lên buổi chiều, và người dân thật sự đang phơi ớt trước sân. Không có nhà nào được lắp cửa nhôm hay mái tôn. Đây là bối cảnh phim cổ trang quen thuộc, nhưng khác các phim trường ở chỗ nó chưa từng ngừng là một ngôi làng.",
     facts: [
       "Tường thành xây từ năm 1397, dài khoảng 1,4 km và cao 4m.",
       "Khoảng 100 hộ gia đình vẫn sinh sống bên trong thành.",
@@ -379,7 +379,7 @@ export const jeonnamDestinations: Destination[] = [
     lat: 34.943,
     summary: "Vườn quốc gia đầu tiên của Hàn Quốc, dựng lên như một vành đai chặn thành phố lấn vào vùng đất ngập mặn.",
     story:
-      "Suncheon có một vấn đề: vùng đất ngập mặn của nó là nơi sếu đen về trú đông, còn thành phố thì đang lan dần về phía ấy. Giải pháp của họ khá lạ — thay vì chỉ cấm xây, họ dựng một khu vườn khổng lồ chắn ngang làm vành đai đệm, và dời cả một khu dân cư ra ngoài. Khu vườn rộng gần một trăm mười hecta mở năm 2013, có các vườn chủ đề theo từng quốc gia, một ngọn đồi nhân tạo hình mô phỏng địa hình Suncheon, và một tuyến xe điện nhỏ nối thẳng ra vùng đất ngập mặn. Năm 2015 nó thành vườn quốc gia đầu tiên của Hàn Quốc. Đây là ví dụ hiếm hoi về một thành phố tự lùi lại để nhường chỗ cho chim.",
+      "Suncheon có một vấn đề: vùng đất ngập mặn của nó là nơi sếu đen về trú đông, còn thành phố thì đang lan dần về phía ấy. Giải pháp của họ khá lạ — thay vì chỉ cấm xây, họ dựng một khu vườn khổng lồ chắn ngang làm vành đai đệm, và dời cả một khu dân cư ra ngoài. Khu vườn rộng gần một trăm mười hecta mở năm 2013, có các vườn chủ đề theo từng quốc gia, một ngọn đồi nhân tạo mô phỏng địa hình Suncheon, và một tuyến xe điện nhỏ nối thẳng ra vùng đất ngập mặn. Năm 2015 nó thành vườn quốc gia đầu tiên của Hàn Quốc. Đây là ví dụ hiếm hoi về một thành phố tự lùi lại để nhường chỗ cho chim.",
     facts: [
       "Được công nhận là Vườn Quốc gia đầu tiên của Hàn Quốc năm 2015.",
       "Rộng khoảng 110 hecta, mở cửa từ năm 2013.",

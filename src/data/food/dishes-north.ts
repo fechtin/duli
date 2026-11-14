@@ -5,8 +5,8 @@ import type { Dish } from "@/lib/types";
 export const northDishes: Dish[] = [
   {
     id: "pho-bo", name: "Phở bò", nameEn: "Pho (beef noodle soup)", emoji: "🍜",
-    summary: "Linh hồn ẩm thực Hà Nội — nước dùng ninh xương trong veo, bánh phở mềm, thịt bò thái mỏng.",
-    story: "Phở ra đời đầu thế kỷ 20 quanh Hà Nội và Nam Định, theo gánh hàng rong vào từng con phố. Một bát phở ngon nằm ở nước dùng: xương bò ninh nhiều giờ với gừng nướng, hành nướng, quế, hồi — trong mà vẫn đậm.",
+    summary: "Bát phở sáng của người Hà Nội: nước dùng ninh xương bò trong veo, bánh phở mềm, thịt bò thái mỏng thả vào lúc còn tái.",
+    story: "Phở ra đời đầu thế kỷ 20 quanh Hà Nội và Nam Định, theo gánh hàng rong vào từng con phố. Bát phở ngon hay dở nằm hết ở nước dùng: xương bò ninh nhiều giờ với gừng nướng, hành nướng, quế, hồi — trong mà vẫn đậm, húp không cần nêm thêm gì. Người Hà Nội ăn phở buổi sáng, ăn nhanh, hàng ngon thường hết nồi trước giữa buổi; vào quán cứ gọi 'tái' hay 'chín' rồi ngồi chờ, ít ai hỏi thêm gì nữa.",
     originProvince: "ha-noi", provinceSlugs: ["ha-noi", "nam-dinh"],
     ingredients: ["Bánh phở", "Xương bò", "Thịt bò", "Gừng nướng", "Quế, hồi, thảo quả"],
     flavor: "Thanh, ngọt xương, thơm gia vị ấm", bestTime: "Sáng sớm",
@@ -14,8 +14,8 @@ export const northDishes: Dish[] = [
   },
   {
     id: "bun-cha", name: "Bún chả", nameEn: "Bun cha (grilled pork & noodles)", emoji: "🥢",
-    summary: "Chả nướng than hoa thơm lừng, chấm trong bát nước mắm chua ngọt cùng bún và rau sống.",
-    story: "Món trưa kinh điển của người Hà Nội. Miếng chả băm và chả miếng nướng trên than hoa, thả vào nước mắm pha giấm ớt cùng đu đủ xanh — mộc mạc nhưng gây thương nhớ, từng khiến Tổng thống Obama phải ghé ăn.",
+    summary: "Chả băm và ba chỉ nướng than hoa, thả thẳng vào bát nước mắm pha có đu đủ xanh, ăn với bún và rau sống.",
+    story: "Món trưa của người Hà Nội; phần lớn quán chỉ bán buổi trưa, hết chả là nghỉ. Thịt nướng trên than hoa ngay vỉa hè, khói bay cả dãy phố nên tìm quán bằng mũi dễ hơn nhìn biển. Chả không để riêng mà thả luôn vào bát nước mắm pha giấm, đường, ớt với đu đủ xanh thái lát, ấm ấm; gắp bún nhúng vào mà ăn, không chan. Quán Tổng thống Obama từng ghé giờ vẫn đông khách, nhưng chả ở quán trong ngõ nào cũng ngang ngửa.",
     originProvince: "ha-noi", provinceSlugs: ["ha-noi"],
     ingredients: ["Bún rối", "Thịt ba chỉ nướng", "Chả băm", "Nước mắm pha", "Đu đủ xanh"],
     flavor: "Khói than, chua ngọt cân bằng", bestTime: "Trưa",
@@ -23,8 +23,8 @@ export const northDishes: Dish[] = [
   },
   {
     id: "cha-ca", name: "Chả cá Lã Vọng", nameEn: "Cha ca (turmeric fish with dill)", emoji: "🐟",
-    summary: "Cá lăng ướp nghệ nướng rồi xào thì là trên chảo nóng ngay tại bàn — đặc sản trứ danh phố cổ.",
-    story: "Ra đời hơn một thế kỷ trước tại phố Chả Cá, món ăn gắn với gia đình họ Đoàn. Cá quyện nghệ vàng ươm, thì là và hành xanh mướt, ăn kèm bún, lạc rang và mắm tôm.",
+    summary: "Cá lăng ướp nghệ nướng than rồi xào thì là, hành trên chảo mỡ đặt ngay giữa bàn, ăn với bún và mắm tôm.",
+    story: "Món này gắn với gia đình họ Đoàn ở phố Chả Cá từ hơn một thế kỷ trước, đến mức cả con phố mang tên món ăn. Cá được nướng sơ trước, mang ra bàn cùng chảo mỡ đang sôi; bạn tự thả thì là và hành vào xào, gắp cá nóng đặt lên bún, rắc lạc rang, chan mắm tôm đánh sủi với chanh ớt. Không ăn được mắm tôm thì xin nước mắm, nhưng mất đi nửa cái hay của món.",
     originProvince: "ha-noi", provinceSlugs: ["ha-noi"],
     ingredients: ["Cá lăng", "Nghệ", "Thì là", "Mắm tôm", "Lạc rang"],
     flavor: "Béo, thơm nghệ và thì là", bestTime: "Tối",
@@ -41,8 +41,8 @@ export const northDishes: Dish[] = [
   },
   {
     id: "thang-co", name: "Thắng cố Bắc Hà", nameEn: "Thang co (highland stew)", emoji: "🍲",
-    summary: "Nồi lẩu ngựa truyền thống của người H'Mông, ninh cùng 12 vị thảo quả vùng cao.",
-    story: "Thắng cố là món của chợ phiên: nồi gang lớn sôi sùng sục giữa chợ Bắc Hà, người xuống chợ quây quần bên bát rượu ngô. Vị đậm và mùi thảo quả, hạt dổi là thử thách đáng giá cho người mê khám phá.",
+    summary: "Nồi thắng cố của người H'Mông ở chợ phiên: thịt và lòng ngựa ninh với thảo quả, hạt dổi, ăn kèm bát rượu ngô.",
+    story: "Thắng cố là món của chợ phiên, không phải món nhà hàng. Ở chợ Bắc Hà, nồi gang lớn sôi suốt buổi sáng, người xuống chợ ngồi ghế thấp quanh nồi, một bát thắng cố, một bát rượu ngô, chuyện trò đến trưa mới về. Mùi thảo quả, hạt dổi lẫn mùi lòng ngựa khá nặng; ai ăn lần đầu nên ăn lúc đói, gọi một bát nhỏ chia nhau, và đừng bỏ qua ớt nướng giã muối để bên cạnh.",
     originProvince: "lao-cai", provinceSlugs: ["lao-cai", "ha-giang"],
     ingredients: ["Thịt ngựa", "Thảo quả", "Hạt dổi", "Sả", "Gừng"],
     flavor: "Đậm, nồng thảo mộc vùng cao", bestTime: "Sáng chợ phiên",
@@ -50,8 +50,8 @@ export const northDishes: Dish[] = [
   },
   {
     id: "thit-trau-gac-bep", name: "Thịt trâu gác bếp", nameEn: "Smoked buffalo jerky", emoji: "🥩",
-    summary: "Thịt trâu ướp mắc khén hun khói trên gác bếp — món nhắm huyền thoại của Tây Bắc.",
-    story: "Người Thái đen treo thịt trâu lên gác bếp cho khói củi thấm dần hàng tháng. Xé sợi chấm chẩm chéo, vị khói quyện mắc khén tê tê đầu lưỡi — món quà mang về được yêu thích nhất Tây Bắc.",
+    summary: "Thịt trâu ướp mắc khén treo trên gác bếp cho khói củi hun khô dần — xé sợi chấm chẩm chéo, nhắm rượu.",
+    story: "Người Thái đen làm thịt trâu gác bếp để giữ thịt qua mùa: miếng thịt thái dọc thớ, ướp mắc khén, ớt, gừng rồi treo lên gác bếp, khói củi hun ngày này qua ngày khác đến khi khô cứng, ngoài đen trong đỏ. Lúc ăn nướng hoặc hấp lại cho mềm, xé sợi, chấm chẩm chéo; vị khói đến trước, mắc khén tê đầu lưỡi theo sau. Mua làm quà thì cầm thử: miếng thịt khô, nhẹ tay, thơm khói chứ không hăng là đúng hàng gác bếp.",
     originProvince: "son-la", provinceSlugs: ["son-la", "dien-bien", "lai-chau", "tuyen-quang", "yen-bai"],
     ingredients: ["Thịt trâu", "Mắc khén", "Ớt", "Gừng", "Khói củi"],
     flavor: "Khói đậm, cay tê mắc khén", bestTime: "Tối",
@@ -59,8 +59,8 @@ export const northDishes: Dish[] = [
   },
   {
     id: "chao-au-tau", name: "Cháo ấu tẩu", nameEn: "Au tau porridge", emoji: "🥣",
-    summary: "Bát cháo đắng nấu từ củ ấu tẩu núi đá Hà Giang — ăn một lần nhớ mãi vị 'đắng mà ngọt hậu'.",
-    story: "Củ ấu tẩu có độc phải ninh kỹ hàng chục giờ mới thành vị thuốc. Người Hà Giang ăn cháo ấu tẩu buổi tối như liều thuốc ngủ ngon, đắng nhẹ đầu lưỡi rồi ngọt dần với chân giò và trứng gà.",
+    summary: "Cháo nấu từ củ ấu tẩu, thứ củ có độc phải ninh thật kỹ — đắng ở đầu lưỡi rồi ngọt dần, người Hà Giang ăn trước khi đi ngủ.",
+    story: "Củ ấu tẩu mọc trên núi đá Hà Giang vốn là vị thuốc có độc, phải ngâm rồi ninh hàng chục giờ cho hết độc, nhừ thành bột sệt mới nấu cùng nếp, chân giò và trứng gà. Bát cháo múc ra màu nâu nhạt, rắc tía tô; miếng đầu đắng rõ, miếng sau quen dần rồi thấy ngọt ở hậu. Người địa phương ăn tối muộn, bảo ăn xong ngủ rất sâu, nên quán cháo ấu tẩu trong thành phố Hà Giang thường chỉ mở từ chiều tối tới khuya.",
     originProvince: "ha-giang", provinceSlugs: ["ha-giang"],
     ingredients: ["Củ ấu tẩu", "Gạo nếp", "Chân giò", "Trứng gà", "Tía tô"],
     flavor: "Đắng dịu, ngọt hậu, ấm bụng", bestTime: "Tối khuya",
@@ -68,8 +68,8 @@ export const northDishes: Dish[] = [
   },
   {
     id: "vit-quay-lang-son", name: "Vịt quay lá mác mật", nameEn: "Lang Son roasted duck", emoji: "🦆",
-    summary: "Vịt quay da giòn bóng mật ong, bụng nhồi lá mác mật thơm — tinh hoa ẩm thực xứ Lạng.",
-    story: "Lá và quả mác mật chỉ thơm đúng vị ở núi đá Lạng Sơn. Vịt được nhồi lá, quay trên than hoa tới khi da đỏ bóng; chấm nước quay pha măng ớt mác mật là đúng kiểu người Lạng.",
+    summary: "Vịt nhồi lá mác mật, quét mật ong, quay than đến khi da đỏ bóng — mùi mác mật là thứ vịt quay nơi khác không có.",
+    story: "Mác mật là cây mọc trên núi đá Lạng Sơn, lá và quả thơm một mùi riêng, vừa chua nhẹ vừa hăng; đem trồng nơi khác thì mùi nhạt hẳn. Người Lạng Sơn nhồi lá vào bụng vịt, quét mật ong ngoài da rồi quay trên than hoa; chặt vịt xong chắt phần nước trong bụng ra, pha với măng ớt mác mật làm nước chấm. Hàng vịt quay bán ngay quanh chợ, theo con hoặc nửa con; mua lúc vừa ra lò, ăn khi da còn giòn là ngon nhất.",
     originProvince: "lang-son", provinceSlugs: ["lang-son"],
     ingredients: ["Vịt", "Lá mác mật", "Mật ong", "Măng ớt"],
     flavor: "Da giòn, thịt ngọt, thơm mác mật", bestTime: "Trưa",
@@ -78,7 +78,7 @@ export const northDishes: Dish[] = [
   {
     id: "banh-cuon-cao-bang", name: "Bánh cuốn canh Cao Bằng", nameEn: "Cao Bang banh cuon", emoji: "🥟",
     summary: "Bánh cuốn không chấm mắm mà chan trong bát canh xương ninh — kiểu ăn riêng có của Cao Bằng.",
-    story: "Người Cao Bằng tráng bánh bằng gạo Đoàn Kết dẻo thơm, thả vào bát nước canh xương hầm với giò, trứng. Buổi sáng se lạnh miền non nước, húp bát bánh cuốn canh nóng là đủ ấm cả ngày.",
+    story: "Người Cao Bằng tráng bánh bằng gạo Đoàn Kết, bánh mềm, dẻo và thơm hơn bánh cuốn miền xuôi. Bánh không chấm nước mắm mà thả vào bát canh ninh từ xương, trong canh có giò và quả trứng gà đập vào lúc tráng bánh, ai thích thì thêm măng ớt ngâm. Buổi sáng se lạnh ở Cao Bằng, ngồi ghế thấp nhìn người ta tráng từng chiếc, húp bát canh nóng là đủ ấm đến trưa.",
     originProvince: "cao-bang", provinceSlugs: ["cao-bang"],
     ingredients: ["Bột gạo Đoàn Kết", "Nước canh xương", "Giò", "Trứng", "Măng ớt"],
     flavor: "Thanh ngọt xương, bánh mềm mượt", bestTime: "Sáng",
@@ -96,7 +96,7 @@ export const northDishes: Dish[] = [
   {
     id: "banh-gai-chiem-hoa", name: "Bánh gai Chiêm Hóa", nameEn: "Chiem Hoa thorn-leaf cake", emoji: "🍡",
     summary: "Bánh nếp đen bóng từ lá gai, nhân đỗ xanh dừa béo bùi, gói trong lá chuối khô.",
-    story: "Mỗi dịp rằm tháng Bảy, người Tày Chiêm Hóa lại giã lá gai với nếp nương làm mẻ bánh đen óng. Bánh dẻo thơm mùi lá, ngọt bùi nhân đỗ — thức quà quê được mang đi khắp nơi.",
+    story: "Rằm tháng Bảy, người Tày ở Chiêm Hóa giã lá gai với nếp nương làm bánh. Lá gai luộc giã nhuyễn trộn vào bột nếp cho bánh màu đen bóng, dẻo và thoảng mùi lá; nhân đỗ xanh với dừa, ngọt bùi, gói trong lá chuối khô. Bóc lớp lá, bánh hơi dính tay, cắn vào dẻo và mát là đúng bánh ngon; ăn với trà nóng hợp hơn ăn không.",
     originProvince: "tuyen-quang", provinceSlugs: ["tuyen-quang"],
     ingredients: ["Lá gai", "Gạo nếp", "Đỗ xanh", "Dừa", "Lá chuối"],
     flavor: "Dẻo thơm, ngọt bùi", bestTime: "Chiều",
@@ -104,8 +104,8 @@ export const northDishes: Dish[] = [
   },
   {
     id: "tra-thai-nguyen", name: "Trà Thái Nguyên", nameEn: "Thai Nguyen green tea", emoji: "🍵",
-    summary: "Chè Tân Cương 'đệ nhất danh trà' — nước xanh vàng, chát dịu rồi ngọt hậu kéo dài.",
-    story: "Đất Tân Cương với sương sớm và nắng nhẹ cho ra búp chè nhỏ, hương cốm đặc trưng. Ngồi thưởng chén trà nóng đúng kiểu 'nhất thủy, nhì trà' là trải nghiệm văn hóa không thể bỏ qua.",
+    summary: "Chè Tân Cương pha ra nước xanh vàng, chát dịu ở đầu rồi ngọt ở cổ kéo dài — loại chè người Bắc hay mang biếu nhau.",
+    story: "Vùng Tân Cương sáng nhiều sương, nắng nhẹ, cho búp chè nhỏ và hương thơm hơi giống cốm. Người Thái Nguyên pha ấm nhỏ, nước sôi già, tráng chè một lượt rồi mới rót; nước đầu chát rõ, nuốt xuống thấy ngọt dần trong cổ — cái ngọt hậu mà người uống chè hay nói. Muốn mua thì ghé thẳng đồi chè Tân Cương, xem người ta sao chè bằng tay trên chảo rồi mua tại đó, bao giờ cũng thơm hơn hàng đóng gói sẵn.",
     originProvince: "thai-nguyen", provinceSlugs: ["thai-nguyen"],
     ingredients: ["Búp chè Tân Cương", "Nước suối"],
     flavor: "Chát dịu, hương cốm, ngọt hậu", bestTime: "Sáng",
@@ -122,8 +122,8 @@ export const northDishes: Dish[] = [
   },
   {
     id: "vai-thieu-luc-ngan", name: "Vải thiều Lục Ngạn", nameEn: "Luc Ngan lychee", emoji: "🍒",
-    summary: "Vải thiều cùi dày mọng nước, ngọt lịm — mùa hè đỏ rực cả triền đồi Bắc Giang.",
-    story: "Tháng 6 về, Lục Ngạn thành 'thủ phủ vải thiều' với những dòng xe chở vải đỏ rực. Trái vải nhỏ, hạt lép, cùi giòn ngọt đậm — được xuất đi khắp thế giới nhưng ngon nhất vẫn là ăn ngay tại vườn.",
+    summary: "Vải thiều cùi dày, hạt lép, ngọt đậm — tháng 6 cả vùng Lục Ngạn đỏ màu vải, xe thồ chở vải nối nhau trên đường.",
+    story: "Mùa vải chỉ kéo dài vài tuần đầu hè, và trong vài tuần đó Lục Ngạn sống bằng vải: sáng sớm xe thồ chở từng sọt vải đỏ nối nhau ra điểm cân, đồi nào cũng có người đang hái. Trái vải thiều nhỏ hơn vải lai, vỏ mỏng, cùi dày và giòn, hạt lép gần như không có; bẻ ăn ngay dưới gốc lúc quả còn mát sương đêm, ngon hơn hẳn vải mua ở phố. Vải xuất đi khắp nơi, nhưng muốn ăn đúng vị thì phải về đúng mùa.",
     originProvince: "bac-giang", provinceSlugs: ["bac-giang"],
     ingredients: ["Vải thiều tươi"],
     flavor: "Ngọt lịm, mọng nước", bestTime: "Mùa hè (tháng 6–7)",
@@ -141,7 +141,7 @@ export const northDishes: Dish[] = [
   {
     id: "com-tu-le", name: "Cốm Tú Lệ", nameEn: "Tu Le young green rice", emoji: "🌾",
     summary: "Cốm nếp Tan Tú Lệ xanh ngọc, dẻo thơm sữa lúa non giữa thung lũng Mù Cang Chải.",
-    story: "Lúa nếp Tan gặt lúc còn ngậm sữa, rang trong chảo gang rồi giã tay ngay tại bản. Nhúm cốm xanh ăn cùng chuối chín hay chỉ nhấm với trà nóng cũng đủ nhớ mùa vàng Tây Bắc.",
+    story: "Lúa nếp Tan ở Tú Lệ gặt lúc hạt còn ngậm sữa, rang trong chảo gang rồi giã tay ngay tại bản, sàng bỏ trấu là ra cốm xanh. Cốm mới giã mềm, dẻo, thơm mùi sữa lúa non, bốc từng nhúm ăn với chuối chín hoặc nhấm nháp bên chén trà nóng. Chỉ có đúng mùa gặt, để lâu cốm cứng lại, nên gặp hàng cốm ven đường qua Tú Lệ thì mua ăn ngay chứ đừng để dành.",
     originProvince: "yen-bai", provinceSlugs: ["yen-bai"],
     ingredients: ["Nếp Tan Tú Lệ", "Lá dong"],
     flavor: "Dẻo thơm sữa lúa non", bestTime: "Mùa gặt (tháng 9–10)",
@@ -149,8 +149,8 @@ export const northDishes: Dish[] = [
   },
   {
     id: "cha-muc-ha-long", name: "Chả mực Hạ Long", nameEn: "Ha Long squid cakes", emoji: "🦑",
-    summary: "Mực mai tươi giã tay từng mẻ, chiên vàng ruộm — giòn sật đúng chất miền biển Quảng Ninh.",
-    story: "Chả mực ngon phải giã bằng tay để miếng mực còn sật. Ăn nóng cùng xôi trắng hoặc bánh cuốn, chấm tương ớt — món 'quốc hồn' của thành phố di sản bên vịnh Hạ Long.",
+    summary: "Mực mai tươi giã tay rồi chiên vàng — miếng chả nhai thấy sật từng mảnh mực, không mịn như chả xay máy.",
+    story: "Chả mực Hạ Long làm từ mực mai tươi, và thứ phân biệt hàng ngon là giã bằng tay: giã vừa đủ để thịt mực kết lại mà vẫn còn từng mảnh sật khi nhai, chả xay máy thì mịn và bở hơn. Chả nặn miếng dẹt, chiên vàng, ăn nóng với xôi trắng hoặc bánh cuốn, chấm tương ớt. Người Hạ Long ăn xôi chả mực buổi sáng; mua chả mang về cũng được, nhưng ăn tại chỗ lúc miếng chả vừa vớt khỏi chảo vẫn là ngon nhất.",
     originProvince: "quang-ninh", provinceSlugs: ["quang-ninh"],
     ingredients: ["Mực mai", "Hạt tiêu", "Nước mắm", "Xôi trắng"],
     flavor: "Giòn sật, ngọt mực tươi", bestTime: "Sáng",
@@ -158,8 +158,8 @@ export const northDishes: Dish[] = [
   },
   {
     id: "banh-da-cua", name: "Bánh đa cua", nameEn: "Hai Phong crab noodle soup", emoji: "🦀",
-    summary: "Sợi bánh đa đỏ đất cảng trong nước dùng cua đồng, gạch cua béo, chả lá lốt thơm lừng.",
-    story: "Màu đỏ nâu của sợi bánh đa Dư Hàng Kênh là dấu hiệu nhận biết tô bánh đa cua chuẩn Hải Phòng. Cua đồng giã lọc lấy gạch, thêm chả lá lốt, rau muống — đậm đà đúng chất ăn sóng nói gió.",
+    summary: "Sợi bánh đa đỏ nâu đặc trưng của Hải Phòng trong nước dùng cua đồng, có gạch cua, chả lá lốt và rau muống chần.",
+    story: "Nhìn bát bánh đa cua là nhận ra Hải Phòng ngay ở màu sợi: bánh đa đỏ nâu, to bản, làm ở Dư Hàng Kênh, trụng nước sôi vẫn dai không nát. Cua đồng giã lọc lấy nước nấu dùng, gạch cua xào hành phủ lên mặt, thêm chả lá lốt và rau muống chần xanh. Người Hải Phòng ăn sáng nhanh và sớm, hàng bánh đa cua nào cũng đông từ lúc trời còn mờ; ngồi ăn một bát ở vỉa hè là hiểu nhịp ăn uống của dân cảng.",
     originProvince: "hai-phong", provinceSlugs: ["hai-phong"],
     ingredients: ["Bánh đa đỏ", "Cua đồng", "Chả lá lốt", "Rau muống"],
     flavor: "Đậm gạch cua, thơm lá lốt", bestTime: "Sáng",
@@ -177,7 +177,7 @@ export const northDishes: Dish[] = [
   {
     id: "bun-thang-luon", name: "Bún thang lươn Phố Hiến", nameEn: "Pho Hien eel noodle soup", emoji: "🍜",
     summary: "Bát bún thang cầu kỳ của Hưng Yên với lươn đồng xào nghệ thay vị gà truyền thống.",
-    story: "Phố Hiến xưa 'thứ nhì kinh kỳ' để lại món bún thang riêng: lươn đồng om nghệ, trứng thái chỉ, giò lụa trên nền nước dùng ngọt xương. Tinh tế và hiếm nơi nào còn nấu đúng vị.",
+    story: "Phố Hiến xưa là thương cảng 'thứ nhì kinh kỳ', và còn giữ được một kiểu bún thang riêng: thay thịt gà bằng lươn đồng om nghệ, xếp lên bát cùng trứng tráng thái chỉ và giò lụa, chan nước dùng ninh xương ngọt nhẹ. Bát bún nhiều màu, vị lươn nghệ đậm hơn hẳn bún thang Hà Nội. Muốn ăn thì tìm trong thành phố Hưng Yên; ra khỏi tỉnh gần như không có quán nào nấu.",
     originProvince: "hung-yen", provinceSlugs: ["hung-yen"],
     ingredients: ["Bún", "Lươn đồng", "Trứng thái chỉ", "Giò lụa", "Nghệ"],
     flavor: "Ngọt thanh, đậm lươn nghệ", bestTime: "Sáng",
@@ -186,7 +186,7 @@ export const northDishes: Dish[] = [
   {
     id: "banh-phu-the", name: "Bánh phu thê Đình Bảng", nameEn: "Husband-wife cakes", emoji: "🎁",
     summary: "Bánh cưới truyền thống xứ Kinh Bắc — vỏ dẻo trong ánh vàng dành dành, nhân đỗ dừa ngọt bùi.",
-    story: "Từ làng Đình Bảng quê hương nhà Lý, cặp bánh vuông gói lá dong tượng trưng cho tình nghĩa vợ chồng. Vỏ bột lọc điểm sợi đu đủ giòn, nhuộm vàng bằng quả dành dành — lễ vật không thể thiếu trong đám hỏi Bắc Ninh.",
+    story: "Bánh làm ở Đình Bảng, quê hương nhà Lý, luôn đi thành cặp hai chiếc vuông gói lá dong buộc chung, nên gọi là bánh phu thê, bánh vợ chồng. Vỏ bằng bột lọc nhuộm vàng với quả dành dành, trong lớp bột dẻo có sợi đu đủ xanh giòn sật; nhân đỗ xanh với dừa. Đám hỏi ở Bắc Ninh hầu như nhà nào cũng có mâm bánh này, nhưng ngày thường ghé Đình Bảng vẫn mua được từng cặp về ăn với trà.",
     originProvince: "bac-ninh", provinceSlugs: ["bac-ninh"],
     ingredients: ["Bột lọc", "Đu đủ xanh", "Đỗ xanh", "Dừa", "Quả dành dành"],
     flavor: "Dẻo giòn, ngọt bùi", bestTime: "Lễ hỏi, chiều trà",
@@ -194,8 +194,8 @@ export const northDishes: Dish[] = [
   },
   {
     id: "su-su-tam-dao", name: "Ngọn su su Tam Đảo", nameEn: "Tam Dao chayote greens", emoji: "🥬",
-    summary: "Ngọn su su non mướt của phố núi mây mù, xào tỏi giòn ngọt — đơn giản mà gây nghiện.",
-    story: "Khí hậu mát lạnh quanh năm khiến su su Tam Đảo lên ngọn non mập khác hẳn miền xuôi. Đĩa ngọn su su xào tỏi nóng hổi giữa sương núi là 'chữ ký' của mọi bữa cơm Tam Đảo.",
+    summary: "Ngọn su su non xào tỏi — món rau có mặt trên mọi bàn ăn Tam Đảo, lên núi ai cũng gọi một đĩa.",
+    story: "Trên núi Tam Đảo mát quanh năm, su su không trồng lấy quả mà lấy ngọn: ngọn mập, lá non, luộc hay xào đều giòn và ngọt, không xơ như su su dưới xuôi. Món quen nhất là ngọn su su xào tỏi, mang ra còn nóng, ăn với cơm hay nhắm rượu đều được. Chiều sương xuống, dọc đường lên thị trấn người ta bày từng bó ngọn su su bán cho khách mang về, rẻ và tươi hơn mua ở chợ dưới.",
     originProvince: "vinh-phuc", provinceSlugs: ["vinh-phuc"],
     ingredients: ["Ngọn su su", "Tỏi", "Dầu ăn"],
     flavor: "Giòn ngọt, thơm tỏi", bestTime: "Tối",
@@ -221,8 +221,8 @@ export const northDishes: Dish[] = [
   },
   {
     id: "com-chay-ninh-binh", name: "Cơm cháy Ninh Bình", nameEn: "Ninh Binh crispy rice", emoji: "🍘",
-    summary: "Miếng cơm cháy vàng giòn rưới nước sốt thịt dê, tim cật — cặp đôi huyền thoại đất cố đô Hoa Lư.",
-    story: "Tương truyền món ăn theo chân người Ninh Bình từ cuối thế kỷ 19. Cơm nấu niêu gang cạy lớp cháy đem phơi rồi chiên phồng, chan sốt dê núi đá — giòn tan hòa vị đậm, ăn một lần là nhớ Tràng An.",
+    summary: "Miếng cơm cháy chiên phồng, giòn và nhẹ, chan sốt thịt dê núi xào tim cật — hai đặc sản Ninh Bình gộp trên một đĩa.",
+    story: "Tương truyền món này có ở Ninh Bình từ cuối thế kỷ 19. Cơm nấu niêu gang, cạy lớp cháy đáy niêu đem phơi khô rồi chiên lên cho phồng, giòn và nhẹ như bánh. Người Ninh Bình ăn miếng cháy với sốt dê: thịt dê núi đá xào tim cật, hành tây, cà chua, sốt sền sệt rưới lên hoặc để riêng chấm từng miếng. Ăn nhanh khi cháy còn giòn, để lâu sốt thấm vào là mềm; quán quanh Hoa Lư, Tràng An đều có, thường gọi kèm các món dê khác.",
     originProvince: "ninh-binh", provinceSlugs: ["ninh-binh"],
     ingredients: ["Cơm cháy", "Thịt dê núi", "Tim cật", "Hành tây", "Cà chua"],
     flavor: "Giòn tan, sốt đậm đà", bestTime: "Trưa",
@@ -231,7 +231,7 @@ export const northDishes: Dish[] = [
   {
     id: "nem-chua-thanh-hoa", name: "Nem chua Thanh Hóa", nameEn: "Thanh Hoa fermented pork rolls", emoji: "🌯",
     summary: "Cuộn nem hồng hào chua giòn gói lá chuối, kèm lá đinh lăng và tép tỏi ớt cay.",
-    story: "Thịt nạc mông giã nhuyễn trộn bì thái sợi và thính, gói lá chuối ủ ba ngày lên men tự nhiên. Nem chua xứ Thanh giòn dai, chua vừa, cay tỏi ớt — thức quà quốc dân mỗi khi ngang qua Thanh Hóa.",
+    story: "Thịt nạc mông giã nhuyễn trộn bì lợn thái sợi và thính gạo, gói kín trong lá chuối với một lát tỏi, một lát ớt, một mẩu lá đinh lăng, để ba ngày cho lên men tự nhiên. Nem chín có màu hồng, ăn giòn dai, chua vừa, thơm thính; chua gắt là nem đã quá ngày. Xe khách qua Thanh Hóa dừng chỗ nào cũng có người bán nem từng chục; mua về ăn với vài tép tỏi sống là cách người xứ Thanh hay ăn.",
     originProvince: "thanh-hoa", provinceSlugs: ["thanh-hoa"],
     ingredients: ["Thịt nạc mông", "Bì lợn", "Thính gạo", "Lá đinh lăng", "Tỏi ớt"],
     flavor: "Chua giòn, cay tỏi ớt", bestTime: "Chiều",

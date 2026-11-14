@@ -59,7 +59,7 @@ export const redRiverDeltaDepthDestinations: Destination[] = [
     ],
     travelTips: [
       "Đi đêm rằm tháng Giêng nếu muốn dự lễ phát lương, nhưng chuẩn bị tinh thần rất đông.",
-      "Kết hợp chùa Tam Chúc trong cùng một ngày.",
+      "Ghép cùng chùa Tam Chúc trong một ngày: đền xem nhanh, dành phần lớn thời gian cho Tam Chúc.",
     ],
     bestTime: "Rằm tháng Giêng âm lịch",
     visitDuration: "1 giờ",
@@ -192,7 +192,7 @@ export const redRiverDeltaDepthDestinations: Destination[] = [
       "Cách Hà Nội khoảng 30km về phía đông.",
     ],
     travelTips: [
-      "Đi xe đạp vòng quanh làng: đường hẹp, đi bộ hoặc xe đạp hợp hơn ô tô.",
+      "Để xe ngoài cổng làng rồi đi bộ hoặc mượn xe đạp: đường trong làng hẹp, ô tô không tiện.",
       "Ghé chùa Nôm buổi sáng, khi ánh sáng vào thẳng gian đặt tượng đất.",
     ],
     bestTime: "Tháng 9 đến tháng 11",
@@ -217,7 +217,7 @@ export const redRiverDeltaDepthDestinations: Destination[] = [
     summary:
       "Ngôi chùa thời Trần ở làng Tức Mặc — đất phát tích nhà Trần — với tháp Phổ Minh mười bốn tầng.",
     story:
-      "Tức Mặc là quê gốc của nhà Trần, và chùa Phổ Minh là ngôi chùa của hoàng tộc. Điểm khiến người ta nhớ mãi là cây tháp đứng giữa sân: mười bốn tầng, cao gần hai mươi mét, chân tháp bằng đá xanh chạm sóng nước và hoa sen, phần trên xây gạch mộc đã ngả màu thời gian. Tháp dựng đầu thế kỷ 14 để đặt xá lỵ vua Trần Nhân Tông sau khi ông viên tịch ở Yên Tử — sợi dây nối thẳng ngôi chùa đồng bằng này với ngọn núi thiền phía đông bắc. Trong chùa còn bộ cánh cửa gỗ chạm rồng thời Trần, hiện vật gỗ cổ hiếm hoi còn sót của một triều đại.",
+      "Tức Mặc là quê gốc của nhà Trần, và chùa Phổ Minh là ngôi chùa của hoàng tộc. Điểm khiến người ta nhớ mãi là cây tháp đứng giữa sân: mười bốn tầng, cao gần hai mươi mét, chân tháp bằng đá xanh chạm sóng nước và hoa sen, phần trên xây gạch mộc đã xám màu. Tháp dựng đầu thế kỷ 14 để đặt xá lỵ vua Trần Nhân Tông sau khi ông viên tịch ở Yên Tử — sợi dây nối thẳng ngôi chùa đồng bằng này với ngọn núi thiền phía đông bắc. Trong chùa còn bộ cánh cửa gỗ chạm rồng thời Trần, hiện vật gỗ cổ hiếm hoi còn sót của một triều đại.",
     facts: [
       "Chùa nằm ở làng Tức Mặc, cách thành phố Nam Định khoảng 5km về phía bắc.",
       "Tức Mặc là quê hương phát tích của nhà Trần.",

@@ -17,7 +17,7 @@ export const daLatCityDestinations: Destination[] = [
     story:
       "Hồ Xuân Hương không phải hồ tự nhiên: người Pháp đắp đập chặn dòng suối Cam Ly những năm 1920 để tạo ra nó, và toàn bộ Đà Lạt sau đó được quy hoạch quanh mặt nước này. Hồ cong hình lưỡi liềm, đường vòng quanh dài chừng năm cây số, hai bên là hàng thông và những gốc mai anh đào — loài hoa nở hồng cả bờ hồ vào khoảng tháng Giêng. Sáng sớm mặt hồ bốc sương và người Đà Lạt chạy bộ vòng quanh; chiều tối, đây là chỗ ngồi cà phê nhìn ra nước. Gần như mọi điểm đến khác trong thành phố đều đo khoảng cách từ cái hồ này.",
     facts: [
-      "Hồ là hồ nhân tạo, hình thành từ việc đắp đập chặn dòng suối Cam Ly những năm 1920.",
+      "Đây là hồ nhân tạo, hình thành khi người Pháp đắp đập chặn suối Cam Ly những năm 1920.",
       "Hồ cong hình trăng lưỡi liềm, đường vòng quanh dài khoảng 5km.",
       "Mai anh đào quanh bờ hồ nở rộ vào khoảng tháng Giêng.",
       "Quy hoạch trung tâm Đà Lạt được tổ chức xoay quanh mặt hồ này.",
@@ -186,7 +186,7 @@ export const daLatCityDestinations: Destination[] = [
     ],
     travelTips: [
       "Đây là nhà thờ đang hoạt động — tránh giờ lễ và ăn mặc kín đáo.",
-      "Vào buổi sáng khi nắng xuyên qua các ô kính màu ở phía đông.",
+      "Đi buổi sáng, lúc nắng xuyên qua dãy kính màu phía đông và đổ màu xuống lòng nhà thờ.",
     ],
     bestTime: "Buổi sáng, quanh năm",
     visitDuration: "30 - 45 phút",
@@ -250,7 +250,7 @@ export const daLatCityDestinations: Destination[] = [
     ],
     travelTips: [
       "Đi bằng tàu từ ga Đà Lạt tới Trại Mát rồi đi bộ sang chùa — cách tới thú vị nhất.",
-      "Khu mười tám tầng địa ngục tối và hẹp; không hợp với trẻ nhỏ dễ sợ.",
+      "Khu mười tám tầng địa ngục tối và hẹp; trẻ nhỏ hay sợ thì đừng dẫn xuống.",
     ],
     bestTime: "Quanh năm, buổi sáng",
     visitDuration: "1 giờ",

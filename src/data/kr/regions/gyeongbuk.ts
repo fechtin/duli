@@ -24,7 +24,7 @@ export const gyeongbukDestinations: Destination[] = [
     travelTips: [
       "Xem lịch diễn múa mặt nạ trước khi đi.",
       "Leo lên vách Buyongdae bên kia sông để nhìn toàn cảnh làng.",
-      "Andong cũng nổi tiếng với gà hầm jjimdak và rượu soju Andong.",
+      "Đã tới Andong thì ăn gà hầm jjimdak và thử soju Andong, hai thứ xứ này làm ngon nhất.",
     ],
     bestTime: "Tháng 9–10 (lễ hội mặt nạ Andong)",
     visitDuration: "3 giờ",
@@ -57,7 +57,7 @@ export const gyeongbukDestinations: Destination[] = [
     ],
     travelTips: [
       "Đi cùng ngày với làng Hahoe nếu ở Andong.",
-      "Rất vắng vào ngày thường — thời điểm tốt để cảm nhận sự tĩnh lặng.",
+      "Ngày thường gần như không có ai — đi lúc đó mới đúng cái yên mà ngôi trường này được dựng để có.",
       "Mùa thu lá đỏ soi bóng hồ trước trường rất đẹp.",
     ],
     bestTime: "Tháng 10–11",

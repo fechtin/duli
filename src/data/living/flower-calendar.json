@@ -35,9 +35,9 @@
     { "destinationId": "ha-giang-loop",      "flower": "Hoa dong riềng đỏ","icon":"🔴" }
   ],
   "8":  [
-    { "destinationId": "mu-cang-chai-terraces","flower":"Lúa chuyển vàng đầu","icon":"🌾"},
+    { "destinationId": "mu-cang-chai-terraces","flower":"Lúa bắt đầu ngả vàng","icon":"🌾"},
     { "destinationId": "ha-giang-loop",      "flower": "Hoa tam giác mạch nở sớm","icon":"🌼"},
-    { "destinationId": "sapa-terraces",      "flower": "Ruộng bậc thang chín dần","icon":"🌾"}
+    { "destinationId": "sapa-terraces",      "flower": "Lúa chín dần","icon":"🌾"}
   ],
   "9":  [
     { "destinationId": "mu-cang-chai-terraces","flower":"Lúa chín vàng rực","icon":"🌾"},
@@ -46,7 +46,7 @@
     { "destinationId": "ninh-binh-trang-an", "flower": "Lúa vàng giữa núi","icon":"🌾"}
   ],
   "10": [
-    { "destinationId": "ha-giang-loop",      "flower": "Hoa tam giác mạch rực nhất","icon":"🌼"},
+    { "destinationId": "ha-giang-loop",      "flower": "Tam giác mạch nở rộ nhất","icon":"🌼"},
     { "destinationId": "da-lat-city",        "flower": "Hoa dã quỳ vàng", "icon": "🌻" },
     { "destinationId": "moc-chau-plateau",   "flower": "Rừng lá vàng đỏ", "icon": "🍂" }
   ],
