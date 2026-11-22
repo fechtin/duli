@@ -29,7 +29,9 @@ từng nước" (2026-11-14, phiên vivel-55).
 - [x] Món VN (149): zh + ja tự viết lại 22-11 (scratchpad bị dọn, mất bản agent chuẩn bị → viết lại từ VI)
 - [x] Kiểm: guard cấu trúc, check:zh, check:content, check:i18n, typecheck, 364 test xanh
 - [x] Tổng kết: `tasks/048-zhja-review-facts.md`; lessons 048; memory `vivel-zhja-copy-review`
-- [ ] Còn lại: `kr/i18n/{gangwon,gyeongnam,jeju}.ja.ts` (である調, 88 câu); 27 destination VI nội tuyến
+- [x] 27 destination VI nội tuyến trong `src/data/destinations.ts` (047 bỏ sót) viết lại 23-11: 115 chuỗi,
+  guard HEAD vs working tree 0 lỗi, facts giữ nguyên số liệu, sáo ngữ về 0 (chưa commit)
+- [ ] Còn lại: `kr/i18n/{gangwon,gyeongnam,jeju}.ja.ts` (である調, 88 câu)
 
 ## Review
 

@@ -60,17 +60,18 @@ export const destinations: Destination[] = [
     type: "mountain",
     lng: 105.3133,
     lat: 23.3617,
-    summary: "Điểm cực Bắc thiêng liêng của Tổ quốc, nơi lá cờ đỏ sao vàng tung bay giữa trời cao nguyên đá.",
+    summary:
+      "Cột cờ trên đỉnh núi Rồng, điểm cực Bắc của đất nước; leo hết bậc đá thì cả cao nguyên đá và đường biên theo sông Nho Quế mở ra dưới chân.",
     story:
-      "Đứng trên đỉnh Lũng Cú, gió từ biên giới thổi qua mang theo cái lạnh trong veo của vùng cao. Lá cờ rộng 54m² — tượng trưng cho 54 dân tộc anh em — kiêu hãnh phấp phới trên nền trời. Leo hết 839 bậc đá, cả cao nguyên đá Đồng Văn mở ra dưới chân bạn: những thửa ruộng bậc thang, bản làng người Mông, và đường biên giới uốn lượn theo dòng Nho Quế.",
+      "Lũng Cú là chỗ xa nhất về phía bắc mà bạn có thể đứng trên đất Việt Nam, và cảm giác đó rõ nhất khi gió từ bên kia biên giới thổi qua, lạnh trong veo kể cả giữa hè. Lá cờ rộng 54m², người ta hay nhắc là tượng trưng cho 54 dân tộc, từ dưới chân núi đã thấy, lên gần thì nghe cả tiếng vải đập trong gió. Đường lên là 839 bậc đá, đi chậm, nghỉ vài chặng là tới. Trên đỉnh, cao nguyên đá Đồng Văn trải ra một màu xám xanh, lác đác ruộng bậc thang và bản người Mông, dòng Nho Quế uốn theo đường biên. Hai cái hồ nhỏ dưới chân núi mà dân gọi là mắt rồng cũng chỉ thấy rõ từ trên này.",
     facts: [
       "Cột cờ cao 33,15m, đặt trên đỉnh núi Rồng ở độ cao gần 1.470m.",
       "Lá cờ có diện tích 54m², tượng trưng cho 54 dân tộc Việt Nam.",
-      "Từ đỉnh cột cờ có thể nhìn thấy hai hồ nước gọi là 'mắt rồng'.",
+      "Từ đỉnh cột cờ nhìn xuống thấy hai hồ nước mà dân địa phương gọi là 'mắt rồng'.",
     ],
     travelTips: [
-      "Mang theo áo ấm — đỉnh núi lộng gió và lạnh kể cả mùa hè.",
-      "Đi sáng sớm để tránh sương mù che tầm nhìn.",
+      "Mang áo ấm kể cả mùa hè: trên đỉnh gió lộng, lạnh hơn dưới thị trấn nhiều.",
+      "Lên sớm lúc trời còn quang; sương mù ở đây kéo lên che kín tầm nhìn khá thường.",
     ],
     bestTime: "Tháng 10–12 (mùa hoa tam giác mạch) hoặc tháng 9 (mùa lúa chín)",
     visitDuration: "Nửa ngày",
@@ -92,17 +93,18 @@ export const destinations: Destination[] = [
     type: "mountain",
     lng: 105.2667,
     lat: 23.2333,
-    summary: "Một trong 'tứ đại đỉnh đèo' của Việt Nam, vách đá dựng đứng bên dòng Nho Quế xanh ngọc.",
+    summary:
+      "Đoạn đèo trên đường Hạnh Phúc giữa Đồng Văn và Mèo Vạc, một bên vách đá, một bên vực sông Nho Quế xanh ngọc; được xếp vào 'tứ đại đỉnh đèo'.",
     story:
-      "Mã Pì Lèng là cung đường khiến mọi tay lái phải nín thở. Con đường Hạnh Phúc men theo vách núi, một bên là đá tai mèo sừng sững, một bên là vực sâu hun hút nơi dòng Nho Quế chảy như một dải lụa xanh. Người ta nói đứng ở đây mới thấy con người thật nhỏ bé, còn thiên nhiên thì vĩ đại đến nhường nào.",
+      "Mã Pì Lèng là đoạn đường mà người lái nào cũng tự giảm ga. Đường Hạnh Phúc bám vách núi, bên này là đá tai mèo dựng đứng, bên kia là vực rơi thẳng xuống sông Nho Quế, nước xanh màu ngọc đến mức nhìn như không thật. Dừng ở điểm ngắm giữa đèo, gió hút từ hẻm vực lên, bạn mới thấy con đường mình vừa đi chỉ là một vạch mảnh cắt vào núi. Tên đèo theo tiếng Mông là 'sống mũi con ngựa', nhìn cái sườn núi gồ lên giữa hai bên dốc là hiểu vì sao. Nếu còn thời gian, xuống bến đi thuyền một vòng hẻm Tu Sản, từ mặt nước ngước lên hai vách đá cao hút, cảm giác khác hẳn lúc đứng trên đèo.",
     facts: [
       "Đèo dài khoảng 20km, ở độ cao gần 1.500m.",
       "Tên 'Mã Pì Lèng' theo tiếng Mông nghĩa là 'sống mũi con ngựa'.",
       "Hẻm vực Tu Sản bên dưới là hẻm vực sâu nhất Đông Nam Á.",
     ],
     travelTips: [
-      "Thuê thuyền trên sông Nho Quế để ngắm đèo từ dưới lên — góc nhìn ngoạn mục.",
-      "Lái xe chậm và cẩn thận, đặc biệt khi trời mưa.",
+      "Xuống bến đi thuyền sông Nho Quế một vòng hẻm Tu Sản; ngước từ dưới lên nhìn đèo và vách đá còn ấn tượng hơn trên đường.",
+      "Chạy chậm, nhất là lúc mưa và sương; đường hẹp, nhiều khúc cua gấp, xe tải vẫn qua lại.",
     ],
     bestTime: "Tháng 9–11, trời khô ráo, ít sương",
     visitDuration: "2–3 giờ",
@@ -123,15 +125,19 @@ export const destinations: Destination[] = [
     type: "village",
     lng: 105.3633,
     lat: 23.2783,
-    summary: "Khu phố cổ trăm tuổi giữa lòng cao nguyên đá, nơi nhịp sống vùng cao chậm rãi và ấm áp.",
+    summary:
+      "Dãy nhà trình tường, mái ngói âm dương hơn trăm năm tuổi giữa cao nguyên đá; tối lên đèn và sáng Chủ nhật họp chợ phiên là hai lúc đáng ở lại.",
     story:
-      "Khi màn đêm buông xuống, những ngôi nhà trình tường mái ngói âm dương ở Đồng Văn lên đèn lồng đỏ. Quán cà phê phố cổ tỏa hương, người Mông, người Tày, người Hoa ngồi bên nhau. Phiên chợ cuối tuần là cả một thế giới sắc màu — váy áo thổ cẩm, tiếng khèn, và những nụ cười hồn hậu của người vùng cao.",
+      "Phố cổ Đồng Văn chỉ dài vài dãy nhà, nhưng là nhà trình tường đất, mái ngói âm dương đã xỉn màu cả thế kỷ, nép dưới vách núi đá. Chiều muộn các nhà treo đèn lồng, mấy quán cà phê trong nhà cổ mở cửa, khách ngồi lẫn với người Mông, người Tày, người Hoa trong phố. Sáng Chủ nhật chợ phiên họp ngay cạnh phố: váy áo thổ cẩm, tiếng khèn, chảo thắng cố sôi từ sớm, người từ các bản xa đi bộ hay chạy xe máy xuống từ tờ mờ. Đi Hà Giang mà chỉ ghé Đồng Văn buổi trưa thì chưa gặp Đồng Văn; ở lại một đêm, sáng ra đúng phiên chợ, mới thấy phố này sống thế nào.",
     facts: [
       "Khu phố cổ hình thành từ đầu thế kỷ 20.",
       "Kiến trúc pha trộn giữa người Mông, Tày và Hoa.",
       "Chợ phiên Đồng Văn họp vào Chủ nhật hằng tuần.",
     ],
-    travelTips: ["Ở lại một đêm để cảm nhận phố cổ lên đèn.", "Thử thắng cố và rượu ngô của người Mông."],
+    travelTips: [
+      "Ở lại một đêm trong phố cổ: lúc đèn lồng lên và quán cà phê nhà cổ mở là lúc phố dễ chịu nhất.",
+      "Thử thắng cố và rượu ngô ở chợ phiên, ngồi chung bàn với người đi chợ; chọn chảo nào đông người địa phương.",
+    ],
     bestTime: "Cuối tuần để kịp phiên chợ",
     visitDuration: "Nửa ngày",
     ticket: "",
@@ -153,17 +159,18 @@ export const destinations: Destination[] = [
     type: "mountain",
     lng: 103.8438,
     lat: 22.3361,
-    summary: "Thị trấn trong mây, nơi ruộng bậc thang trải dài và những bản làng người Mông, Dao ẩn hiện trong sương.",
+    summary:
+      "Thị trấn trên sườn Hoàng Liên Sơn, sương kéo qua phố từng đợt; quanh đó là ruộng bậc thang Mường Hoa và bản người Mông, người Dao.",
     story:
-      "Sa Pa đón bạn bằng một làn sương mỏng và cái se lạnh dễ chịu. Buổi sáng, mây luồn qua những thung lũng ruộng bậc thang vàng óng. Người phụ nữ Mông gùi rau xuống chợ, trẻ con má hồng cười giòn tan. Khi hoàng hôn nhuộm tím dãy Hoàng Liên Sơn, Sa Pa trở nên yên bình đến nao lòng.",
+      "Sa Pa đón bạn bằng một đợt sương kéo ngang phố và cái lạnh phải mặc thêm áo ngay khi xuống xe, kể cả mùa hè. Thị trấn giờ đông và nhiều khách sạn, nhưng đi vài cây số xuống thung lũng Mường Hoa là khác hẳn: ruộng bậc thang xếp từ đáy thung lên tới chân mây, mùa lúa chín vàng từng tầng, phụ nữ Mông gùi rau đi dọc đường ra chợ. Trời quang thì từ phố nhìn thấy đỉnh Fansipan; muốn lên có cáp treo đi thẳng, hoặc leo bộ với người dẫn đường. Chiều muộn mây sà xuống nhuộm dãy núi một màu tím xám, phố lên đèn, lúc đó Sa Pa yên hơn hẳn ban ngày.",
     facts: [
       "Sa Pa nằm ở độ cao khoảng 1.500–1.650m.",
-      "Là cửa ngõ chinh phục Fansipan — 'nóc nhà Đông Dương' cao 3.143m.",
+      "Là cửa ngõ lên Fansipan, 'nóc nhà Đông Dương' cao 3.143m.",
       "Ruộng bậc thang Sa Pa từng được tạp chí du lịch quốc tế bình chọn đẹp nhất thế giới.",
     ],
     travelTips: [
-      "Mùa lúa chín (tháng 9) là thời điểm ruộng bậc thang đẹp nhất.",
-      "Đi cáp treo hoặc leo bộ lên Fansipan tùy sức khỏe.",
+      "Mùa lúa chín tháng 9 là lúc ruộng bậc thang Mường Hoa đẹp nhất, nhưng cũng đông nhất; đặt phòng trước.",
+      "Chỉ có một ngày thì lên Fansipan bằng cáp treo; leo bộ cần sức khỏe và người dẫn đường, mất vài ngày.",
     ],
     bestTime: "Tháng 9 (lúa chín) hoặc tháng 3–5 (trời trong)",
     visitDuration: "2 ngày",
@@ -187,17 +194,18 @@ export const destinations: Destination[] = [
     type: "unesco",
     lng: 107.0,
     lat: 20.9101,
-    summary: "Kỳ quan thiên nhiên thế giới với hàng nghìn hòn đảo đá vôi nhô lên giữa làn nước xanh ngọc bích.",
+    summary:
+      "Vịnh đá vôi với khoảng 1.600 hòn đảo nhô lên khỏi mặt nước; ngủ một đêm trên tàu để thấy vịnh lúc vắng là cách đi đáng nhất.",
     story:
-      "Truyền thuyết kể rằng Rồng Mẹ đã hạ xuống vùng biển này, nhả ra những viên ngọc hóa thành nghìn hòn đảo che chắn cho người dân. Hôm nay, khi con thuyền lướt nhẹ qua những khối đá vôi phủ rêu, len lỏi vào hang động kỳ ảo, bạn sẽ hiểu vì sao Hạ Long là niềm tự hào của Việt Nam. Bình minh trên vịnh, mặt nước phẳng lặng như gương, là khoảnh khắc khó quên.",
+      "Người Hạ Long kể vịnh này là nơi rồng mẹ hạ xuống, nhả ngọc thành đảo che cho dân, nên mới có tên 'rồng hạ'. Truyền thuyết nghe cho vui, còn thực tế là hàng nghìn khối đá vôi đứng lên từ mặt nước, cái nào cũng phủ cây xanh, chân đá bị sóng khoét hõm vào. Tàu ra vịnh thường chạy chung tuyến, ban ngày đông, nhưng cứ ngủ lại một đêm trên tàu: chiều tối tàu neo trong vụng vắng, sáng ra mặt vịnh phẳng như gương, đảo đá hiện lờ mờ trong sương rồi rõ dần. Chèo kayak luồn qua các hang thủng dưới chân đảo, bên kia thường là một vụng nước kín và bãi cát nhỏ chẳng ai tới. Đi nhanh một ngày cũng thấy vịnh, nhưng chỉ có qua đêm bạn mới thấy vịnh lúc không có ai.",
     facts: [
       "Được UNESCO công nhận là Di sản thiên nhiên thế giới năm 1994.",
       "Vịnh có khoảng 1.600 hòn đảo lớn nhỏ.",
       "'Hạ Long' nghĩa là 'rồng hạ xuống'.",
     ],
     travelTips: [
-      "Ngủ đêm trên du thuyền để ngắm bình minh và hoàng hôn trên vịnh.",
-      "Chèo kayak vào các hang để khám phá những bãi tắm ẩn.",
+      "Chọn tour ngủ đêm trên tàu: bình minh và chiều tối trên vịnh là lúc đẹp và vắng nhất, tàu đi trong ngày không kịp thấy.",
+      "Chèo kayak chui qua các hang thủng dưới chân đảo; phía trong thường có vụng kín và bãi cát nhỏ ít người.",
     ],
     bestTime: "Tháng 10–12, biển êm và trời trong",
     visitDuration: "1–2 ngày",
@@ -221,17 +229,18 @@ export const destinations: Destination[] = [
     type: "unesco",
     lng: 105.9167,
     lat: 20.25,
-    summary: "‘Vịnh Hạ Long trên cạn’ — những dòng sông uốn lượn qua núi đá vôi và hang động huyền bí.",
+    summary:
+      "Đò chèo tay đưa bạn qua các hang xuyên núi đá vôi và thung lũng nối nhau ở Ninh Bình; dân hay gọi là 'Hạ Long trên cạn'.",
     story:
-      "Ngồi trên chiếc thuyền nan, người lái đò khẽ khua mái chèo đưa bạn trôi giữa khung cảnh như tranh thủy mặc. Thuyền luồn qua những hang động tối, nơi thạch nhũ rủ xuống chạm mặt nước, rồi bất ngờ mở ra một thung lũng xanh mướt. Tiếng chim, tiếng nước, và sự tĩnh lặng tuyệt đối khiến Tràng An trở thành chốn bình yên hiếm có.",
+      "Ở Tràng An bạn ngồi đò, người chèo đứng phía sau, mái chèo khua rất nhẹ. Đò đi theo sông len giữa núi đá vôi rồi chui vào hang: trong hang tối và mát, nhũ đá rủ sát đầu, có đoạn phải cúi; ra khỏi hang là một thung lũng khác hoàn toàn, nước lặng, cỏ lau và vách đá vây quanh. Cứ thế hết hang này tới thung kia, vài tiếng mà không thấy chán. Tiếng động duy nhất là chim và nước rỏ từ mái chèo, nhiều người lái đò còn kể chuyện kinh đô Hoa Lư xưa nằm quanh đây. Đi Tràng An nên để sức leo Hang Múa, từ trên đỉnh nhìn xuống mới thấy cả cái mê cung sông và núi mình vừa đi qua.",
     facts: [
       "Di sản hỗn hợp văn hóa và thiên nhiên thế giới được UNESCO công nhận năm 2014.",
       "Có hơn 30 hang động xuyên thủy.",
       "Từng là kinh đô Hoa Lư của nước Đại Cồ Việt thế kỷ 10.",
     ],
     travelTips: [
-      "Mỗi tuyến đò kéo dài 2–3 giờ, hãy mang nón và nước.",
-      "Ghé Hang Múa leo 500 bậc để ngắm toàn cảnh từ trên cao.",
+      "Mỗi tuyến đò kéo dài 2–3 giờ trên đò không mái; đội nón và mang nước.",
+      "Ghé Hang Múa, leo 500 bậc lên đỉnh để nhìn toàn cảnh sông uốn giữa núi đá.",
     ],
     bestTime: "Tháng 1–3 hoặc mùa lúa chín tháng 5–6",
     visitDuration: "Nửa ngày",
@@ -255,17 +264,18 @@ export const destinations: Destination[] = [
     type: "lake",
     lng: 105.8525,
     lat: 21.0287,
-    summary: "Trái tim của Hà Nội ngàn năm, nơi Tháp Rùa soi bóng và truyền thuyết trả gươm còn vang vọng.",
+    summary:
+      "Hồ giữa trung tâm Hà Nội với Tháp Rùa nhỏ giữa nước và cầu Thê Húc đỏ dẫn vào đền Ngọc Sơn; cuối tuần quanh hồ thành phố đi bộ.",
     story:
-      "Sáng sớm, người Hà Nội tập thể dục quanh hồ, hàng liễu rủ soi bóng nước. Cầu Thê Húc đỏ rực dẫn vào đền Ngọc Sơn. Tương truyền vua Lê Lợi đã trả lại thanh gươm thần cho Rùa Vàng ở chính hồ này — vì thế hồ mang tên 'Hoàn Kiếm', nghĩa là trả gươm. Tối cuối tuần, phố quanh hồ thành phố đi bộ, rộn ràng tiếng cười và âm nhạc.",
+      "Hồ Hoàn Kiếm không lớn, đi bộ một vòng không lâu, nhưng đời sống Hà Nội dồn cả về đây. Sáng sớm người già tập thể dục, hàng liễu rủ xuống mặt nước, Tháp Rùa đứng một mình giữa hồ. Cầu Thê Húc sơn đỏ dẫn vào đền Ngọc Sơn trên hòn đảo nhỏ. Chuyện trả gươm thì ai ở Hà Nội cũng kể được: vua Lê Lợi đi thuyền trên hồ, rùa vàng nổi lên đòi lại gươm thần, nên hồ mang tên Hoàn Kiếm, nghĩa là trả gươm. Tối thứ Sáu tới Chủ nhật các phố quanh hồ cấm xe, trẻ con đạp xe điện, nhóm nhạc đường phố dựng loa, hàng kem Tràng Tiền gần đó bán không kịp.",
     facts: [
       "Tên cũ là hồ Lục Thủy vì nước có màu xanh quanh năm.",
       "Cầu Thê Húc nghĩa là 'nơi đậu ánh sáng ban mai'.",
       "Đền Ngọc Sơn thờ Hưng Đạo Đại Vương Trần Quốc Tuấn.",
     ],
     travelTips: [
-      "Đi dạo phố đi bộ vào tối thứ Sáu đến Chủ nhật.",
-      "Thử cà phê trứng và kem Tràng Tiền gần hồ.",
+      "Ra hồ tối thứ Sáu đến Chủ nhật, khi các phố quanh hồ thành phố đi bộ.",
+      "Ghé quán cà phê trứng gần hồ và kem Tràng Tiền ngay sát đó; cả hai đều trong tầm đi bộ.",
     ],
     bestTime: "Mùa thu (tháng 9–11), tiết trời mát dịu",
     visitDuration: "1–2 giờ",
@@ -285,15 +295,19 @@ export const destinations: Destination[] = [
     type: "city",
     lng: 105.8497,
     lat: 21.0333,
-    summary: "Mê cung 36 phố phường, nơi mỗi con phố từng mang tên một nghề thủ công truyền thống.",
+    summary:
+      "Khu 36 phố phường cạnh hồ Hoàn Kiếm, tên phố còn mang chữ 'Hàng' theo nghề xưa; đi bộ là cách duy nhất hiểu được chỗ này.",
     story:
-      "Lạc vào phố cổ là lạc vào một Hà Nội của những thế kỷ trước. Hàng Bạc, Hàng Mã, Hàng Gai — mỗi cái tên kể một câu chuyện nghề. Mùi phở thơm lừng buổi sáng, tiếng rao hàng, những ngôi nhà ống mái rêu phong. Ngồi vỉa hè nhâm nhi cốc bia hơi, bạn sẽ thấy nhịp sống Hà Nội vừa hối hả vừa thong dong.",
+      "Phố cổ Hà Nội là một mạng phố hẹp, ngõ thông nhau, dễ lạc mà lạc cũng không sao vì đi một lúc lại gặp hồ. Tên phố giữ nghề cũ: Hàng Bạc, Hàng Mã, Hàng Gai, dù giờ nhiều phố đã bán thứ khác; Hàng Mã vẫn bán đồ giấy, trước Trung thu và Tết thì rực cả phố. Sáng, mùi phở bốc từ các quán vỉa hè, xe máy chen giữa người đi bộ, tiếng rao hàng rong xen vào. Nhà ống sâu hun hút, mặt tiền hẹp vài mét, mái ngói bám rêu. Chiều tối ngồi ghế nhựa ở góc phố uống bia hơi, nhìn phố đổi từ chợ búa sang ăn chơi trong vòng một tiếng, bạn sẽ hiểu cái vừa vội vừa thong thả của Hà Nội.",
     facts: [
       "Khu phố cổ có 36 phố nghề hình thành từ thế kỷ 15.",
       "Mỗi phố 'Hàng' từng chuyên bán một mặt hàng riêng.",
-      "Phở, bún chả và cà phê trứng đều là đặc sản nơi đây.",
+      "Phở, bún chả và cà phê trứng đều có quán nổi tiếng trong khu phố cổ.",
     ],
-    travelTips: ["Khám phá bằng xích lô hoặc đi bộ.", "Thử bún chả trưa và phở sáng."],
+    travelTips: [
+      "Đi bộ là tốt nhất; muốn nghỉ chân thì thuê xích lô một vòng, thỏa thuận giá trước khi lên.",
+      "Phở ăn sáng, bún chả ăn trưa: quán phở ngon thường chỉ bán buổi sáng, quán bún chả bán buổi trưa.",
+    ],
     bestTime: "Mùa thu Hà Nội",
     visitDuration: "Nửa ngày",
     ticket: "",
@@ -313,17 +327,18 @@ export const destinations: Destination[] = [
     type: "unesco",
     lng: 107.5776,
     lat: 16.4698,
-    summary: "Kinh thành của 13 đời vua Nguyễn, trầm mặc và cổ kính bên dòng sông Hương thơ mộng.",
+    summary:
+      "Kinh thành của 13 vua Nguyễn bên sông Hương, tường gạch rêu phủ, điện và sân chầu còn lại sau chiến tranh; đi bộ trong Đại Nội mất cả buổi.",
     story:
-      "Bước qua Ngọ Môn, bạn lùi về một thời vàng son của triều Nguyễn. Những điện rồng, sân chầu, tường thành rêu phong kể câu chuyện của một vương triều. Chiều Huế buông xuống chậm rãi, tiếng chuông chùa Thiên Mụ vọng qua sông Hương, một điệu Nam ai man mác. Huế không ồn ào — Huế khiến lòng người lắng lại.",
+      "Qua Ngọ Môn là vào Đại Nội, nắng Huế đổ xuống sân chầu lát đá, điện Thái Hòa với hàng cột sơn son phía trước. Đi sâu vào trong, nhiều khu chỉ còn nền và tường gạch phủ rêu vì chiến tranh phá mất gần hết; vài điện đã được dựng lại, mấy chỗ khác để nguyên cỏ mọc, và chính những khoảng trống đó kể chuyện vương triều rõ hơn các điện mới sơn. Huế đi chậm: chiều muộn ra bờ sông Hương, nghe chuông chùa Thiên Mụ vọng từ phía trên, tối lên thuyền nghe ca Huế, điệu Nam ai kéo dài buồn buồn. Thành phố này không ồn, nên nếu bạn vừa từ Đà Nẵng tới, phải mất nửa ngày mới quen nhịp.",
     facts: [
       "Quần thể di tích Cố đô Huế được UNESCO công nhận năm 1993.",
       "Là kinh đô Việt Nam thời nhà Nguyễn (1802–1945).",
       "Kinh thành được xây theo nguyên tắc phong thủy với sông Hương làm minh đường.",
     ],
     travelTips: [
-      "Đi thuyền rồng nghe ca Huế trên sông Hương buổi tối.",
-      "Thử các món cung đình: bún bò Huế, bánh bèo, chè Huế.",
+      "Tối lên thuyền rồng trên sông Hương nghe ca Huế; mua vé ở bến thuyền hoặc nhờ khách sạn đặt.",
+      "Thử bún bò Huế buổi sáng, bánh bèo buổi chiều và chè Huế buổi tối; người Huế ăn mỗi món một giờ khác nhau.",
     ],
     bestTime: "Tháng 1–4, tránh mùa mưa cuối năm",
     visitDuration: "Nửa ngày",
@@ -347,15 +362,19 @@ export const destinations: Destination[] = [
     type: "bridge",
     lng: 107.9883,
     lat: 15.9953,
-    summary: "Cây cầu được nâng đỡ bởi đôi bàn tay khổng lồ, lơ lửng giữa mây trên đỉnh Bà Nà.",
+    summary:
+      "Cầu đi bộ trên núi Bà Nà được hai bàn tay đá khổng lồ đỡ, ở độ cao khoảng 1.400m; lên bằng cáp treo trong khu du lịch Bà Nà.",
     story:
-      "Xuất hiện như trong một giấc mơ, Cầu Vàng vươn ra giữa không trung, được nâng bởi hai bàn tay đá rêu phong khổng lồ. Đứng giữa cầu, mây trôi dưới chân, cả vùng núi Bà Nà trải ra mênh mông. Khoảnh khắc ấy khiến cả thế giới phải trầm trồ khi những bức ảnh đầu tiên lan truyền năm 2018.",
+      "Cầu Vàng dài gần 150m, uốn một vòng cung bám sườn núi Bà Nà, hai bàn tay đá to như căn nhà đỡ bên dưới, bề mặt làm cho rêu bám như đã ở đó trăm năm dù cầu mới xây năm 2018. Lên đến đây bằng cáp treo, bước khỏi khoang là lạnh hơn Đà Nẵng dưới chân núi hẳn, có lúc mây kéo qua cầu, nhìn nhau còn mờ. Trời quang thì nhìn xuống cả vùng đồi và xa xa là biển. Ảnh cầu lan khắp thế giới từ hè 2018, nên giờ cầu lúc nào cũng đông; đi chuyến cáp sớm nhất bạn mới có vài phút cầu còn thưa người để chụp. Vé Bà Nà bao trọn cáp treo, Làng Pháp và các khu còn lại, nên dành cả ngày trên đó mới đáng tiền.",
     facts: [
       "Khánh thành năm 2018, dài gần 150m.",
       "Nằm ở độ cao khoảng 1.400m trên núi Bà Nà.",
-      "Gây sốt truyền thông toàn cầu ngay khi xuất hiện.",
+      "Ảnh cây cầu lan khắp báo và mạng xã hội thế giới ngay khi vừa mở cửa.",
     ],
-    travelTips: ["Đi cáp treo sớm để tránh đông và mây mù.", "Kết hợp tham quan Làng Pháp và vườn hoa Le Jardin."],
+    travelTips: [
+      "Đi chuyến cáp treo sớm nhất: cầu còn thưa người và mây chưa kéo lên; từ trưa trở đi hay mù.",
+      "Vé đã bao cả khu Bà Nà, nên ghé thêm Làng Pháp và vườn hoa Le Jardin thay vì chỉ lên chụp cầu rồi về.",
+    ],
     bestTime: "Tháng 3–8, trời nắng đẹp",
     visitDuration: "1 ngày",
     ticket: "900.000đ (vé Bà Nà)",
@@ -378,17 +397,18 @@ export const destinations: Destination[] = [
     type: "unesco",
     lng: 108.3266,
     lat: 15.8801,
-    summary: "Thương cảng cổ vàng son, lung linh sắc đèn lồng mỗi khi đêm về bên dòng sông Hoài.",
+    summary:
+      "Thương cảng cũ bên sông Hoài với nhà gỗ, hội quán người Hoa và Chùa Cầu; tối đèn lồng thắp khắp phố, đông nhưng vẫn đáng.",
     story:
-      "Khi mặt trời lặn, Hội An khoác lên mình tấm áo huyền ảo. Hàng nghìn chiếc đèn lồng đủ màu thắp sáng từng con phố, in bóng xuống dòng sông Hoài. Du khách thả những chiếc đèn hoa đăng mang theo điều ước. Nếu đến Hội An vào khoảng 18:30, khi đèn lồng vừa được thắp lên, bạn sẽ hiểu vì sao nơi này khiến biết bao người phải lòng.",
+      "Hội An ban ngày là phố nhà gỗ hai tầng tường vàng, hội quán người Hoa, Chùa Cầu của thương nhân Nhật xây từ thời thương cảng còn tấp nập thế kỷ 16–17. Nắng gắt, phố đông, nhiều người thấy hơi thương mại. Nhưng tầm 18:30, đèn lồng trong các nhà và trên phố bật lên cùng lúc, ánh đèn soi xuống sông Hoài, người chèo thuyền mời khách thả đèn hoa đăng, và cái phố vừa chen chúc bỗng đẹp đến mức bạn quên mất mình đang đứng cạnh hàng trăm người khác. Phố cổ cấm xe nên đi bộ thoải mái; mua vé tham quan vào được mấy nhà cổ và hội quán. Ăn cao lầu và bánh mì ở đây rồi hãy đi, hai món này ra khỏi Hội An là khác vị.",
     facts: [
       "Được UNESCO công nhận Di sản văn hóa thế giới năm 1999.",
       "Từng là thương cảng sầm uất thế kỷ 16–17.",
-      "Chùa Cầu là biểu tượng do thương nhân Nhật Bản xây dựng.",
+      "Chùa Cầu là biểu tượng của phố, do thương nhân Nhật Bản xây dựng.",
     ],
     travelTips: [
-      "Đến khoảng 17:30–18:30 để ngắm phố lên đèn.",
-      "Thử cao lầu và bánh mì Hội An — ngon trứ danh.",
+      "Vào phố tầm 17:30–18:30 để xem đèn lồng bật lên cùng lúc; đến sớm hơn thì kiếm chỗ ngồi ven sông trước.",
+      "Thử cao lầu và bánh mì Hội An ngay trong phố cổ; hai món này ra khỏi Hội An là khác vị.",
     ],
     bestTime: "Tháng 2–4, khô ráo dễ chịu",
     visitDuration: "Nửa ngày đến 1 ngày",
@@ -412,17 +432,18 @@ export const destinations: Destination[] = [
     type: "city",
     lng: 108.4583,
     lat: 11.9404,
-    summary: "Thành phố ngàn hoa trong sương, lãng mạn với rừng thông, hồ nước và những sớm mai săn mây.",
+    summary:
+      "Thành phố trên cao nguyên khoảng 1.500m, lạnh quanh năm, rừng thông, hồ Xuân Hương và vườn hoa; sáng sớm lên các đồi quanh thành phố xem mây.",
     story:
-      "Đà Lạt chào bạn bằng cái lạnh dịu dàng và hương cà phê thoảng trong gió. Những đồi thông xanh ngút ngàn, hồ Xuân Hương phẳng lặng, và muôn loài hoa khoe sắc quanh năm. Bình minh, từng lớp mây bồng bềnh trôi qua thung lũng — khoảnh khắc 'săn mây' khiến người ta nín thở. Một ly cà phê nóng bên hồ buổi sáng là đủ để yêu Đà Lạt.",
+      "Đà Lạt làm bạn mặc áo khoác ngay khi xuống xe, dù ban trưa có thể nắng ấm. Thành phố nằm giữa rừng thông, hồ Xuân Hương ở chính giữa, biệt thự Pháp cũ rải trên các đồi từ hồi người Pháp quy hoạch chỗ này làm nơi nghỉ mát. Hoa trồng khắp nơi, vườn rau, vườn dâu bọc kín quanh thành phố. Sáng tinh mơ, người ta chạy xe lên Cầu Đất hay đồi Đa Phú để 'săn mây': từ trên nhìn xuống, mây đọng đầy thung lũng rồi tan dần khi mặt trời lên. Ngồi quán cà phê bên hồ lúc trời còn lạnh, ly cà phê nóng trên tay, đủ để hiểu vì sao người Sài Gòn cứ cuối tuần là chạy lên đây.",
     facts: [
       "Nằm ở độ cao khoảng 1.500m, khí hậu mát quanh năm.",
       "Được người Pháp quy hoạch thành nơi nghỉ dưỡng đầu thế kỷ 20.",
       "Nổi tiếng với hoa, cà phê, dâu tây và atisô.",
     ],
     travelTips: [
-      "Dậy sớm lên Cầu Đất hoặc đồi Đa Phú để săn mây.",
-      "Mang theo áo khoác nhẹ — đêm Đà Lạt khá lạnh.",
+      "Dậy trước bình minh, chạy xe lên Cầu Đất hoặc đồi Đa Phú; mây tan nhanh sau khi mặt trời lên.",
+      "Mang áo khoác kể cả mùa hè: đêm và sáng sớm Đà Lạt lạnh thật, không chỉ se se.",
     ],
     bestTime: "Quanh năm; đẹp nhất tháng 10–12 mùa dã quỳ",
     visitDuration: "2–3 ngày",
@@ -446,15 +467,19 @@ export const destinations: Destination[] = [
     type: "market",
     lng: 106.698,
     lat: 10.7721,
-    summary: "Khu chợ biểu tượng của Sài Gòn, nơi nhịp sống sôi động và hương vị ẩm thực hội tụ.",
+    summary:
+      "Chợ trung tâm Sài Gòn xây năm 1914 với tháp đồng hồ cửa Nam; trong bán vải vóc, đặc sản, đồ ăn, tối hàng quán dọn ra ngoài thành chợ đêm.",
     story:
-      "Bến Thành là trái tim náo nhiệt của Sài Gòn. Từ sáng sớm, tiếng mời chào rộn ràng, sạp hàng đầy ắp trái cây, vải vóc, đặc sản. Khi đêm xuống, khu chợ đêm bên ngoài lại bừng lên với hàng quán ăn vặt: bánh xèo, gỏi cuốn, chè ba màu. Một vòng Bến Thành là cảm nhận trọn vẹn sự phóng khoáng, hào sảng của người Sài Gòn.",
+      "Chợ Bến Thành đứng giữa quận 1, tháp đồng hồ cửa Nam là cái mốc ai ở Sài Gòn cũng biết. Trong chợ chật, nóng và ồn: sạp vải, sạp giày, khô mực, cà phê, trái cây sấy, người bán gọi khách bằng đủ thứ tiếng. Giá nói ra thường cao hơn giá bán, trả xuống là chuyện bình thường, không ai giận. Khu ăn uống giữa chợ có bún, bánh xèo, chè, ngồi ghế thấp ăn nhanh. Tầm bảy giờ tối các sạp trong chợ đóng, hàng quán dọn ra hai đường bên hông thành chợ đêm, bán hải sản nướng, gỏi cuốn, chè ba màu đến khuya. Sài Gòn thật ra có chợ rẻ hơn và ngon hơn, nhưng Bến Thành là nơi dễ nhất để bạn thấy một lúc cả cách buôn bán, ăn uống và chuyện trò của người thành phố này.",
     facts: [
       "Chợ hiện tại được xây dựng năm 1914 thời Pháp thuộc.",
       "Tháp đồng hồ cửa Nam là biểu tượng quen thuộc của thành phố.",
-      "Là điểm đến ẩm thực và mua sắm hàng đầu Sài Gòn.",
+      "Là chợ mà khách tới Sài Gòn ghé ăn uống và mua sắm nhiều nhất.",
     ],
-    travelTips: ["Mạnh dạn trả giá khi mua sắm.", "Ghé chợ đêm sau 19:00 để thưởng thức ẩm thực đường phố."],
+    travelTips: [
+      "Trả giá thẳng tay, nhất là quần áo và đồ lưu niệm; hỏi vài sạp trước khi mua.",
+      "Ghé chợ đêm sau 19:00 ở hai bên hông chợ; lúc đó mới có hải sản nướng và các món ăn vặt.",
+    ],
     bestTime: "Quanh năm; mùa khô tháng 12–4 dễ chịu nhất",
     visitDuration: "1–2 giờ",
     ticket: "",
@@ -476,17 +501,18 @@ export const destinations: Destination[] = [
     type: "cave",
     lng: 106.2833,
     lat: 17.5833,
-    summary: "Trái tim của vương quốc hang động, nơi dòng sông ngầm len lỏi qua những thạch nhũ lộng lẫy.",
+    summary:
+      "Hang có sông ngầm trong Phong Nha - Kẻ Bàng, đi thuyền từ sông Son vào thẳng lòng hang, nhũ đá được chiếu đèn suốt đoạn dài hơn cây số.",
     story:
-      "Ngồi trên chiếc thuyền nhỏ trôi vào lòng Động Phong Nha, ánh sáng dần tắt sau lưng, nhường chỗ cho một thế giới huyền ảo. Dòng sông ngầm Son lặng lẽ đưa bạn qua những vòm hang cao vút, nơi thạch nhũ hàng triệu năm tuổi rủ xuống lấp lánh như cung điện pha lê. Tiếng nước nhỏ giọt vọng trong không gian tĩnh mịch, mỗi khối đá mang một hình hài kỳ lạ do tạo hóa khắc nên. Đây là một phần của di sản Phong Nha - Kẻ Bàng, nơi thiên nhiên kể câu chuyện về thời gian bằng đá và nước.",
+      "Đến Phong Nha bạn lên thuyền ở bến ngay thị trấn, thuyền chạy máy ngược sông Son một đoạn, núi đá vôi hai bên, rồi cửa hang hiện ra như một cái miệng đen sát mặt nước. Vào cửa thì tắt máy, người lái chèo tay, phía sau ánh sáng ngoài hẹp dần rồi mất hẳn. Trong hang lạnh, trần vòm cao, nhũ đá rủ xuống được chiếu đèn màu, giọt nước rơi nghe rõ từng tiếng, có khối đá giống hình gì thì người lái chỉ cho. Thuyền đi sâu vào trong rồi quay ra, có đoạn cập bờ cát cho bạn đi bộ một vòng. Hang dễ đi, không cần sức, hợp với người không muốn thám hiểm nhưng vẫn muốn một lần ngồi thuyền trong lòng núi.",
     facts: [
       "Thuộc Vườn quốc gia Phong Nha - Kẻ Bàng, Di sản thiên nhiên thế giới UNESCO (2003).",
       "Sông ngầm trong động dài khoảng 1.500m có thể đi thuyền tham quan.",
       "Khu vực này có hệ thống hang động đá vôi karst hơn 400 triệu năm tuổi.",
     ],
     travelTips: [
-      "Đi thuyền trên sông Son để vào động — trải nghiệm không thể bỏ lỡ.",
-      "Mang giày chống trượt vì nền hang ẩm ướt.",
+      "Mua vé thuyền ở bến trung tâm Phong Nha, thuyền chạy sông Son vào tận cửa hang; đoạn sông ngắm núi hai bên cũng đáng.",
+      "Mang giày đế bám: nền hang ẩm và đoạn đi bộ trên bờ cát trong hang khá trơn.",
     ],
     bestTime: "Tháng 2–8, mùa khô ráo, nước sông trong",
     visitDuration: "Nửa ngày",
@@ -508,17 +534,18 @@ export const destinations: Destination[] = [
     type: "cave",
     lng: 106.2872,
     lat: 17.4475,
-    summary: "Hang động tự nhiên lớn nhất thế giới, một vũ trụ riêng với rừng nguyên sinh và mây trôi trong lòng đất.",
+    summary:
+      "Hang lớn nhất thế giới, trong có rừng, có sông, có mây; chỉ vào được qua tour thám hiểm nhiều ngày, đặt trước rất lâu.",
     story:
-      "Sơn Đoòng không giống bất cứ nơi nào trên Trái Đất. Trong lòng hang khổng lồ ấy có cả một khu rừng nguyên sinh, có sông chảy, có những đám mây hình thành rồi tan biến, và những giếng trời rọi xuống cột sáng huyền diệu. Đứng dưới vòm hang cao tới gần 200m, con người chỉ như một chấm nhỏ giữa kỳ quan vĩ đại của tạo hóa. Khám phá Sơn Đoòng là một hành trình phiêu lưu thực sự, dành cho những ai khao khát chạm tới điều phi thường.",
+      "Sơn Đoòng không phải nơi bạn ghé qua. Vào hang là một chuyến đi mấy ngày trong rừng Kẻ Bàng, lội suối, treo dây xuống cửa hang, rồi cắm trại trong lòng núi. Hang lớn tới mức có chỗ vòm cao gần 200m, giếng trời trên trần cho nắng rọi xuống nuôi cả một khu rừng trong hang, cây mọc cao, chim bay vào ra. Hơi ẩm bốc lên gặp không khí lạnh thành mây lững lờ ngay dưới trần; nhìn người đi trước chỉ còn là chấm đèn pin nhỏ trên nền đá. Người địa phương tìm ra cửa hang năm 1990, các nhà thám hiểm hang động khảo sát năm 2009, và tới giờ mỗi năm chỉ một số ít người được vào. Đắt và mệt, nhưng ai đã đi về đều nói đáng từng đồng.",
     facts: [
       "Là hang động tự nhiên lớn nhất thế giới, được phát hiện năm 1990 và khảo sát năm 2009.",
       "Vòm hang có chỗ cao gần 200m, đủ chứa cả một tòa nhà chọc trời.",
       "Bên trong có rừng nguyên sinh và hệ sinh thái riêng biệt.",
     ],
     travelTips: [
-      "Chỉ tham quan qua tour thám hiểm được cấp phép, đặt trước nhiều tháng.",
-      "Cần sức khỏe tốt cho hành trình trekking nhiều ngày.",
+      "Chỉ vào được qua tour thám hiểm có phép, mỗi năm số chỗ rất ít; đặt trước nhiều tháng, mùa mưa không mở.",
+      "Cần sức khỏe tốt: nhiều ngày đi rừng, lội suối, leo dây; tập trước vài tuần nếu lâu không vận động.",
     ],
     bestTime: "Tháng 1–8, ngoài mùa mưa lũ",
     visitDuration: "Tour 4 ngày 3 đêm",
@@ -539,17 +566,18 @@ export const destinations: Destination[] = [
     type: "beach",
     lng: 109.1967,
     lat: 12.2388,
-    summary: "Vịnh biển xanh trong vắt với bãi cát trắng cong mềm, một trong những vịnh đẹp nhất thế giới.",
+    summary:
+      "Bãi cát dài khoảng 6km ôm vịnh ngay trước thành phố, đường ven biển hàng dừa, sáng sớm dân ra tắm; tàu ra các đảo lặn san hô đi từ đây.",
     story:
-      "Nha Trang mở ra trước mắt bạn một dải biển xanh ngọc bích ôm lấy bờ cát trắng dài. Buổi sáng, mặt trời lên từ phía biển nhuộm hồng cả vịnh, người dân tắm biển sớm, thuyền thúng dập dềnh. Hàng dừa nghiêng mình theo gió, và xa xa là những hòn đảo nhô lên giữa làn nước trong đến mức nhìn thấy đáy. Lặn biển ngắm san hô, thưởng thức hải sản tươi rói bên bờ — Nha Trang là thiên đường nghỉ dưỡng của miền Trung.",
+      "Nha Trang là thành phố mà biển nằm ngay cuối phố: qua đường ven biển là cát, bãi dài ôm theo vịnh, nước xanh và trong đủ để thấy chân. Trước khi nắng lên, người thành phố ra tắm đông hơn khách, mặt trời lên từ phía các đảo ngoài vịnh nhuộm hồng cả bãi, thuyền thúng dập dềnh gần bờ. Ban ngày biển đông, ghế dù san sát; chiều muộn mát hơn và dễ chịu hơn. Từ bến tàu đi ra Hòn Mun và các đảo quanh vịnh không xa, lặn ống thở là thấy san hô. Về phố, hải sản tươi bán theo cân, bún cá sáng sớm là món dân ăn. Nha Trang là nơi nghỉ biển đúng nghĩa, không hoang sơ, nhưng cái gì cũng tiện và sát nhau.",
     facts: [
       "Vịnh Nha Trang là thành viên Câu lạc bộ các vịnh đẹp nhất thế giới.",
       "Bãi biển trải dài khoảng 6km dọc thành phố.",
       "Vùng biển có nhiều rạn san hô đa dạng để lặn ngắm.",
     ],
     travelTips: [
-      "Đi tour 4 đảo để lặn ngắm san hô và tắm biển.",
-      "Thưởng thức hải sản tươi và bún cá Nha Trang.",
+      "Mua tour 4 đảo ở bến tàu hoặc qua khách sạn: đi trong ngày, có lặn ống thở ngắm san hô và tắm biển trên đảo.",
+      "Ăn hải sản ở các quán bán theo cân, hỏi giá trước; sáng thì bún cá Nha Trang, món dân địa phương ăn hằng ngày.",
     ],
     bestTime: "Tháng 3–9, biển êm và nắng đẹp",
     visitDuration: "1–2 ngày",
@@ -569,17 +597,18 @@ export const destinations: Destination[] = [
     type: "island",
     lng: 109.2833,
     lat: 12.1667,
-    summary: "Khu bảo tồn biển với rạn san hô rực rỡ, thiên đường lặn biển bậc nhất Việt Nam.",
+    summary:
+      "Khu bảo tồn biển đầu tiên của Việt Nam ngoài vịnh Nha Trang, nước trong, san hô dày ngay sát bờ đá; lặn ống thở là thấy.",
     story:
-      "Hòn Mun mang tên loài đá đen óng ánh ven đảo, nhưng điều khiến nơi đây nổi tiếng lại nằm dưới mặt nước. Lặn xuống làn nước trong vắt, cả một thế giới san hô muôn màu hiện ra: những rặng san hô đỏ, vàng, tím, đàn cá nhỏ tung tăng len lỏi. Đây là khu bảo tồn biển đầu tiên của Việt Nam, nơi đa dạng sinh học biển phong phú bậc nhất. Một ngày ở Hòn Mun là một ngày lạc vào khu vườn cổ tích giữa đại dương.",
+      "Hòn Mun lấy tên từ loại đá đen như gỗ mun ven đảo, nhưng người ta ra đây để nhìn xuống nước. Tàu thả neo cách bờ đá một đoạn, bạn đeo kính lặn nhảy xuống là san hô hiện ngay bên dưới: mảng đỏ, mảng vàng, mảng tím, đàn cá nhỏ chạy quanh chân. Nước trong tới mức chỉ nổi trên mặt cũng thấy đáy. Đây là khu bảo tồn biển lập từ năm 2001 nên không được câu, không được lấy gì lên; so với các bãi lặn khác quanh Nha Trang, san hô ở đây còn dày hơn rõ. Đi sáng, nước phẳng và còn vắng; chiều gió lên, tàu đông và nước đục hơn. Nửa ngày ngoài đảo là đủ, về còn kịp ăn trưa trong phố.",
     facts: [
       "Là khu bảo tồn biển đầu tiên của Việt Nam, thành lập năm 2001.",
       "Có khoảng 350 loài san hô và đa dạng sinh vật biển.",
       "Tên 'Hòn Mun' bắt nguồn từ loại đá đen như gỗ mun ven đảo.",
     ],
     travelTips: [
-      "Mang theo kính lặn hoặc thuê tại bến để ngắm san hô.",
-      "Đi sớm để nước trong và tránh đông khách.",
+      "Mang kính lặn và ống thở, hoặc thuê ngay ở bến; nước trong nên không cần lặn sâu vẫn thấy san hô.",
+      "Đi chuyến tàu sớm: sáng nước phẳng, trong và ít tàu; từ trưa khách đổ ra đông.",
     ],
     bestTime: "Tháng 3–9, biển lặng nước trong",
     visitDuration: "Nửa ngày",
@@ -602,17 +631,18 @@ export const destinations: Destination[] = [
     type: "island",
     lng: 103.9667,
     lat: 10.2167,
-    summary: "Đảo Ngọc lớn nhất Việt Nam với bãi biển hoang sơ, rừng nguyên sinh và hoàng hôn tuyệt mỹ.",
+    summary:
+      "Đảo lớn nhất Việt Nam ngoài khơi Tây Nam, bãi cát dài phía tây đón hoàng hôn, rừng nguyên sinh giữa đảo, làng chài làm nước mắm ở phía nam.",
     story:
-      "Phú Quốc — hòn đảo lớn nhất nước — chào đón bạn bằng những bãi biển cát vàng trải dài và làn nước ấm áp. Hoàng hôn trên Bãi Trường nhuộm cả trời biển một màu cam rực, khoảnh khắc khiến ai cũng phải dừng bước. Rừng nguyên sinh phủ xanh trung tâm đảo, làng chài bình dị tỏa hương nước mắm trứ danh, và cáp treo vượt biển dài nhất thế giới nối ra hòn đảo phía Nam. Phú Quốc vừa hoang sơ vừa hiện đại, là viên ngọc của vùng biển Tây Nam.",
+      "Phú Quốc lớn, đi một ngày không hết; thuê xe máy hay ô tô mới đi được. Bờ tây là Bãi Trường, cát vàng chạy dài, chiều nào cũng có người ngồi chờ mặt trời rơi xuống biển, trời cam rực một lúc rồi tắt. Giữa đảo là rừng, đường xuyên qua mát và vắng. Phía nam có làng chài và các nhà thùng nước mắm, mùi cá cơm ủ bay cả đoạn đường, và từ đó có cáp treo vượt biển dài hơn 7,8km ra Hòn Thơm, nhìn xuống thấy từng chiếc tàu cá dưới chân. Đảo giờ phát triển nhanh, resort và khu vui chơi mọc liên tục, nhưng chỉ cần chạy xe thêm vài cây số vẫn ra được những bãi gần như không có ai.",
     facts: [
       "Là đảo lớn nhất Việt Nam với diện tích khoảng 574km².",
-      "Cáp treo Hòn Thơm dài hơn 7,8km — từng là cáp treo vượt biển dài nhất thế giới.",
+      "Cáp treo Hòn Thơm dài hơn 7,8km, từng là cáp treo vượt biển dài nhất thế giới.",
       "Nổi tiếng với nước mắm Phú Quốc và hồ tiêu thơm nồng.",
     ],
     travelTips: [
-      "Ngắm hoàng hôn ở Bãi Trường hoặc Dinh Cậu.",
-      "Thử nước mắm, hải sản và đi cáp treo Hòn Thơm.",
+      "Ngắm hoàng hôn ở Bãi Trường hoặc Dinh Cậu; tới trước lúc mặt trời lặn một lúc để chọn chỗ.",
+      "Ghé nhà thùng xem làm nước mắm, ăn hải sản ở chợ đêm, và dành một buổi đi cáp treo Hòn Thơm vào ngày trời quang.",
     ],
     bestTime: "Tháng 11–4, mùa khô biển đẹp",
     visitDuration: "2–3 ngày",
@@ -634,17 +664,18 @@ export const destinations: Destination[] = [
     type: "beach",
     lng: 104.0306,
     lat: 10.0461,
-    summary: "Bãi biển cát trắng mịn như bột, làn nước xanh ngọc — viên ngọc đẹp nhất Phú Quốc.",
+    summary:
+      "Bãi biển ở phía nam Phú Quốc gần An Thới, cát trắng mịn như bột, vịnh kín nên sóng nhỏ; dân đảo và khách đều coi là bãi đẹp nhất đảo.",
     story:
-      "Bãi Sao được nhiều người gọi là bãi biển đẹp nhất Phú Quốc, và chỉ cần đặt chân tới là hiểu vì sao. Cát ở đây trắng mịn như bột, mềm mại dưới chân, ôm lấy một vịnh nước xanh ngọc trong vắt và lặng êm. Hàng dừa nghiêng bóng, những chiếc xích đu gỗ thả mình trên mặt nước, và biển hiền hòa quanh năm. Nằm dài trên cát, nghe sóng vỗ nhẹ và ngắm chân trời xanh ngắt, Bãi Sao cho bạn cảm giác bình yên tuyệt đối.",
+      "Ai ở Phú Quốc cũng bảo Bãi Sao đẹp nhất đảo, và đứng trên bãi là hiểu: cát trắng, mịn tới mức bước xuống lún nhẹ như bột, bãi cong ôm một vịnh kín, nước xanh ngọc và êm, sóng chỉ liếm vào chân. Hàng dừa ngả ra biển, các quán dựng xích đu gỗ ngay mép nước cho khách ngồi chụp. Tên bãi, dân kể, là vì xưa sao biển dạt lên bờ rất nhiều. Buổi sáng bãi vắng, nước trong nhất; từ trưa xe tour đổ xuống, bãi ồn hẳn. Nằm trên cát nghe sóng, ăn đĩa hải sản nướng ở quán ven bãi, một buổi ở đây là đủ, nhưng là một buổi bạn sẽ nhớ.",
     facts: [
       "Tên 'Bãi Sao' tương truyền vì xưa sao biển dạt vào bờ rất nhiều.",
       "Cát trắng mịn và nước biển trong vào loại đẹp nhất đảo.",
       "Nằm ở phía Nam đảo Phú Quốc, gần thị trấn An Thới.",
     ],
     travelTips: [
-      "Đến buổi sáng để biển lặng và ít người.",
-      "Thuê xích đu, ghế gỗ và thử hải sản nướng tại bãi.",
+      "Đến buổi sáng: bãi vắng, nước lặng và trong; từ trưa khách tour kéo xuống đông.",
+      "Thuê xích đu, ghế gỗ của các quán ven bãi, giá thường tính kèm đồ uống; hải sản nướng tại bãi hỏi giá trước.",
     ],
     bestTime: "Tháng 11–4, mùa khô nước trong",
     visitDuration: "Nửa ngày",
@@ -667,17 +698,18 @@ export const destinations: Destination[] = [
     type: "park",
     lng: 105.0500,
     lat: 10.5833,
-    summary: "Khu rừng tràm ngập nước với thảm bèo xanh mướt, thiên đường chim nước của miền Tây.",
+    summary:
+      "Rừng tràm ngập nước gần Châu Đốc, mùa nước nổi bèo phủ kín mặt nước xanh một màu; đi xuồng máy rồi xuồng chèo tay vào trong, cò và chim nước bay sát đầu.",
     story:
-      "Chiếc xuồng ba lá khẽ rẽ nước, đưa bạn vào một thế giới xanh huyền diệu. Mặt nước phủ kín bèo tấm xanh non như tấm thảm nhung, hai bên là rừng tràm soi bóng. Đàn cò trắng, chim nước bay rợp trời, tiếng chim ríu rít vang khắp không gian. Trà Sư là khu rừng ngập nước tiêu biểu của vùng Tây sông Hậu, nơi hệ sinh thái đa dạng và cảnh sắc bình yên đến lạ. Ngồi xuồng trôi giữa rừng tràm mùa nước nổi là một trải nghiệm khó quên của miền Tây.",
+      "Trà Sư là chỗ bạn ngồi xuồng ba lá đi trên một mặt nước không thấy nước: bèo tấm phủ kín, xanh non như một lớp thảm, xuồng rẽ qua để lại vệt rồi bèo khép lại ngay. Hai bên là tràm, thân trắng mốc, tán giao nhau trên đầu nên trong rừng mát và tối hơn ngoài. Cò trắng đậu đầy cành, xuồng tới gần mới bay, chim nước kêu khắp xung quanh. Đoạn đầu đi xuồng máy, vào sâu chuyển sang xuồng chèo tay, lúc đó mới nghe được tiếng rừng. Lên đài quan sát nhìn xuống, tràm trải xanh tới tận chân trời. Mùa nước nổi tháng 9–11 là lúc bèo kín và chim nhiều nhất; mùa khô bèo thưa, cảnh kém hẳn.",
     facts: [
       "Rừng tràm rộng khoảng 845ha, là khu bảo tồn thiên nhiên đất ngập nước.",
       "Là nơi cư trú của nhiều loài chim nước quý hiếm.",
       "Đẹp nhất vào mùa nước nổi tháng 9–11 khi bèo xanh phủ kín mặt nước.",
     ],
     travelTips: [
-      "Đi xuồng máy rồi chuyển xuồng chèo tay để vào sâu rừng.",
-      "Leo đài quan sát để ngắm toàn cảnh rừng tràm.",
+      "Mua vé đi trọn tuyến: xuồng máy chạy đoạn ngoài, rồi đổi sang xuồng chèo tay vào sâu rừng; đoạn này mới đáng.",
+      "Leo đài quan sát để nhìn cả rừng tràm từ trên cao; sáng sớm hoặc chiều muộn chim về nhiều, trưa nắng vắng chim.",
     ],
     bestTime: "Tháng 9–11, mùa nước nổi",
     visitDuration: "Nửa ngày",
@@ -699,17 +731,18 @@ export const destinations: Destination[] = [
     type: "temple",
     lng: 105.0747,
     lat: 10.6792,
-    summary: "Ngôi miếu linh thiêng dưới chân Núi Sam, điểm hành hương lớn bậc nhất miền Tây Nam Bộ.",
+    summary:
+      "Miếu thờ Bà Chúa Xứ dưới chân Núi Sam ở Châu Đốc, điểm hành hương lớn nhất miền Tây; tháng 4 âm lịch lễ Vía Bà, người về đông nghẹt.",
     story:
-      "Dưới chân Núi Sam, Miếu Bà Chúa Xứ uy nghi với mái cong vút và sắc vàng son rực rỡ. Mỗi năm, hàng triệu người hành hương về đây cầu bình an, tài lộc, đặc biệt trong dịp Lễ hội Vía Bà tháng tư âm lịch. Khói nhang nghi ngút, tiếng cầu khấn thành kính hòa cùng nhịp sống tâm linh sôi động. Đây không chỉ là điểm tín ngưỡng mà còn là nét văn hóa đặc sắc của vùng đất Châu Đốc, nơi giao thoa của người Kinh, Khmer, Chăm và Hoa.",
+      "Miếu Bà Chúa Xứ nằm ngay chân Núi Sam, mái cong nhiều lớp, sơn son thiếp vàng sáng cả một khoảng. Lúc nào cũng có người: khói nhang dày đặc, người quỳ cầu bình an, cầu buôn bán, mang heo quay và trái cây vào lễ rồi xin lộc mang về. Tháng 4 âm lịch là lễ Vía Bà, người từ khắp miền Nam đổ về Châu Đốc, đường vào miếu kín người từ đêm. Bạn không cần theo đạo mới nên ghé: đứng một lúc ở sân miếu là thấy cách người miền Tây tin và sống, và quanh đây người Kinh, Khmer, Chăm, Hoa ở lẫn với nhau từ lâu, nên chợ, quán, chùa, thánh đường xen kẽ chỉ trong vài cây số.",
     facts: [
       "Lễ hội Vía Bà Chúa Xứ Núi Sam là Di sản văn hóa phi vật thể quốc gia.",
       "Thu hút hàng triệu lượt khách hành hương mỗi năm.",
       "Nằm dưới chân Núi Sam, gần thành phố Châu Đốc.",
     ],
     travelTips: [
-      "Đi vào dịp Lễ hội Vía Bà (tháng 4 âm lịch) để cảm nhận không khí lễ hội.",
-      "Ăn mặc lịch sự khi vào miếu và cẩn thận tư trang nơi đông người.",
+      "Đi dịp lễ Vía Bà tháng 4 âm lịch nếu muốn thấy lễ hội thật, nhưng chuẩn bị tinh thần đông và nóng; ngày thường vắng hơn, lễ thong thả.",
+      "Mặc kín đáo khi vào miếu; nơi đông người nên giữ túi phía trước, và từ chối khéo người chèo kéo bán nhang đèn ở cổng.",
     ],
     bestTime: "Tháng 4 âm lịch (mùa lễ hội)",
     visitDuration: "1–2 giờ",
@@ -730,17 +763,18 @@ export const destinations: Destination[] = [
     type: "village",
     lng: 107.71625,
     lat: 12.87916,
-    summary: "Quê hương của nghề săn và thuần dưỡng voi, đậm đà bản sắc văn hóa Tây Nguyên.",
+    summary:
+      "Vùng buôn người Ê Đê, M'Nông bên sông Sêrêpốk, xưa là đất săn và thuần voi; cầu treo tre nối các đảo giữa sông, tối có cồng chiêng và rượu cần.",
     story:
-      "Buôn Đôn là vùng đất huyền thoại bên dòng Sêrêpốk cuộn chảy, nơi gắn liền với nghề săn bắt và thuần dưỡng voi rừng lâu đời. Những cây cầu treo bằng tre nứa đung đưa nối các cồn đảo giữa sông, nhà sàn dài của người Ê Đê, M'Nông ẩn dưới tán cây cổ thụ. Bên ánh lửa bập bùng, tiếng cồng chiêng vang vọng, chén rượu cần truyền tay nhau, người Tây Nguyên kể cho bạn nghe những câu chuyện về rừng, về voi và về một nền văn hóa hào sảng giữa đại ngàn.",
+      "Buôn Đôn nằm bên sông Sêrêpốk, con sông hiếm hoi chảy ngược về hướng Tây. Đây từng là đất của những người săn và thuần voi rừng; nghề đó giờ không còn, nhưng dấu của nó vẫn ở đây trong mấy con voi nhà già được chăm cho khách ngắm và trong chuyện kể của người trong buôn. Cầu treo đan tre nứa đung đưa nối ra các đảo nhỏ giữa sông, dưới chân nước chảy xiết qua đá. Nhà dài của người Ê Đê, M'Nông đứng dưới tán cây to, bậc thang lên nhà đẽo từ một khúc gỗ. Nếu ở lại tối, có đêm cồng chiêng bên bếp lửa, rượu cần uống chung một ché qua cần tre, người buôn kể chuyện rừng, chuyện voi, kể say sưa cho tới khi lửa tàn.",
     facts: [
       "Nổi tiếng với nghề săn và thuần dưỡng voi rừng truyền thống.",
       "Nằm bên dòng sông Sêrêpốk chảy ngược về hướng Tây.",
       "Là nơi sinh sống của người Ê Đê, M'Nông, Lào với văn hóa cồng chiêng.",
     ],
     travelTips: [
-      "Trải nghiệm văn hóa cồng chiêng và rượu cần cùng người bản địa.",
-      "Đi cầu treo qua sông và tham quan nhà sàn truyền thống.",
+      "Ở lại tối để dự đêm cồng chiêng và uống rượu cần; thường tổ chức theo nhóm nên hỏi khu du lịch trước.",
+      "Đi cầu treo tre qua sông cẩn thận lúc đông người và lúc mưa; vào nhà dài hỏi chủ nhà trước rồi hãy lên.",
     ],
     bestTime: "Tháng 11–4, mùa khô Tây Nguyên",
     visitDuration: "Nửa ngày",
@@ -759,17 +793,18 @@ export const destinations: Destination[] = [
     type: "waterfall",
     lng: 107.89052,
     lat: 12.54081,
-    summary: "Thác nước hùng vĩ rộng nhất Tây Nguyên, tung bọt trắng xóa giữa đại ngàn xanh.",
+    summary:
+      "Thác rộng nhất Tây Nguyên trên sông Sêrêpốk, nước đổ thành một bức tường rộng khoảng 250m; mùa khô có thể đi vào hang phía sau màn nước.",
     story:
-      "Thác Dray Nur đổ xuống như một bức tường nước khổng lồ, tiếng gầm vang dội cả một vùng. Dòng Sêrêpốk hung dữ lao mình qua vách đá, tung bọt trắng xóa, hơi nước mát lạnh phủ kín không gian. Phía sau màn nước là một hang động bí ẩn gắn với truyền thuyết tình yêu của người Ê Đê. Bao quanh thác là rừng cây xanh mướt, dây leo chằng chịt. Đứng trước Dray Nur, bạn cảm nhận trọn vẹn sức mạnh hoang dã và vẻ đẹp dữ dội của thiên nhiên Tây Nguyên.",
+      "Dray Nur nghe trước khi thấy: tiếng nước đổ vang từ ngoài bãi xe. Tới sát, thác hiện ra như một bức tường nước, không cao lắm nhưng rộng tới mức phải quay đầu mới nhìn hết, bọt trắng xóa và hơi nước bay lên làm ướt áo dù đứng xa. Tiếng Ê Đê 'Dray Nur' là 'thác cái', và người Ê Đê gắn thác với một chuyện tình buồn. Phía sau màn nước là hang rộng, mùa khô nước ít thì đi vào được, đứng trong hang nhìn ra qua màn nước là góc nhìn lạ nhất ở đây. Mùa mưa thác đổ dữ hơn nhiều nhưng không vào hang được; rừng quanh thác xanh rậm, dây leo chằng chịt, đường đi lúc nào cũng trơn.",
     facts: [
       "Là thác nước rộng nhất Tây Nguyên, rộng khoảng 250m.",
       "Tên 'Dray Nur' theo tiếng Ê Đê nghĩa là 'thác cái'.",
       "Phía sau thác có hang động lớn gắn với truyền thuyết của người Ê Đê.",
     ],
     travelTips: [
-      "Mang dép chống trượt vì đường quanh thác trơn ướt.",
-      "Khám phá hang động phía sau màn nước nếu nước cạn.",
+      "Đi dép hoặc giày đế bám; đường đá quanh thác ướt và trơn quanh năm.",
+      "Mùa khô nước cạn mới vào được hang sau màn nước; mùa mưa thác đẹp hơn nhưng chỉ đứng ngoài nhìn.",
     ],
     bestTime: "Tháng 6–11, mùa mưa thác cuộn nước",
     visitDuration: "2–3 giờ",
@@ -792,17 +827,18 @@ export const destinations: Destination[] = [
     type: "mountain",
     lng: 104.6833,
     lat: 20.8333,
-    summary: "Cao nguyên xanh mướt với đồi chè, rừng mận trắng và những mùa hoa nối tiếp quanh năm.",
+    summary:
+      "Cao nguyên ở Sơn La cao hơn 1.000m, đồi chè, trại bò sữa, rừng mận; tháng 11–2 hoa mận, hoa cải nở trắng đồi.",
     story:
-      "Mộc Châu trải ra trước mắt bạn một thảo nguyên xanh mênh mông, nơi những đồi chè uốn lượn như sóng và không khí trong lành mát rượi. Mùa xuân, hoa mận, hoa cải nở trắng cả triền đồi; mùa thu, cao nguyên ngập trong sắc dã quỳ vàng. Đàn bò sữa thong dong gặm cỏ, bản làng người Mông, Thái nép mình bên sườn núi. Một ly sữa tươi nóng giữa cái se lạnh cao nguyên, ngắm sương sớm giăng mờ trên đồi chè — Mộc Châu khiến lòng người dịu lại.",
+      "Mộc Châu bắt đầu từ lúc xe lên hết dốc và trời mát hẳn: đồng cỏ, đồi chè uốn thành từng vòng, bò sữa đứng gặm cỏ bên đường. Mùa hoa, các triền đồi quanh thị trấn trắng hoa mận và hoa cải, đi vào Nà Ka là cả một thung lũng mận nở; cuối năm có thêm dã quỳ vàng hai bên đường. Bản người Mông, người Thái nằm rải quanh cao nguyên, nhà sàn, ruộng và mận trồng lẫn. Sáng sớm sương giăng kín đồi chè, đến giữa buổi mới tan, lúc đó mua một ly sữa tươi nóng ở trại bò uống cho ấm là đúng kiểu ở đây. Mộc Châu không có gì phải vội, hai ngày chạy xe lòng vòng là vừa.",
     facts: [
       "Cao nguyên ở độ cao trung bình khoảng 1.050m, khí hậu mát quanh năm.",
       "Nổi tiếng với đồi chè trái tim, rừng mận Nà Ka và bò sữa Mộc Châu.",
       "Mùa hoa mận, hoa cải trắng đẹp nhất vào tháng 11–2.",
     ],
     travelTips: [
-      "Ghé đồi chè trái tim và thác Dải Yếm để chụp ảnh.",
-      "Thử bê chao, sữa tươi và bắp cải mèo đặc sản.",
+      "Ghé đồi chè trái tim lúc sáng sớm còn sương, rồi ra thác Dải Yếm; cả hai đều gần thị trấn.",
+      "Thử bê chao, sữa tươi và bắp cải mèo; sữa tươi mua ở trại bò hoặc quán quanh thị trấn, uống nóng.",
     ],
     bestTime: "Tháng 11–2 (mùa hoa) và tháng 9 (hoa cải)",
     visitDuration: "2 ngày",
@@ -824,17 +860,18 @@ export const destinations: Destination[] = [
     type: "beach",
     lng: 108.2917,
     lat: 10.9472,
-    summary: "Sa mạc thu nhỏ với đồi cát vàng và cát đỏ uốn lượn, nơi hoàng hôn nhuộm cát rực rỡ.",
+    summary:
+      "Hai khu đồi cát, cát vàng và cát đỏ, ngay sát biển Mũi Né; đi lúc bình minh hoặc chiều muộn, nắng xiên làm cát đổi màu, và trượt cát từ đỉnh xuống.",
     story:
-      "Đồi cát Mũi Né như một mảnh sa mạc lạc giữa miền biển Bình Thuận. Những đụn cát vàng, cát đỏ uốn lượn vô tận, đổi hình theo gió mỗi ngày. Bình minh và hoàng hôn là lúc đẹp nhất, khi ánh nắng xiên nghiêng nhuộm cát thành màu cam đỏ huyền ảo, đổ bóng những gợn sóng cát mềm mại. Trượt cát từ đỉnh đồi xuống, để gió biển mơn man, ngắm chân trời mở rộng — Mũi Né mang đến cảm giác phiêu lưu giữa khung cảnh siêu thực hiếm có ở Việt Nam.",
+      "Đồi cát Mũi Né là một mảnh sa mạc nằm ngay bên đường ven biển: lên khỏi bãi xe vài bước là cát trải tới chân trời, Đồi cát Bay màu vàng, Đồi cát Hồng màu đỏ gạch, gió biển thổi liên tục nên gợn cát và cả hình đồi đổi theo từng ngày. Giữa trưa cát nóng rẫy không đi được; người ta đi lúc trời vừa sáng hoặc chiều muộn, nắng xiên làm cát ngả cam, bóng đổ dài theo gợn, chụp ảnh không cần chỉnh. Trẻ con địa phương cho thuê ván nhựa để trượt từ đỉnh đồi xuống, ngã lăn ra cát cũng không sao. Đứng trên đỉnh nhìn một bên là cát, một bên là biển xa xa, đúng là chỗ lạ nhất bạn gặp ở Việt Nam.",
     facts: [
       "Gồm hai khu nổi tiếng: Đồi cát Bay (cát vàng) và Đồi cát Hồng (cát đỏ).",
       "Hình dạng đụn cát thay đổi liên tục theo hướng gió.",
       "Là điểm chụp ảnh bình minh và hoàng hôn nổi tiếng của Bình Thuận.",
     ],
     travelTips: [
-      "Đi lúc sáng sớm hoặc chiều muộn để tránh nắng gắt và ngắm ánh sáng đẹp.",
-      "Thuê ván trượt cát và mang theo nước uống.",
+      "Đi lúc mới sáng hoặc chiều muộn: trưa cát nóng không đứng được và ánh sáng bệt, chụp không đẹp.",
+      "Thuê ván trượt của trẻ con bán ở bãi, thỏa thuận giá trước; mang nước uống, kính và khăn che vì gió thốc cát.",
     ],
     bestTime: "Tháng 11–4, mùa khô ít mưa",
     visitDuration: "2–3 giờ",
@@ -858,17 +895,18 @@ export const destinations: Destination[] = [
     type: "market",
     lng: 105.7639,
     lat: 10.0086,
-    summary: "Chợ nổi sầm uất nhất miền Tây, nơi cuộc sống sông nước hội tụ trên những ghe thuyền đầy ắp.",
+    summary:
+      "Chợ nổi lớn nhất miền Tây trên sông Hậu, ghe treo hàng lên 'cây bẹo' để rao; họp từ tờ mờ sáng, qua 7 giờ đã vãn.",
     story:
-      "Khi trời còn tờ mờ sáng, Chợ nổi Cái Răng đã rộn ràng trên dòng sông Hậu. Hàng trăm ghe thuyền tụ về, mỗi chiếc treo lên 'cây bẹo' cắm các loại hàng để rao bán — khóm, dưa hấu, khoai, rau củ chất đầy khoang. Tiếng máy ghe, tiếng mua bán, tiếng cười nói hòa vào nhau tạo nên bản giao hưởng sông nước đặc trưng. Ngồi trên ghe nhỏ, nhâm nhi tô hủ tiếu nóng và ly cà phê giữa chợ nổi, bạn cảm nhận trọn vẹn nhịp sống phóng khoáng, chân chất của người miền Tây.",
+      "Muốn thấy Cái Răng phải dậy từ lúc trời còn tối, ghe đưa bạn từ bến ở trung tâm Cần Thơ xuôi sông Hậu, tới nơi chợ đã nhóm. Hàng trăm ghe đậu san sát giữa sông, mỗi ghe cắm một cây sào cao treo thứ mình bán: khóm, dưa hấu, khoai, bí; nhìn 'cây bẹo' là biết ghe nào bán gì, khỏi phải hỏi. Ghe lớn bán sỉ cho ghe nhỏ, ghe nhỏ bán lẻ, ghe cà phê và hủ tiếu len giữa các ghe hàng, cập sát mạn bán tận tay. Bạn ăn tô hủ tiếu nóng ngay trên ghe, uống ly cà phê sữa trong lúc ghe dập dềnh, nghe người bán nói chuyện qua mặt nước. Chợ giờ bớt đông hơn xưa vì đường bộ tiện, nhưng sáng sớm vẫn là một miền Tây thật, không dàn dựng.",
     facts: [
       "Là chợ nổi lớn và sầm uất nhất Đồng bằng sông Cửu Long.",
       "Người bán treo hàng lên 'cây bẹo' để khách từ xa biết bán gì.",
       "Văn hóa chợ nổi Cái Răng là Di sản văn hóa phi vật thể quốc gia.",
     ],
     travelTips: [
-      "Đi từ 5–7h sáng khi chợ đông và nhộn nhịp nhất.",
-      "Thử ăn sáng trên ghe: hủ tiếu, bún và cà phê.",
+      "Đi từ 5 đến 7 giờ sáng, lúc chợ đông nhất; tới sau 8 giờ nhiều ghe đã tan.",
+      "Ăn sáng ngay trên ghe: hủ tiếu, bún và cà phê bán từ ghe nhỏ cập mạn, gọi là họ chèo tới.",
     ],
     bestTime: "Quanh năm; sáng sớm là đẹp nhất",
     visitDuration: "Nửa ngày",
@@ -890,17 +928,18 @@ export const destinations: Destination[] = [
     type: "museum",
     lng: 103.0167,
     lat: 21.3833,
-    summary: "Chiến trường lịch sử lừng lẫy năm châu, nơi làm nên chiến thắng 'chấn động địa cầu' năm 1954.",
+    summary:
+      "Cụm di tích trận Điện Biên Phủ 1954 nằm trong lòng thành phố: Đồi A1, hầm De Castries, bảo tàng chiến thắng; đi hết cần một ngày.",
     story:
-      "Đặt chân tới Điện Biên Phủ là chạm vào một trang sử hào hùng của dân tộc. Đồi A1 còn nguyên dấu tích chiến hào, hố bộc phá khổng lồ, nơi diễn ra trận đánh ác liệt nhất. Hầm De Castries — sở chỉ huy quân Pháp — vẫn lặng im như một chứng nhân. Bảo tàng Chiến thắng Điện Biên Phủ tái hiện sống động 56 ngày đêm 'khoét núi, ngủ hầm' của quân và dân ta. Đứng giữa thung lũng Mường Thanh xanh mướt hôm nay, bạn cảm nhận sâu sắc giá trị của hòa bình và sự hy sinh anh dũng đã làm nên chiến thắng lừng lẫy năm châu.",
+      "Các điểm di tích Điện Biên Phủ nằm rải trong thành phố, giữa nhà dân và quán ăn, nên bạn vừa đi chơi vừa đi qua lịch sử. Đồi A1 còn chiến hào, lô cốt và cái hố bộc phá lớn, nơi đánh ác liệt nhất; đứng trên đồi nhìn xuống thấy cả lòng chảo Mường Thanh xanh lúa. Hầm De Castries, sở chỉ huy của Pháp, mái thấp, bên trong lạnh và tối, ít đồ nhưng đứng trong đó một lúc là đủ hình dung. Bảo tàng Chiến thắng kể 56 ngày đêm 'khoét núi, ngủ hầm' bằng hiện vật và hình ảnh, nên đi bảo tàng trước rồi hãy ra đồi, nhìn sẽ hiểu hơn. Thành phố nhỏ và yên, chiều ra ngoài lòng chảo nhìn ruộng là xong một ngày, và ít nơi nào ở Việt Nam làm bạn nghĩ về hòa bình rõ như ở đây.",
     facts: [
       "Chiến thắng Điện Biên Phủ ngày 7/5/1954 'lừng lẫy năm châu, chấn động địa cầu'.",
       "Đồi A1 là điểm cao chiến lược với trận đánh khốc liệt nhất chiến dịch.",
       "Tượng đài Chiến thắng Điện Biên Phủ là tượng đài bằng đồng lớn nhất Việt Nam.",
     ],
     travelTips: [
-      "Ghé Bảo tàng, Đồi A1 và Hầm De Castries để hiểu trọn câu chuyện.",
-      "Đến dịp 7/5 để dự lễ kỷ niệm Chiến thắng Điện Biên Phủ.",
+      "Đi bảo tàng trước, rồi lên Đồi A1 và vào hầm De Castries; xem bảo tàng trước thì ra hiện trường hiểu hơn.",
+      "Dịp 7/5 có lễ kỷ niệm, thành phố đông và khách sạn kín; muốn đi dịp đó phải đặt phòng sớm.",
     ],
     bestTime: "Tháng 3–5; dịp 7/5 lễ kỷ niệm",
     visitDuration: "1 ngày",

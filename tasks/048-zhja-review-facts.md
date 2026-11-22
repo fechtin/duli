@@ -32,5 +32,7 @@ Fact nghi sai KHÔNG được sửa; lỗi dịch rõ ràng đã sửa trong vă
 
 ## Việc còn lại ngoài phạm vi "món ăn VN"
 - `src/data/kr/i18n/{gangwon,gyeongnam,jeju}.ja.ts` còn である調 (32/28/28 câu), chưa chuyển です・ます.
-- 27 destination VI nội tuyến trong `src/data/destinations.ts` còn giọng tờ gấp (047 bỏ sót) → bản dịch cũng vậy.
+- ~~27 destination VI nội tuyến trong `src/data/destinations.ts` còn giọng tờ gấp~~ → đã viết lại 23-11 (chỉ VI;
+  bản en/ko/ja/zh của 27 entry này vẫn dịch từ bản tờ gấp cũ, nghĩa không đổi nên vẫn đúng, nhưng giọng kém hơn VI mới).
+- `moc-chau-plateau.bestTime` ghi hoa cải cả "tháng 11–2" lẫn "tháng 9" — mâu thuẫn nội bộ, giữ nguyên chờ người đối chiếu.
 - `scripts/check-content-locales.mjs`: thêm `twigim-soboro` vào ALLOWED (tên món romanize, VI cũng viết vậy).
