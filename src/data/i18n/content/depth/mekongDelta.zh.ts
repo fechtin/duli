@@ -35,8 +35,8 @@ export const destinations: Record<string, DestinationTranslation> = {
       "植被以海枣及各类红树为主。",
     ],
     travelTips: [
-      "傍晚前来：下午五点前后归巢的鸟最多。",
-      "红树林终年多蚊，请带驱蚊用品。",
+      "傍晚去，5点前后归巢的鸟最多。",
+      "带上驱蚊水，红树林一年四季蚊子都多。",
     ],
     bestTime: "5月至10月筑巢季",
     visitDuration: "2至3小时",
@@ -56,7 +56,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     ],
     travelTips: [
       "傍晚乘船，可同时看到白鹭归巢与夜鹭外出。",
-      "海枣林多刺多蚊，请穿包脚鞋与长袖。",
+      "穿包住脚的鞋和长袖，海枣林里有刺也有蚊子。",
     ],
     bestTime: "4月至10月",
     visitDuration: "半天",
@@ -76,7 +76,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     ],
     travelTips: [
       "农历腊月来，可看到一年中最忙的出货季。",
-      "园中小路狭窄，骑摩托或单车比开车方便。",
+      "骑摩托车或自行车进去，园中小路窄，汽车开不进深处。",
     ],
     bestTime: "12月至1月（春节前）",
     visitDuration: "半天",
@@ -136,7 +136,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     ],
     travelTips: [
       "宅中仍有人居住，拍摄祭祀空间前请先征得同意。",
-      "可与几百米外的南雅寺、平水亭一并游览。",
+      "几百米外的南雅寺和平水亭可以一起走。",
     ],
     bestTime: "全年",
     visitDuration: "1小时",
@@ -167,7 +167,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     name: "父子岛",
     summary: "河仙外海的父子石，长期是坚良海岸的象征。",
     story:
-      "父子岛原本是海中并肩而立的两根石灰岩柱，被比作父亲与孩子，几十年间印在无数南方明信片上。2006年，一场大浪之后“父”石塌入海中，只剩下“子”。这段经历让这里比一处普通景点更让人动容。四周仍是坚良特有的嶙峋石灰岩海岸，旁边的岩寺是一条穿山直通海边的洞窟，洞后是风平浪静的杨滩。",
+      "父子岛原本是海中并肩而立的两根石灰岩柱，被比作父亲与孩子，几十年间印在无数南方明信片上。2006年，一场大浪之后“父”石塌入海中，只剩下“子”；现在人来这里，多半是为了这个故事，不是为了景。四周仍是坚良特有的嶙峋石灰岩海岸，旁边的岩寺是一条穿山直通海边的洞窟，洞后是风平浪静的杨滩。",
     facts: [
       "位于坚良外海，属岩寺－父子岛景区。",
       "原为两座被比作父与子的石灰岩石柱。",
@@ -216,7 +216,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     ],
     travelTips: [
       "四月中旬高棉新年时来，寺院最热闹也最绚丽。",
-      "进正殿前请脱鞋并着装得体。",
+      "进正殿要脱鞋，穿得规矩些。",
     ],
     bestTime: "4月（高棉新年）或11月（送水节）",
     visitDuration: "1小时",
@@ -236,7 +236,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     ],
     travelTips: [
       "清早前来，斜光下山门的瓷片最闪亮。",
-      "可与车程约十分钟的泰山洲一并游览。",
+      "泰山洲离这儿车程大约十分钟，可以顺道一起去。",
     ],
     bestTime: "全年",
     visitDuration: "1小时",
@@ -267,7 +267,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     name: "永隆文圣庙",
     summary: "南部仅存的文庙，1866年在土地将失之际建起，为的是守住文脉。",
     story:
-      "永隆文圣庙诞生于一个特殊时刻：西部三省即将落入法国之手，当地儒生挺身修庙，像是在宣告文章与道统仍在。参天老椎木夹道通向供奉孔子的大成殿，殿前是两层木构的文昌阁，士人们曾在此聚会论文。庙中还立着潘清简所立的石碑，以及供奉他与城破时殉节者的神位。这是整个南部仅存的一座文庙。",
+      "永隆文圣庙诞生于一个特殊时刻：西部三省即将落入法国之手，当地儒生挺身修庙，像是在宣告文章与道统仍在。参天老椎木夹道通向供奉孔子的大成殿，殿前是两层木构的文昌阁，士人们曾在此聚会论文。庙中还立着潘清简所立的石碑，以及供奉他与城破时殉节者的神位。这里人少、树荫多，站着把碑文读一会儿，就明白当年永隆人想留住的是什么。",
     facts: [
       "建于1866年，是南部仅存的文庙。",
       "大成殿供奉孔子，殿前为两层木构文昌阁。",
@@ -275,8 +275,8 @@ export const destinations: Record<string, DestinationTranslation> = {
       "建庙时所植的老椎木至今仍在庭中投下浓荫。",
     ],
     travelTips: [
-      "上午前来，椎木成荫，凉爽而安静。",
-      "可从附近渡口坐船，加上安平洲。",
+      "上午去，椎木荫下凉快又清静。",
+      "附近就有渡口过安平洲，可以安排在一起。",
     ],
     bestTime: "全年",
     visitDuration: "1小时",

@@ -34,8 +34,8 @@ export const destinations: Record<string, DestinationTranslation> = {
       "该区域属联合国教科文组织多农世界地质公园范围。",
     ],
     travelTips: [
-      "想看湖上低云，请在清晨5点半至6点抵达观景点。",
-      "进山路况有差的路段，底盘低的车需谨慎。",
+      "想看低云压着湖面，早上5点半到6点就得到观景点。",
+      "进山的路有几段很烂，底盘低的车要掂量一下。",
     ],
     bestTime: "11月至次年4月",
     visitDuration: "一天",
@@ -56,7 +56,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     ],
     travelTips: [
       "想看野葵花就在十一月下旬来，但要做好人多的准备。",
-      "雨后通往火山口边缘的路很滑，请穿防滑的鞋。",
+      "雨后上火山口边缘的路很滑，穿抓地好的鞋。",
     ],
     bestTime: "11月（野葵花季）",
     visitDuration: "半天",
@@ -76,7 +76,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     ],
     travelTips: [
       "过桥继续走到昆格图村，可看到完整的共屋与巴那族生活。",
-      "傍晚前来：那是达布拉河湾最好看的时刻。",
+      "傍晚再去桥上：那是达布拉河湾最好看的时候。",
     ],
     bestTime: "11月至次年4月",
     visitDuration: "1至2小时",
@@ -96,8 +96,8 @@ export const destinations: Record<string, DestinationTranslation> = {
       "该区域属浪平世界生物圈保护区。",
     ],
     travelTips: [
-      "想看谷中云海，请在早上8点前登顶。",
-      "山顶即使正午也又冷又大风，请带保暖衣物。",
+      "想看谷里的云海，8点前登顶。",
+      "带件厚衣服：山顶就算中午也又冷又大风。",
     ],
     bestTime: "11月至次年3月",
     visitDuration: "半天",

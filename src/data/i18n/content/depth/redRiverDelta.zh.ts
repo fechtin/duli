@@ -15,7 +15,7 @@ export const destinations: Record<string, DestinationTranslation> = {
       "庙会在农历四月初八举行，有迎四法神像的仪式。",
     ],
     travelTips: [
-      "可与几公里外的笔塔寺、士燮墓一同游览。",
+      "笔塔寺和士燮墓就在几公里外，可以一起走。",
       "和风塔在午后斜阳掠过青砖时最好看。",
     ],
     bestTime: "农历四月（庙会）或秋季",
@@ -36,7 +36,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     ],
     travelTips: [
       "想看发粮仪式就在正月十五夜前往，但要有人山人海的心理准备。",
-      "可与三竹寺安排在同一天。",
+      "和三竹寺排在同一天：庙看得快，大部分时间留给三竹。",
     ],
     bestTime: "农历正月十五",
     visitDuration: "1小时",
@@ -116,7 +116,7 @@ export const destinations: Record<string, DestinationTranslation> = {
       "位于河内以东约30公里。",
     ],
     travelTips: [
-      "骑单车绕村：巷道狭窄，步行或单车比开车合适。",
+      "车停在村门外，步行或借辆自行车进去：村里路窄，汽车不方便。",
       "上午去农寺，光线正好照进供奉泥塑的殿堂。",
     ],
     bestTime: "9月至11月",
@@ -137,7 +137,7 @@ export const destinations: Record<string, DestinationTranslation> = {
       "寺中仍保存刻有龙纹的陈代木门。",
     ],
     travelTips: [
-      "与几百米外的南定陈庙一并游览。",
+      "南定陈庙就在几百米外，一起看掉。",
       "细看塔的石基座：陈代的水波纹依旧清晰。",
     ],
     bestTime: "9月至11月，或农历正月十五",
@@ -200,7 +200,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     ],
     travelTips: [
       "农历正月十三至十八前来，可看取水仪式与民间游戏。",
-      "可与约30公里外的太平枭寺一并游览。",
+      "太平枭寺离这儿约30公里，可以安排在一起。",
     ],
     bestTime: "农历正月",
     visitDuration: "1至2小时",

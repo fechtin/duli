@@ -350,6 +350,36 @@ literal lồng nhau là đúng cái bẫy đã ăn ở đợt sửa file i18n.
 Chúng chỉ chạy khi có người nhớ gõ. Thêm job `verify` chặn trước deploy là mảnh giữ cho mọi thứ
 phía trên không mục lại sau vài tháng.
 
+## 046 — Prompt tự mâu thuẫn, và app tự viết tin nhắn thay người dùng
+
+Review lại toàn bộ prompt gửi lên gateway. Bốn lỗi, không lỗi nào nằm ở "câu chữ dở" — tất cả
+đều là **một khớp nối bị lệch** giữa prompt và code quanh nó.
+
+**Bài học 1 — đừng đính chính một mệnh lệnh, hãy gỡ nó.** Nhánh 429-no-search gửi system prompt
+atlas (ra lệnh phát `NEED_SEARCH` khi thiếu dữ liệu) rồi nối thêm system message thứ hai: "đừng
+phát `NEED_SEARCH`". Hai lệnh ngược nhau trong cùng một request, và nhánh đó chỉ chạy *vì* lane
+vừa phát sentinel cho đúng câu hỏi đó — tức là lane đã chọn một lần rồi. Stream này lại không
+đi qua `peekForSearchSignal`, nên model nghe theo lệnh đầu là chữ `NEED_SEARCH` lên thẳng bong
+bóng chat. Sửa: thêm mode `atlas-nosearch` **thay thế** hẳn mục đó. Một lệnh, hoặc không lệnh nào.
+
+**Bài học 2 — model trả lại đúng định dạng mà nó được cho xem.** Prompt viết `` `NEED_SEARCH` ``
+trong backtick để cho đẹp; model trả về kèm backtick; detector `startsWith(NEED_SEARCH)` trượt.
+Ví dụ trong prompt không phải minh hoạ, nó là khuôn. Sửa hai đầu: token viết trần trên một dòng
+riêng, và detector bóc `` ` * _ " ' `` trước khi khớp.
+
+**Bài học 3 — "ngôn ngữ của tin nhắn cuối" chỉ đúng khi tin nhắn cuối là của người dùng thật.**
+Luật ở bài học 033 vẫn đúng và giữ nguyên. Nhưng app có hai chỗ tự sinh tin nhắn tiếng Anh rồi
+đặt vào vai user: chip gợi ý ko/ja/zh (`label` bản địa, `prompt` tiếng Anh) và câu lệnh của
+`summary()`. Tiếng Anh **không hề mơ hồ**, nên nhánh fallback theo locale không bao giờ chạy —
+người Hàn bấm chip tiếng Hàn và nhận trả lời tiếng Anh. Khi app nói thay người dùng thì phải nói
+bằng tiếng của họ, hoặc bảo model dùng locale thẳng (`Write in ${language}`).
+
+**Bài học 4 — mutation test, vì test xanh trên đường đi có bug không chứng minh được gì.** Bốn
+test mới đều xanh ngay lần đầu. Lần lượt hoàn nguyên từng chỗ sửa và chạy lại: mỗi mutation làm
+đỏ đúng một test đã viết cho nó. Trước đó tôi còn viết một đoạn "đối chiếu chữ Phồn thể" tự trích
+bảng bằng regex — nó trả về 0 ký tự, tức là kiểm tra rỗng. Phải chạy chính OpenCC converter của
+`zh-simplify.mjs` kèm một phép thử biết trước kết quả (`時機` → `时机`) mới tin được.
+
 ## 047 — Biên tập 1,4 MB tiếng Việt bằng 20 agent mà không hỏng một mảng nào
 
 Yêu cầu "sửa cho tự nhiên như người bản xứ" nghe là việc văn chương, nhưng rủi ro thật nằm ở
@@ -372,3 +402,30 @@ dữ liệu: `facts[]`/`travelTips[]`/`reasons[]` căn index với 4 bản dịc
 
 Bẫy đã tránh: `find -newermt '-120 minutes'` không chạy trên máy này (bfs), dùng `stat -f %Sm`;
 grep zsh với `--include=*.ts` phải quote glob.
+
+## 2026-11-14 — Dải trắng đáy PWA iOS (vòng 6, chốt)
+- **Màu của vùng "trống" là dữ liệu.** Dải = `#f5f4ef` của trang ⇒ web view vẫn vẽ tới đó, kết luận
+  "ngoài web view" của vòng trước sai. Một phép đo màu lật ngược cả mô hình nguyên nhân.
+- **Fix trượt vì không có đối chứng.** Vòng 5 đổi meta `black` — đúng cho bản cài mới, nhưng iOS
+  đọc meta lúc cài nên máy user không bao giờ thấy. Dựng A/B trên simulator (bản bỏ rule phải tái
+  hiện lỗi) trước khi tuyên bố "đã hết". Chi tiết + cách tap bằng idb: memory `vivel-ios-shell-height`.
+
+## 048 — Viết lại 12 500 chuỗi zh/ja; bài học về scratchpad và về "dịch đúng mà vẫn sai"
+
+- **Scratchpad không phải nơi để hàng chờ áp.** Agent chuẩn bị xong 149 món zh (3 file .mjs) trong
+  scratchpad rồi tạm dừng theo yêu cầu user; sau reboot/cleanup thư mục trống, phải viết lại từ đầu.
+  Việc đã xong mà chưa ghi vào repo thì ghi ngay vào working tree (chưa commit cũng được), hoặc vào
+  `tasks/`. Guard `compare-structure.mjs` cũng mất theo — dựng lại mất 5 phút nhưng là 5 phút lẽ ra
+  không cần.
+- **Hán-Việt đúng vẫn có thể là tên sai với người đọc đích.** Tân Cương = 新疆, Côn Minh = 昆明 là
+  phiên âm chuẩn, nhưng người Trung Quốc đọc thành Xinjiang/Kunming. Với zh, địa danh VN cấp xã/vùng
+  nên giữ Latin hoặc chọn chữ khác; chỉ dùng Hán-Việt khi đã là tên quen (河内, 顺化, 芽庄).
+- **Thành ngữ màu sắc, mùi vị không dịch sát.** "màu cánh gián" → 蟑螂翅 làm người đọc mất khẩu
+  vị; tiếng Nhật "ngọt lịm" không có một từ — tả cảm giác thay vì tìm từ tương ứng.
+- **Trường frozen cũng cần một đường thoát cho sửa glyph.** 「」→“ ” hay 著→着 trong `ticket`/`name`
+  là sửa chính tả bắt buộc của zh Giản thể, nhưng guard báo FROZEN changed. Lần sau cho guard so
+  sánh sau khi chuẩn hoá glyph (OpenCC + bảng ngoặc) thay vì so byte, để lỗi thật không lẫn với 5
+  cảnh báo đã biết.
+- **Giới hạn 20 agent + rate limit 5 giờ là ràng buộc lịch, không phải sự cố.** Lần này 16 agent bị
+  cắt giữa việc; resume được vì mỗi agent được dặn "đọc lại file trên đĩa trước khi tiếp". Nhưng
+  rẻ hơn là chia việc thành gói ≤ 1 giờ và ghi kết quả từng gói.

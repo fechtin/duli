@@ -14,8 +14,8 @@ export const destinations: Record<string, DestinationTranslation> = {
       "燕岛距岸约1公里，岛上仍有金丝燕筑巢。",
     ],
     travelTips: [
-      "在墓区请着装得体：这里是凭吊之地，不是拍照点。",
-      "前往洞海途中可与横山口、日丽海滩串在一起。",
+      "上墓区穿得规矩些：这里是来凭吊的，不是拍照点。",
+      "去洞海的路上顺道，和横山口、日丽海滩串成一条线。",
     ],
     bestTime: "4月至8月",
     visitDuration: "2至3小时",
@@ -35,8 +35,8 @@ export const destinations: Record<string, DestinationTranslation> = {
       "寺立于香江北岸的河溪丘上。",
     ],
     travelTips: [
-      "与其走陆路，不如坐香江上的龙船前来。",
-      "清早来可听到早课钟声，也能避开旅行团。",
+      "别走陆路，坐香江上的龙船过来。",
+      "一早来能听到早课的钟声，旅行团也还没到。",
     ],
     bestTime: "1月至4月",
     visitDuration: "1小时",
@@ -57,7 +57,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     ],
     travelTips: [
       "把时间主要留给天定宫内部，外观只是外壳。",
-      "下午前往，可避开从顺化市区来的上午团。",
+      "下午去，错开从顺化市区过来的上午团。",
     ],
     bestTime: "1月至4月",
     visitDuration: "1至2小时",

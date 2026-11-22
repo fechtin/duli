@@ -14,8 +14,8 @@ export const destinations: Record<string, DestinationTranslation> = {
       "坡顶可俯瞰整个归仁湾。",
     ],
     travelTips: [
-      "傍晚再上坡去看墓，可避开暑热并赶上湾中日落。",
-      "石头又圆又滑，请穿有后带的凉鞋。",
+      "傍晚再上坡去看墓，一来避开最毒的太阳，二来正好赶上海湾的日落。",
+      "蛋石滩的石头又圆又滑，穿带后跟带的凉鞋，别穿人字拖。",
     ],
     bestTime: "3月至9月",
     visitDuration: "2至3小时",
@@ -75,8 +75,8 @@ export const destinations: Record<string, DestinationTranslation> = {
       "水山设有电梯，供不便走石阶的游客使用。",
     ],
     travelTips: [
-      "尽量早去：玄空洞的光柱在上午十点至十一点最漂亮。",
-      "上山可乘电梯，但下山最好步行，才能把各个洞看全。",
+      "算好时间，10点到11点之间人在玄空洞里，那会儿光柱正打在佛像上；别的洞放在前后看。",
+      "怕爬台阶就买电梯票上去，但下山走着下，不然洞看不全。",
     ],
     bestTime: "2月至8月",
     visitDuration: "2至3小时",
@@ -96,8 +96,8 @@ export const destinations: Record<string, DestinationTranslation> = {
       "海岸公路经过佛滩、光滩与犀角。",
     ],
     travelTips: [
-      "想在路边看到叶猴，请在早上6至8点前往。",
-      "小排量摩托车与不熟悉山路的人不要上山脊：坡度非常陡。",
+      "想在路边碰到叶猴吃叶子，早上6到8点上山。",
+      "50cc以下的摩托车、没跑过山路的人别上山顶：坡非常陡。",
     ],
     bestTime: "3月至8月",
     visitDuration: "半天",
@@ -117,8 +117,8 @@ export const destinations: Record<string, DestinationTranslation> = {
       "遗址位于芽庄丐江畔的洲丘之上。",
     ],
     travelTips: [
-      "请遮住肩膀与膝盖，入口处可借外袍。",
-      "清早前来可避开旅行团，还能赶上占族音乐表演。",
+      "穿能遮住肩膀和膝盖的衣服，入口处有外袍可以借。",
+      "一早来，旅行团还没到，还能听到现场的占族音乐表演。",
     ],
     bestTime: "1月至8月",
     visitDuration: "1至2小时",
@@ -139,7 +139,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     ],
     travelTips: [
       "破晓时到岩𤥭，看涌浪越过珊瑚台地倾泻而下。",
-      "几乎没有树荫，请多带水并戴宽檐帽。",
+      "多带水、戴宽檐帽：园里几乎没有大树遮阴。",
     ],
     bestTime: "12月至次年4月",
     visitDuration: "半天",
@@ -159,7 +159,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     ],
     travelTips: [
       "想赶上日出，凌晨四点就要出发。",
-      "上灯塔的路有台阶且陡，天黑时请带手电。",
+      "上灯塔的路有台阶，而且陡，天黑爬就带个手电。",
     ],
     bestTime: "2月至8月",
     visitDuration: "半天",
@@ -179,8 +179,8 @@ export const destinations: Record<string, DestinationTranslation> = {
       "许多塔群毁于战争，其中包括A1塔。",
     ],
     travelTips: [
-      "选当天最早的一场：九点之后暑热与旅行团一起到来。",
-      "离开前看一场遗址内的占族舞蹈表演。",
+      "赶当天最早一班去：9点以后太阳毒，旅行团也一起涌进来。",
+      "走之前在遗址里的表演厅看一场占族舞。",
     ],
     bestTime: "2月至8月",
     visitDuration: "半天",
@@ -220,8 +220,8 @@ export const destinations: Record<string, DestinationTranslation> = {
       "山位于茶曲江北岸，紧邻广义市区。",
     ],
     travelTips: [
-      "傍晚登山，城市与江面的光线最好。",
-      "寺院范围内请保持安静，这里仍是修行之所。",
+      "傍晚上山，看城市和茶曲江的光线最好。",
+      "寺院范围内小声说话，这里还有僧人在修行。",
     ],
     bestTime: "2月至8月",
     visitDuration: "1至2小时",

@@ -34,6 +34,7 @@ const ALLOWED = new Set([
   "ondol", "hanok", "makgeolli", "oreum", "olle",
   // romanised dish names the food copy introduces before glossing them
   "makguksu", "ongsimi", "kalguksu", "saealsim", "makchang", "milmyeon", "melchijeot",
+  "twigim-soboro",
 ]);
 
 const STRING_RE = /"((?:[^"\\]|\\.)*)"/g;

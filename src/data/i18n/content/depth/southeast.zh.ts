@@ -35,7 +35,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     ],
     travelTips: [
       "一定要走到后面的旧殿：最耐看的不是门前的大佛。",
-      "可与约2公里外的天后宫一并游览。",
+      "顺路去约2公里外的天后宫，一个上午够了。",
     ],
     bestTime: "全年",
     visitDuration: "1小时",
@@ -46,16 +46,16 @@ export const destinations: Record<string, DestinationTranslation> = {
     name: "婆罗山",
     summary: "南部第三高峰，孤零零地立在福隆的红土之上。",
     story:
-      "婆罗山从福隆平坦的红色玄武岩台地上拔起七百多米，几乎是孤峰一座，因此山顶视野极远，在两场战争里都成了要地。斯丁族称它为 Bonom Brah，意思是神山。上山可乘缆车，也可沿一千多级石阶穿林而上，途中经过婆祠与曾经藏兵的岩洞。山顶终日有风，脚下的塔莫湖像一面绿镜，嵌在橡胶林之间。",
+      "婆罗山从福隆平坦的红色玄武岩台地上拔起七百多米，几乎是孤峰一座，因此山顶视野极远，在两场战争里都成了要地。斯丁族叫它 Bơnom Brah，意思是神山。上山可乘缆车，也可沿一千多级石阶穿林而上，途中经过婆祠与曾经藏兵的岩洞。山顶终日有风，脚下的塔莫湖像一面绿镜，嵌在橡胶林之间。",
     facts: [
       "山高约723米，在东南部属最高之列。",
-      "斯丁族称它为 Bonom Brah，意为神山。",
+      "斯丁族称它为 Bơnom Brah，意为神山。",
       "上山有缆车，也有一千多级石阶的步道。",
       "山顶可俯瞰塔莫湖与福隆的橡胶林。",
     ],
     travelTips: [
-      "步行登山请在早上7点前出发：上段石阶几乎没有遮阴。",
-      "可加上山脚的塔莫湖，下午乘船游湖。",
+      "走石阶上山的话7点前出发：最后一段几乎没有树荫。",
+      "下午到山脚的塔莫湖坐船，顺路，不用另安排一天。",
     ],
     bestTime: "11月至次年4月",
     visitDuration: "半天",
@@ -74,8 +74,8 @@ export const destinations: Record<string, DestinationTranslation> = {
       "庭中有静光池、拜堂与名人塑像园。",
     ],
     travelTips: [
-      "傍晚前来，庭院凉爽、人也少。",
-      "可与附近的宝龙、洲埠一并游览。",
+      "傍晚来，庭院凉快，人也少。",
+      "附近的宝龙和洲埠可以放在同一个半天里。",
     ],
     bestTime: "11月至次年4月",
     visitDuration: "1小时",
@@ -96,7 +96,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     ],
     travelTips: [
       "先看地下再上礼仪层：最精彩的部分在下面。",
-      "建议租语音导览或跟讲解：许多房间几乎没有说明牌。",
+      "租个语音导览或者跟讲解员走：很多房间没有详细说明牌。",
     ],
     bestTime: "全年；12月至次年4月最舒适",
     visitDuration: "1至2小时",

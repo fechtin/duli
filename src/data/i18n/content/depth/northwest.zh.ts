@@ -35,8 +35,8 @@ export const destinations: Record<string, DestinationTranslation> = {
       "邻近的芒芳森林曾设奠边府战役指挥部。",
     ],
     travelTips: [
-      "把湖与芒芳遗址安排在同一趟行程里。",
-      "清早来，水面上还压着雾。",
+      "湖和芒芳遗址在同一条进山路上，放在一个半天里走完。",
+      "一早来，水面上还压着雾。",
     ],
     bestTime: "9月至12月",
     visitDuration: "半天",
@@ -56,7 +56,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     ],
     travelTips: [
       "想下水就夏天来；洪水期水急、石阶又滑。",
-      "可与约15公里外的梅州谷地一并游览。",
+      "去梅州谷地的路上顺道停一下就行，只差15公里左右，不用单独留半天。",
     ],
     bestTime: "5月至9月",
     visitDuration: "1至2小时",
@@ -98,7 +98,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     ],
     travelTips: [
       "想看苏孝桃开花就在春天来。",
-      "在暗牢区多留些时间——那里最令人震动。",
+      "暗牢区多留点时间——整个遗址里最压得人喘不过气的就是那里。",
     ],
     bestTime: "1月至3月",
     visitDuration: "1至2小时",
@@ -118,7 +118,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     ],
     travelTips: [
       "5至9月来才看得到满幅水量；旱季规模小得多。",
-      "同一天可串起心形茶山与盎村松林。",
+      "心形茶山和盎村松林就在旁边，同一天串起来。",
     ],
     bestTime: "5月至9月",
     visitDuration: "1至2小时",
