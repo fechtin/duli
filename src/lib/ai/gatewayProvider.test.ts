@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { createGatewayProvider } from "./gatewayProvider";
-import { buildSystemPrompt } from "./prompt";
+import { mockProvider } from "./mockProvider";
+import { NEED_SEARCH, buildSystemPrompt } from "./prompt";
 import type { AIContext } from "./types";
 import type { Destination } from "@/lib/types";
 
@@ -154,6 +155,42 @@ describe("streamChat → web search escalation", () => {
     expect(text).toContain("Feb-Aug");
     expect(i).toBe(3);
   });
+
+  // A lane told to answer with a bare token still dresses it up. An unrecognised sentinel does
+  // not fail quietly — it prints NEED_SEARCH into the chat bubble.
+  it.each([["`NEED_SEARCH`"], ["**NEED_SEARCH**"], ['"NEED_SEARCH"']])(
+    "recognises the sentinel when the lane wraps it as %s",
+    async (wrapped) => {
+      const mock = scriptFetch([[wrapped], ["From the web."]]);
+      const text = await collect(
+        createGatewayProvider(CONFIG).streamChat([{ role: "user", content: "?" }], CTX),
+      );
+      expect(text).toBe("From the web.");
+      expect(bodyOf(mock, 1).fechtin_search).toBe(true);
+    },
+  );
+
+  it("asks the last pass with one system message that never mentions the sentinel", async () => {
+    let i = 0;
+    const mock = vi.fn(async (_url: string, _init: RequestInit) => {
+      i++;
+      if (i === 2) return new Response("quota_exceeded", { status: 429 });
+      return sseResponse(i === 1 ? ["NEED_SEARCH"] : ["No price on file, but it opens Feb-Aug."]);
+    });
+    vi.stubGlobal("fetch", mock);
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    await collect(createGatewayProvider(CONFIG).streamChat([{ role: "user", content: "?" }], CTX));
+
+    const msgs = (JSON.parse(mock.mock.calls[2]![1].body as string) as {
+      messages: { role: string; content: string }[];
+    }).messages;
+    // Nothing peeks at this stream, so the order to emit the sentinel must be GONE rather than
+    // argued with. One system message, at the front: a trailing second one is a contradiction
+    // and a shape several OpenAI-compatible lanes mishandle.
+    expect(msgs.filter((m) => m.role === "system")).toHaveLength(1);
+    expect(msgs[0]!.role).toBe("system");
+    expect(msgs[0]!.content).not.toContain("NEED_SEARCH");
+  });
 });
 
 describe("gatewayProvider.caption", () => {
@@ -267,5 +304,42 @@ describe("buildSystemPrompt", () => {
 
   it("marks an empty selection instead of leaving the model to fill the gap", () => {
     expect(buildSystemPrompt({ locale: "vi" })).toContain("(nothing selected)");
+  });
+
+  it("shows the sentinel bare — a backticked example comes back wearing the backticks", () => {
+    const prompt = buildSystemPrompt(CTX, "atlas");
+    expect(prompt).toContain(`\n${NEED_SEARCH}\n`);
+    expect(prompt).not.toContain(`\`${NEED_SEARCH}\``);
+  });
+
+  it.each(["atlas-nosearch", "summary"] as const)(
+    "drops the escalation order entirely in %s mode",
+    (mode) => {
+      // Not "do not use the token" alongside the section demanding it — one order, or none.
+      expect(buildSystemPrompt(CTX, mode)).not.toContain(NEED_SEARCH);
+      expect(buildSystemPrompt(CTX, mode)).toContain("never answer with a placeholder token");
+    },
+  );
+
+  // The summary's only "user" turn is a fixed English instruction the app writes. Told to match
+  // that message's language, the guide introduces a Vietnamese place to a Vietnamese traveller
+  // in English.
+  it("names the locale outright for the summary the app asks for on its own", () => {
+    expect(buildSystemPrompt(CTX, "summary")).toContain("Write in English.");
+    expect(buildSystemPrompt({ ...CTX, locale: "vi" }, "summary")).toContain("Write in Vietnamese.");
+    expect(buildSystemPrompt(CTX, "summary")).not.toContain("same language the traveller wrote");
+  });
+});
+
+describe("suggestion chips", () => {
+  // A chip's `prompt` is sent verbatim as the traveller's message, and the guide answers in that
+  // message's language — so an English prompt under a Korean label answers a Korean traveller in
+  // English, and the UI-locale fallback never fires because English is not ambiguous.
+  it.each(["vi", "ko", "ja", "zh"] as const)("asks in the language it is labelled in (%s)", (locale) => {
+    for (const destination of [DEST, undefined]) {
+      const chips = mockProvider.suggestions({ ...CTX, locale, destination });
+      expect(chips.length).toBeGreaterThan(0);
+      for (const chip of chips) expect(chip.prompt).not.toMatch(/^[\x00-\x7F]+$/);
+    }
   });
 });

@@ -121,6 +121,12 @@ export const mockProvider: AIProvider = {
     yield* streamText(text);
   },
 
+  /**
+   * A chip's `prompt` is sent verbatim as the traveller's message, and the guide answers in the
+   * language of that message (033: the UI locale is only the fallback). So label and prompt must
+   * be in the SAME language — an English prompt under a Korean label is a Korean traveller being
+   * answered in English, and the locale fallback never fires because English is not ambiguous.
+   */
   suggestions(ctx): AISuggestion[] {
     const destSuggestions: Record<string, AISuggestion[]> = {
       vi: [
@@ -134,19 +140,19 @@ export const mockProvider: AIProvider = {
         { label: "Nearby", prompt: "What's interesting nearby?" },
       ],
       ko: [
-        { label: "최적 방문시기?", prompt: "When is the best time to visit?" },
-        { label: "포토스팟", prompt: "Where are the best photo spots?" },
-        { label: "주변 볼거리", prompt: "What's interesting nearby?" },
+        { label: "최적 방문시기?", prompt: "언제 방문하는 것이 가장 좋나요?" },
+        { label: "포토스팟", prompt: "사진 찍기 좋은 곳은 어디인가요?" },
+        { label: "주변 볼거리", prompt: "근처에 볼 만한 곳이 있나요?" },
       ],
       ja: [
-        { label: "ベストシーズン?", prompt: "When is the best time to visit?" },
-        { label: "撮影スポット", prompt: "Where are the best photo spots?" },
-        { label: "周辺情報", prompt: "What's interesting nearby?" },
+        { label: "ベストシーズン?", prompt: "訪れるのに一番良い時期はいつですか？" },
+        { label: "撮影スポット", prompt: "写真を撮るのにおすすめの場所はどこですか？" },
+        { label: "周辺情報", prompt: "近くに見どころはありますか？" },
       ],
       zh: [
-        { label: "最佳时机?", prompt: "When is the best time to visit?" },
-        { label: "拍照胜地", prompt: "Where are the best photo spots?" },
-        { label: "周边景点", prompt: "What's interesting nearby?" },
+        { label: "最佳时机?", prompt: "什么时候来最合适？" },
+        { label: "拍照胜地", prompt: "哪里最适合拍照？" },
+        { label: "周边景点", prompt: "附近有什么值得一看的？" },
       ],
     };
     const provinceSuggestions: Record<string, AISuggestion[]> = {
@@ -161,19 +167,19 @@ export const mockProvider: AIProvider = {
         { label: "One-day plan", prompt: "Suggest a one-day plan." },
       ],
       ko: [
-        { label: "방문 시기", prompt: "When is the best time to visit?" },
-        { label: "먹을거리", prompt: "What food should I try here?" },
-        { label: "하루 일정", prompt: "Suggest a one-day plan." },
+        { label: "방문 시기", prompt: "언제 방문하는 것이 가장 좋나요?" },
+        { label: "먹을거리", prompt: "여기서 어떤 음식을 먹어봐야 하나요?" },
+        { label: "하루 일정", prompt: "하루 일정을 추천해 주세요." },
       ],
       ja: [
-        { label: "旅行時期", prompt: "When is the best time to visit?" },
-        { label: "グルメ", prompt: "What food should I try here?" },
-        { label: "1日プラン", prompt: "Suggest a one-day plan." },
+        { label: "旅行時期", prompt: "訪れるのに一番良い時期はいつですか？" },
+        { label: "グルメ", prompt: "ここでは何を食べるべきですか？" },
+        { label: "1日プラン", prompt: "1日のプランを提案してください。" },
       ],
       zh: [
-        { label: "旅行时机", prompt: "When is the best time to visit?" },
-        { label: "特色美食", prompt: "What food should I try here?" },
-        { label: "一日行程", prompt: "Suggest a one-day plan." },
+        { label: "旅行时机", prompt: "什么时候来最合适？" },
+        { label: "特色美食", prompt: "这里有什么必吃的美食？" },
+        { label: "一日行程", prompt: "帮我安排一天的行程。" },
       ],
     };
     const locale = ctx.locale in destSuggestions ? ctx.locale : "en";

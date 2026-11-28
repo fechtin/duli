@@ -1,5 +1,6 @@
 import { mockProvider } from "./mockProvider";
 import { NEED_SEARCH, buildCaptionPrompt, buildSystemPrompt } from "./prompt";
+import type { PromptMode } from "./prompt";
 import type { AIContext, AIMessage, AIProvider } from "./types";
 
 /**
@@ -90,6 +91,15 @@ function stripThinking(text: string): string {
 }
 
 /**
+ * A model asked for a bare token still likes to dress it up — `NEED_SEARCH`, **NEED_SEARCH**,
+ * "NEED_SEARCH". Matching the raw string alone leaves the dressed-up ones unrecognised, and an
+ * unrecognised sentinel is not a missed escalation but a sentinel streamed onto the screen.
+ */
+const SENTINEL_WRAPPER = /^[\s`*_"'\u201c\u201d]+/;
+
+const unwrap = (head: string) => head.replace(SENTINEL_WRAPPER, "");
+
+/**
  * The gateway's own failover budget is 90s (guide §6.4). A streamed answer can use it, because
  * the traveller sees words appear meanwhile. A non-streamed one cannot: a measured run took 34s
  * on a reasoning lane, which is a dead button. Give up earlier and serve the template instead.
@@ -110,12 +120,12 @@ export function createGatewayProvider(config: GatewayConfig): AIProvider {
     gen: AsyncGenerator<string>,
   ): Promise<{ needsSearch: boolean; head: string; rest: AsyncGenerator<string> }> {
     let head = "";
-    while (head.trimStart().length < NEED_SEARCH.length) {
+    while (unwrap(head).length < NEED_SEARCH.length) {
       const next = await gen.next();
       if (next.done) break;
       head += next.value;
     }
-    if (head.trimStart().startsWith(NEED_SEARCH)) {
+    if (unwrap(head).startsWith(NEED_SEARCH)) {
       await gen.return(undefined as never); // close the upstream response
       return { needsSearch: true, head: "", rest: gen };
     }
@@ -218,7 +228,7 @@ export function createGatewayProvider(config: GatewayConfig): AIProvider {
   return {
     async *streamChat(messages: AIMessage[], ctx: AIContext) {
       const turns = messages.map((m) => ({ role: m.role, content: m.content }));
-      const withSystem = (mode: "atlas" | "web") => [
+      const withSystem = (mode: PromptMode) => [
         { role: "system", content: buildSystemPrompt(ctx, mode) },
         ...turns,
       ];
@@ -239,12 +249,12 @@ export function createGatewayProvider(config: GatewayConfig): AIProvider {
           yield* streamCompletion(withSystem("web"), "chat:search", true);
         } catch (err) {
           // No search lane free (429) — answer from the atlas and be honest about the gap
-          // rather than dropping the traveller into a templated non-answer.
+          // rather than dropping the traveller into a templated non-answer. A dedicated mode,
+          // not a rebuttal appended to the atlas prompt: this pass runs *because* the lane just
+          // asked to escalate, so leaving the order to escalate in the request and arguing with
+          // it below only invites the sentinel back — and nothing peeks at this stream.
           console.error("[ai:chat] search unavailable, answering from atlas only:", err);
-          yield* streamCompletion(withSystem("atlas").concat({
-            role: "system",
-            content: `Search is unavailable. Do not reply with ${NEED_SEARCH}. Answer from the CONTEXT, and say plainly which part you do not have.`,
-          }), "chat:no-search");
+          yield* streamCompletion(withSystem("atlas-nosearch"), "chat:no-search");
         }
       } catch (err) {
         console.error("[ai:chat] falling back to mock:", err);
@@ -254,11 +264,12 @@ export function createGatewayProvider(config: GatewayConfig): AIProvider {
 
     async *summary(ctx: AIContext) {
       const payload = [
-        { role: "system", content: buildSystemPrompt(ctx) },
+        { role: "system", content: buildSystemPrompt(ctx, "summary") },
         {
           role: "user",
+          // Length lives in the system prompt, once. Stated here too, the two counts drift.
           content:
-            "Introduce this place to a traveller who just opened it on the map: what it is, why it is worth the trip, and when to come. Two or three sentences, no heading.",
+            "Introduce this place to a traveller who just opened it on the map: what it is, why it is worth the trip, and when to come.",
         },
       ];
       try {

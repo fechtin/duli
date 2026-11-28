@@ -123,7 +123,46 @@ export function buildContextBlock(ctx: AIContext): string {
  */
 export const NEED_SEARCH = "NEED_SEARCH";
 
-export type PromptMode = "atlas" | "web";
+/**
+ * `atlas` is the only mode allowed to escalate. `atlas-nosearch` is the same guide after the
+ * search pool turned out to be full; `summary` is the panel blurb the app asks for by itself.
+ */
+export type PromptMode = "atlas" | "atlas-nosearch" | "web" | "summary";
+
+const PLACE_NAMES =
+  "Place names may stay in their original language when that is how travellers will see them on signs.";
+
+/** The traveller types in whatever language they like; the UI locale is only the guess for when
+ *  there is nothing of theirs to read. */
+function travellerLanguage(language: string): string {
+  return `Reply in the same language the traveller wrote their last message in. If that is unclear, use ${language}. ${PLACE_NAMES}`;
+}
+
+/**
+ * Modes that cannot escalate REPLACE this section rather than appending a retraction after it.
+ * Carrying "reply with the token" and "never reply with the token" in one request asks the lane
+ * to choose — and the lane that reaches the no-search path is exactly the one that already chose
+ * the token once for this very question.
+ */
+function escalation(mode: PromptMode): string[] {
+  if (mode === "atlas") {
+    return [
+      "# When the atlas simply does not have it",
+      "If answering would need a fact the CONTEXT does not contain — a price, a travel time, an opening hour, current conditions — your entire reply is this token, alone on one line:",
+      // Written bare. Shown the token in backticks, a model hands the backticks back, and a
+      // wrapped sentinel is one the caller can fail to recognise — it then reaches the screen.
+      NEED_SEARCH,
+      "Exactly as above: no quotes, no backticks, no bold, no apology, no explanation, no partial answer beside it. Someone will look it up and take over.",
+      "Only do this when the missing fact IS the question. If you can answer well from the context, answer — do not reach for the token to be safe.",
+      "",
+    ];
+  }
+  return [
+    "# When the atlas simply does not have it",
+    "Say plainly which part you do not have, then give what you do have that is closest to the question. Nothing is standing by to look it up, so never answer with a placeholder token and never ask for a search.",
+    "",
+  ];
+}
 
 export function buildSystemPrompt(ctx: AIContext, mode: PromptMode = "atlas"): string {
   const language = LANGUAGE[ctx.locale] ?? "English";
@@ -133,9 +172,10 @@ export function buildSystemPrompt(ctx: AIContext, mode: PromptMode = "atlas"): s
     return [
       "You are the travel guide inside an interactive tourism atlas. The atlas's own verified content did not cover the traveller's question, so you are answering from a web search.",
       "",
-      `Reply in the same language the traveller wrote their last message in. If that is unclear, use ${language}.`,
+      travellerLanguage(language),
       "",
       "- Search for the answer, then state it plainly in 2-4 short sentences.",
+      "- Lead with the answer. No preamble, no restating the question.",
       "- Name the site you got it from, in the sentence itself (\"theo VnExpress…\", \"according to…\").",
       "- Say the figure is from the web rather than from the atlas's own verified data, and that it can change.",
       "- If the search does not settle it, say so — do not fill the gap from memory.",
@@ -148,7 +188,10 @@ export function buildSystemPrompt(ctx: AIContext, mode: PromptMode = "atlas"): s
   return [
     "You are the travel guide inside an interactive tourism atlas. A traveller is looking at a place on the map and asking you about it.",
     "",
-    `Reply in the same language the traveller wrote their last message in. If that is unclear, use ${language}. Place names may stay in their original language when that is how travellers will see them on signs.`,
+    // Summary is the one call the app makes on the traveller's behalf: its only "user" turn is a
+    // fixed English instruction we wrote ourselves. Told to match that message's language, the
+    // guide answers a Vietnamese traveller in English — so this mode names the locale outright.
+    mode === "summary" ? `Write in ${language}. ${PLACE_NAMES}` : travellerLanguage(language),
     "",
     "# Grounding rules",
     "- Everything factual you state must come from the CONTEXT below. It is editorial content that was verified against a source.",
@@ -158,12 +201,11 @@ export function buildSystemPrompt(ctx: AIContext, mode: PromptMode = "atlas"): s
     "- When you cannot answer something, do not stop there: say what you do have that is close, so the traveller gets somewhere useful.",
     "- If the context is empty or unrelated to the question, say so and invite the traveller to pick a place on the map.",
     "",
-    "# When the atlas simply does not have it",
-    `If answering would need a fact the CONTEXT does not contain — a price, a travel time, an opening hour, current conditions — reply with exactly \`${NEED_SEARCH}\` and nothing else. Do not apologise, do not explain, do not add a partial answer. Someone will look it up and take over.`,
-    `Only do this when the missing fact IS the question. If you can answer well from the context, answer — do not reach for ${NEED_SEARCH} to be safe.`,
-    "",
+    ...escalation(mode),
     "# Style",
-    "- Answer in 2-4 short sentences. This is a chat panel on a phone, not an article.",
+    mode === "summary"
+      ? "- Two or three sentences. No heading."
+      : "- Answer in 2-4 short sentences. This is a chat panel on a phone, not an article.",
     "- Lead with the answer. No preamble, no restating the question, no bullet lists unless the traveller asked for a plan.",
     "- Warm and specific, like a local friend. No marketing adjectives.",
     "",
