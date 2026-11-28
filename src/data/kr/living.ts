@@ -140,6 +140,18 @@ export const krFestivals: KrFestivalEntry[] = [
     destinationIds: ["daegwallyeong-sky-ranch", "boseong-tea-fields"],
     description: "Cao nguyên Pyeongchang vào mùa trượt tuyết, đồi chè Boseong thắp đèn suốt mùa đông.",
   },
+  // Hai mục dưới lấy từ TourAPI (KorService2 searchFestival2, kiểm 2026-11-14). Chỉ dùng chữ/ngày/toạ độ —
+  // ảnh của TourAPI là Type3 (cấm sửa đổi) nên pipeline cắt/thumbnail không được dùng.
+  {
+    id: "kr-seoul-lantern", name: "Lễ hội đèn lồng Seoul", months: [12, 1], icon: "🏮",
+    destinationIds: ["cheonggyecheon"],
+    description: "Mùa này lễ hội đèn lồng Seoul chạy từ 11/12 đến 31/1 (lịch 2026–27), thắp đèn dọc suối Cheonggyecheon giữa trung tâm thành phố.",
+  },
+  {
+    id: "kr-christmas-markets", name: "Chợ Giáng sinh mùa đông", months: [11, 12, 1], icon: "🎄",
+    destinationIds: ["busan-cinema-center", "taehwagang-bamboo", "cheonggyecheon"],
+    description: "Làng Giáng sinh Busan (cuối 11–25/12), chợ Giáng sinh Ulsan (27/11–26/12) và chợ Gwanghwamun ở Seoul (11/12–10/1) mở sạp đồ ăn nóng, quà thủ công và đèn trang trí.",
+  },
 ];
 
 /** Hero banner xoay theo ngày — chỉ chọn điểm đến tiêu biểu nhất. */

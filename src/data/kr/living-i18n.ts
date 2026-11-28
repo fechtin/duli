@@ -213,6 +213,8 @@ const FESTIVAL: Record<ContentLocale, Record<string, { name: string; description
     "kr-jinju-lantern": { name: "Namgang Lantern Festival", description: "Thousands of paper lanterns float on the river around Jinju fortress." },
     "kr-autumn-foliage": { name: "Autumn colour", description: "Leaves turn at Seoraksan in late September and move south through November." },
     "kr-winter-lights": { name: "Snow season & light festivals", description: "Ski season on the Pyeongchang plateau; the Boseong tea hills lit all winter." },
+    "kr-seoul-lantern": { name: "Seoul Lantern Festival", description: "This season it runs 11 Dec to 31 Jan (2026–27 schedule), lighting up the Cheonggyecheon stream in central Seoul." },
+    "kr-christmas-markets": { name: "Winter Christmas markets", description: "Busan Christmas Village (late Nov–25 Dec), Ulsan Christmas Market (27 Nov–26 Dec) and Seoul's Gwanghwamun Market (11 Dec–10 Jan): hot food, handmade gifts and lights." },
   },
   ko: {
     "kr-seollal": { name: "설날", description: "한복을 입고 떡국을 먹으며, 고궁은 무료로 개방된다." },
@@ -225,6 +227,8 @@ const FESTIVAL: Record<ContentLocale, Record<string, { name: string; description
     "kr-jinju-lantern": { name: "진주남강유등축제", description: "진주성을 둘러싼 남강에 수천 개의 유등이 흐른다." },
     "kr-autumn-foliage": { name: "단풍 시즌", description: "9월 말 설악산에서 시작해 11월까지 남쪽으로 내려간다." },
     "kr-winter-lights": { name: "설경과 빛축제", description: "평창 고원의 스키 시즌과 겨우내 불을 밝히는 보성 차밭." },
+    "kr-seoul-lantern": { name: "서울빛초롱축제", description: "이번 시즌은 12월 11일부터 1월 31일까지(2026–27 일정), 서울 도심 청계천을 따라 불을 밝힌다." },
+    "kr-christmas-markets": { name: "겨울 크리스마스 마켓", description: "부산 크리스마스 빌리지(11월 말~12월 25일), 울산 크리스마스 마켓(11월 27일~12월 26일), 서울 광화문 마켓(12월 11일~1월 10일)에서 따뜻한 먹거리와 수공예 선물, 조명을 만난다." },
   },
   ja: {
     "kr-seollal": { name: "ソルラル（旧正月）", description: "韓服を着てトックックを食べ、宮殿は無料開放される。" },
@@ -237,6 +241,8 @@ const FESTIVAL: Record<ContentLocale, Record<string, { name: string; description
     "kr-jinju-lantern": { name: "南江流灯祭り", description: "晋州城を巡る南江に数千の灯籠が流れる。" },
     "kr-autumn-foliage": { name: "紅葉シーズン", description: "9月末の雪岳山から始まり、11月にかけて南下する。" },
     "kr-winter-lights": { name: "雪景色と光の祭り", description: "平昌高原のスキーシーズンと、冬じゅう灯る宝城の茶畑。" },
+    "kr-seoul-lantern": { name: "ソウル・ランタンフェスティバル", description: "今シーズンは12月11日から1月31日まで（2026〜27年の日程）、ソウル中心部の清渓川沿いを灯りが彩る。" },
+    "kr-christmas-markets": { name: "冬のクリスマスマーケット", description: "釜山クリスマスヴィレッジ（11月下旬〜12月25日）、蔚山クリスマスマーケット（11月27日〜12月26日）、ソウル光化門マーケット（12月11日〜1月10日）。温かい屋台料理、手作りギフト、イルミネーション。" },
   },
   zh: {
     "kr-seollal": { name: "春节（Seollal）", description: "穿韩服、吃年糕汤，各大宫殿免费开放。" },
@@ -249,6 +255,8 @@ const FESTIVAL: Record<ContentLocale, Record<string, { name: string; description
     "kr-jinju-lantern": { name: "南江流灯节", description: "数千盏纸灯漂流在环绕晋州城的南江上。" },
     "kr-autumn-foliage": { name: "红叶季", description: "九月底自雪岳山开始，一路南下至十一月。" },
     "kr-winter-lights": { name: "雪季与灯光节", description: "平昌高原的滑雪季，以及整个冬天点灯的宝城茶山。" },
+    "kr-seoul-lantern": { name: "首尔灯笼节", description: "本季举办时间为12月11日至1月31日（2026–27年日程），灯光沿首尔市中心的清溪川点亮。" },
+    "kr-christmas-markets": { name: "冬季圣诞市集", description: "釜山圣诞村（11月下旬至12月25日）、蔚山圣诞市集（11月27日至12月26日）与首尔光化门市集（12月11日至1月10日）：热食、手作礼物与灯饰。" },
   },
 };
 
