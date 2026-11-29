@@ -1,4 +1,4 @@
-import { useState, type ReactNode, type UIEvent } from "react";
+import { useRef, useState, type ReactNode, type TouchEvent, type UIEvent, type WheelEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { useIsDesktop } from "@/lib/utils/useMediaQuery";
@@ -16,6 +16,8 @@ interface Props {
 
 /**
  * Right panel on desktop, draggable bottom sheet on mobile (Bible 002 §5, 007 §14/§15).
+ * The sheet has two heights: a peek (55%) that leaves the map readable above it, and the
+ * expanded 88%. Drag up to expand, down to step back to the peek, down again to close.
  * Never a popup/modal that covers the map.
  */
 export function ResponsivePanel({ open, onClose, children, contentKey }: Props) {
@@ -25,9 +27,26 @@ export function ResponsivePanel({ open, onClose, children, contentKey }: Props) 
   // panel (which remounts at scrollTop 0) starts with the handle back over its photo.
   const [scrolledKey, setScrolledKey] = useState<string | undefined | null>(null);
   const scrolled = scrolledKey === contentKey;
+  // The mobile sheet opens at a peek height (55%) with the map visible above it and drags up to
+  // 88%. Keyed on `contentKey` like `scrolledKey`: newly swapped content opens at the peek again.
+  const [fullKey, setFullKey] = useState<string | undefined | null>(null);
+  const full = fullKey === contentKey;
   const onScroll = (e: UIEvent<HTMLDivElement>) => {
     const past = e.currentTarget.scrollTop > 4;
     if (past !== scrolled) setScrolledKey(past ? contentKey : null);
+  };
+  // A swipe up over the content scrolls it, and the browser then cancels the sheet's drag, so the
+  // drag alone could never expand a peeking sheet: the reader's own swipe (or wheel) up expands
+  // it. Not `onScroll` — a day tab scrolling itself into view must not hide the day's map.
+  const touchY = useRef(0);
+  const expandOnRead = {
+    onTouchStart: (e: TouchEvent<HTMLDivElement>) => (touchY.current = e.touches[0].clientY),
+    onTouchMove: (e: TouchEvent<HTMLDivElement>) => {
+      if (!full && touchY.current - e.touches[0].clientY > 12) setFullKey(contentKey);
+    },
+    onWheel: (e: WheelEvent<HTMLDivElement>) => {
+      if (!full && e.deltaY > 0) setFullKey(contentKey);
+    },
   };
 
   if (isDesktop) {
@@ -65,16 +84,26 @@ export function ResponsivePanel({ open, onClose, children, contentKey }: Props) 
     <AnimatePresence>
       {open && (
         <>
-          <motion.div
-            className="absolute inset-0 z-20 bg-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-          />
+          {/* Only the expanded sheet dims the map: at the peek height the map above it is the
+              point (a trip day is framed there), so it stays live and undimmed. */}
+          <AnimatePresence>
+            {full && (
+              <motion.div
+                key="overlay"
+                className="absolute inset-0 z-20 bg-overlay"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={onClose}
+              />
+            )}
+          </AnimatePresence>
           <motion.div
             key="sheet"
-            className="absolute inset-x-0 bottom-0 z-30 flex max-h-[88%] flex-col overflow-hidden rounded-t-[var(--radius-sheet)] border-t border-border bg-surface shadow-[var(--shadow-e3)]"
+            className={cn(
+              "absolute inset-x-0 bottom-0 z-30 flex flex-col overflow-hidden rounded-t-[var(--radius-sheet)] border-t border-border bg-surface shadow-[var(--shadow-e3)] transition-[max-height] duration-300 ease-out",
+              full ? "max-h-[88%]" : "max-h-[55%]",
+            )}
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
@@ -83,7 +112,12 @@ export function ResponsivePanel({ open, onClose, children, contentKey }: Props) 
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0, bottom: 0.6 }}
             onDragEnd={(_, info) => {
-              if (info.offset.y > 120 || info.velocity.y > 600) onClose();
+              // Up expands; down steps back to the peek first, and only closes from there.
+              const down = info.offset.y > 120 || info.velocity.y > 600;
+              const up = info.offset.y < -40 || info.velocity.y < -400;
+              if (up) setFullKey(contentKey);
+              else if (down && full) setFullKey(null);
+              else if (down) onClose();
             }}
           >
             {/* At rest the grab handle floats over the hero photo: a permanent surface-coloured
@@ -108,6 +142,7 @@ export function ResponsivePanel({ open, onClose, children, contentKey }: Props) 
             <div
               key={contentKey}
               onScroll={onScroll}
+              {...expandOnRead}
               className="no-scrollbar overflow-y-auto overscroll-contain pb-[calc(max(0.75rem,env(safe-area-inset-bottom))+5rem)]"
             >
               {children}

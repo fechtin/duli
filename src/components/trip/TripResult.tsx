@@ -70,7 +70,8 @@ export function TripResult({ plan }: { plan: TripPlan }) {
     if (points.length) requestFocus({ kind: "bounds", points, avoid: panelRect(rootRef.current) });
   }, [activeDay, pointsFor, requestFocus]);
 
-  // Keep the selected tab visible without scrolling the panel body.
+  // Keep the selected tab visible. The scroll margin keeps it above the mobile tab bar, which
+  // floats over the bottom of the sheet.
   useEffect(() => {
     const el = tabsRef.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
     el?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
@@ -128,7 +129,7 @@ export function TripResult({ plan }: { plan: TripPlan }) {
 
       <div
         ref={tabsRef}
-        className="no-scrollbar sticky top-0 z-10 mt-4 flex snap-x gap-1.5 overflow-x-auto border-b border-border bg-surface/95 px-5 pb-2.5 pt-6 backdrop-blur md:pt-3"
+        className="no-scrollbar sticky top-0 z-10 mt-4 flex snap-x gap-1.5 overflow-x-auto border-b border-border bg-surface/95 px-5 pb-2.5 pt-6 backdrop-blur md:pt-3 [&>button]:scroll-mb-24"
       >
         <button
           onClick={() => setActiveDay(0)}
