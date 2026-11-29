@@ -1,4 +1,6 @@
 // Camera framing for a set of map points. Pure: no DOM, no React, so it is unit-tested.
+
+import { FAN_DIST } from "./fanOut";
 //
 // The map container runs under the panels (the desktop side panel, the mobile sheet), so the
 // centre of the container is not the centre of what the reader can see. Framing therefore happens
@@ -71,8 +73,13 @@ export const boxOf = (points: readonly (readonly [number, number])[]): Box => {
 const MIN_FRAME = 40;
 
 export interface FitOptions {
-  /** Screen-px breathing room inside the frame, per side (names hang to the right of a disc). */
+  /** Screen px of what is drawn around each point, per side (names hang to the right of a disc). */
   pad: Insets;
+  /**
+   * Breathing room on top of `pad`, as a share of the frame's width (left, right) and height (top,
+   * bottom): a fixed number of px reads as generous on a phone and as the bottom edge on a desktop.
+   */
+  margin?: number;
   minK: number;
   maxK: number;
 }
@@ -109,8 +116,11 @@ export function fillView(box: Box, w: number, h: number, insets: Insets, fill: n
  * `w × h` container left by `insets`, centred in that part. A zero-size box (one stop) lands at
  * `maxK`, which is why the caller's `maxK` is the only thing between a one-stop day and street level.
  */
-export function fitView(box: Box, w: number, h: number, insets: Insets, { pad, minK, maxK }: FitOptions): View {
+export function fitView(box: Box, w: number, h: number, insets: Insets, { pad: drawn, margin = 0, minK, maxK }: FitOptions): View {
   const { fx0, fy0, fx1, fy1, fw, fh } = frameOf(w, h, insets);
+  const mx = margin * fw;
+  const my = margin * fh;
+  const pad = { top: drawn.top + my, right: drawn.right + mx, bottom: drawn.bottom + my, left: drawn.left + mx };
   // Padding gives way in a narrow frame: at most a quarter of the frame on each side.
   const px = Math.min(pad.left + pad.right, fw / 2);
   const py = Math.min(pad.top + pad.bottom, fh / 2);
@@ -153,7 +163,23 @@ export const fitRatioFor = (points: readonly (readonly [number, number])[], subj
 export const DISH_FIT_RATIO = 34;
 
 /**
- * Room around framed stops and restaurants: each name hangs up to ~145 px to the right of its
- * disc.
+ * How far a stop's badge reaches from the stop, in screen px. Half its 30 px name pill (with ring
+ * and shadow), plus how far fanOut may draw a disc off its stop: a pile of four on a ring whose
+ * neighbours stand FAN_DIST apart. Its name hangs up to ~145 px to the right of the disc; on the
+ * left it only flips there when the right side is covered, so the disc alone counts.
  */
-export const STOP_FIT_PAD: Insets = { top: 56, right: 150, bottom: 56, left: 56 };
+const BADGE_HALF = 18;
+const FAN_REACH = Math.ceil(FAN_DIST / (2 * Math.sin(Math.PI / 4)));
+const NAME_REACH = 145;
+export const STOP_FIT_PAD: Insets = {
+  top: BADGE_HALF + FAN_REACH,
+  right: NAME_REACH + FAN_REACH,
+  bottom: BADGE_HALF + FAN_REACH,
+  left: BADGE_HALF + FAN_REACH,
+};
+/**
+ * Breathing room around framed stops and restaurants, past their badges: 8% of the frame a side.
+ * The old fixed 56 px held the stop CENTRE that far in, which left a day's last stop and its name
+ * pill on the bottom edge of a desktop map (836 px tall) and the badges of a fanned pile past it.
+ */
+export const STOP_FIT_MARGIN = 0.08;

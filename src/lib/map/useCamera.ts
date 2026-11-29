@@ -106,12 +106,12 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
    * than `maxRatio` × the overview (see `fitRatioFor`).
    */
   const fitPoints = useCallback(
-    (points: readonly (readonly [number, number])[], insets: Insets, pad: Insets, maxRatio: number, animated = true) => {
+    (points: readonly (readonly [number, number])[], insets: Insets, pad: Insets, margin: number, maxRatio: number, animated = true) => {
       if (!points.length) return;
       const { w, h } = size.current;
       const { min, max } = limits();
       const maxK = Math.min(max, baseK.current * maxRatio);
-      goTo(fitView(boxOf(points), w, h, insets, { pad, minK: min, maxK }), animated);
+      goTo(fitView(boxOf(points), w, h, insets, { pad, margin, minK: min, maxK }), animated);
     },
     [limits, goTo],
   );

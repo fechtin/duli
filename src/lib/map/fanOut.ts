@@ -6,6 +6,9 @@
 // is laid out on a small ring around its centre, and the caller draws a leader back to the true
 // spot.
 
+/** Trip stop discs closer than this (screen px, centre to centre) are fanned out: "1.2" is ~30 wide. */
+export const FAN_DIST = 36;
+
 export interface FanPoint {
   id: string;
   /** Map space. */

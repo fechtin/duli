@@ -5,7 +5,7 @@ import { useTripStore } from "@/lib/store/useTripStore";
 import { type MapModel } from "@/lib/map/projection";
 import { getMapModel } from "@/lib/map/mapModelCache";
 import { useCamera } from "@/lib/map/useCamera";
-import { fitRatioFor, STOP_FIT_PAD } from "@/lib/map/fitView";
+import { fitRatioFor, STOP_FIT_MARGIN, STOP_FIT_PAD } from "@/lib/map/fitView";
 import { useLitProvince } from "@/lib/map/litProvince";
 import { stageInsets, useMapViewport } from "@/lib/map/useMapViewport";
 import { COAST_GLOW } from "@/lib/map/regionPalette";
@@ -144,7 +144,7 @@ export function MapEngine() {
       cam.focusPoint(px, py, tgt.zoom, insets, true, tgt.keepCloser);
     } else if (tgt.kind === "bounds") {
       const pts = tgt.points.map((p) => model.project(p));
-      cam.fitPoints(pts, insets, STOP_FIT_PAD, fitRatioFor(pts, tgt.subject));
+      cam.fitPoints(pts, insets, STOP_FIT_PAD, STOP_FIT_MARGIN, fitRatioFor(pts, tgt.subject));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusRequest.nonce, model]);

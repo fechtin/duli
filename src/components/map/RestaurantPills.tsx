@@ -3,7 +3,7 @@ import type { MotionValue } from "motion/react";
 import { UtensilsCrossed } from "lucide-react";
 import type { Restaurant } from "@/lib/types";
 import { cn } from "@/lib/utils/cn";
-import { fanOut, type Offset } from "@/lib/map/fanOut";
+import { FAN_DIST, fanOut, type Offset } from "@/lib/map/fanOut";
 import { Label } from "./MapLabel";
 import { placeLabelSides, type LabelCandidate, type Rect } from "./labelCollision";
 import { textWidth } from "./labelMetrics";
@@ -23,8 +23,6 @@ export type MapRestaurant = Pick<Restaurant, "id" | "name" | "lng" | "lat"> & {
  */
 const DISC = 30;
 const nameWidth = (r: MapRestaurant) => Math.min(128, textWidth(r.name, "600 11px")) + 11;
-/** Discs closer than this (screen px, centre to centre) are fanned out, as trip stops are. */
-const FAN_DIST = 36;
 
 export interface PillLayout {
   /** Screen-px shift of each fanned-out disc from its true point; absent when it has room. */
@@ -46,12 +44,12 @@ const nameAt = (r: MapRestaurant, x: number, y: number, priority: number, left =
  * Restaurant pill layout at camera scale `k`, the same rules as trip stops (TripStopBadges):
  * discs that would stack are fanned out on a ring, then every disc is a fixed obstacle (a name
  * must never hide a restaurant) and names go in the dish's own ranking order; a name that would
- * touch a disc or a name already placed is left out, and that pill shows it on hover or focus.
+ * touch a disc or a name already placed hangs on the other side of its disc, or is left out when
+ * that side is taken too, and that pill shows it on hover or focus.
  *
  * While a dish is open its restaurants are the subject of the map, so they place first: only
  * `fixed` (the selected place) is ahead of them, and place markers yield to `obstacles`. A name
- * that would cross `frame` (the part of the map left visible) hangs left of its disc instead, or
- * is left out when that crosses it too.
+ * that would cross `frame` (the part of the map left visible) flips the same way.
  */
 export function layoutPills(pills: readonly MapRestaurant[], k: number, fixed: readonly LabelCandidate[] = [], frame: Rect | null = null): PillLayout {
   const offsets = fanOut(pills, k, FAN_DIST);

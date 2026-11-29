@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { addInsets, boxOf, centreView, coveredInsets, DISH_FIT_RATIO, fillView, fitRatioFor, fitView, NO_INSETS, SHEET_PEEK } from "./fitView";
+import { addInsets, boxOf, centreView, coveredInsets, DISH_FIT_RATIO, fillView, fitRatioFor, fitView, NO_INSETS, SHEET_PEEK, STOP_FIT_MARGIN, STOP_FIT_PAD } from "./fitView";
+import { fanOut, FAN_DIST } from "./fanOut";
 
 const PAD = { top: 10, right: 10, bottom: 10, left: 10 };
 const opts = { pad: PAD, minK: 0.1, maxK: 1000 };
@@ -87,6 +88,35 @@ describe("fitView", () => {
       const [, sy] = at(v, p);
       expect(sy).toBeGreaterThanOrEqual(72 - 1e-9);
       expect(sy).toBeLessThanOrEqual(112 + 1e-9);
+    }
+  });
+});
+
+describe("stop framing", () => {
+  const stopOpts = { pad: STOP_FIT_PAD, margin: STOP_FIT_MARGIN, minK: 0.1, maxK: 1000 };
+
+  it("adds a margin that grows with the frame, on top of what is drawn", () => {
+    const pts: [number, number][] = [[0, 0], [0, 100]];
+    // A desktop map beside the side panel: 1040 x 836 visible.
+    const v = fitView(boxOf(pts), 1440, 836, { ...NO_INSETS, right: 400 }, stopOpts);
+    const [, bottom] = at(v, [0, 100]);
+    expect(836 - bottom).toBeCloseTo(STOP_FIT_PAD.bottom + 836 * STOP_FIT_MARGIN);
+    // Well clear of the edge: the old fixed pad held the stop 56 px from it.
+    expect(836 - bottom).toBeGreaterThan(100);
+  });
+
+  it("keeps a fanned pile's discs and pills inside the visible frame", () => {
+    // Four stops on a corner of the box, fanned at the fitted scale.
+    const pts: [number, number][] = [[0, 0], [100, 80], [100, 80.01], [100.01, 80], [100.01, 80.01]];
+    const insets = { ...NO_INSETS, top: 72, bottom: 464 };
+    const v = fitView(boxOf(pts), 390, 844, insets, stopOpts);
+    const fan = fanOut(pts.map(([x, y], i) => ({ id: String(i), x, y })), v.k, FAN_DIST);
+    for (const [i, p] of pts.entries()) {
+      const o = fan.get(String(i)) ?? { dx: 0, dy: 0 };
+      const [sx, sy] = at(v, p);
+      expect(sy + o.dy + 15).toBeLessThanOrEqual(844 - 464);
+      expect(sy + o.dy - 15).toBeGreaterThanOrEqual(72);
+      expect(sx + o.dx - 15).toBeGreaterThanOrEqual(0);
     }
   });
 });
