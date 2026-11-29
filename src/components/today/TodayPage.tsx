@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Map as MapIcon, Sparkles } from "lucide-react";
 import { AppLink } from "@/components/ui/AppLink";
+import { SiteFooter } from "@/components/shell/SiteFooter";
 import { generateBrief } from "@/lib/living/briefGenerator";
 import { atlasDate } from "@/lib/living/todayFeed";
 import { inSeason } from "@/lib/living/livingCards";
@@ -112,6 +113,7 @@ export function TodayPage() {
             </AppLink>
           </div>
         </div>
+        <SiteFooter />
       </div>
     </div>
   );

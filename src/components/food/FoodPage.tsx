@@ -7,6 +7,7 @@ import { useFoodStore } from "@/lib/store/useFoodStore";
 import { useI18n } from "@/lib/i18n";
 import { useCountryName } from "@/lib/country/useCountryName";
 import { AppLink } from "@/components/ui/AppLink";
+import { SiteFooter } from "@/components/shell/SiteFooter";
 import { IllustratedImage, hasPhoto } from "@/components/ui/IllustratedImage";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { dishPath } from "@/lib/seo/urls";
@@ -112,6 +113,7 @@ export function FoodPage() {
             })}
           </>
         )}
+        <SiteFooter />
       </div>
     </div>
   );

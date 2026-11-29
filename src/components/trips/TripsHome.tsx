@@ -3,6 +3,7 @@ import { History, Route } from "lucide-react";
 import { tripPresets } from "@/data/trip-presets";
 import { IllustratedImage } from "@/components/ui/IllustratedImage";
 import { AppLink } from "@/components/ui/AppLink";
+import { SiteFooter } from "@/components/shell/SiteFooter";
 import { decodeTripId } from "@/lib/api/trip";
 import { getProvinces } from "@/lib/api/content";
 import { inSeason, livingTarget } from "@/lib/living/livingCards";
@@ -159,6 +160,7 @@ export function TripsHome() {
             <PresetList presets={presets} country={country} />
           </section>
         )}
+        <SiteFooter />
       </div>
     </div>
   );
