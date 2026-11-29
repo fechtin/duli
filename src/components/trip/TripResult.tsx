@@ -11,6 +11,7 @@ import { Chip } from "@/components/ui/Chip";
 import { IllustratedImage } from "@/components/ui/IllustratedImage";
 import { firstPhotoSeed } from "@/components/ui/IllustratedImage";
 import { heroSeedFor } from "@/lib/media/gallery";
+import { HeroCredit } from "@/components/panel/primitives";
 import { DayTimeline } from "./DayTimeline";
 import { DayTab, StatTile, TripNotice } from "./primitives";
 
@@ -71,8 +72,10 @@ export function TripResult({ plan }: { plan: TripPlan }) {
       {/* Every other panel opens on a photo, and the mobile sheet's grab handle is styled white
           for exactly that — on a plain surface it would be invisible. */}
       <div className="relative">
-        <IllustratedImage seed={heroSeed} ratio="16/9" rounded={false} />
+        <IllustratedImage seed={heroSeed} ratio="16/9" rounded={false} credit={false} />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+        {/* The credit badge goes top-left: the image's own bottom-edge credit sat under the title. */}
+        <HeroCredit seed={heroSeed} />
         <div className="absolute inset-x-0 bottom-0 p-5">
           <span className="mb-1 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-white/80">
             <Route size={13} />
