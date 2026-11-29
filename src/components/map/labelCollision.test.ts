@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nudgeLeftOf, placeLabels, type LabelCandidate } from "./labelCollision";
+import { nudgeLeftOf, placeAround, placeLabels, type LabelCandidate, type ScreenLabel } from "./labelCollision";
 
 const pill = (id: string, x: number, y: number, priority: number): LabelCandidate => ({ id, x, y, w: 100, h: 30, priority });
 
@@ -33,6 +33,16 @@ describe("placeLabels", () => {
     expect(placeLabels(items, 1)).toEqual(new Set(["a", "c"]));
   });
 
+  it("offsets a pill by `ox`, so a name hung to the right of its anchor collides on that side only", () => {
+    const disc = { id: "disc", x: 0, y: 0, w: 24, h: 24, priority: Infinity };
+    // A 100px name starting 20px right of its anchor at x=-140 ends at x=-20: clear of the disc.
+    const left = { id: "left", x: -140, y: 0, w: 100, h: 24, ox: 70, priority: 1 };
+    // The same name anchored at x=-60 would end at x=+60, across the disc.
+    const across = { id: "across", x: -60, y: 100, w: 100, h: 24, ox: 70, priority: 1 };
+    expect(placeLabels([disc, left], 1).has("left")).toBe(true);
+    expect(placeLabels([disc, { ...across, y: 0 }], 1).has("across")).toBe(false);
+  });
+
   it("breaks priority ties by id so the result is stable across renders", () => {
     const shown = placeLabels([pill("z", 0, 0, 1), pill("m", 10, 0, 1)], 1);
     expect(shown).toEqual(new Set(["m"]));
@@ -53,5 +63,74 @@ describe("nudgeLeftOf", () => {
 
   it("leaves a label that already clears the controls alone", () => {
     expect(nudgeLeftOf({ x0: 100, y0: 600, x1: 300, y1: 620 }, controls)).toBe(0);
+  });
+});
+
+describe("placeAround", () => {
+  const lbl = (id: string, x: number, y: number, w = 100, h = 20, priority = 1): ScreenLabel => ({ id, x, y, w, h, priority });
+
+  it("leaves labels that do not touch on their anchors", () => {
+    const out = placeAround([lbl("a", 0, 0), lbl("b", 0, 100)]);
+    expect(out.get("a")).toEqual({ dx: 0, dy: 0, hidden: false });
+    expect(out.get("b")).toEqual({ dx: 0, dy: 0, hidden: false });
+  });
+
+  it("moves the lower-priority one of two overlapping labels until they clear", () => {
+    const out = placeAround([lbl("big", 0, 0, 160, 20, 2), lbl("small", 40, 10, 80, 20, 1)]);
+    expect(out.get("big")).toEqual({ dx: 0, dy: 0, hidden: false });
+    const s = out.get("small")!;
+    expect(s.hidden).toBe(false);
+    const sy0 = 10 + s.dy - 10;
+    const sy1 = 10 + s.dy + 10;
+    const sx0 = 40 + s.dx - 40;
+    const sx1 = 40 + s.dx + 40;
+    // Clear of big's box (-80..80 x -10..10) on at least one axis.
+    expect(sy0 >= 10 || sy1 <= -10 || sx0 >= 80 || sx1 <= -80).toBe(true);
+  });
+
+  it("hides a label that has nowhere to go", () => {
+    // A wall of high-priority labels around the anchor.
+    const wall = [];
+    for (let i = -6; i <= 6; i++) for (let j = -6; j <= 6; j++) wall.push(lbl(`w${i},${j}`, i * 100, j * 20, 100, 20, 10));
+    const out = placeAround([...wall, lbl("lost", 0, 0, 100, 20, 1)], { gap: 0 });
+    expect(out.get("lost")!.hidden).toBe(true);
+  });
+
+  it("steps left of an obstacle it runs under", () => {
+    const controls = { x0: 330, y0: 550, x1: 374, y1: 750 };
+    const out = placeAround([lbl("a", 300, 600)], { obstacles: [controls] });
+    const a = out.get("a")!;
+    expect(300 + a.dx + 50).toBeLessThanOrEqual(322);
+    expect(a.dy).toBe(0);
+  });
+
+  it("never lands on a blocked rectangle", () => {
+    const hint = { x0: -200, y0: 20, x1: 200, y1: 50 };
+    const out = placeAround([lbl("a", 0, 30)], { blocked: [hint] });
+    const a = out.get("a")!;
+    expect(30 + a.dy + 10 <= 20 || 30 + a.dy - 10 >= 50).toBe(true);
+  });
+
+  it("moves off a live point when a short step does it", () => {
+    const a = placeAround([lbl("a", 0, 0)], { points: [{ x: 0, y: 8 }] }).get("a")!;
+    expect(a.hidden).toBe(false);
+    expect(Math.abs(a.dy) + Math.abs(a.dx)).toBeGreaterThan(0);
+  });
+});
+
+describe("placeAround reach", () => {
+  it("does not drift a label far from its anchor just to uncover points", () => {
+    // Points above and below within a nudge: staying near beats a long trip.
+    const pts = [-40, -20, 0, 20, 40].map((y) => ({ x: 0, y }));
+    const a = placeAround([{ id: "a", x: 0, y: 0, w: 100, h: 20, priority: 1 }], { points: pts }).get("a")!;
+    expect(Math.abs(a.dy)).toBeLessThanOrEqual(20);
+    expect(Math.abs(a.dx)).toBeLessThanOrEqual(20);
+  });
+
+  it("still goes far when a hard collision leaves nothing near", () => {
+    const big = { id: "big", x: 0, y: 0, w: 300, h: 30, priority: 2 };
+    const a = placeAround([big, { id: "a", x: 0, y: 0, w: 100, h: 20, priority: 1 }]).get("a")!;
+    expect(a.hidden).toBe(false);
+    expect(Math.abs(a.dy)).toBeGreaterThan(20);
   });
 });

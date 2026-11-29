@@ -1,7 +1,9 @@
-import { useEffect, useRef } from "react";
-import { useMotionValue, type MotionValue } from "motion/react";
+import { useEffect, useMemo, useRef } from "react";
+import { motion, motionValue, type MotionValue } from "motion/react";
+import { useLivingStore } from "@/lib/store/useLivingStore";
 import { Label } from "./MapLabel";
-import { nudgeLeftOf } from "./labelCollision";
+import { placeAround } from "./labelCollision";
+import { heartbeatGlow } from "./heartbeat";
 
 interface Camera {
   x: MotionValue<number>;
@@ -11,62 +13,83 @@ interface Camera {
 
 interface Props {
   labels: { id: string; name: string; cx: number; cy: number }[];
+  /** Destinations in map space: the ones with a live glow are spots a name should not cover. */
+  places: readonly { id: string; x: number; y: number }[];
   invK: MotionValue<number>;
   cam: Camera;
   /** The map container: label and controls rectangles are measured relative to it. */
   containerRef: React.RefObject<HTMLDivElement | null>;
   /** The zoom/layers/locate column on the right edge. */
   controlsRef: React.RefObject<HTMLDivElement | null>;
+  /** The overview hint pill at the bottom, while it shows. */
+  hintRef: React.RefObject<HTMLSpanElement | null>;
+}
+
+interface Slot {
+  dx: MotionValue<number>;
+  dy: MotionValue<number>;
+  opacity: MotionValue<number>;
 }
 
 /**
- * Region names at the overview. On a phone the country fills the width and the control column
- * sits over its south-east coast, which is exactly where the Central Highlands name lands. A
- * label that would run under the controls steps left until it clears them; everything else
- * stays on its centroid. Recomputed on every camera move, without a React render.
+ * Region names at the overview.
+ *
+ * Korea's seven regions are packed into a country a third the length of Vietnam, and at the
+ * overview their names are wider than the regions they name: on a phone "VUNG THU DO SEOUL" ran
+ * into "GANGWON" and "HONAM (JEOLLA)" into the Busan name. So all names are placed together, in
+ * screen space, on every camera move (labelCollision.placeAround): each steps a little away from
+ * its centroid until it clears the names already placed, the control column and the hint, preferring spots
+ * that leave the live place glows uncovered; a name with nowhere to go is hidden. Placement writes
+ * motion values directly, without a React render.
  */
-export function RegionLabels({ labels, invK, cam, containerRef, controlsRef }: Props) {
-  return (
-    <>
-      {/* On a phone the country is a tall, narrow shape and the longest region names, one line at
-          0.2em tracking, ran off the screen edge, so there the names wrap onto two centred lines
-          with tighter tracking. */}
-      {labels.map((r) => (
-        <RegionLabel key={r.id} r={r} invK={invK} cam={cam} containerRef={containerRef} controlsRef={controlsRef} />
-      ))}
-    </>
-  );
-}
-
-function RegionLabel({
-  r,
-  invK,
-  cam,
-  containerRef,
-  controlsRef,
-}: Omit<Props, "labels"> & { r: Props["labels"][number] }) {
-  const textRef = useRef<HTMLSpanElement>(null);
-  const dx = useMotionValue(0);
+export function RegionLabels({ labels, places, invK, cam, containerRef, controlsRef, hintRef }: Props) {
+  const heartbeats = useLivingStore((s) => s.heartbeats);
+  const glows = useMemo(() => places.filter((p) => heartbeatGlow(heartbeats[p.id])), [places, heartbeats]);
+  const els = useRef(new Map<string, HTMLSpanElement>());
+  // One set of motion values per label id, kept across renders.
+  const slots = useRef(new Map<string, Slot>());
+  const slotFor = (id: string) => {
+    let s = slots.current.get(id);
+    if (!s) {
+      s = { dx: motionValue(0), dy: motionValue(0), opacity: motionValue(1) };
+      slots.current.set(id, s);
+    }
+    return s;
+  };
 
   useEffect(() => {
     let raf = 0;
     const update = () => {
       raf = 0;
-      const el = textRef.current;
       const box = containerRef.current?.getBoundingClientRect();
       const ctl = controlsRef.current?.getBoundingClientRect();
-      if (!el || !box || !ctl) return;
+      const hint = hintRef.current?.getBoundingClientRect();
+      if (!box) return;
+      const rel = (r: DOMRect) => ({ x0: r.left - box.left, y0: r.top - box.top, x1: r.right - box.left, y1: r.bottom - box.top });
       const k = cam.scale.get();
-      // The span is counter-scaled, so its layout size IS its screen size.
-      const w = el.offsetWidth;
-      const h = el.offsetHeight;
-      const sx = cam.x.get() + r.cx * k;
-      const sy = cam.y.get() + r.cy * k;
-      const shift = nudgeLeftOf(
-        { x0: sx - w / 2, y0: sy - h / 2, x1: sx + w / 2, y1: sy + h / 2 },
-        { x0: ctl.left - box.left, y0: ctl.top - box.top, x1: ctl.right - box.left, y1: ctl.bottom - box.top },
-      );
-      dx.set(shift / k);
+      const ox = cam.x.get();
+      const oy = cam.y.get();
+      const items = labels.flatMap((r) => {
+        const el = els.current.get(r.id);
+        if (!el) return [];
+        // The span is counter-scaled, so its layout size IS its screen size. A word longer than
+        // the wrap width overflows the box, so take the scroll width.
+        const w = Math.max(el.offsetWidth, el.scrollWidth);
+        // Longest names first: they have the fewest spots that fit, the short ones move around them.
+        return [{ id: r.id, x: ox + r.cx * k, y: oy + r.cy * k, w, h: el.offsetHeight, priority: w }];
+      });
+      const placed = placeAround(items, {
+        obstacles: ctl ? [rel(ctl)] : [],
+        blocked: hint ? [rel(hint)] : [],
+        points: glows.map((p) => ({ x: ox + p.x * k, y: oy + p.y * k })),
+      });
+      for (const [id, p] of placed) {
+        const s = slotFor(id);
+        // Offsets are applied inside the camera's scaled layer, so they go back to map units.
+        s.dx.set(p.dx / k);
+        s.dy.set(p.dy / k);
+        s.opacity.set(p.hidden ? 0 : 1);
+      }
     };
     const sched = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -74,7 +97,7 @@ function RegionLabel({
     const unsub = [cam.x.on("change", sched), cam.y.on("change", sched), cam.scale.on("change", sched)];
     // Size changes too: fonts arriving, the phone rotating, the side panel moving the controls.
     const ro = new ResizeObserver(sched);
-    if (textRef.current) ro.observe(textRef.current);
+    for (const el of els.current.values()) ro.observe(el);
     if (containerRef.current) ro.observe(containerRef.current);
     update();
     return () => {
@@ -82,16 +105,26 @@ function RegionLabel({
       ro.disconnect();
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [cam.x, cam.y, cam.scale, containerRef, controlsRef, r.cx, r.cy, dx]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cam.x, cam.y, cam.scale, containerRef, controlsRef, hintRef, labels, glows]);
 
-  return (
-    <Label x={r.cx} y={r.cy} invK={invK} dx={dx}>
-      <span
-        ref={textRef}
-        className="map-label-halo block w-max max-w-[10.5rem] text-center font-display text-[13px] font-semibold uppercase leading-tight tracking-[0.12em] text-foreground/80 md:max-w-none md:whitespace-nowrap md:tracking-[0.2em]"
-      >
-        {r.name}
-      </span>
-    </Label>
-  );
+  return labels.map((r) => {
+    const s = slotFor(r.id);
+    return (
+      <Label key={r.id} x={r.cx} y={r.cy} invK={invK} dx={s.dx} dy={s.dy}>
+        {/* On a phone the longest names, one line at 0.2em tracking, ran off the screen edge, so
+            there they wrap onto two centred lines with tighter tracking. */}
+        <motion.span
+          ref={(el: HTMLSpanElement | null) => {
+            if (el) els.current.set(r.id, el);
+            else els.current.delete(r.id);
+          }}
+          style={{ opacity: s.opacity }}
+          className="map-label-halo block w-max max-w-[10.5rem] text-center font-display text-[13px] font-semibold uppercase leading-tight tracking-[0.12em] text-foreground/80 transition-opacity duration-200 md:max-w-none md:whitespace-nowrap md:tracking-[0.2em]"
+        >
+          {r.name}
+        </motion.span>
+      </Label>
+    );
+  });
 }

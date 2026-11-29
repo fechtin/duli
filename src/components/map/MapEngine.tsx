@@ -16,19 +16,18 @@ import { useCountryStore } from "@/lib/store/useCountryStore";
 import { getRegions } from "@/lib/api/content";
 import { useT } from "@/lib/i18n";
 import { useCountryName } from "@/lib/country/useCountryName";
-import { cn } from "@/lib/utils/cn";
 import { isLayerVisible } from "@/lib/map/layers";
 import { TripRouteLayer } from "./TripRouteLayer";
 import type { DayLegs } from "./TripRouteLayer";
-import { tripDayColor } from "@/lib/map/tripPalette";
-import { StopLabel } from "@/components/trip/primitives";
 import { MapHint } from "./MapHint";
 import { useLivingStore } from "@/lib/store/useLivingStore";
 import { heartbeatGlow, rgba, signalPhase } from "./heartbeat";
 import { Label } from "./MapLabel";
 import { MapControls } from "./MapControls";
 import { RegionLabels } from "./RegionLabels";
-import { DestinationMarkers, type MarkerDestination } from "./DestinationMarkers";
+import { DestinationMarkers, useMarkerNames, type MarkerDestination } from "./DestinationMarkers";
+import { ProvinceLabels, type ProvinceName } from "./ProvinceLabels";
+import { TripStopBadges, type TripBadge } from "./TripStopBadges";
 
 type Box = { x0: number; y0: number; x1: number; y1: number };
 
@@ -85,6 +84,7 @@ export function MapEngine() {
   // handful of times rather than every frame. Panning never changes it (see labelCollision).
   const [labelK, setLabelK] = useState(1);
   const controlsRef = useRef<HTMLDivElement>(null);
+  const hintRef = useRef<HTMLSpanElement>(null);
 
   const selectedProvince = useMapStore((s) => s.selectedProvince);
   const selectedDestination = useMapStore((s) => s.selectedDestination);
@@ -239,7 +239,7 @@ export function MapEngine() {
     [tripPlan],
   );
 
-  const tripBadges = useMemo(() => {
+  const tripBadges = useMemo<TripBadge[]>(() => {
     if (!model || !tripPlan) return [];
     const byId = new Map(destinations.map((d) => [d.id, d]));
     return tripPlan.days.flatMap((day) =>
@@ -283,11 +283,12 @@ export function MapEngine() {
     });
   }, [model, regions, t, mergedEra]);
 
-  /** One label per province of the era on screen — 34 merged names, or the 63 old ones. */
+  /** One label per province of the era — 34 merged names, or the 63 old ones — sized by bbox area. */
   const provinceLabels = useMemo(() => {
     if (!model) return [];
-    if (mergedEra && model.merged.length) return model.merged;
-    return model.provinces.map((p) => ({ id: p.slug, members: [p.slug], cx: p.cx, cy: p.cy }));
+    const area = new Map(model.provinces.map((p) => [p.slug, (p.bbox[2] - p.bbox[0]) * (p.bbox[3] - p.bbox[1])]));
+    const shapes = mergedEra && model.merged.length ? model.merged : model.provinces.map((p) => ({ id: p.slug, members: [p.slug], cx: p.cx, cy: p.cy }));
+    return shapes.map((p) => ({ ...p, area: p.members.reduce((s, m) => s + (area.get(m) ?? 0), 0) }));
   }, [model, mergedEra]);
 
   const projectedDestinations = useMemo(() => {
@@ -320,6 +321,34 @@ export function MapEngine() {
     [selectProvince],
   );
 
+  const onSelectStop = useCallback(
+    (b: TripBadge) => {
+      selectDestination(b.id, b.provinceSlug);
+      requestFocus({ kind: "point", lng: b.lng, lat: b.lat, zoom: 8 });
+    },
+    [selectDestination, requestFocus],
+  );
+
+  const showMarkers = zoomLevel >= 2;
+  // Max tier shown: tier 1 (featured) → tier 2 (popular/trending) → tier 3 (rest).
+  const maxMarkerTier = zoomLevel >= 4 ? 3 : zoomLevel >= 3 ? 2 : 1;
+  const markers = useMemo(
+    () =>
+      showMarkers
+        ? projectedDestinations.filter(
+            (d) =>
+              d.tier <= maxMarkerTier &&
+              inView(d.x, d.y) &&
+              !tripStopIds.has(d.id) &&
+              // Trip stops are exempt above: the traveller asked for those by name, so a layer
+              // switch must not delete a stop out of their own itinerary.
+              isLayerVisible(d.type, hiddenMapLayers),
+          )
+        : [],
+    [showMarkers, projectedDestinations, maxMarkerTier, inView, tripStopIds, hiddenMapLayers],
+  );
+  const named = useMarkerNames(markers, labelK, selectedDestination, tripOpen);
+
   const onSelectDestination = useCallback(
     (d: MarkerDestination) => {
       if (down.current?.moved) return;
@@ -348,9 +377,11 @@ export function MapEngine() {
   }
 
   const showProvinceLabels = zoomLevel >= 1;
-  const showMarkers = zoomLevel >= 2;
-  // Max tier shown: tier 1 (featured) → tier 2 (popular/trending) → tier 3 (rest).
-  const maxMarkerTier = zoomLevel >= 4 ? 3 : zoomLevel >= 3 ? 2 : 1;
+  const provinceNames: ProvinceName[] = showProvinceLabels
+    ? provinceLabels
+        .filter((p) => (p.members.some((m) => active.has(m)) || (!!selectedProvince && p.members.includes(selectedProvince))) && inView(p.cx, p.cy))
+        .map((p) => ({ id: p.id, name: t(`province.${p.id}`), cx: p.cx, cy: p.cy, area: p.area, selected: !!selectedProvince && p.members.includes(selectedProvince) }))
+    : [];
 
   return (
     <div
@@ -434,20 +465,11 @@ export function MapEngine() {
 
         {/* Region labels at the overview, kept out from under the control column. */}
         {!showProvinceLabels && (
-          <RegionLabels labels={regionLabels} invK={invK} cam={cam} containerRef={cam.containerRef} controlsRef={controlsRef} />
+          <RegionLabels labels={regionLabels} places={projectedDestinations} invK={invK} cam={cam} containerRef={cam.containerRef} controlsRef={controlsRef} hintRef={hintRef} />
         )}
 
-        {/* Province labels (mid zoom, culled to viewport). */}
-        {showProvinceLabels &&
-          provinceLabels
-            .filter((p) => (p.members.some((m) => active.has(m)) || (!!selectedProvince && p.members.includes(selectedProvince))) && inView(p.cx, p.cy))
-            .map((p) => (
-              <Label key={p.id} x={p.cx} y={p.cy - 14} invK={invK}>
-                <span className="map-label-halo whitespace-nowrap text-[11px] font-medium tracking-[0.04em] text-foreground/75">
-                  {t(`province.${p.id}`)}
-                </span>
-              </Label>
-            ))}
+        {/* Province labels (mid zoom, culled to viewport), yielding to every marker. */}
+        <ProvinceLabels provinces={provinceNames} markers={markers} named={named} labelK={labelK} invK={invK} />
 
         {/* Ambient heartbeat glow — a soft breathing halo at every destination with a live
             signal, shown at ALL zoom levels. At overview zoom (markers hidden) this is the only
@@ -488,76 +510,19 @@ export function MapEngine() {
 
         {/* Destination markers — illustrated landmarks, culled to viewport and tier, names
             de-collided in screen space. */}
-        {showMarkers && (
-          <DestinationMarkers
-            items={projectedDestinations.filter(
-              (d) =>
-                d.tier <= maxMarkerTier &&
-                inView(d.x, d.y) &&
-                !tripStopIds.has(d.id) &&
-                // Trip stops are exempt above: the traveller asked for those by name, so a layer
-                // switch must not delete a stop out of their own itinerary.
-                isLayerVisible(d.type, hiddenMapLayers),
-            )}
-            labelK={labelK}
-            invK={invK}
-            selectedId={selectedDestination}
-            tripOpen={tripOpen}
-            onSelect={onSelectDestination}
-          />
-        )}
+        <DestinationMarkers items={markers} named={named} invK={invK} selectedId={selectedDestination} tripOpen={tripOpen} onSelect={onSelectDestination} />
 
-        {/* Trip stop badges. HTML in a <Label>, not SVG: every point-anchored chip in this app is
-            counter-scaled HTML so it keeps a constant screen size, while SVG is reserved for
-            geometry that should scale with the map.
-
-            Deliberately NOT gated on `showMarkers` — a five-day route is read at overview zoom,
-            where ordinary markers are hidden. To stop twelve badges colliding down there, only the
-            active day's badges render below zoom level 2. Same precedent as restaurant markers,
-            which are also ungated while a dish is open.
-
-            The badge reads `day.order`, not `order` — see `StopLabel`. It costs ~8px of width in
-            an area that is already the densest thing on the map, and that is the right trade: a
-            bare `2` next to another bare `2` in a different hue is a puzzle, not a label. */}
-        {tripBadges
-          .filter((b) => inView(b.x, b.y) && (zoomLevel >= 2 || tripActiveDay === 0 || tripActiveDay === b.day))
-          .map((b) => {
-            const onDay = tripActiveDay === 0 || tripActiveDay === b.day;
-            // The whole-route view is about SHAPE; the day view is about detail. Labelling all
-            // thirteen stops at once buried the city centre under its own captions.
-            const showName = tripActiveDay !== 0 && tripActiveDay === b.day;
-            const c = tripDayColor(b.day - 1, dark);
-            return (
-              <Label key={`trip-${b.id}`} x={b.x} y={b.y} invK={invK} z={onDay ? 28 : 22}>
-                <button
-                  aria-label={b.name}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    selectDestination(b.id, b.provinceSlug);
-                    requestFocus({ kind: "point", lng: b.lng, lat: b.lat, zoom: 8 });
-                  }}
-                  className={cn(
-                    "flex items-center rounded-full border shadow-[var(--shadow-e2)] backdrop-blur transition-opacity",
-                    showName
-                      ? "gap-1.5 border-border bg-surface/95 py-0.5 pl-0.5 pr-2.5"
-                      : onDay
-                        ? "border-transparent p-0"
-                        : "border-transparent p-0 opacity-45",
-                  )}
-                >
-                  <span
-                    className="grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-[11px] font-bold"
-                    style={{ background: c.line, color: c.ink, boxShadow: "0 0 0 2px var(--color-surface)" }}
-                  >
-                    <StopLabel day={b.day} order={b.order} />
-                  </span>
-                  {showName && (
-                    <span className="max-w-[7rem] truncate text-[11px] font-semibold text-foreground">{b.name}</span>
-                  )}
-                </button>
-              </Label>
-            );
-          })}
+        {/* Trip stop badges. Only the active day's render below zoom level 2, so twelve badges do
+            not collide at the overview. */}
+        <TripStopBadges
+          badges={tripBadges.filter((b) => inView(b.x, b.y) && (zoomLevel >= 2 || tripActiveDay === 0 || tripActiveDay === b.day))}
+          activeDay={tripActiveDay}
+          dark={dark}
+          labelK={labelK}
+          selectedId={selectedDestination}
+          invK={invK}
+          onSelect={onSelectStop}
+        />
 
         {/* Restaurant markers — visible while a dish is open (026 §Food Explorer Map). */}
         {projectedRestaurants
@@ -627,7 +592,7 @@ export function MapEngine() {
         onZoomOut={() => cam.setK(cam.scale.get() / 1.5)}
         onReset={() => useMapStore.getState().reset()}
       />
-      <MapHint />
+      <MapHint ref={hintRef} />
     </div>
   );
 }

@@ -8,6 +8,7 @@ import { PhotoMedallion } from "./PhotoMedallion";
 import { Label } from "./MapLabel";
 import { placeLabels } from "./labelCollision";
 import { heartbeatGlow, rgba } from "./heartbeat";
+import { textWidth } from "./labelMetrics";
 
 export type MarkerDestination = Pick<Destination, "id" | "name" | "type" | "lng" | "lat" | "provinceSlug"> & {
   x: number;
@@ -17,7 +18,8 @@ export type MarkerDestination = Pick<Destination, "id" | "name" | "type" | "lng"
 
 /**
  * Pill geometry per tier, mirrored from the classes below: medallion, padding, gap and border in
- * screen px (`chrome`), the text's truncation width (`maxText`) and the pill height.
+ * screen px (`chrome`), the text's truncation width (`maxText`) and the pill height (which is also
+ * the size of a collapsed, medallion-only marker).
  */
 const PILL = {
   1: { chrome: 50, maxText: 120, h: 38, font: "600 11px" },
@@ -25,28 +27,37 @@ const PILL = {
   3: { chrome: 34, maxText: 88, h: 26, font: "500 10px" },
 } as const;
 
-let measureCtx: CanvasRenderingContext2D | null | undefined;
-const widthCache = new Map<string, number>();
+/** Screen size of a marker: the full pill with its name, or just the medallion. */
+export function markerSize(d: MarkerDestination, named: boolean): { w: number; h: number } {
+  const p = PILL[d.tier];
+  return { w: named ? p.chrome + Math.min(p.maxText, textWidth(d.name, p.font)) : p.h, h: p.h };
+}
 
-/** Rendered width of a marker name, via canvas text metrics (cached; ~6px/char without canvas). */
-function textWidth(name: string, tier: 1 | 2 | 3): number {
-  const key = `${tier}|${name}`;
-  const hit = widthCache.get(key);
-  if (hit !== undefined) return hit;
-  if (measureCtx === undefined) measureCtx = document.createElement("canvas").getContext("2d");
-  let w = name.length * 6;
-  if (measureCtx) {
-    measureCtx.font = `${PILL[tier].font} Inter, ui-sans-serif, system-ui, sans-serif`;
-    w = measureCtx.measureText(name).width;
-  }
-  widthCache.set(key, w);
-  return w;
+/**
+ * Which markers show their name. The selected place always does, then featured, then
+ * popular/trending, then the live heartbeat score. Off while a trip is open (see below).
+ */
+export function useMarkerNames(items: MarkerDestination[], labelK: number, selectedId: string | null, tripOpen: boolean) {
+  const heartbeats = useLivingStore((s) => s.heartbeats);
+  return useMemo(() => {
+    if (tripOpen) return new Set<string>();
+    return placeLabels(
+      items.map((d) => ({
+        id: d.id,
+        x: d.x,
+        y: d.y,
+        ...markerSize(d, true),
+        priority: d.id === selectedId ? Infinity : (4 - d.tier) * 1000 + (heartbeats[d.id]?.score ?? 0),
+      })),
+      labelK,
+    );
+  }, [items, labelK, selectedId, tripOpen, heartbeats]);
 }
 
 interface Props {
   items: MarkerDestination[];
-  /** Camera scale, quantised by the caller: placement depends on zoom only, not on pan. */
-  labelK: number;
+  /** Markers whose name won the collision pass (useMarkerNames). */
+  named: Set<string>;
   invK: MotionValue<number>;
   selectedId: string | null;
   tripOpen: boolean;
@@ -61,23 +72,8 @@ interface Props {
  * keeps its name, then featured, then popular/trending, then the live heartbeat score. A marker
  * that loses keeps its medallion (still a button) and shows its name on hover or keyboard focus.
  */
-export function DestinationMarkers({ items, labelK, invK, selectedId, tripOpen, onSelect }: Props) {
+export function DestinationMarkers({ items, named, invK, selectedId, tripOpen, onSelect }: Props) {
   const heartbeats = useLivingStore((s) => s.heartbeats);
-  const named = useMemo(() => {
-    if (tripOpen) return new Set<string>();
-    return placeLabels(
-      items.map((d) => ({
-        id: d.id,
-        x: d.x,
-        y: d.y,
-        w: PILL[d.tier].chrome + Math.min(PILL[d.tier].maxText, textWidth(d.name, d.tier)),
-        h: PILL[d.tier].h,
-        priority: d.id === selectedId ? Infinity : (4 - d.tier) * 1000 + (heartbeats[d.id]?.score ?? 0),
-      })),
-      labelK,
-    );
-  }, [items, labelK, selectedId, tripOpen, heartbeats]);
-
   return items.map((d) => {
     const isSelected = selectedId === d.id;
     const hb = heartbeats[d.id];
