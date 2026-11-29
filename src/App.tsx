@@ -14,12 +14,14 @@ import { useUrlSync } from "@/lib/store/useUrlSync";
 import { useI18n } from "@/lib/i18n";
 import { useAuthStore } from "@/lib/store/useAuthStore";
 import { useActiveTab } from "@/lib/store/tabs";
+import { useFoodStore } from "@/lib/store/useFoodStore";
 import { TodayPage } from "@/components/today/TodayPage";
 import { cn } from "@/lib/utils/cn";
 
 const Overlays = lazy(() => import("@/components/Overlays"));
 const loadMap = () => import("@/components/map/MapEngine").then((m) => ({ default: m.MapEngine }));
 const MapEngine = lazy(loadMap);
+const FoodPage = lazy(() => import("@/components/food/FoodPage").then((m) => ({ default: m.FoodPage })));
 const TripsHome = lazy(() => import("@/components/trips/TripsHome").then((m) => ({ default: m.TripsHome })));
 
 export default function App() {
@@ -33,7 +35,9 @@ export default function App() {
   // The map is no longer the first screen (049), so its chunk and its geometry wait until the
   // reader goes there — then it stays mounted, hidden rather than unmounted, so coming back keeps
   // the camera where it was. `visibility`, never `display:none`: the camera measures its box.
-  const mapVisible = tab === "map" || tab === "food";
+  // A dish opens over the map, where its restaurants are drawn; the cuisine list itself is a page.
+  const dishOpen = useFoodStore((s) => Boolean(s.openDishId));
+  const mapVisible = tab === "map" || (tab === "food" && dishOpen);
   const [mapMounted, setMapMounted] = useState(mapVisible);
   if (mapVisible && !mapMounted) setMapMounted(true);
 
@@ -95,6 +99,11 @@ export default function App() {
           </div>
         )}
         {tab === "today" && <TodayPage />}
+        {tab === "food" && !dishOpen && (
+          <Suspense fallback={null}>
+            <FoodPage />
+          </Suspense>
+        )}
         {tab === "trips" && (
           <Suspense fallback={null}>
             <TripsHome />

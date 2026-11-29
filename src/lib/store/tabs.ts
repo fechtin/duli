@@ -43,6 +43,9 @@ export function goToTab(tab: Tab): void {
   if (food.openDishId) food.closeDish();
 
   if (tab === "food") {
+    // The cuisine tab is a page (049): a trip drawn on the map behind it would surface as its
+    // panel over the page, so it closes like it does for Today and Trips.
+    useTripStore.getState().close();
     food.openList();
     return;
   }

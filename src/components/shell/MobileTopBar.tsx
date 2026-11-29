@@ -2,6 +2,7 @@ import { Search, Sparkles } from "lucide-react";
 import { useUIStore } from "@/lib/store/useUIStore";
 import { useT } from "@/lib/i18n";
 import { useActiveTab } from "@/lib/store/tabs";
+import { useFoodStore } from "@/lib/store/useFoodStore";
 
 /**
  * Mobile header (049): search pill + AI guide, floating over whatever tab is showing.
@@ -18,7 +19,8 @@ export function MobileTopBar() {
   // app), so text scrolled up under it collided with the clock. Over the map that is fine — the
   // map is a picture — but a page needs the band painted.
   const page = useActiveTab();
-  const paintStatusBar = page === "today" || page === "trips";
+  const dishOpen = useFoodStore((s) => Boolean(s.openDishId));
+  const paintStatusBar = page === "today" || page === "trips" || (page === "food" && !dishOpen);
 
   return (
     <>
