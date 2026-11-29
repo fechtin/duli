@@ -71,3 +71,13 @@ export function useActiveTab(): Tab {
   const trip = useTripStore((s) => s.status !== "idle");
   return tabOf({ section, dish, place, foodList, trip });
 }
+
+/**
+ * The tab a tab bar marks as current. None on a dead link: the empty selection under the
+ * not-found page would otherwise light up Today and announce it as the page.
+ */
+export function useCurrentTab(): Tab | null {
+  const tab = useActiveTab();
+  const notFound = useSectionStore((s) => Boolean(s.notFound));
+  return notFound ? null : tab;
+}

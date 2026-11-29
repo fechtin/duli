@@ -1,7 +1,7 @@
 import { Search, Sun, Moon, Sparkles, BookMarked } from "lucide-react";
 import { useUIStore } from "@/lib/store/useUIStore";
 import { useCountryStore } from "@/lib/store/useCountryStore";
-import { goToTab, TAB_ORDER, tabPath, useActiveTab } from "@/lib/store/tabs";
+import { goToTab, TAB_ORDER, tabPath, useCurrentTab } from "@/lib/store/tabs";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils/cn";
 import { AppLink } from "@/components/ui/AppLink";
@@ -18,7 +18,7 @@ import { LoginButton } from "@/components/auth/LoginButton";
  */
 export function TopBar() {
   const t = useT();
-  const active = useActiveTab();
+  const active = useCurrentTab();
   const country = useCountryStore((s) => s.country);
   const theme = useUIStore((s) => s.theme);
   const toggleTheme = useUIStore((s) => s.toggleTheme);

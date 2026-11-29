@@ -16,6 +16,8 @@ import { useAuthStore } from "@/lib/store/useAuthStore";
 import { useActiveTab } from "@/lib/store/tabs";
 import { useFoodStore } from "@/lib/store/useFoodStore";
 import { TodayPage } from "@/components/today/TodayPage";
+import { NotFoundPage } from "@/components/shell/NotFoundPage";
+import { useSectionStore } from "@/lib/store/useSectionStore";
 import { cn } from "@/lib/utils/cn";
 
 const Overlays = lazy(() => import("@/components/Overlays"));
@@ -31,6 +33,8 @@ export default function App() {
   const country = useCountryStore((s) => s.country);
   const { locale } = useI18n();
   const tab = useActiveTab();
+  // A URL that names nothing (see useUrlSync) shows its own page over the empty selection.
+  const notFound = useSectionStore((s) => Boolean(s.notFound));
 
   // The map is no longer the first screen (049), so its chunk and its geometry wait until the
   // reader goes there — then it stays mounted, hidden rather than unmounted, so coming back keeps
@@ -98,7 +102,7 @@ export default function App() {
             {mapVisible && <WeatherWidget />}
           </div>
         )}
-        {tab === "today" && <TodayPage />}
+        {notFound ? <NotFoundPage /> : tab === "today" && <TodayPage />}
         {tab === "food" && !dishOpen && (
           <Suspense fallback={null}>
             <FoodPage />

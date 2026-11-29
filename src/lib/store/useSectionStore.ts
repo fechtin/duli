@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import type { Missing } from "@/lib/seo/route";
 
 /**
  * Which tab the reader is on when nothing more specific is open (049).
@@ -12,6 +13,12 @@ import { create } from "zustand";
  */
 export type Section = "today" | "map" | "trips";
 
+/** A path that names nothing: which part failed, and the segment that failed it. */
+export interface NotFound {
+  missing: Missing;
+  slug: string;
+}
+
 interface SectionState {
   section: Section;
   /**
@@ -20,15 +27,24 @@ interface SectionState {
    * navigation even when it lands shallower — Lịch trình → Hôm nay must be one Back away.
    */
   tabTaps: number;
+  /**
+   * Set while the URL resolves to nothing. It sits over the tab pages rather than being one of
+   * them: the selection underneath is the empty one, and the first navigation away clears it
+   * (`useUrlSync` is the only writer, so it is also the URL that decides).
+   */
+  notFound: NotFound | null;
   setSection: (s: Section) => void;
   markTabTap: () => void;
+  setNotFound: (nf: NotFound | null) => void;
 }
 
 export const useSectionStore = create<SectionState>((set) => ({
   section: "today",
   tabTaps: 0,
+  notFound: null,
   setSection: (section) => set((s) => (s.section === section ? s : { section })),
   markTabTap: () => set((s) => ({ tabTaps: s.tabTaps + 1 })),
+  setNotFound: (notFound) => set((s) => (s.notFound === notFound ? s : { notFound })),
 }));
 
 export type Tab = "today" | "map" | "food" | "trips";

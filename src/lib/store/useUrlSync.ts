@@ -6,6 +6,10 @@ import { useContentStore, findDestinationBySlug } from "./useContentStore";
 import { useCountryStore } from "./useCountryStore";
 import { useSectionStore } from "./useSectionStore";
 import { getProvinceMeta } from "@/lib/api/content";
+import { fetchDishes } from "@/lib/api/food";
+import { getStoredLocale } from "@/lib/i18n";
+import { resolveRoute } from "@/lib/seo/route";
+import type { NotFound } from "./useSectionStore";
 import { isCountryCode } from "@/lib/country";
 import {
   countryPath,
@@ -68,18 +72,27 @@ function depthOf(
  * (/{province}/{destination}, still live in the sitemap and in shared links) resolve against
  * Vietnam and get rewritten in place.
  */
-function parsePath(pathname: string): { country: CountryCode; segments: string[]; legacy: boolean } {
+function parsePath(pathname: string): {
+  country: CountryCode;
+  segments: string[];
+  legacy: boolean;
+  /** First segment that is neither a country nor a legacy province: nothing to resolve against. */
+  unknownHead: string | null;
+} {
   // The locale prefix belongs to I18nProvider, not to selection state — strip it and forget it.
   const { path } = splitLocale(pathname);
   const segments = path.split("/").filter(Boolean);
   if (isCountryCode(segments[0])) {
-    return { country: segments[0], segments: segments.slice(1), legacy: false };
+    return { country: segments[0], segments: segments.slice(1), legacy: false, unknownHead: null };
   }
   if (segments[0] && getProvinceMeta(segments[0], "vn")) {
-    return { country: "vn", segments, legacy: true };
+    return { country: "vn", segments, legacy: true, unknownHead: null };
   }
-  return { country: useCountryStore.getState().country, segments: [], legacy: false };
+  return { country: useCountryStore.getState().country, segments: [], legacy: false, unknownHead: segments[0] ?? null };
 }
+
+/** Dish ids the dish list has already ruled out, so a re-run of `applyFromUrl` doesn't flash. */
+const missingDishes = new Set<string>();
 
 /** Re-attach whatever locale prefix the URL currently carries. */
 function localised(path: string): string {
@@ -122,53 +135,86 @@ export function useUrlSync() {
   /** Destination slug from a deep link that content hasn't loaded yet (see the write-back effect). */
   const pendingDest = useRef<string | null>(null);
 
+  /** Dish id from the URL whose existence the dish list hasn't confirmed yet. */
+  const pendingDish = useRef<string | null>(null);
+
+  /**
+   * Show the not-found page for the current URL. The selection underneath is the empty one, so
+   * the write-back below can tell "still on the dead link" (it would write the bare country
+   * path) from "the reader went somewhere" (anything else), and leaves the URL alone until then.
+   */
+  const declareNotFound = useCallback((nf: NotFound) => {
+    useSectionStore.getState().setNotFound(nf);
+    useFoodStore.getState().closeDish();
+    useFoodStore.getState().closeList();
+    useTripStore.getState().close();
+    useMapStore.getState().reset();
+    useSectionStore.getState().setSection("today");
+  }, []);
+
   const applyFromUrl = useCallback(() => {
-    const { country: cc, segments, legacy } = parsePath(window.location.pathname);
-    const [provinceSlug, destSlug] = segments;
+    const { country: cc, segments, legacy, unknownHead } = parsePath(window.location.pathname);
     const map = useMapStore.getState();
     const food = useFoodStore.getState();
     applied.current = true;
-
-    // `/vn/food/pho-bo` — the second segment is a dish id, not a destination slug. `?dish=` is
-    // the pre-043 form: the Worker 301s it, but an in-app history entry can still carry one, so
-    // it is accepted here and the write-back below rewrites it to the path form.
-    const urlSection = sectionOfSegment(provinceSlug);
-    const foodIndex = urlSection === "food";
-    const dishId = (foodIndex && destSlug) || new URLSearchParams(window.location.search).get("dish");
+    pendingDest.current = null;
+    pendingDish.current = null;
 
     // Country first — province lookups below are resolved against the active atlas.
     useCountryStore.getState().setCountry(cc);
 
-    pendingDest.current = null;
-    // The cuisine index shares the province rung but resolves against no geometry — decide it
-    // before the province lookup, which would otherwise send `/vn/food` down the reset path.
-    // A dish URL opens the index underneath it, so closing the dish lands on the list.
-    if (foodIndex) food.openList();
+    const route = resolveRoute(segments, unknownHead, (slug) => Boolean(getProvinceMeta(slug, cc)));
+    // `/vn/food/pho-bo` — the second segment is a dish id, not a destination slug. `?dish=` is
+    // the pre-043 form: the Worker 301s it, but an in-app history entry can still carry one, so
+    // it is accepted here and the write-back below rewrites it to the path form.
+    const dishId =
+      route.kind === "notFound" ? null : (route.kind === "food" && route.dish) || new URLSearchParams(window.location.search).get("dish");
+
+    // A destination slug can only be judged once this atlas's destination list is in. An empty
+    // list after `ready` is a failed fetch (it resolves to []), not proof the place is gone.
+    const content = useContentStore.getState();
+    const placeKnown = content.ready && content.country === cc && content.destinations.length > 0;
+    const place = route.kind === "province" && route.place ? findDestinationBySlug(route.province, route.place) : undefined;
+    const notFound: NotFound | null =
+      route.kind === "notFound"
+        ? { missing: route.missing, slug: route.slug }
+        : route.kind === "province" && route.place && !place && placeKnown
+          ? { missing: "place", slug: route.place }
+          : dishId && missingDishes.has(`${cc}:${dishId}`)
+            ? { missing: "dish", slug: dishId }
+            : null;
+    if (notFound) {
+      declareNotFound(notFound);
+      prevDepth.current = currentUrlDepth();
+      return;
+    }
+    useSectionStore.getState().setNotFound(null);
+
+    // The cuisine index shares the province rung but resolves against no geometry. A dish URL
+    // opens the index underneath it, so closing the dish lands on the list.
+    if (route.kind === "food") food.openList();
     else food.closeList();
 
-    if (foodIndex) {
+    if (route.kind === "food") {
       // `openList` above cleared the selection. The camera stays: an open dish frames its own.
-    } else if (urlSection === "map" || urlSection === "trips") {
+    } else if (route.kind === "section" && route.section !== "today") {
       // Order matters: a province selection would itself switch the section to "map".
       map.reset();
-      useSectionStore.getState().setSection(urlSection);
-    } else if (provinceSlug && getProvinceMeta(provinceSlug, cc)) {
-      if (destSlug) {
-        const d = findDestinationBySlug(provinceSlug, destSlug);
-        if (d) {
-          map.selectDestination(d.id, provinceSlug);
-          map.requestFocus({ kind: "point", lng: d.lng, lat: d.lat, zoom: 7 });
-        } else {
-          // Content isn't loaded yet — show the province, but remember the destination so the
-          // write-back effect doesn't strip it from the URL before we can resolve it.
-          pendingDest.current = destSlug;
-          map.selectProvince(provinceSlug);
-        }
+      useSectionStore.getState().setSection(route.section);
+    } else if (route.kind === "province") {
+      if (place) {
+        map.selectDestination(place.id, route.province);
+        map.requestFocus({ kind: "point", lng: place.lng, lat: place.lat, zoom: 7 });
+      } else if (route.place) {
+        // Content isn't loaded yet — show the province, but remember the destination so the
+        // write-back effect doesn't strip it from the URL before we can resolve it.
+        pendingDest.current = route.place;
+        map.selectProvince(route.province);
       } else {
-        map.selectProvince(provinceSlug);
+        map.selectProvince(route.province);
       }
     } else {
-      // The bare country path — the "Hôm nay" feed — or a slug that names nothing.
+      // The bare country path: the Today feed.
       map.reset();
       useSectionStore.getState().setSection("today");
     }
@@ -178,6 +224,26 @@ export function useUrlSync() {
     // `openDish` on the second pass of a deep link (042).
     if (dishId) {
       if (useFoodStore.getState().openDishId !== dishId) food.openDish(dishId);
+      // `openDish` closes itself on any failed fetch, offline included, so it cannot be the
+      // referee. The dish list is: an id absent from a list that did load names nothing.
+      pendingDish.current = dishId;
+      const taps = useSectionStore.getState().tabTaps;
+      fetchDishes(getStoredLocale(), cc).then((all) => {
+        if (pendingDish.current !== dishId) return;
+        pendingDish.current = null;
+        if (!all.length || all.some((d) => d.id === dishId)) return;
+        missingDishes.add(`${cc}:${dishId}`);
+        // Only if the reader is still on this dish: no tab tap, no place picked, no other dish.
+        const f = useFoodStore.getState();
+        const m = useMapStore.getState();
+        const moved =
+          useSectionStore.getState().tabTaps !== taps ||
+          Boolean(m.selectedProvince || m.selectedDestination) ||
+          (f.openDishId !== null && f.openDishId !== dishId);
+        if (moved) return;
+        declareNotFound({ missing: "dish", slug: dishId });
+        prevDepth.current = currentUrlDepth();
+      });
     } else if (useFoodStore.getState().openDishId) {
       food.closeDish();
     }
@@ -198,7 +264,7 @@ export function useUrlSync() {
     }
 
     prevDepth.current = currentUrlDepth();
-  }, []);
+  }, [declareNotFound]);
 
   // Apply on mount and re-resolve once content (for destination deep-links) is ready.
   useEffect(() => {
@@ -221,6 +287,8 @@ export function useUrlSync() {
     // loaded; writing back now would drop the destination segment and the retry (once content
     // is ready) would find nothing left to resolve.
     if (pendingDest.current && !live.selectedDestination) return;
+    // Same for a dish whose fetch failed before the dish list could say whether it exists.
+    if (pendingDish.current && !useFoodStore.getState().openDishId) return;
     const cc = useCountryStore.getState().country;
     const { openDishId: dishId, listOpen } = useFoodStore.getState();
     const tripId = useTripStore.getState().tripId;
@@ -264,6 +332,15 @@ export function useUrlSync() {
     // A tab tap is a navigation whichever way it moves (see `useSectionStore.tabTaps`).
     const tapped = useSectionStore.getState().tabTaps !== seenTaps.current;
     seenTaps.current = useSectionStore.getState().tabTaps;
+    // A dead link keeps its URL (the reader should see what they followed) until they navigate:
+    // a tab tap, or any selection, which writes something other than the empty country path.
+    if (useSectionStore.getState().notFound) {
+      if (!tapped && path === localised(countryPath(cc))) {
+        prevDepth.current = nextDepth;
+        return;
+      }
+      useSectionStore.getState().setNotFound(null);
+    }
     if (path !== current) {
       // Deeper than before, or a tab tap → push a real back-target; otherwise replace in place.
       if (tapped || nextDepth > prevDepth.current) window.history.pushState(null, "", path);

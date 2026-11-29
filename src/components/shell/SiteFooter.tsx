@@ -4,7 +4,7 @@ import { COUNTRIES, COUNTRY_CODES, countryLabel } from "@/lib/country";
 import { switchCountry } from "@/lib/country/switch";
 import { countryPath, withLocale } from "@/lib/seo/urls";
 import { useCountryStore } from "@/lib/store/useCountryStore";
-import { goToTab, tabPath, useActiveTab } from "@/lib/store/tabs";
+import { goToTab, tabPath, useActiveTab, useCurrentTab } from "@/lib/store/tabs";
 import type { Tab } from "@/lib/store/useSectionStore";
 import { useI18n } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/dictionaries";
@@ -28,6 +28,7 @@ export function SiteFooter() {
   const { t, locale, locales, setLocale } = useI18n();
   const country = useCountryStore((s) => s.country);
   const tab = useActiveTab();
+  const current = useCurrentTab();
   const here = tabPath(tab, country);
   const name = countryLabel(country, locale);
 
@@ -56,7 +57,7 @@ export function SiteFooter() {
           <nav aria-label={t("footer.explore")} className="flex flex-col">
             <h2 className={heading}>{t("footer.explore")}</h2>
             {TABS.map((x) => (
-              <AppLink key={x} to={tabPath(x, country)} onNavigate={() => goToTab(x)} className={link(x === tab)}>
+              <AppLink key={x} to={tabPath(x, country)} onNavigate={() => goToTab(x)} className={link(x === current)}>
                 {t(`tab.${x}`)}
               </AppLink>
             ))}

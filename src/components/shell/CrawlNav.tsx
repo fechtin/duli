@@ -7,6 +7,7 @@ import { useT } from "@/lib/i18n";
 import { provincePath } from "@/lib/seo/urls";
 import { AppLink } from "@/components/ui/AppLink";
 import { useActiveTab } from "@/lib/store/tabs";
+import { useSectionStore } from "@/lib/store/useSectionStore";
 import { countryLabel } from "@/lib/country";
 import { useI18n } from "@/lib/i18n";
 
@@ -36,6 +37,7 @@ export function CrawlNav() {
   const openDishId = useFoodStore((s) => s.openDishId);
   const foodListOpen = useFoodStore((s) => s.listOpen);
   const tab = useActiveTab();
+  const notFound = useSectionStore((s) => Boolean(s.notFound));
   const { locale } = useI18n();
 
   // A panel is showing the page's subject and owns the <h1>. Deliberately not `usePanelOpen`,
@@ -46,8 +48,9 @@ export function CrawlNav() {
   // 049: the "Hôm nay" and Lịch trình pages are pages, not map views, and render a visible <h1>
   // of their own. The bare map (`/{cc}/map`) is the one view still left to this component, and
   // it names the map, matching the title the Worker and useDocumentMeta give that URL.
+  // A dead link renders the not-found page, which names itself.
   const panelOwnsHeading = Boolean(
-    selectedDestination || selectedProvince || openDishId || foodListOpen || tab === "today" || tab === "trips",
+    notFound || selectedDestination || selectedProvince || openDishId || foodListOpen || tab === "today" || tab === "trips",
   );
   const heading = tab === "map" ? t("seo.mapTitle", { country: countryLabel(country, locale) }) : countryName;
 

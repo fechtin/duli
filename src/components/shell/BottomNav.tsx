@@ -2,7 +2,7 @@ import { CircleUser, Map, Route, Sun, UtensilsCrossed } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useUIStore } from "@/lib/store/useUIStore";
 import { useCountryStore } from "@/lib/store/useCountryStore";
-import { goToTab, tabPath, useActiveTab } from "@/lib/store/tabs";
+import { goToTab, tabPath, useCurrentTab } from "@/lib/store/tabs";
 import type { Tab } from "@/lib/store/useSectionStore";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils/cn";
@@ -21,7 +21,7 @@ const ICONS: Record<Tab, LucideIcon> = { today: Sun, map: Map, food: UtensilsCro
  */
 export function BottomNav() {
   const t = useT();
-  const active = useActiveTab();
+  const active = useCurrentTab();
   const country = useCountryStore((s) => s.country);
   const meOpen = useUIStore((s) => s.settingsOpen);
   const setMeOpen = useUIStore((s) => s.setSettingsOpen);

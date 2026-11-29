@@ -81,6 +81,7 @@ export function useDocumentMeta() {
   const dish = useFoodStore((s) => s.dish);
   const foodListOpen = useFoodStore((s) => s.listOpen);
   const section = useSectionStore((s) => s.section);
+  const notFound = useSectionStore((s) => Boolean(s.notFound));
 
   // The cuisine index names its own size, and only the dish list knows it. `fetchDishes` is
   // cached per country+locale, so this resolves off the request the panel already made.
@@ -111,7 +112,11 @@ export function useDocumentMeta() {
     // A dish owns the URL while it is open, so it owns the card too. Before 043 there was no
     // branch here at all: the Worker set a dish's title on load and a client-side navigation to
     // one left the country title in place.
-    if (openDishId && dish) {
+    if (notFound) {
+      // The Worker serves the same URL as a 404 with this title and a noindex (worker/meta.ts).
+      title = `404 — ${t("notFound.title")} | ${brand}`;
+      ld = null;
+    } else if (openDishId && dish) {
       const cuisine = t("seo.cuisine");
       // No emoji in the title: it is too often the wrong food, and a tab or a search result
       // shows it with nothing beside it to correct it.
@@ -173,6 +178,10 @@ export function useDocumentMeta() {
     }
 
     document.title = title;
+    // Only a dead link carries robots; every other page is indexable, including one reached
+    // in-app from a 404 whose noindex came with the HTML.
+    if (notFound) upsertMeta("name", "robots", "noindex,follow");
+    else document.head.querySelector('meta[name="robots"]')?.remove();
     upsertMeta("name", "description", description);
     upsertMeta("property", "og:title", title);
     upsertMeta("property", "og:description", description);
@@ -201,5 +210,6 @@ export function useDocumentMeta() {
     foodListOpen,
     dishCount,
     section,
+    notFound,
   ]);
 }
