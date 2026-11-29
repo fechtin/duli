@@ -5,6 +5,7 @@ import { en } from "./locales/en.ts";
 import { ko } from "./locales/ko.ts";
 import { ja } from "./locales/ja.ts";
 import { zh } from "./locales/zh.ts";
+import { resolveJosa } from "./josa.ts";
 
 export type Locale = "vi" | "en" | "ko" | "ja" | "zh";
 
@@ -24,7 +25,7 @@ export type TParams = Record<string, string | number>;
 
 export function interpolate(template: string, params?: TParams): string {
   if (!params) return template;
-  return template.replace(/\{(\w+)\}/g, (_, k: string) => String(params[k] ?? `{${k}}`));
+  return resolveJosa(template.replace(/\{(\w+)\}/g, (_, k: string) => String(params[k] ?? `{${k}}`)));
 }
 
 /**

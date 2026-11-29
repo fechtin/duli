@@ -51,6 +51,8 @@ export function generateBrief(t: TFn, locale: Locale, country: CountryCode = "vn
   const month = currentMonth();
   const period = getBriefPeriod(country);
   const isKr = country === "kr";
+  // Some languages name the month ("November") instead of numbering it; templates pick either.
+  const monthName = new Intl.DateTimeFormat(locale, { month: "long" }).format(new Date(2000, month - 1, 1));
 
   const seasonal = (
     (isKr ? krSeasonalCalendar : (seasonalCalendar as Record<string, SeasonEntry[]>))[String(month)] ?? []
@@ -74,6 +76,7 @@ export function generateBrief(t: TFn, locale: Locale, country: CountryCode = "vn
     seasonal.length > 1
       ? t("brief.aiRec.multi", {
           month,
+          monthName,
           a: placeName(seasonal[0].destinationId),
           b: placeName(seasonal[1].destinationId),
           state: stateOf(seasonal[0]),
@@ -81,10 +84,11 @@ export function generateBrief(t: TFn, locale: Locale, country: CountryCode = "vn
       : seasonal.length === 1
         ? t("brief.aiRec.single", {
             month,
+            monthName,
             name: placeName(seasonal[0].destinationId),
             state: stateOf(seasonal[0]),
           })
-        : t("brief.aiRec.single", { month, name: countryLabel(country, locale), state: "" });
+        : t("brief.aiRec.single", { month, monthName, name: countryLabel(country, locale), state: "" });
 
   return {
     period,

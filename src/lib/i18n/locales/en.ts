@@ -252,8 +252,8 @@ export const en: Record<TranslationKey, string> = {
   "brief.greeting.evening": "Have a wonderful evening.",
   "brief.greeting.weekend": "It's the weekend — let's go somewhere!",
   "brief.greeting.holiday": "The holiday is here!",
-  "brief.aiRec.multi": "Month {month} is the perfect time to explore {a} and {b}. {state}.",
-  "brief.aiRec.single": "In month {month}, don't miss {name} — {state}.",
+  "brief.aiRec.multi": "{monthName} is the perfect time to explore {a} and {b}. {state}.",
+  "brief.aiRec.single": "In {monthName}, don't miss {name} — {state}.",
   "brief.todayTitle": "Today's brief",
 
   "panel.atlasScore": "Atlas Score",
