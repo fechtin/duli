@@ -198,6 +198,7 @@ export const zh: Record<TranslationKey, string> = {
   "today.seeOnMap": "在地图上查看",
   "today.festivals": "即将到来的节庆",
   "today.now": "进行中",
+  "today.monthLabel": "月",
   "today.day": "天",
   "today.days": "天",
   "today.ongoing": "进行中 · 还剩{count}天",

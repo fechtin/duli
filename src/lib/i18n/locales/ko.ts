@@ -197,6 +197,7 @@ export const ko: Record<TranslationKey, string> = {
   "today.seeOnMap": "지도에서 보기",
   "today.festivals": "다가오는 축제",
   "today.now": "진행 중",
+  "today.monthLabel": "월",
   "today.day": "일",
   "today.days": "일",
   "today.ongoing": "진행 중 · {count}일 남음",

@@ -204,6 +204,7 @@ export const vi = {
   "today.seeOnMap": "Xem trên bản đồ",
   "today.festivals": "Lễ hội sắp tới",
   "today.now": "Đang",
+  "today.monthLabel": "Tháng",
   "today.day": "ngày",
   "today.days": "ngày",
   "today.ongoing": "Đang diễn ra · còn {count} ngày",

@@ -197,6 +197,7 @@ export const en: Record<TranslationKey, string> = {
   "today.seeOnMap": "See on the map",
   "today.festivals": "Festivals coming up",
   "today.now": "Now",
+  "today.monthLabel": "Month",
   "today.day": "day",
   "today.days": "days",
   "today.ongoing": "On now · {count} days left",

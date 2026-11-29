@@ -197,6 +197,7 @@ export const ja: Record<TranslationKey, string> = {
   "today.seeOnMap": "地図で見る",
   "today.festivals": "もうすぐのお祭り",
   "today.now": "開催中",
+  "today.monthLabel": "月",
   "today.day": "日",
   "today.days": "日",
   "today.ongoing": "開催中・あと{count}日",
