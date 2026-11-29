@@ -17,7 +17,9 @@ export function MobileTopBar() {
   const setAiOpen = useUIStore((s) => s.setAiOpen);
   // On the scrolling pages the status bar is drawn over the page (always, in an installed iOS
   // app), so text scrolled up under it collided with the clock. Over the map that is fine — the
-  // map is a picture — but a page needs the band painted.
+  // map is a picture — but a page needs the band painted. The band reaches down behind the
+  // search pill and fades out below it: without it, headings scrolled half under the pill and
+  // were cut mid-letter between the pill and the AI button.
   const page = useActiveTab();
   const dishOpen = useFoodStore((s) => Boolean(s.openDishId));
   const paintStatusBar = page === "today" || page === "trips" || (page === "food" && !dishOpen);
@@ -27,7 +29,7 @@ export function MobileTopBar() {
       {paintStatusBar && (
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 z-30 h-[env(safe-area-inset-top)] bg-background md:hidden"
+          className="pointer-events-none absolute inset-x-0 top-0 z-30 h-[calc(env(safe-area-inset-top)+5.25rem)] bg-gradient-to-b from-background from-75% to-transparent md:hidden"
         />
       )}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center gap-2 p-3 pt-safe md:hidden">
