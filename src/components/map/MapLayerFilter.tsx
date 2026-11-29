@@ -4,7 +4,8 @@ import { Layers, X } from "lucide-react";
 import { springSoft } from "@/design/motion";
 import { useT } from "@/lib/i18n";
 import { MAP_LAYERS } from "@/lib/map/layers";
-import { useUIStore } from "@/lib/store/useUIStore";
+import { useUIStore, type MapEra } from "@/lib/store/useUIStore";
+import { useCountryStore } from "@/lib/store/useCountryStore";
 import { cn } from "@/lib/utils/cn";
 
 /**
@@ -24,6 +25,9 @@ export function MapLayerFilter() {
   const toggle = useUIStore((s) => s.toggleMapLayer);
   const showAll = useUIStore((s) => s.showAllMapLayers);
   const filtering = hidden.length > 0;
+  const era = useUIStore((s) => s.mapEra);
+  const setEra = useUIStore((s) => s.setMapEra);
+  const isVietnam = useCountryStore((s) => s.country) === "vn";
 
   return (
     <div className="relative">
@@ -84,6 +88,32 @@ export function MapLayerFilter() {
                 );
               })}
             </div>
+
+            {/* Vietnam's borders by era — 34 provinces since 1 July 2025, or the 63 before.
+                A view choice, not a filter, so it does not light the "filter on" dot. */}
+            {isVietnam && (
+              <div className="mt-3 border-t border-[var(--glass-border)] pt-2.5">
+                <span className="text-[11px] font-semibold uppercase tracking-wide">{t("map.era")}</span>
+                <div role="radiogroup" aria-label={t("map.era")} className="mt-1.5 flex flex-col gap-1">
+                  {(["2025", "legacy"] as MapEra[]).map((e) => (
+                    <button
+                      key={e}
+                      role="radio"
+                      aria-checked={era === e}
+                      onClick={() => setEra(e)}
+                      className={cn(
+                        "rounded-full border px-2.5 py-1 text-left text-[11px] font-medium transition-colors",
+                        era === e
+                          ? "border-[color:var(--glass-gold)] bg-[var(--glass-hover)] text-[color:var(--glass-gold)]"
+                          : "border-[var(--glass-border)] opacity-60 hover:opacity-90",
+                      )}
+                    >
+                      {t(`map.era.${e}`)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {filtering && (
               <button

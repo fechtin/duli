@@ -16,6 +16,17 @@ function initialHiddenLayers(): string[] {
   return (window.localStorage.getItem("via.map.hiddenLayers") ?? "").split(",").filter(Boolean);
 }
 
+/**
+ * Which Vietnam the map draws: the 34 provinces of 1 July 2025 (default) or the 63 before it.
+ * Only the borders change — content stays keyed by the old provinces either way.
+ */
+export type MapEra = "2025" | "legacy";
+
+function initialMapEra(): MapEra {
+  if (typeof window === "undefined") return "2025";
+  return window.localStorage.getItem("via.map.era") === "legacy" ? "legacy" : "2025";
+}
+
 interface UIState {
   theme: Theme;
   searchOpen: boolean;
@@ -32,6 +43,7 @@ interface UIState {
   lightbox: { images: { seed: string; caption: string; alt: string }[]; index: number } | null;
   /** Map layers switched OFF. Empty = show everything (see `src/lib/map/layers.ts`). */
   hiddenMapLayers: string[];
+  mapEra: MapEra;
 
   toggleTheme: () => void;
   applyTheme: () => void;
@@ -46,6 +58,7 @@ interface UIState {
   setLightboxIndex: (index: number) => void;
   toggleMapLayer: (layer: string) => void;
   showAllMapLayers: () => void;
+  setMapEra: (era: MapEra) => void;
 }
 
 export const useUIStore = create<UIState>((set, get) => ({
@@ -57,6 +70,13 @@ export const useUIStore = create<UIState>((set, get) => ({
   checkinTarget: null,
   lightbox: null,
   hiddenMapLayers: initialHiddenLayers(),
+  mapEra: initialMapEra(),
+
+  setMapEra: (era) => {
+    set({ mapEra: era });
+    if (era === "legacy") window.localStorage.setItem("via.map.era", era);
+    else window.localStorage.removeItem("via.map.era");
+  },
 
   openLightbox: (images, index) => set({ lightbox: { images, index } }),
   closeLightbox: () => set({ lightbox: null }),

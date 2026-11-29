@@ -120,7 +120,53 @@ const geo = {
   type: "FeatureCollection",
   bbox: mainlandBounds,
   features,
+  ...(cc === "vn" ? { merged: await buildMerged2025() } : {}),
 };
+
+/**
+ * Vietnam's 34 post-merger provinces (1 July 2025), dissolved from the 63 old shapes. Every new
+ * province is a union of whole old ones, so dissolving on a shared key is exact — mapshaper builds
+ * topology from the simplified source, whose shared borders are identical arcs, so they vanish.
+ * Rides in the same geometry file under `merged`: the map draws these by default and keeps the old
+ * features for hit-testing (content is still keyed by the 63 old slugs).
+ */
+async function buildMerged2025() {
+  const { VN_MERGED_PROVINCES } = await import("../src/data/vn-merger-2025.ts");
+  const { default: mapshaper } = await import("mapshaper");
+  const idOf = new Map(VN_MERGED_PROVINCES.flatMap((m) => m.members.map((s) => [s, m.id])));
+  const covered = new Set(Object.values(provinces).map((p) => p.slug));
+  const missing = [...covered].filter((s) => !idOf.has(s));
+  if (missing.length || idOf.size !== covered.size) {
+    throw new Error(`[build-map] merger table does not cover the registry exactly: ${missing.join(", ")}`);
+  }
+
+  const tagged = {
+    type: "FeatureCollection",
+    features: src.features
+      .filter((f) => provinces[f.properties?.[nameProp]])
+      .map((f) => ({ ...f, properties: { m: idOf.get(provinces[f.properties[nameProp]].slug) } })),
+  };
+  const out = await mapshaper.applyCommands("-i in.json -dissolve m -o out.json format=geojson rfc7946", {
+    "in.json": tagged,
+  });
+  const dissolved = JSON.parse(out["out.json"].toString());
+
+  const regionOfOld = Object.fromEntries(Object.values(provinces).map((p) => [p.slug, p.region]));
+  const byId = new Map(dissolved.features.map((f) => [f.properties.m, f]));
+  return VN_MERGED_PROVINCES.map((m) => {
+    const f = byId.get(m.id);
+    const rawPolys = f.geometry.type === "MultiPolygon" ? f.geometry.coordinates : [f.geometry.coordinates];
+    const polygons = rawPolys.map((polygon) => polygon.map((ring) => ring.slice().reverse()));
+    const geometry = { type: "MultiPolygon", coordinates: polygons };
+    if (geoArea(geometry) > 2 * Math.PI) throw new Error(`[build-map] ${m.id}: inverted winding`);
+    return {
+      type: "Feature",
+      // The region (and so the colour) of the province whose name the new one keeps.
+      properties: { id: m.id, members: m.members, regionId: regionOfOld[m.members[0]], centroid: mainlandCentroid(polygons) },
+      geometry,
+    };
+  });
+}
 
 mkdirSync(r("public/geo"), { recursive: true });
 mkdirSync(r("src/data/generated"), { recursive: true });

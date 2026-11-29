@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion, useTransform } from "motion/react";
 import { Minus, Plus, Locate, UtensilsCrossed } from "lucide-react";
 import { useFoodStore } from "@/lib/store/useFoodStore";
@@ -6,7 +6,8 @@ import { useTripStore } from "@/lib/store/useTripStore";
 import { type MapModel } from "@/lib/map/projection";
 import { getMapModel } from "@/lib/map/mapModelCache";
 import { useCamera } from "@/lib/map/useCamera";
-import { COAST_GLOW, regionColor } from "@/lib/map/regionPalette";
+import { COAST_GLOW } from "@/lib/map/regionPalette";
+import { ProvinceLayer } from "./ProvinceLayer";
 import { useMapStore } from "@/lib/store/useMapStore";
 import { useUIStore } from "@/lib/store/useUIStore";
 import { usePanelOpen } from "@/lib/store/usePanelOpen";
@@ -56,126 +57,6 @@ function signalPhase(id: string): string {
   for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0;
   return `${-(Math.abs(h) % 3600)}ms`;
 }
-
-/** Lighten (amt>0) / darken (amt<0) a hex color. */
-function shade(hex: string, amt: number): string {
-  const n = parseInt(hex.slice(1), 16);
-  let r = (n >> 16) & 255;
-  let g = (n >> 8) & 255;
-  let b = n & 255;
-  const target = amt < 0 ? 0 : 255;
-  const p = Math.abs(amt);
-  r = Math.round(r + (target - r) * p);
-  g = Math.round(g + (target - g) * p);
-  b = Math.round(b + (target - b) * p);
-  return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
-}
-
-/** Static terrain layer (silhouette lift shadow + region relief gradients). Memoized so it
- *  never re-renders on camera moves — only on selection/hover changes. */
-const ProvinceLayer = memo(function ProvinceLayer({
-  model,
-  regions,
-  active,
-  selectedProvince,
-  hovered,
-  dark,
-  cityZoom,
-  onEnter,
-  onLeave,
-  onSelect,
-}: {
-  model: MapModel;
-  regions: { id: string; color: string }[];
-  active: Set<string>;
-  selectedProvince: string | null;
-  hovered: string | null;
-  dark: boolean;
-  /** Zoomed past the detail the simplified geometry can honestly support. */
-  cityZoom: boolean;
-  onEnter: (slug: string) => void;
-  onLeave: () => void;
-  onSelect: (slug: string) => void;
-}) {
-  const glow = dark ? COAST_GLOW.dark : COAST_GLOW.light;
-  return (
-    <svg
-      width={model.width}
-      height={model.height}
-      viewBox={`0 0 ${model.width} ${model.height}`}
-      className="absolute inset-0 overflow-visible"
-    >
-      <defs>
-        {regions.map((r) => {
-          const base = regionColor(r.id, dark, r.color);
-          return (
-            <linearGradient key={r.id} id={`relief-${r.id}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={shade(base, dark ? 0.14 : 0.2)} />
-              <stop offset="55%" stopColor={base} />
-              <stop offset="100%" stopColor={shade(base, dark ? -0.3 : -0.24)} />
-            </linearGradient>
-          );
-        })}
-      </defs>
-
-      {/* Coastline glow — two layered strokes; fill+stroke inside a group with GROUP opacity
-          so overlapping province paths composite into one uniform silhouette halo (no seams,
-          no SVG blur — 025 §Ràng buộc). Land is repainted opaquely on top. */}
-      <g fill={glow.color} stroke={glow.color} strokeWidth={11} strokeLinejoin="round" opacity={cityZoom ? 0 : glow.wide} aria-hidden style={{ transition: "opacity 220ms" }}>
-        {model.provinces.map((p) => (
-          <path key={p.slug} d={p.d} vectorEffect="non-scaling-stroke" />
-        ))}
-      </g>
-      <g fill={glow.color} stroke={glow.color} strokeWidth={3.5} strokeLinejoin="round" opacity={cityZoom ? 0 : glow.near} aria-hidden style={{ transition: "opacity 220ms" }}>
-        {model.provinces.map((p) => (
-          <path key={p.slug} d={p.d} vectorEffect="non-scaling-stroke" />
-        ))}
-      </g>
-
-      {/* Raised-island shadow (daylight only — Night Atlas gets its depth from the glow). */}
-      {!dark && !cityZoom && (
-        <g transform="translate(3 14)" fill="#0a201c" opacity="0.18" aria-hidden>
-          {model.provinces.map((p) => (
-            <path key={p.slug} d={p.d} />
-          ))}
-        </g>
-      )}
-
-      {/* Opaque land base — keeps the translucent relief fills from mixing with the glow. */}
-      <g fill="var(--map-land-base)" aria-hidden>
-        {model.provinces.map((p) => (
-          <path key={p.slug} d={p.d} />
-        ))}
-      </g>
-
-      {/* Land with region relief gradient. */}
-      {model.provinces.map((p) => {
-        const isSelected = selectedProvince === p.slug;
-        const isHovered = hovered === p.slug;
-        const isActive = active.has(p.slug);
-        const base = regionColor(p.regionId, dark, p.color);
-        return (
-          <path
-            key={p.slug}
-            d={p.d}
-            data-slug={p.slug}
-            fill={`url(#relief-${p.regionId})`}
-            fillOpacity={isSelected ? 1 : isHovered ? 0.97 : isActive ? 0.92 : 0.82}
-            stroke={isSelected || isHovered ? (dark ? glow.color : "var(--color-surface)") : shade(base, dark ? 0.4 : -0.3)}
-            strokeOpacity={isSelected || isHovered ? 0.95 : 0.4}
-            strokeWidth={isSelected ? 1.6 : 0.6}
-            strokeLinejoin="round"
-            vectorEffect="non-scaling-stroke"
-            className="cursor-pointer transition-[fill-opacity] duration-150"
-            onPointerEnter={() => onEnter(p.slug)}
-            onPointerLeave={onLeave}
-            onClick={() => onSelect(p.slug)}
-          />
-        );
-      })}
-    </svg>
-  );
-});
 
 /** Calm sea: depth gradient + a faint drifting wave band (GPU transform, low opacity). */
 function MapSea() {
@@ -351,6 +232,8 @@ export function MapEngine() {
   const tripActiveDay = useTripStore((s) => s.activeDay);
   const tripOpen = Boolean(tripPlan);
   const hiddenMapLayers = useUIStore((s) => s.hiddenMapLayers);
+  // Vietnam's 34 provinces of 2025 unless the traveller asked for the old 63 (MapLayerFilter).
+  const mergedEra = useUIStore((s) => s.mapEra) === "2025" && country === "vn";
   const panelOpen = usePanelOpen();
 
   const tripLegs = useMemo<DayLegs[]>(() => {
@@ -410,13 +293,23 @@ export function MapEngine() {
 
   const regionLabels = useMemo(() => {
     if (!model) return [];
+    // Same shapes the land is coloured by — in 2025 a merged province takes ONE region's colour,
+    // so averaging the old provinces would park a label over land painted another region's hue.
+    const shapes = mergedEra && model.merged.length ? model.merged : model.provinces;
     return regions.map((r) => {
-      const members = model.provinces.filter((p) => p.regionId === r.id);
+      const members = shapes.filter((p) => p.regionId === r.id);
       const cx = members.reduce((s, p) => s + p.cx, 0) / (members.length || 1);
       const cy = members.reduce((s, p) => s + p.cy, 0) / (members.length || 1);
       return { id: r.id, name: t(`region.${r.id}`), cx, cy };
     });
-  }, [model, regions, t]);
+  }, [model, regions, t, mergedEra]);
+
+  /** One label per province of the era on screen — 34 merged names, or the 63 old ones. */
+  const provinceLabels = useMemo(() => {
+    if (!model) return [];
+    if (mergedEra && model.merged.length) return model.merged;
+    return model.provinces.map((p) => ({ id: p.slug, members: [p.slug], cx: p.cx, cy: p.cy }));
+  }, [model, mergedEra]);
 
   const projectedDestinations = useMemo(() => {
     if (!model) return [];
@@ -526,6 +419,7 @@ export function MapEngine() {
           hovered={hovered}
           dark={dark}
           cityZoom={zoomLevel >= 5}
+          merged={mergedEra}
           onEnter={onEnter}
           onLeave={onLeave}
           onSelect={onSelectProvince}
@@ -562,12 +456,12 @@ export function MapEngine() {
 
         {/* Province labels (mid zoom, culled to viewport). */}
         {showProvinceLabels &&
-          model.provinces
-            .filter((p) => (active.has(p.slug) || selectedProvince === p.slug) && inView(p.cx, p.cy))
+          provinceLabels
+            .filter((p) => (p.members.some((m) => active.has(m)) || (!!selectedProvince && p.members.includes(selectedProvince))) && inView(p.cx, p.cy))
             .map((p) => (
-              <Label key={p.slug} x={p.cx} y={p.cy - 14} invK={invK}>
+              <Label key={p.id} x={p.cx} y={p.cy - 14} invK={invK}>
                 <span className="map-label-halo whitespace-nowrap text-[11px] font-medium tracking-[0.04em] text-foreground/75">
-                  {t(`province.${p.slug}`)}
+                  {t(`province.${p.id}`)}
                 </span>
               </Label>
             ))}
@@ -791,9 +685,12 @@ export function MapEngine() {
             aria-hidden
           >
             <g fill="none" stroke={glow.color} strokeWidth={1.6} strokeLinejoin="round">
-              {model.provinces.map((p) => (
+              {(mergedEra && model.merged.length
+                ? model.merged.map((m) => ({ key: m.id, d: m.d }))
+                : model.provinces.map((p) => ({ key: p.slug, d: p.d }))
+              ).map((p) => (
                 <motion.path
-                  key={p.slug}
+                  key={p.key}
                   d={p.d}
                   vectorEffect="non-scaling-stroke"
                   initial={{ pathLength: 0, opacity: 0.9 }}

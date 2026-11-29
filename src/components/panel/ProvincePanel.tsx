@@ -17,6 +17,7 @@ import { Chip } from "@/components/ui/Chip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { markerIcon } from "@/components/map/markerIcons";
 import { AISummary } from "./AISummary";
+import { MergerNote } from "./MergerNote";
 import { Section, Divider } from "./primitives";
 
 export function ProvincePanel({ slug }: { slug: string }) {
@@ -73,6 +74,7 @@ export function ProvincePanel({ slug }: { slug: string }) {
           <h1 className="type-display text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.35)]">
             {t(`province.${meta.slug}`)}
           </h1>
+          <MergerNote slug={meta.slug} country={country} />
         </div>
       </div>
 

@@ -17,10 +17,23 @@ export interface ProvinceShape {
   bbox: [number, number, number, number];
 }
 
+/** A post-2025 Vietnamese province: one outline drawn over several old (hit-testable) shapes. */
+export interface MergedShape {
+  id: string;
+  /** Old province slugs inside it — what the map selects and the panels are keyed by. */
+  members: string[];
+  regionId: RegionId;
+  d: string;
+  cx: number;
+  cy: number;
+}
+
 export interface MapModel {
   width: number;
   height: number;
   provinces: ProvinceShape[];
+  /** Vietnam only: the 34 provinces of 1 July 2025 (see src/data/vn-merger-2025.ts). */
+  merged: MergedShape[];
   /** Project [lng, lat] into map px space. */
   project: (lnglat: [number, number]) => [number, number];
 }
@@ -76,10 +89,17 @@ export function buildMapModel(geo: FeatureCollection): MapModel {
     });
   }
 
+  const merged: MergedShape[] = [];
+  for (const f of (geo as { merged?: Feature[] }).merged ?? []) {
+    const p = f.properties as { id: string; members: string[]; regionId: RegionId; centroid: [number, number] };
+    const [px, py] = projection(p.centroid) ?? [0, 0];
+    merged.push({ id: p.id, members: p.members, regionId: p.regionId, d: path(f) ?? "", cx: px, cy: py });
+  }
+
   const project = (lnglat: [number, number]): [number, number] => {
     const p = projection(lnglat);
     return p ? [p[0], p[1]] : [0, 0];
   };
 
-  return { width, height, provinces, project };
+  return { width, height, provinces, merged, project };
 }
