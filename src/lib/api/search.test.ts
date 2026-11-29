@@ -117,6 +117,16 @@ describe("searchContent ranking", () => {
     expect(ids).toContain("com-ga-hoi-an");
   });
 
+  it("'hội an' lists the Hội An places before Quảng Nam, found only via its nickname", () => {
+    for (const query of ["hội an", "hoi an"]) {
+      const ids = run(query).map((x) => x.id);
+      const province = ids.indexOf("quang-nam");
+      expect(province).toBeGreaterThan(-1);
+      expect(ids.indexOf("hoi-an-ancient-town")).toBeLessThan(province);
+      expect(ids.indexOf("com-ga-hoi-an")).toBeLessThan(province);
+    }
+  });
+
   it("'ha noi' ranks the province Hà Nội first, above places named after it", () => {
     const r = run("ha noi");
     expect(r[0]).toMatchObject({ kind: "province", id: "ha-noi" });

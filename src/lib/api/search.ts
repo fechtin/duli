@@ -58,6 +58,9 @@ const SECONDARY = [0, 8, 15, 18, 20];
 // Within a tier, the query as a whole word beats it as the start of a longer word.
 const WHOLE_WORD = 4;
 const ALT_NAME_PENALTY = 3;
+// A nickname ("hoian" -> its province) is indirect: it surfaces the province, but below any
+// item whose own name matches, so the town's places come before the province that holds them.
+const ALIAS = 40;
 
 /** True when `q` occurs in `text` as whole words ("pho" in "pho co", not in "phong"). */
 const wholeWord = (text: string, q: string) => ` ${text.replace(/-/g, " ")} `.includes(` ${q} `);
@@ -128,7 +131,8 @@ export function searchContent(
   const provinceName = new Map(provinces.map((p) => [p.slug, p.name]));
 
   for (const p of provinces) {
-    const name = aliasSlug === p.slug ? 110 : scoreNames([p.name, p.nameEn, p.slug.replace(/-/g, " ")], q);
+    const direct = scoreNames([p.name, p.nameEn, p.slug.replace(/-/g, " ")], q);
+    const name = Math.max(direct, aliasSlug === p.slug ? ALIAS : 0);
     const s = name || scoreSecondary([p.regionName], q);
     if (s > 0)
       results.push({ kind: "province", id: p.slug, title: p.name, subtitle: p.regionName, provinceSlug: p.slug, score: s + KIND_BONUS.province });
