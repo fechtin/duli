@@ -6,7 +6,7 @@ import { useMapStore } from "@/lib/store/useMapStore";
 import { usePassportStore } from "@/lib/store/usePassportStore";
 import { useT, useI18n } from "@/lib/i18n";
 import { useCountryName } from "@/lib/country/useCountryName";
-import { IllustratedImage } from "@/components/ui/IllustratedImage";
+import { DishThumb } from "@/components/food/DishThumb";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { MapLinks } from "@/components/ui/MapLinks";
 import { cn } from "@/lib/utils/cn";
@@ -65,7 +65,7 @@ export function DishPanel() {
     <div>
       {/* Hero */}
       <div className="relative">
-        <IllustratedImage seed={`dish-${dish.id}`} ratio="4/3" rounded={false} className="md:rounded-none" />
+        <DishThumb id={dish.id} alt={dish.name} credit iconSize={48} emptyRatio="16/9" className="w-full md:rounded-none" />
         <div
           className="absolute inset-x-0 bottom-0 p-5 pt-16"
           style={{
@@ -80,7 +80,7 @@ export function DishPanel() {
           {/* `/{cc}/food/{id}` is its own page, so the dish is this page's subject — see
               DestinationPanel for why the atlas rendered no <h1> at all before 040. */}
           <h1 className="type-display text-white [text-shadow:0_1px_12px_rgba(0,0,0,0.35)]">
-            {dish.emoji} {dish.name}
+            {dish.name}
           </h1>
         </div>
       </div>

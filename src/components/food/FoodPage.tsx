@@ -8,7 +8,8 @@ import { useI18n } from "@/lib/i18n";
 import { useCountryName } from "@/lib/country/useCountryName";
 import { AppLink } from "@/components/ui/AppLink";
 import { SiteFooter } from "@/components/shell/SiteFooter";
-import { IllustratedImage, hasPhoto } from "@/components/ui/IllustratedImage";
+import { hasPhoto } from "@/components/ui/IllustratedImage";
+import { DishThumb } from "./DishThumb";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { dishPath } from "@/lib/seo/urls";
 import { cn } from "@/lib/utils/cn";
@@ -26,8 +27,8 @@ const PER_REGION = 6;
  * map, because that is where its restaurants are drawn.
  *
  * Only 67 of 149 Vietnamese dishes have a reviewed photo. A photo grid would be half empty
- * gradients, so within each region the photographed dishes come first and the rest wear their
- * own emoji on a quiet tile — a stand-in that names the dish rather than a blank that hides it.
+ * gradients, so within each region the photographed dishes come first and the rest get a quiet
+ * `DishThumb` tile — the name under it carries the card.
  */
 export function FoodPage() {
   const { t, locale } = useI18n();
@@ -121,7 +122,6 @@ export function FoodPage() {
 
 function DishCard({ dish, country, onOpen }: { dish: Dish; country: CountryCode; onOpen: () => void }) {
   const origin = getProvinceMeta(dish.originProvince, country);
-  const seed = `dish-${dish.id}`;
   return (
     <AppLink
       to={dishPath(country, dish.id)}
@@ -129,20 +129,13 @@ function DishCard({ dish, country, onOpen }: { dish: Dish; country: CountryCode;
       className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:bg-surface-2"
     >
       <div className="h-[112px] overflow-hidden md:h-[150px]">
-        {hasPhoto(seed) ? (
-          <IllustratedImage
-            seed={seed}
-            alt={dish.name}
-            ratio="4/3"
-            rounded={false}
-            credit={false}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
-          />
-        ) : (
-          <div className="grid h-full w-full place-items-center bg-primary-soft text-[40px] md:text-[52px]" aria-hidden>
-            {dish.emoji}
-          </div>
-        )}
+        <DishThumb
+          id={dish.id}
+          alt={dish.name}
+          className="h-full w-full"
+          imgClassName="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+          iconSize={34}
+        />
       </div>
       <div className="flex flex-col gap-0.5 p-2.5 md:p-3.5">
         <span className="text-sm font-semibold leading-snug text-foreground md:text-[15px]">{dish.name}</span>

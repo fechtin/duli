@@ -9,6 +9,7 @@ import { useMapStore } from "@/lib/store/useMapStore";
 import { useI18n, useT } from "@/lib/i18n";
 import { destinationPath, dishPath } from "@/lib/seo/urls";
 import { IllustratedImage, firstPhotoSeed } from "@/components/ui/IllustratedImage";
+import { DishThumb } from "@/components/food/DishThumb";
 import { heroSeedFor, thumbSeedFor } from "@/lib/media/gallery";
 import { chipsBeforeJoin } from "@/lib/food/specialtyJoin";
 import { AppLink } from "@/components/ui/AppLink";
@@ -121,11 +122,15 @@ export function ProvincePanel({ slug }: { slug: string }) {
                       onNavigate={() => openDish(d.id)}
                       className="group flex items-center gap-3 rounded-[var(--radius-md)] border border-border p-2 text-left transition-colors hover:bg-surface-2"
                     >
-                      <IllustratedImage seed={`dish-${d.id}`} ratio="1/1" className="w-14 shrink-0" credit={false} />
+                      <DishThumb
+                        id={d.id}
+                        alt={d.name}
+                        ratio="1/1"
+                        iconSize={22}
+                        className="w-14 shrink-0 overflow-hidden rounded-[var(--radius-md)]"
+                      />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-foreground">
-                          {d.emoji} {d.name}
-                        </p>
+                        <p className="truncate text-sm font-semibold text-foreground">{d.name}</p>
                         <p className="mt-0.5 line-clamp-1 text-xs text-muted">{d.summary}</p>
                       </div>
                       <ChevronRight size={16} className="shrink-0 text-faint transition-transform group-hover:translate-x-0.5" />
