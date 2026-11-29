@@ -172,10 +172,12 @@ export function AIChat() {
 
             {/* Suggestions — kept mounted while streaming. Unmounting them mid-answer grew the
                 scroll area by a row at the exact moment the last tokens landed, so the reply
-                ended up scrolled behind them (visible in the first production screenshots). */}
+                ended up scrolled behind them (visible in the first production screenshots).
+                They wrap rather than scroll: there are only three, and a scroller left the last
+                one a few px past the sheet's inset on a 390 px phone. */}
             <div
               className={cn(
-                "no-scrollbar flex gap-1.5 overflow-x-auto px-4 pb-2 transition-opacity",
+                "flex flex-wrap gap-1.5 px-4 pb-2 transition-opacity",
                 streaming && "pointer-events-none opacity-40",
               )}
             >
