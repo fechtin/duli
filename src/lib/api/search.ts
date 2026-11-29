@@ -31,7 +31,87 @@ export interface SearchResult {
   score: number;
 }
 
-/** Pure, diacritic-tolerant ranked search over the loaded content (Bible 003 §6). */
+/** Lowercase, composed form that keeps the diacritics (what the user actually typed). */
+const marked = (s: string) => s.normalize("NFC").toLowerCase().trim();
+
+/** Where the query sits in a text: whole, at its start, at a word start, or anywhere. 0 = absent. */
+function position(text: string, q: string): number {
+  if (!q || !text) return 0;
+  if (text === q) return 4;
+  if (text.startsWith(q)) return 3;
+  if (text.includes(` ${q}`) || text.includes(`-${q}`)) return 2;
+  return text.includes(q) ? 1 : 0;
+}
+
+interface Query {
+  folded: string;
+  /** Only set when the query carries diacritics: then they are a signal worth honouring. */
+  marked: string | null;
+}
+
+// Name match tiers. A match WITH the user's diacritics always beats a folded one, so "pho with
+// a hook" finds the noodle soup before every "street" that only folds to the same letters.
+const MARKED_NAME = [0, 60, 80, 90, 100];
+const FOLDED_NAME = [0, 25, 45, 55, 65];
+// Secondary text (tags, province, ingredients) can surface an item, never outrank a name hit.
+const SECONDARY = [0, 8, 15, 18, 20];
+// Within a tier, the query as a whole word beats it as the start of a longer word.
+const WHOLE_WORD = 4;
+const ALT_NAME_PENALTY = 3;
+
+/** True when `q` occurs in `text` as whole words ("pho" in "pho co", not in "phong"). */
+const wholeWord = (text: string, q: string) => ` ${text.replace(/-/g, " ")} `.includes(` ${q} `);
+
+function scoreName(name: string, q: Query): number {
+  const m = marked(name);
+  const f = normalize(name);
+  const markedHit = q.marked ? MARKED_NAME[position(m, q.marked)] : 0;
+  const foldedHit = FOLDED_NAME[position(f, q.folded)];
+  if (markedHit) return markedHit + (wholeWord(m, q.marked!) ? WHOLE_WORD : 0);
+  return foldedHit && foldedHit + (wholeWord(f, q.folded) ? WHOLE_WORD : 0);
+}
+
+/**
+ * The first name is the one on screen; the others (English name, slug) can find an item but
+ * lose a tie to it, so "Pho Minh Pagoda" does not tie "Pho co ..." on its English name alone.
+ */
+function scoreNames(names: string[], q: Query): number {
+  let best = 0;
+  names.forEach((n, i) => {
+    if (n) best = Math.max(best, scoreName(n, q) - (i === 0 ? 0 : ALT_NAME_PENALTY));
+  });
+  return best;
+}
+
+function scoreSecondary(texts: string[], q: Query): number {
+  return Math.max(0, ...texts.map((t) => SECONDARY[position(normalize(t), q.folded)]));
+}
+
+// A small nudge so that on an equal match the broader thing comes first (province > place > dish).
+const KIND_BONUS: Record<SearchResultKind, number> = { province: 2, destination: 1, dish: 0 };
+
+/**
+ * Keep the best `limit` results, but never let one kind take more than `cap` rows while another
+ * kind still has matches waiting: forty "pho..." streets must not hide the one dish asked for.
+ */
+export function diversify(sorted: SearchResult[], limit: number, cap = Math.ceil(limit * 0.6)): SearchResult[] {
+  const picked: SearchResult[] = [];
+  const rest: SearchResult[] = [];
+  const count: Partial<Record<SearchResultKind, number>> = {};
+  for (const r of sorted) {
+    if (picked.length >= limit) break;
+    if ((count[r.kind] ?? 0) < cap) {
+      picked.push(r);
+      count[r.kind] = (count[r.kind] ?? 0) + 1;
+    } else rest.push(r);
+  }
+  for (const r of rest) if (picked.length < limit) picked.push(r);
+  return picked.sort(byScore);
+}
+
+const byScore = (a: SearchResult, b: SearchResult) => b.score - a.score || a.title.localeCompare(b.title);
+
+/** Pure, diacritic-aware ranked search over the loaded content (Bible 003 §6). */
 export function searchContent(
   query: string,
   provinces: ProvinceMeta[],
@@ -39,53 +119,42 @@ export function searchContent(
   limit = 8,
   dishes: Dish[] = [],
 ): SearchResult[] {
-  const q = normalize(query);
-  if (!q) return [];
-  const aliasSlug = aliases[q];
+  const folded = normalize(query);
+  if (!folded) return [];
+  const m = marked(query);
+  const q: Query = { folded, marked: m !== folded ? m : null };
+  const aliasSlug = aliases[folded] ?? aliases[folded.replace(/\s+/g, "")];
   const results: SearchResult[] = [];
-
-  const score = (haystack: string, isProvince: boolean, exactSlug?: string) => {
-    let s = 0;
-    if (aliasSlug && isProvince && exactSlug === aliasSlug) s = 100;
-    else if (haystack === q) s = 90;
-    else if (haystack.startsWith(q)) s = 70;
-    else if (haystack.includes(` ${q}`)) s = 60;
-    else if (haystack.includes(q)) s = 40;
-    return s;
-  };
+  const provinceName = new Map(provinces.map((p) => [p.slug, p.name]));
 
   for (const p of provinces) {
-    const s = score(normalize([p.name, p.nameEn, p.slug, p.regionName].join(" ")), true, p.slug);
-    if (s > 0) results.push({ kind: "province", id: p.slug, title: p.name, subtitle: p.regionName, provinceSlug: p.slug, score: s });
-  }
-
-  const provinceName = new Map(provinces.map((p) => [p.slug, p.name]));
-  for (const d of destinations) {
-    const s = score(normalize([d.name, d.nameEn, d.slug, d.tags.join(" "), provinceName.get(d.provinceSlug) ?? ""].join(" ")), false);
+    const name = aliasSlug === p.slug ? 110 : scoreNames([p.name, p.nameEn, p.slug.replace(/-/g, " ")], q);
+    const s = name || scoreSecondary([p.regionName], q);
     if (s > 0)
-      results.push({
-        kind: "destination",
-        id: d.id,
-        title: d.name,
-        subtitle: provinceName.get(d.provinceSlug) ?? "",
-        provinceSlug: d.provinceSlug,
-        score: s - 3,
-      });
+      results.push({ kind: "province", id: p.slug, title: p.name, subtitle: p.regionName, provinceSlug: p.slug, score: s + KIND_BONUS.province });
   }
 
-  // Food Explorer (026 §Search) — find a dish without knowing its province.
+  for (const d of destinations) {
+    const prov = provinceName.get(d.provinceSlug) ?? "";
+    const s = scoreNames([d.name, d.nameEn], q) || scoreSecondary([...d.tags, prov], q);
+    if (s > 0)
+      results.push({ kind: "destination", id: d.id, title: d.name, subtitle: prov, provinceSlug: d.provinceSlug, score: s + KIND_BONUS.destination });
+  }
+
+  // Food Explorer (026 §Search) — find a dish without knowing its province. No emoji in the
+  // title: the row carries a quiet category icon, and an emoji is too often the wrong food.
   for (const d of dishes) {
-    const s = score(normalize([d.name, d.nameEn, d.tags.join(" "), d.ingredients.join(" ")].join(" ")), false);
+    const s = scoreNames([d.name, d.nameEn], q) || scoreSecondary([...d.tags, ...d.ingredients], q);
     if (s > 0)
       results.push({
         kind: "dish",
         id: d.id,
-        title: `${d.emoji} ${d.name}`,
-        subtitle: "Ẩm thực",
+        title: d.name,
+        subtitle: provinceName.get(d.originProvince) ?? "",
         provinceSlug: d.originProvince,
-        score: s - 5,
+        score: s + KIND_BONUS.dish,
       });
   }
 
-  return results.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title)).slice(0, limit);
+  return diversify(results.sort(byScore), limit);
 }

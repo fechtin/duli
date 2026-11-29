@@ -113,8 +113,9 @@ export function useDocumentMeta() {
     // one left the country title in place.
     if (openDishId && dish) {
       const cuisine = t("seo.cuisine");
-      const name = dish.emoji ? `${dish.emoji} ${dish.name}` : dish.name;
-      title = `${name} — ${cuisine} | ${brand}`;
+      // No emoji in the title: it is too often the wrong food, and a tab or a search result
+      // shows it with nothing beside it to correct it.
+      title = `${dish.name} — ${cuisine} | ${brand}`;
       description = dish.summary || dish.story;
       ld = {
         "@context": "https://schema.org",

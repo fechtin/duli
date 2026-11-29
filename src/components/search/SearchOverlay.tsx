@@ -36,10 +36,11 @@ export function SearchOverlay() {
     const m = provBySlug.get(r.id);
     return m ? t(`province.${m.slug}`) : r.title;
   };
+  // A province row names its region; a place or dish row names its province.
   const subtitleOf = (r: SearchResult) => {
-    if (r.kind !== "province") return r.subtitle;
-    const m = provBySlug.get(r.id);
-    return m ? t(`region.${m.regionId}`) : r.subtitle;
+    const m = provBySlug.get(r.provinceSlug);
+    if (!m) return r.subtitle;
+    return r.kind === "province" ? t(`region.${m.regionId}`) : t(`province.${m.slug}`);
   };
   const country = useCountryStore((s) => s.country);
   const { data: dishes } = useAsync(() => fetchDishes(locale, country), [locale, country]);
