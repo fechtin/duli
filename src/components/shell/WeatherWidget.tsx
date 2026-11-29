@@ -7,7 +7,7 @@ import { DESTINATION_CITY_MAP } from "@/lib/living/weatherCityMap";
 import { useMapStore } from "@/lib/store/useMapStore";
 import { useT } from "@/lib/i18n";
 
-const COND_ICON: Record<WeatherCondition, LucideIcon> = {
+export const COND_ICON: Record<WeatherCondition, LucideIcon> = {
   "sunny": Sun,
   "partly-cloudy": CloudSun,
   "cloudy": Cloud,

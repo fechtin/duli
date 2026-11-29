@@ -1,23 +1,23 @@
 import { useMemo } from "react";
-import { Map as MapIcon, Sparkles } from "lucide-react";
+import { Map as MapIcon } from "lucide-react";
 import { AppLink } from "@/components/ui/AppLink";
 import { SiteFooter } from "@/components/shell/SiteFooter";
 import { generateBrief } from "@/lib/living/briefGenerator";
 import { atlasDate } from "@/lib/living/todayFeed";
-import { inSeason } from "@/lib/living/livingCards";
+import { inSeason, livingTarget } from "@/lib/living/livingCards";
 import { COUNTRIES, COUNTRY_CODES, countryLabel } from "@/lib/country";
 import { switchCountry } from "@/lib/country/switch";
 import { countryPath } from "@/lib/seo/urls";
 import { useCountryStore } from "@/lib/store/useCountryStore";
 import { useContentStore } from "@/lib/store/useContentStore";
 import { goToTab, tabPath } from "@/lib/store/tabs";
-import { useUIStore } from "@/lib/store/useUIStore";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils/cn";
 import { WeatherStrip } from "./WeatherStrip";
 import { SeasonSection } from "./SeasonSection";
 import { FestivalList } from "./FestivalList";
 import { PickCard } from "./PickCard";
+import { TodayHero } from "./TodayHero";
 
 const TIME_ZONE = { vn: "Asia/Ho_Chi_Minh", kr: "Asia/Seoul" } as const;
 
@@ -33,10 +33,12 @@ export function TodayPage() {
   const { t, locale } = useI18n();
   const country = useCountryStore((s) => s.country);
   const destinations = useContentStore((s) => s.destinations);
-  const setAiOpen = useUIStore((s) => s.setAiOpen);
   const today = atlasDate(country);
   const brief = useMemo(() => generateBrief(t, locale, country), [t, locale, country, destinations]);
-  const seasonCount = useMemo(() => inSeason(6, t, locale, country).length, [t, locale, country]);
+  // The brief names the first in-season place, so the hero shows that place's photo.
+  const season = useMemo(() => inSeason(6, t, locale, country), [t, locale, country, destinations]);
+  const seasonCount = season.length;
+  const lead = season[0];
   const name = countryLabel(country, locale);
   const dateLine = new Intl.DateTimeFormat(locale, {
     weekday: "long",
@@ -73,25 +75,18 @@ export function TodayPage() {
           </div>
         </header>
 
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-7 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:gap-6">
-          <section className="sidebar-theme flex flex-col justify-center gap-3 rounded-[22px] border border-[var(--sb-border-strong)] bg-[var(--sb-bg)] p-5 text-[color:var(--sb-text)] md:p-7">
-            <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[color:var(--sb-gold)]">
-              {brief.greeting}
-            </span>
-            <p className="font-display text-[19px] font-semibold leading-snug md:text-2xl">{brief.aiRecommendation}</p>
-            <button
-              onClick={() => setAiOpen(true)}
-              className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-[color:var(--sb-gold)]"
-            >
-              <Sparkles size={16} /> {t("today.askAi")}
-            </button>
-          </section>
-          <WeatherStrip country={country} />
-        </div>
+        <TodayHero
+          greeting={brief.greeting}
+          text={brief.aiRecommendation}
+          seed={lead?.seed}
+          place={lead?.name}
+          target={lead ? livingTarget(lead.id, country) : null}
+        />
+        <WeatherStrip country={country} />
 
         <div className="grid grid-cols-[minmax(0,1fr)] gap-7 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:gap-6">
           <div className="flex min-w-0 flex-col gap-7 md:gap-9">
-            <SeasonSection country={country} />
+            <SeasonSection country={country} skip={lead?.id} />
             <PickCard country={country} today={today} />
           </div>
           <div className="flex min-w-0 flex-col gap-7">

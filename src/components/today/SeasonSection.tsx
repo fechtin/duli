@@ -6,19 +6,24 @@ import { useContentStore } from "@/lib/store/useContentStore";
 import { goToTab, tabPath } from "@/lib/store/tabs";
 import type { CountryCode } from "@/lib/types";
 import { useI18n } from "@/lib/i18n";
-import { FeedSection, Rail } from "./primitives";
+import { cn } from "@/lib/utils/cn";
+import { FeedSection, Rail, gridTail } from "./primitives";
 
 /** "Đang vào mùa" — this month's seasonal and flower calendars, each card opening its place. */
-export function SeasonSection({ country }: { country: CountryCode }) {
+export function SeasonSection({ country, skip }: { country: CountryCode; skip?: string }) {
   const { t, locale } = useI18n();
   // Korean names come from the content store once it lands, so re-derive when it does.
   const destinations = useContentStore((s) => s.destinations);
   const items = useMemo(
     () =>
-      inSeason(6, t, locale, country)
+      inSeason(7, t, locale, country)
+        // The hero already shows this place full-width; the same photo twice in one screen reads
+        // as a mistake.
+        .filter((h) => h.id !== skip)
+        .slice(0, 6)
         .map((h) => ({ ...h, target: livingTarget(h.id, country) }))
         .filter((h) => h.target),
-    [t, locale, country, destinations],
+    [t, locale, country, destinations, skip],
   );
   if (!items.length) return null;
 
@@ -36,12 +41,15 @@ export function SeasonSection({ country }: { country: CountryCode }) {
       }
     >
       <Rail>
-        {items.map((h) => (
+        {items.map((h, i) => (
           <AppLink
             key={h.id}
             to={h.target!.path}
             onNavigate={h.target!.go}
-            className="group flex w-[220px] shrink-0 flex-col overflow-hidden rounded-[18px] border border-border bg-surface md:w-auto"
+            className={cn(
+              "group flex w-[220px] shrink-0 flex-col overflow-hidden rounded-[18px] border border-border bg-surface md:w-auto",
+              gridTail(i, items.length),
+            )}
           >
             <div className="h-[132px] overflow-hidden">
               <IllustratedImage
