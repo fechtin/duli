@@ -28,7 +28,7 @@ export function Label({
   children: React.ReactNode;
 }) {
   return (
-    <div className={cn("pointer-events-none absolute", className)} style={{ left: x, top: y, zIndex: z }}>
+    <div className={cn("pointer-events-none absolute left-0 top-0", className)} style={{ transform: `translate(${x}px, ${y}px)`, zIndex: z }}>
       <motion.div className="pointer-events-auto -translate-x-1/2 -translate-y-1/2 origin-center" style={{ scale: invK, x: dx, y: dy }}>
         {children}
       </motion.div>

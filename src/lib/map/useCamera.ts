@@ -2,16 +2,10 @@ import { useCallback, useEffect, useMemo, useRef } from "react";
 import { animate, useMotionValue, useMotionTemplate, type AnimationPlaybackControls } from "motion/react";
 import { springCamera } from "@/design/motion";
 import type { MapModel } from "./projection";
+import { boxOf, fitView, type Box, type Insets, type View } from "./fitView";
 
 interface Options {
   onZoomLevel?: (level: number) => void;
-}
-
-interface Box {
-  x0: number;
-  y0: number;
-  x1: number;
-  y1: number;
 }
 
 /**
@@ -81,6 +75,26 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
     [k, limits, reportLevel],
   );
 
+  /** Move (or glide) the camera to a computed view. */
+  const goTo = useCallback(
+    (v: View, animated: boolean) => {
+      stopAnim();
+      if (animated) {
+        anim.current = [
+          animate(k, v.k, { ...springCamera, onUpdate: reportLevel }),
+          animate(x, v.x, springCamera),
+          animate(y, v.y, springCamera),
+        ];
+      } else {
+        k.set(v.k);
+        x.set(v.x);
+        y.set(v.y);
+        reportLevel();
+      }
+    },
+    [k, x, y, stopAnim, reportLevel],
+  );
+
   const fitBox = useCallback(
     (box: Box, pad: number, animated: boolean) => {
       const { w, h } = size.current;
@@ -88,25 +102,24 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
       const bh = Math.max(1, box.y1 - box.y0);
       const { min, max } = limits();
       const nk = clamp(Math.min(w / bw, h / bh) * pad, min, max);
-      const cx = (box.x0 + box.x1) / 2;
-      const cy = (box.y0 + box.y1) / 2;
-      const nx = w / 2 - nk * cx;
-      const ny = h / 2 - nk * cy;
-      stopAnim();
-      if (animated) {
-        anim.current = [
-          animate(k, nk, { ...springCamera, onUpdate: reportLevel }),
-          animate(x, nx, springCamera),
-          animate(y, ny, springCamera),
-        ];
-      } else {
-        k.set(nk);
-        x.set(nx);
-        y.set(ny);
-        reportLevel();
-      }
+      goTo({ k: nk, x: w / 2 - nk * ((box.x0 + box.x1) / 2), y: h / 2 - nk * ((box.y0 + box.y1) / 2) }, animated);
     },
-    [k, x, y, limits, stopAnim, reportLevel],
+    [limits, goTo],
+  );
+
+  /**
+   * Frame map-space points inside the part of the container `insets` leave visible, no closer
+   * than `maxRatio` × the overview (see `fitRatioFor`).
+   */
+  const fitPoints = useCallback(
+    (points: readonly (readonly [number, number])[], insets: Insets, pad: Insets, maxRatio: number, animated = true) => {
+      if (!points.length) return;
+      const { w, h } = size.current;
+      const { min, max } = limits();
+      const maxK = Math.min(max, baseK.current * maxRatio);
+      goTo(fitView(boxOf(points), w, h, insets, { pad, minK: min, maxK }), animated);
+    },
+    [limits, goTo],
   );
 
   const fitAll = useCallback(
@@ -124,29 +137,18 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
     [fitBox],
   );
 
-  /** Center on a map-space point at `ratio × overview` zoom (Bible 005 §13 fly-to). */
+  /**
+   * Center on a map-space point at `ratio × overview` zoom (Bible 005 §13 fly-to). `keepCloser`
+   * only pans when the camera is already closer than `ratio`.
+   */
   const focusPoint = useCallback(
-    (px: number, py: number, ratio: number, animated = true) => {
+    (px: number, py: number, ratio: number, animated = true, keepCloser = false) => {
       const { w, h } = size.current;
       const { min, max } = limits();
-      const nk = clamp(baseK.current * ratio, min, max);
-      const nx = w / 2 - nk * px;
-      const ny = h / 2 - nk * py;
-      stopAnim();
-      if (animated) {
-        anim.current = [
-          animate(k, nk, { ...springCamera, onUpdate: reportLevel }),
-          animate(x, nx, springCamera),
-          animate(y, ny, springCamera),
-        ];
-      } else {
-        k.set(nk);
-        x.set(nx);
-        y.set(ny);
-        reportLevel();
-      }
+      const nk = clamp(Math.max(baseK.current * ratio, keepCloser ? k.get() : 0), min, max);
+      goTo({ k: nk, x: w / 2 - nk * px, y: h / 2 - nk * py }, animated);
     },
-    [k, x, y, limits, stopAnim, reportLevel],
+    [k, limits, goTo],
   );
 
   // Recompute base scale (overview fit) when the container resizes.
@@ -277,5 +279,5 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
     [onWheel, onPointerDown, onPointerMove, endPointer, onDoubleClick],
   );
 
-  return { containerRef, transform, handlers, fitAll, focusBox, focusPoint, panBy, zoomCenter, scale: k, x, y, size, setK };
+  return { containerRef, transform, handlers, fitAll, focusBox, focusPoint, fitPoints, panBy, zoomCenter, scale: k, x, y, size, setK };
 }

@@ -4,6 +4,7 @@ import { tripDayColor } from "@/lib/map/tripPalette";
 import { StopLabel } from "@/components/trip/primitives";
 import { cn } from "@/lib/utils/cn";
 import { Label } from "./MapLabel";
+import { fanOut } from "@/lib/map/fanOut";
 import { placeLabels, type LabelCandidate } from "./labelCollision";
 import { textWidth } from "./labelMetrics";
 
@@ -56,6 +57,25 @@ interface Props {
   onSelect: (b: TripBadge) => void;
 }
 
+/** Discs closer than this (screen px, centre to centre) are fanned out: a "1.2" disc is ~30 wide. */
+const FAN_DIST = 36;
+
+/**
+ * Where each stop's disc is drawn: the stops of the active day (every stop, on the whole route)
+ * that would stack at this zoom are fanned out on a ring. Names are then placed against the discs
+ * where they are DRAWN, not where the stops stand.
+ */
+export function layoutStops(badges: readonly TripBadge[], activeDay: number, k: number, selectedId: string | null) {
+  const lit = badges.filter((b) => activeDay === 0 || b.day === activeDay);
+  const offsets = fanOut(lit, k, FAN_DIST);
+  const drawn = lit.map((b) => {
+    const o = offsets.get(b.id);
+    return o ? { ...b, x: b.x + o.dx / k, y: b.y + o.dy / k } : b;
+  });
+  const named = activeDay === 0 ? new Set<string>() : placeStopNames(drawn, k, selectedId);
+  return { offsets, named };
+}
+
 /**
  * Trip stop badges. HTML in a <Label>, not SVG: every point-anchored chip in this app is
  * counter-scaled HTML so it keeps a constant screen size, while SVG is reserved for geometry that
@@ -72,15 +92,17 @@ interface Props {
  * named stops close together simply stacked: Chua Cau stands two hundred metres from the middle
  * of Hoi An's old town, so "1.2 Pho co Hoi An" lay under "1.3 Chua Cau" with only its last
  * letter sticking out. Names now go through placeStopNames; a stop that loses keeps its disc and
- * shows its name on hover or keyboard focus.
+ * shows its name on hover or keyboard focus. Stops too close to separate even then are fanned out
+ * (layoutStops) with a leader back to the true spot.
  */
 export function TripStopBadges({ badges, activeDay, dark, labelK, selectedId, invK, onSelect }: Props) {
-  const named = useMemo(
-    () => (activeDay === 0 ? new Set<string>() : placeStopNames(badges.filter((b) => b.day === activeDay), labelK, selectedId)),
+  const { offsets, named } = useMemo(
+    () => layoutStops(badges, activeDay, labelK, selectedId),
     [badges, activeDay, labelK, selectedId],
   );
 
   return badges.map((b) => {
+    const fan = offsets.get(b.id);
     const onDay = activeDay === 0 || activeDay === b.day;
     // The whole-route view is about SHAPE; the day view is about detail. Labelling all thirteen
     // stops at once buried the city centre under its own captions.
@@ -107,7 +129,14 @@ export function TripStopBadges({ badges, activeDay, dark, labelK, selectedId, in
         {/* An invisible copy of the disc sizes the box the Label centres on the stop; the button
             lays its own disc exactly over it (offset by its 1px border and 2px padding) and lets
             the name run off to the right. */}
-        <div className="relative">
+        <div className="relative" style={fan && { transform: `translate(${fan.dx}px, ${fan.dy}px)` }}>
+          {/* A fanned-out disc keeps a leader back to where the stop really is. */}
+          {fan && (
+            <svg aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 overflow-visible" width="0" height="0">
+              <line x1={0} y1={0} x2={-fan.dx} y2={-fan.dy} stroke={c.line} strokeWidth={1.5} />
+              <circle cx={-fan.dx} cy={-fan.dy} r={3} fill={c.line} stroke="var(--color-surface)" strokeWidth={1} />
+            </svg>
+          )}
           <span aria-hidden className="invisible block">
             {disc}
           </span>

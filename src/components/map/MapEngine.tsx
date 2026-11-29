@@ -6,6 +6,7 @@ import { useTripStore } from "@/lib/store/useTripStore";
 import { type MapModel } from "@/lib/map/projection";
 import { getMapModel } from "@/lib/map/mapModelCache";
 import { useCamera } from "@/lib/map/useCamera";
+import { addInsets, fitRatioFor, insetsFrom, NO_INSETS, STOP_FIT_PAD } from "@/lib/map/fitView";
 import { COAST_GLOW } from "@/lib/map/regionPalette";
 import { ProvinceLayer } from "./ProvinceLayer";
 import { useMapStore } from "@/lib/store/useMapStore";
@@ -142,24 +143,14 @@ export function MapEngine() {
       if (shape) cam.focusBox(shape.bbox);
     } else if (tgt.kind === "point") {
       const [px, py] = model.project([tgt.lng, tgt.lat]);
-      cam.focusPoint(px, py, tgt.zoom);
+      cam.focusPoint(px, py, tgt.zoom, true, tgt.keepCloser);
     } else if (tgt.kind === "bounds") {
       const pts = tgt.points.map((p) => model.project(p));
-      if (pts.length === 1) {
-        cam.focusPoint(pts[0][0], pts[0][1], tgt.minZoom ?? 7);
-      } else if (pts.length > 1) {
-        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-        for (const [x, y] of pts) {
-          x0 = Math.min(x0, x); y0 = Math.min(y0, y);
-          x1 = Math.max(x1, x); y1 = Math.max(y1, y);
-        }
-        // Two stops 800 m apart fit a ~4px box, which would slam into the max-zoom clamp and land
-        // at street level. Inflate to a minimum span so a tight day still reads as a map.
-        const MIN = 90;
-        if (x1 - x0 < MIN) { const c = (x0 + x1) / 2; x0 = c - MIN / 2; x1 = c + MIN / 2; }
-        if (y1 - y0 < MIN) { const c = (y0 + y1) / 2; y0 = c - MIN / 2; y1 = c + MIN / 2; }
-        cam.focusBox([x0, y0, x1, y1]);
-      }
+      const box = cam.containerRef.current?.getBoundingClientRect();
+      const covered = box && tgt.avoid ? insetsFrom(box, tgt.avoid) : NO_INSETS;
+      // Below md the search bar floats over the top of the map (MobileTopBar, ~72px with its fade).
+      const furniture = { ...NO_INSETS, top: (box?.width ?? 1e4) < 768 ? 72 : 0 };
+      cam.fitPoints(pts, addInsets(covered, furniture), STOP_FIT_PAD, fitRatioFor(pts));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusRequest.nonce, model]);
@@ -324,7 +315,7 @@ export function MapEngine() {
   const onSelectStop = useCallback(
     (b: TripBadge) => {
       selectDestination(b.id, b.provinceSlug);
-      requestFocus({ kind: "point", lng: b.lng, lat: b.lat, zoom: 8 });
+      requestFocus({ kind: "point", lng: b.lng, lat: b.lat, zoom: 8, keepCloser: true });
     },
     [selectDestination, requestFocus],
   );

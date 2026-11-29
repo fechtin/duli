@@ -286,12 +286,26 @@ export interface AwardedBadge {
 export type FocusTarget =
   | { kind: "reset" }
   | { kind: "province"; slug: string }
-  | { kind: "point"; lng: number; lat: number; zoom: number }
+  /**
+   * `keepCloser`: never zoom OUT to `zoom`, only pan, when the camera is already closer. A stop
+   * picked inside a framed trip day must not drop the camera back to where the day's stops pile up.
+   */
+  | { kind: "point"; lng: number; lat: number; zoom: number; keepCloser?: boolean }
   /**
    * Frame an arbitrary set of points — a trip day, or a whole route. Carries lng/lat rather than
-   * map pixels so the store stays ignorant of the projection.
+   * map pixels so the store stays ignorant of the projection. `avoid` is the viewport rect of
+   * whatever covers the map (the panel or sheet that asked): the points are framed in the part of
+   * the map left visible.
    */
-  | { kind: "bounds"; points: [number, number][]; minZoom?: number };
+  | { kind: "bounds"; points: [number, number][]; avoid?: ScreenRect };
+
+/** A rectangle in viewport (client) px. */
+export interface ScreenRect {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
 
 // ── Food Explorer (Bible 026) ─────────────────────────────────
 export type DishTag =

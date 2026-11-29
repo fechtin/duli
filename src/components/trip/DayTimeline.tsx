@@ -84,7 +84,7 @@ export function DayTimeline({ day, dark }: { day: TripDay; dark: boolean }) {
             <button
               onClick={() => {
                 setActiveStop(stop.destinationId);
-                if (place) requestFocus({ kind: "point", lng: place.lng, lat: place.lat, zoom: 8 });
+                if (place) requestFocus({ kind: "point", lng: place.lng, lat: place.lat, zoom: 8, keepCloser: true });
               }}
               className={cnRow(activeStopId === stop.destinationId)}
             >

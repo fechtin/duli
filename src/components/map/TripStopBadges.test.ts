@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { placeStopNames, type TripBadge } from "./TripStopBadges";
+import { layoutStops, placeStopNames, type TripBadge } from "./TripStopBadges";
 
 const stop = (id: string, order: number, x: number, y: number, name = "Pho co Hoi An"): TripBadge => ({
   id, name, order, day: 1, x, y, lng: 0, lat: 0, provinceSlug: "quang-nam",
@@ -33,5 +33,31 @@ describe("placeStopNames", () => {
   it("separates the same stops once the camera zooms in", () => {
     const stops = [stop("a", 1, 0, 0), stop("b", 2, 40, 0)];
     expect(placeStopNames(stops, 10, null)).toEqual(new Set(["a", "b"]));
+  });
+});
+
+describe("layoutStops", () => {
+  // Three downtown stops a few hundred metres apart: one pile at this zoom.
+  const pile = [stop("a", 1, 0, 0, "Dinh Doc Lap"), stop("b", 2, 2, 1, "Pho di bo"), stop("c", 3, 1, -2, "Nha tho")];
+
+  it("fans out a pile of the day's discs instead of stacking them", () => {
+    const { offsets } = layoutStops(pile, 1, 4, null);
+    expect(offsets.size).toBe(3);
+  });
+
+  it("names against where the discs are drawn", () => {
+    // At k = 4 the discs touch; once fanned, at least the first stop keeps its name.
+    const { named } = layoutStops(pile, 1, 4, null);
+    expect(named.size).toBeGreaterThan(0);
+  });
+
+  it("does not fan another day's dimmed disc", () => {
+    const other = { ...stop("z", 1, 0.5, 0.5), day: 3 };
+    const { offsets } = layoutStops([...pile, other], 1, 4, null);
+    expect(offsets.has("z")).toBe(false);
+  });
+
+  it("leaves stops that already stand apart where they are", () => {
+    expect(layoutStops(pile, 1, 100, null).offsets.size).toBe(0);
   });
 });
