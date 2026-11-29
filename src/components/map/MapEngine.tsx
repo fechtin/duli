@@ -6,7 +6,7 @@ import { type MapModel } from "@/lib/map/projection";
 import { getMapModel } from "@/lib/map/mapModelCache";
 import { useCamera } from "@/lib/map/useCamera";
 import { fitRatioFor, STOP_FIT_PAD } from "@/lib/map/fitView";
-import { dishHome } from "@/lib/food/dishFocus";
+import { useLitProvince } from "@/lib/map/litProvince";
 import { stageInsets, useMapViewport } from "@/lib/map/useMapViewport";
 import { COAST_GLOW } from "@/lib/map/regionPalette";
 import { ProvinceLayer } from "./ProvinceLayer";
@@ -152,9 +152,9 @@ export function MapEngine() {
   const destinations = useContentStore((s) => s.destinations);
   const regions = getRegions(country);
 
-  // Food layer (026 §Food Explorer Map) — an open dish projects its restaurants, else lights its home (`dishHome`).
+  // Food layer (026 §Food Explorer Map) — an open dish projects its restaurants, else lights its home.
   const openDishData = useFoodStore((s) => s.dish);
-  const litProvince = selectedProvince ?? dishHome(openDishData);
+  const litProvince = useLitProvince();
   // ── Trip route ──────────────────────────────────────────────────────────
   // Selecting raw state and deriving with useMemo: a Zustand v5 selector that builds an array
   // re-renders forever (tasks/lessons.md).

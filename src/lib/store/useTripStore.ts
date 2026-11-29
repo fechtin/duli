@@ -30,6 +30,8 @@ interface TripState {
   activeStopId: string | null;
   /** Mobile only: false collapses the sheet to a peek bar so the map is readable. */
   expanded: boolean;
+  /** The province whose panel opened the form, so closing the form goes back to it. */
+  returnTo: string | null;
 
   openForm: (originProvince: string) => void;
   setParams: (patch: Partial<TripParams>) => void;
@@ -40,6 +42,8 @@ interface TripState {
   setActiveStop: (id: string | null) => void;
   setExpanded: (v: boolean) => void;
   close: () => void;
+  /** The panel's close button: a form returns to the province it was opened from. */
+  dismiss: () => void;
 }
 
 const DEFAULTS: Omit<TripParams, "originProvince"> = { days: 5, style: "mixed", pace: "balanced" };
@@ -52,13 +56,19 @@ export const useTripStore = create<TripState>((set, get) => ({
   activeDay: 1,
   activeStopId: null,
   expanded: true,
+  returnTo: null,
 
   openForm: (originProvince) => {
     // The trip is the panel stack's BASE layer, so a province still selected would keep its own
     // panel on top and the form would never appear — the CTA would look broken. Clearing the
     // selection makes the trip the context; drilling into a place from it stacks back on top.
-    useMapStore.getState().reset();
+    // The camera keeps the origin framed (and the map lights it, `useLitProvince`): the reader
+    // is planning for that province and must not be dropped at the country overview.
+    const map = useMapStore.getState();
+    const returnTo = map.selectedProvince;
+    map.reset({ kind: "province", slug: originProvince });
     set({
+      returnTo,
       status: "form",
       tripId: null,
       plan: null,
@@ -81,7 +91,7 @@ export const useTripStore = create<TripState>((set, get) => ({
     useMapStore.getState().reset();
     // The id is set before the plan arrives on purpose: a share link is valid the instant the
     // traveller taps Generate, because the params alone reproduce the trip.
-    set({ status: "loading", tripId: id, params, plan: null, activeDay: 1, activeStopId: null, expanded: true });
+    set({ status: "loading", tripId: id, params, plan: null, activeDay: 1, activeStopId: null, expanded: true, returnTo: null });
     fetchTripPlan(params, activeCountry())
       .then((plan) => {
         if (get().tripId !== id) return; // a newer request won
@@ -109,5 +119,15 @@ export const useTripStore = create<TripState>((set, get) => ({
   setExpanded: (v) => set({ expanded: v }),
 
   close: () =>
-    set({ status: "idle", tripId: null, params: null, plan: null, activeDay: 1, activeStopId: null }),
+    set({ status: "idle", tripId: null, params: null, plan: null, activeDay: 1, activeStopId: null, returnTo: null }),
+
+  dismiss: () => {
+    const { status, returnTo } = get();
+    get().close();
+    if (status !== "form") return;
+    // The form framed its origin; without a province to return to, that framing would stay
+    // behind unlit, so the camera goes back to the overview the reader had before.
+    if (returnTo) useMapStore.getState().selectProvince(returnTo);
+    else useMapStore.getState().requestFocus({ kind: "reset" });
+  },
 }));

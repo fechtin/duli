@@ -17,7 +17,7 @@ export function PanelContainer() {
   const openDishId = useFoodStore((s) => s.openDishId);
   const closeDish = useFoodStore((s) => s.closeDish);
   const tripStatus = useTripStore((s) => s.status);
-  const closeTrip = useTripStore((s) => s.close);
+  const dismissTrip = useTripStore((s) => s.dismiss);
 
   const tripOpen = tripStatus !== "idle";
   const open = usePanelOpen();
@@ -38,7 +38,7 @@ export function PanelContainer() {
     }
     // A dish opened from the cuisine page (049) closes back onto that page: `listOpen` survives
     // `reset()`, and the page — not a panel — is what shows it.
-    closeTrip();
+    dismissTrip();
   };
 
   /**

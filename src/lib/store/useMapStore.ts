@@ -25,7 +25,8 @@ interface MapState {
   setHovered: (id: string | null) => void;
   setZoomLevel: (z: number) => void;
   requestFocus: (target: FocusTarget) => void;
-  reset: () => void;
+  /** Drop the selection and frame `focus` — the whole country unless told otherwise. */
+  reset: (focus?: FocusTarget) => void;
   clearSelection: () => void;
 }
 
@@ -84,9 +85,9 @@ export const useMapStore = create<MapState>((set, get) => ({
 
   requestFocus: (target) => set((s) => ({ focusRequest: { target, nonce: s.focusRequest.nonce + 1 } })),
 
-  reset: () => {
+  reset: (focus = { kind: "reset" }) => {
     set({ selectedProvince: null, selectedDestination: null, hovered: null });
-    get().requestFocus({ kind: "reset" });
+    get().requestFocus(focus);
   },
 
   /**
