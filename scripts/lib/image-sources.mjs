@@ -15,6 +15,7 @@
 //   stock            — Pexels / Unsplash. Needs a key; last resort, see PEXELS_API_KEY below.
 
 import sharp from "sharp";
+import { cleanCredit } from "./credit.mjs";
 
 export const UA = "VietnamAtlas/1.0 (tourism atlas imagery; github.com/fechtin/duli)";
 export const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
@@ -226,7 +227,8 @@ export async function commonsAttribution(file) {
   const meta = Object.values(data?.query?.pages ?? {})[0]?.imageinfo?.[0]?.extmetadata ?? {};
   const strip = (html) => (html ?? "").replace(/<[^>]+>/g, "").trim();
   return {
-    credit: strip(meta.Artist?.value).slice(0, 80),
+    // Not `strip`: Artist keeps wikitext furniture after its tags are gone (see credit.mjs).
+    credit: cleanCredit(meta.Artist?.value),
     license: strip(meta.LicenseShortName?.value) || "Wikimedia Commons",
   };
 }

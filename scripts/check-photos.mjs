@@ -25,6 +25,7 @@ import {
 } from "../src/lib/living/calendarJoin.ts";
 import { destinations } from "../src/data/destinations.ts";
 import { destinationsKr } from "../src/data/kr/index.ts";
+import { creditLooksRaw } from "./lib/credit.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
@@ -137,6 +138,16 @@ for (const destId of photos.destIds()) {
     if (src && !existsSync(join(root, "public", src))) {
       fail("I5", `${seed} có trong manifest nhưng public${src} không tồn tại`);
     }
+  }
+}
+
+// ── I6 · Chữ ký tác giả là một cái tên ───────────────────────────────────────
+// Trường Artist của Commons còn sót cú pháp wiki sau khi bỏ thẻ HTML. 2026-11 có 60 ảnh hiện
+// thẳng lên mặt ảnh những dòng như "© [//commons.wikimedia.org/wiki/User:X X]" hay "© [Tycho]
+// talk , http://…". Pipeline giờ đi qua `cleanCredit`; guard này bắt mọi đường khác vào manifest.
+for (const [seed, entry] of Object.entries(manifest)) {
+  if (entry?.credit && creditLooksRaw(entry.credit)) {
+    fail("I6", `${seed} credit còn markup: ${JSON.stringify(entry.credit)} — chạy cleanCredit`);
   }
 }
 

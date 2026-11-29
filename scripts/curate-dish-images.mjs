@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import sharp from "sharp";
+import { cleanCredit } from "./lib/credit.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
@@ -117,7 +118,7 @@ for (const d of dishes) {
     const strip = (h) => (h?.value ?? "").replace(/<[^>]+>/g, "").trim();
     manifest[seed] = {
       src: `/img/dishes/${d.id}.webp`,
-      credit: strip(meta.Artist).slice(0, 80),
+      credit: cleanCredit(meta.Artist?.value),
       license: strip(meta.LicenseShortName) || "Wikimedia Commons",
       sourceTitle: page.title,
       sourceUrl: ii.descriptionurl ?? "",
