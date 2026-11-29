@@ -55,4 +55,26 @@ describe("fanOut", () => {
     const out = fanOut([{ id: "a", x: 0, y: 0 }, { id: "b", x: 1, y: 0 }, { id: "far", x: 500, y: 0 }], 1, 28);
     expect([...out.keys()].sort()).toEqual(["a", "b"]);
   });
+
+  it("re-checks a fanned disc against a neighbour outside its cluster", () => {
+    // a and b share a spot and fan to y = -14 and 14; c stands 40 px away, clear of the spot but
+    // 26 px from b's ring position. The fan must take c in rather than draw b onto it.
+    const pts = [
+      { id: "a", x: 0, y: 0 },
+      { id: "b", x: 0, y: 0 },
+      { id: "c", x: 0, y: 40 },
+    ];
+    const out = fanOut(pts, 1, 28);
+    expect(out.has("c")).toBe(true);
+    expect(minGap(drawn(pts, 1, out))).toBeGreaterThanOrEqual(28 - 1e-6);
+  });
+
+  it("leaves no two discs closer than minDist across a dense scatter", () => {
+    // Deterministic pseudo-random scatter: a chain of near-misses that cascades merges.
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 120;
+    const pts = Array.from({ length: 12 }, (_, i) => ({ id: String(i), x: rnd(), y: rnd() }));
+    const out = fanOut(pts, 1, 28);
+    expect(minGap(drawn(pts, 1, out))).toBeGreaterThanOrEqual(28 - 1e-6);
+  });
 });

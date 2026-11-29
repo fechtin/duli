@@ -26,18 +26,47 @@ export interface Offset {
  * Offsets for points whose discs would overlap at camera scale `k`. Points closer than `minDist`
  * screen px (transitively) form a cluster; a cluster of n > 1 goes on a ring whose neighbours
  * stand `minDist` apart, keeping each point on the side of the ring it really lies on so leaders
- * do not cross. Points with room are absent from the result.
+ * do not cross. A ring can reach a disc outside its cluster (a fanned 2.2 landing on a lone 1.3),
+ * so clusters whose drawn discs still collide are merged and laid out again until none do. Merges
+ * only ever join clusters, so this ends within n rounds. Points with room are absent from the result.
  */
 export function fanOut(points: readonly FanPoint[], k: number, minDist: number): Map<string, Offset> {
   const n = points.length;
   const parent = points.map((_, i) => i);
   const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+  const union = (i: number, j: number): boolean => {
+    const a = find(i);
+    const b = find(j);
+    if (a === b) return false;
+    parent[a] = b;
+    return true;
+  };
   for (let i = 0; i < n; i++) {
     for (let j = i + 1; j < n; j++) {
-      const d = Math.hypot((points[i].x - points[j].x) * k, (points[i].y - points[j].y) * k);
-      if (d < minDist) parent[find(i)] = find(j);
+      if (Math.hypot((points[i].x - points[j].x) * k, (points[i].y - points[j].y) * k) < minDist) union(i, j);
     }
   }
+  for (;;) {
+    const out = layout(points, k, minDist, find);
+    const at = points.map((p) => {
+      const o = out.get(p.id);
+      return [p.x * k + (o?.dx ?? 0), p.y * k + (o?.dy ?? 0)];
+    });
+    let merged = false;
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
+        // A hair under minDist: ring neighbours stand exactly minDist apart, give or take rounding.
+        if (find(i) !== find(j) && Math.hypot(at[i][0] - at[j][0], at[i][1] - at[j][1]) < minDist - 1e-6) {
+          merged = union(i, j) || merged;
+        }
+      }
+    }
+    if (!merged) return out;
+  }
+}
+
+/** One ring per cluster of `find`, centred on its members' true centroid. */
+function layout(points: readonly FanPoint[], k: number, minDist: number, find: (i: number) => number): Map<string, Offset> {
   const clusters = new Map<number, number[]>();
   points.forEach((_, i) => {
     const r = find(i);
