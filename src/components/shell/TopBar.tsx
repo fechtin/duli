@@ -27,16 +27,16 @@ export function TopBar() {
   const setPassportOpen = useUIStore((s) => s.setPassportOpen);
 
   return (
-    <header className="sidebar-theme absolute inset-x-0 top-0 z-30 hidden h-16 items-center gap-6 border-b border-[var(--sb-border)] bg-[var(--sb-bg)] px-5 text-[color:var(--sb-text)] md:flex">
+    <header className="sidebar-theme absolute inset-x-0 top-0 z-30 hidden h-16 items-center gap-3 border-b border-[var(--sb-border)] bg-[var(--sb-bg)] px-4 text-[color:var(--sb-text)] md:flex lg:gap-6 lg:px-5">
       <AppLink
         to={tabPath("today", country)}
         onNavigate={() => goToTab("today")}
-        className="font-display text-lg font-bold text-[color:var(--sb-gold)]"
+        className="shrink-0 whitespace-nowrap font-display text-lg font-bold text-[color:var(--sb-gold)]"
       >
         FechTin Go
       </AppLink>
 
-      <nav aria-label={t("tab.label")} className="flex items-center gap-1">
+      <nav aria-label={t("tab.label")} className="flex shrink-0 items-center gap-0.5 lg:gap-1">
         {TAB_ORDER.map((tab) => {
           const on = active === tab;
           return (
@@ -45,7 +45,7 @@ export function TopBar() {
               to={tabPath(tab, country)}
               onNavigate={() => goToTab(tab)}
               className={cn(
-                "flex h-10 items-center rounded-full px-4 text-sm font-semibold transition-colors",
+                "flex h-10 items-center whitespace-nowrap rounded-full px-3 text-sm lg:px-4 font-semibold transition-colors",
                 on
                   ? // Gold stays a small mark on the dark chrome (the wordmark, icon hovers); a
                     // solid gold pill out-shouted the green the page itself uses for actions.
@@ -59,15 +59,18 @@ export function TopBar() {
         })}
       </nav>
 
+      {/* On a tablet the bar cannot hold the brand, four tabs, a search pill and five icons, so
+          below lg the pill collapses to an icon button; the label returns once there is room. */}
       <button
         onClick={() => setSearchOpen(true)}
-        className="ml-auto flex h-10 w-full max-w-xs items-center gap-2.5 rounded-full border border-[var(--sb-border)] bg-[var(--sb-hover)] px-4 text-left text-sm text-[color:var(--sb-text-dim)] transition-colors hover:text-[color:var(--sb-text)]"
+        aria-label={t("search.placeholder")}
+        className="ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--sb-border)] bg-[var(--sb-hover)] text-left text-sm text-[color:var(--sb-text-dim)] transition-colors hover:text-[color:var(--sb-text)] lg:w-full lg:max-w-xs lg:shrink lg:justify-start lg:gap-2.5 lg:px-4"
       >
-        <Search size={16} />
-        {t("search.placeholder")}
+        <Search size={16} className="shrink-0" />
+        <span className="hidden truncate lg:inline">{t("search.placeholder")}</span>
       </button>
 
-      <div className="flex items-center gap-1">
+      <div className="flex shrink-0 items-center gap-0.5 lg:gap-1">
         <button
           aria-label={t("nav.guide")}
           onClick={() => setAiOpen(true)}

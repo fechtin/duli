@@ -52,15 +52,16 @@ export function WeatherStrip({ country }: { country: CountryCode }) {
     >
       {/* One compact row: it is context for the page, not its subject. Five even columns on a
           desktop (a 2-column grid left an orphan tile and out-weighed the photos), a swipe row on
-          a phone. */}
-      <div className="no-scrollbar -mx-4 flex gap-2.5 overflow-x-auto px-4 md:mx-0 md:grid md:grid-cols-5 md:px-0">
+          a phone and a tablet, where five columns squeeze the condition down to an ellipsis. The
+          row bleeds to the page edge, so its margin tracks PageShell's gutter. */}
+      <div className="no-scrollbar -mx-4 flex gap-2.5 overflow-x-auto px-4 md:-mx-6 md:px-6 lg:mx-0 lg:grid lg:grid-cols-5 lg:px-0">
         {rows.map(({ key, data }) => {
           const cond = wmoToCondition(data.weatherCode);
           const Icon = COND_ICON[cond];
           return (
             <div
               key={key}
-              className="flex shrink-0 items-center gap-3 rounded-2xl border border-border bg-surface px-3.5 py-2.5 md:min-w-0"
+              className="flex shrink-0 items-center gap-3 rounded-2xl border border-border bg-surface px-3.5 py-2.5 lg:min-w-0"
             >
               <Icon size={26} strokeWidth={1.8} className="shrink-0 text-primary" aria-hidden />
               <div className="flex min-w-0 flex-col">
