@@ -444,11 +444,13 @@ export function MapEngine() {
           </Label>
         ))}
 
-        {/* Region labels at the overview. */}
+        {/* Region labels at the overview. On a phone the country is a tall, narrow shape and a
+            one-line "DUYÊN HẢI NAM TRUNG BỘ" at 0.2em tracking ran off the screen edge, so there
+            the names wrap onto two centred lines with tighter tracking. */}
         {!showProvinceLabels &&
           regionLabels.map((r) => (
             <Label key={r.id} x={r.cx} y={r.cy} invK={invK}>
-              <span className="map-label-halo whitespace-nowrap font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-foreground/80">
+              <span className="map-label-halo block w-max max-w-[10.5rem] text-center font-display text-[13px] font-semibold uppercase leading-tight tracking-[0.12em] text-foreground/80 md:max-w-none md:whitespace-nowrap md:tracking-[0.2em]">
                 {r.name}
               </span>
             </Label>
