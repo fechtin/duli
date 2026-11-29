@@ -105,7 +105,7 @@ export function TripsHome() {
               <button
                 key={slug}
                 onClick={() => openForm(slug)}
-                className="min-h-11 rounded-full border border-[var(--sb-border-strong)] bg-[var(--sb-hover)] px-4 text-sm font-medium transition-colors hover:border-[var(--sb-gold)]"
+                className="min-h-11 rounded-full border border-[var(--sb-border-strong)] bg-[var(--sb-hover)] px-4 text-sm font-medium transition-colors hover:border-white/40"
               >
                 {t(`province.${slug}`)}
               </button>
@@ -113,7 +113,7 @@ export function TripsHome() {
             {!allProvinces && picker.length > PICKER_SHOWN && (
               <button
                 onClick={() => setAllProvinces(true)}
-                className="min-h-11 rounded-full bg-[var(--sb-gold)] px-4 text-sm font-semibold text-[#0f2225]"
+                className="min-h-11 rounded-full bg-white px-4 text-sm font-semibold text-[#13262a] transition-colors hover:bg-white/90"
               >
                 {t("trips.otherProvince")}
               </button>

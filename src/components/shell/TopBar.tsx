@@ -47,7 +47,9 @@ export function TopBar() {
               className={cn(
                 "flex h-10 items-center rounded-full px-4 text-sm font-semibold transition-colors",
                 on
-                  ? "bg-[var(--sb-gold)] text-[#0f2225]"
+                  ? // Gold stays a small mark on the dark chrome (the wordmark, icon hovers); a
+                    // solid gold pill out-shouted the green the page itself uses for actions.
+                    "bg-white/[0.13] text-white"
                   : "text-[color:var(--sb-text-dim)] hover:bg-[var(--sb-hover)] hover:text-[color:var(--sb-text)]",
               )}
             >
