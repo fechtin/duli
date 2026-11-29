@@ -444,8 +444,8 @@ export function MapEngine() {
           </Label>
         ))}
 
-        {/* Region labels at the overview. On a phone the country is a tall, narrow shape and a
-            one-line "DUYÊN HẢI NAM TRUNG BỘ" at 0.2em tracking ran off the screen edge, so there
+        {/* Region labels at the overview. On a phone the country is a tall, narrow shape and the
+            longest region names, one line at 0.2em tracking, ran off the screen edge, so there
             the names wrap onto two centred lines with tighter tracking. */}
         {!showProvinceLabels &&
           regionLabels.map((r) => (
