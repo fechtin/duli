@@ -1,9 +1,10 @@
-import { type ReactNode } from "react";
+import { useState, type ReactNode, type UIEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { useIsDesktop } from "@/lib/utils/useMediaQuery";
 import { panelTransition } from "@/design/motion";
 import { useT } from "@/lib/i18n";
+import { cn } from "@/lib/utils/cn";
 
 interface Props {
   open: boolean;
@@ -20,6 +21,14 @@ interface Props {
 export function ResponsivePanel({ open, onClose, children, contentKey }: Props) {
   const isDesktop = useIsDesktop();
   const t = useT();
+  // Which content has been scrolled off its top. Keyed on `contentKey` so a freshly swapped
+  // panel (which remounts at scrollTop 0) starts with the handle back over its photo.
+  const [scrolledKey, setScrolledKey] = useState<string | undefined | null>(null);
+  const scrolled = scrolledKey === contentKey;
+  const onScroll = (e: UIEvent<HTMLDivElement>) => {
+    const past = e.currentTarget.scrollTop > 4;
+    if (past !== scrolled) setScrolledKey(past ? contentKey : null);
+  };
 
   if (isDesktop) {
     return (
@@ -34,10 +43,12 @@ export function ResponsivePanel({ open, onClose, children, contentKey }: Props) 
             className="absolute right-0 top-0 z-30 flex h-full w-[var(--panel-w)] flex-col border-l border-border bg-surface shadow-[var(--shadow-e3)]"
             aria-label={t("panel.aria")}
           >
+            {/* A solid surface + shadow, not frosted glass: the panel scrolls beneath this button,
+                and a translucent disc over body text reads as a stray glyph in the paragraph. */}
             <button
               onClick={onClose}
               aria-label={t("panel.close")}
-              className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-surface/80 text-muted backdrop-blur transition-colors hover:bg-surface-2 hover:text-foreground"
+              className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full border border-border bg-surface text-muted shadow-[var(--shadow-e2)] transition-colors hover:bg-surface-2 hover:text-foreground"
             >
               <X size={18} />
             </button>
@@ -75,17 +86,28 @@ export function ResponsivePanel({ open, onClose, children, contentKey }: Props) 
               if (info.offset.y > 120 || info.velocity.y > 600) onClose();
             }}
           >
-            {/* The grab handle floats over the hero photo. Giving it its own surface-coloured
-                strip put a white bar with rounded corners above a square-cornered image, which
-                read as a seam between two loose layers — every panel opens on a full-bleed
-                photo, so the image should reach the sheet's own rounded top edge. */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center pt-2.5">
-              <span className="h-1.5 w-10 rounded-full bg-white/70 shadow-[0_1px_3px_rgba(0,0,0,0.45)]" />
+            {/* At rest the grab handle floats over the hero photo: a permanent surface-coloured
+                strip put a white bar above a square-cornered image, which read as a seam between
+                two loose layers. Once the content scrolls, though, a floating pill lands on
+                buttons and text — so the strip turns solid and the content passes beneath it. */}
+            <div
+              className={cn(
+                "absolute inset-x-0 top-0 z-10 flex h-6 justify-center pt-2.5 transition-colors duration-150",
+                scrolled ? "border-b border-border bg-surface" : "pointer-events-none",
+              )}
+            >
+              <span
+                className={cn(
+                  "h-1.5 w-10 rounded-full",
+                  scrolled ? "bg-border-strong" : "bg-white/70 shadow-[0_1px_3px_rgba(0,0,0,0.45)]",
+                )}
+              />
             </div>
             {/* The tab bar floats above the sheet (049) — it is the app's primary navigation, so a
                 panel may never cover it. The bottom padding clears it: bar (68px) + its lift. */}
             <div
               key={contentKey}
+              onScroll={onScroll}
               className="no-scrollbar overflow-y-auto overscroll-contain pb-[calc(max(0.75rem,env(safe-area-inset-bottom))+5rem)]"
             >
               {children}

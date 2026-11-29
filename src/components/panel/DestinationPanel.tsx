@@ -19,7 +19,7 @@ import { MapLinks } from "@/components/ui/MapLinks";
 import { AISummary } from "./AISummary";
 import { Gallery } from "./Gallery";
 import { galleryFor, heroSeedFor, thumbSeedFor } from "@/lib/media/gallery";
-import { Section, InfoRow, Divider } from "./primitives";
+import { Section, InfoRow, Divider, HeroCredit } from "./primitives";
 import { HeartbeatSection } from "./HeartbeatSection";
 
 export function DestinationPanel({ id }: { id: string }) {
@@ -48,19 +48,22 @@ export function DestinationPanel({ id }: { id: string }) {
     .filter((d): d is NonNullable<typeof d> => Boolean(d));
   // Ảnh bìa là ô đầu tiên; thư viện bên dưới là phần còn lại, nên không tấm nào hiện hai lần.
   const galleryTiles = galleryFor(dest.id, locale, dest.name);
+  const heroSeed = heroSeedFor(dest.id) ?? dest.id;
 
   return (
     <div>
       {/* 1. Hero + 2. Name */}
       <div className="relative">
         <IllustratedImage
-          seed={heroSeedFor(dest.id) ?? dest.id}
+          seed={heroSeed}
           ratio="4/3"
           rounded={false}
+          credit={false}
           className="md:rounded-none"
           ambient
           ambientPriority={0}
         />
+        <HeroCredit seed={heroSeed} />
         {/* Editorial two-layer scrim: a long soft ramp + a denser base so the display title
             always sits on solid ground without flattening the photo (025 §GĐ3). */}
         <div

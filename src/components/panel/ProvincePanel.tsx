@@ -19,7 +19,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { markerIcon } from "@/components/map/markerIcons";
 import { AISummary } from "./AISummary";
 import { MergerNote } from "./MergerNote";
-import { Section, Divider } from "./primitives";
+import { Section, Divider, HeroCredit } from "./primitives";
 
 export function ProvincePanel({ slug }: { slug: string }) {
   const t = useT();
@@ -59,7 +59,8 @@ export function ProvincePanel({ slug }: { slug: string }) {
   return (
     <div>
       <div className="relative">
-        <IllustratedImage seed={bannerSeed} ratio="16/9" rounded={false} />
+        <IllustratedImage seed={bannerSeed} ratio="16/9" rounded={false} credit={false} />
+        <HeroCredit seed={bannerSeed} />
         <div
           className="absolute inset-x-0 bottom-0 p-5 pt-16"
           style={{

@@ -5,6 +5,7 @@ import { CITY_COORDS, fetchCityWeather, wmoToCondition } from "@/lib/living/weat
 import type { WeatherCondition, WeatherData } from "@/lib/living/types";
 import { DESTINATION_CITY_MAP } from "@/lib/living/weatherCityMap";
 import { useMapStore } from "@/lib/store/useMapStore";
+import { usePanelOpen } from "@/lib/store/usePanelOpen";
 import { useT } from "@/lib/i18n";
 
 export const COND_ICON: Record<WeatherCondition, LucideIcon> = {
@@ -30,6 +31,10 @@ export function WeatherWidget() {
   const t = useT();
   const cityKey = useActiveCity();
   const [data, setData] = useState<WeatherData | null>(null);
+  // An open panel is a bottom sheet on a phone (the only place this card renders). The sheet stops
+  // short of the screen top, so the card showed half-clipped behind its rounded edge; the panel
+  // is the subject now and the map is dimmed behind it, so the card steps out of the way.
+  const panelOpen = usePanelOpen();
 
   useEffect(() => {
     let alive = true;
@@ -41,7 +46,7 @@ export function WeatherWidget() {
     };
   }, [cityKey]);
 
-  if (!data) return null;
+  if (!data || panelOpen) return null;
 
   const cond = wmoToCondition(data.weatherCode);
   const Icon = COND_ICON[cond];
