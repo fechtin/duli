@@ -93,8 +93,8 @@ export function TodayPage() {
             onNavigate={() => goToTab("map")}
             className="flex items-center gap-3.5 rounded-[18px] border border-border bg-surface p-3.5"
           >
-            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[var(--map-sea)]">
-              <MapIcon size={26} className="text-[#0f2225]" />
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary">
+              <MapIcon size={26} />
             </span>
             <span className="flex flex-col gap-0.5">
               <span className="text-[15px] font-semibold text-foreground">{t("today.openMap", { country: name })}</span>
