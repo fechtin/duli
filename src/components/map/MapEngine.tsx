@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion, useTransform } from "motion/react";
-import { Minus, Plus, Locate, UtensilsCrossed } from "lucide-react";
+import { UtensilsCrossed } from "lucide-react";
 import { useFoodStore } from "@/lib/store/useFoodStore";
 import { useTripStore } from "@/lib/store/useTripStore";
 import { type MapModel } from "@/lib/map/projection";
@@ -17,9 +17,6 @@ import { getRegions } from "@/lib/api/content";
 import { useT } from "@/lib/i18n";
 import { useCountryName } from "@/lib/country/useCountryName";
 import { cn } from "@/lib/utils/cn";
-import { PhotoMedallion } from "./PhotoMedallion";
-import { thumbSeedFor } from "@/lib/media/gallery";
-import { MapLayerFilter } from "./MapLayerFilter";
 import { isLayerVisible } from "@/lib/map/layers";
 import { TripRouteLayer } from "./TripRouteLayer";
 import type { DayLegs } from "./TripRouteLayer";
@@ -27,36 +24,13 @@ import { tripDayColor } from "@/lib/map/tripPalette";
 import { StopLabel } from "@/components/trip/primitives";
 import { MapHint } from "./MapHint";
 import { useLivingStore } from "@/lib/store/useLivingStore";
-import type { HeartbeatResult } from "@/lib/living/types";
+import { heartbeatGlow, rgba, signalPhase } from "./heartbeat";
+import { Label } from "./MapLabel";
+import { MapControls } from "./MapControls";
+import { RegionLabels } from "./RegionLabels";
+import { DestinationMarkers, type MarkerDestination } from "./DestinationMarkers";
 
 type Box = { x0: number; y0: number; x1: number; y1: number };
-
-/** Dominant heartbeat signal → ambient glow color (festival > trending > seasonal > ai-pick >
- *  perfect-weather). Drives both the always-on glow halo and the marker pulse/dot (023). */
-function heartbeatGlow(hb?: HeartbeatResult): string | null {
-  if (!hb) return null;
-  const s = hb.signals;
-  if (s.includes("festival"))        return "#b9842a"; // accent / gold
-  if (s.includes("trending"))        return "#d2604f"; // danger / red
-  if (s.includes("seasonal"))        return "#16715a"; // primary / green
-  if (s.includes("ai-pick"))         return "#8b5cf6"; // violet halo
-  if (s.includes("perfect-weather")) return "#246c88"; // secondary / blue
-  return null;
-}
-
-/** Hex → rgba() at the given alpha. */
-function rgba(hex: string, a: number): string {
-  const n = parseInt(hex.slice(1), 16);
-  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
-}
-
-/** Stable per-destination phase offset so live signals breathe out of sync (organic, not a
- *  metronome). Negative delay starts each animation mid-cycle. */
-function signalPhase(id: string): string {
-  let h = 0;
-  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) | 0;
-  return `${-(Math.abs(h) % 3600)}ms`;
-}
 
 /** Calm sea: depth gradient + a faint drifting wave band (GPU transform, low opacity). */
 function MapSea() {
@@ -107,6 +81,10 @@ export function MapEngine() {
   const [model, setModel] = useState<MapModel | null>(null);
   const [error, setError] = useState(false);
   const [vp, setVp] = useState<Box | null>(null);
+  // Camera scale for label collision, quantised to ~4% steps so a zoom gesture re-places names a
+  // handful of times rather than every frame. Panning never changes it (see labelCollision).
+  const [labelK, setLabelK] = useState(1);
+  const controlsRef = useRef<HTMLDivElement>(null);
 
   const selectedProvince = useMapStore((s) => s.selectedProvince);
   const selectedDestination = useMapStore((s) => s.selectedDestination);
@@ -200,6 +178,7 @@ export function MapEngine() {
       const { w, h } = cam.size.current;
       const pad = 96;
       const next = { x0: (-x - pad) / k, y0: (-y - pad) / k, x1: (w - x + pad) / k, y1: (h - y + pad) / k };
+      setLabelK((prev) => (Math.abs(Math.log(k / prev)) > 0.04 ? k : prev));
       setVp((prev) =>
         prev && Math.abs(prev.x0 - next.x0) < 6 && Math.abs(prev.y0 - next.y0) < 6 && Math.abs(prev.x1 - next.x1) < 6
           ? prev
@@ -341,6 +320,15 @@ export function MapEngine() {
     [selectProvince],
   );
 
+  const onSelectDestination = useCallback(
+    (d: MarkerDestination) => {
+      if (down.current?.moved) return;
+      selectDestination(d.id, d.provinceSlug);
+      requestFocus({ kind: "point", lng: d.lng, lat: d.lat, zoom: 7 });
+    },
+    [selectDestination, requestFocus],
+  );
+
   if (error) {
     return (
       <div className="grid h-full place-items-center bg-map-sea p-8 text-center">
@@ -444,17 +432,10 @@ export function MapEngine() {
           </Label>
         ))}
 
-        {/* Region labels at the overview. On a phone the country is a tall, narrow shape and the
-            longest region names, one line at 0.2em tracking, ran off the screen edge, so there
-            the names wrap onto two centred lines with tighter tracking. */}
-        {!showProvinceLabels &&
-          regionLabels.map((r) => (
-            <Label key={r.id} x={r.cx} y={r.cy} invK={invK}>
-              <span className="map-label-halo block w-max max-w-[10.5rem] text-center font-display text-[13px] font-semibold uppercase leading-tight tracking-[0.12em] text-foreground/80 md:max-w-none md:whitespace-nowrap md:tracking-[0.2em]">
-                {r.name}
-              </span>
-            </Label>
-          ))}
+        {/* Region labels at the overview, kept out from under the control column. */}
+        {!showProvinceLabels && (
+          <RegionLabels labels={regionLabels} invK={invK} cam={cam} containerRef={cam.containerRef} controlsRef={controlsRef} />
+        )}
 
         {/* Province labels (mid zoom, culled to viewport). */}
         {showProvinceLabels &&
@@ -505,10 +486,11 @@ export function MapEngine() {
             );
           })}
 
-        {/* Destination markers — illustrated landmarks, culled to viewport and tier. */}
-        {showMarkers &&
-          projectedDestinations
-            .filter(
+        {/* Destination markers — illustrated landmarks, culled to viewport and tier, names
+            de-collided in screen space. */}
+        {showMarkers && (
+          <DestinationMarkers
+            items={projectedDestinations.filter(
               (d) =>
                 d.tier <= maxMarkerTier &&
                 inView(d.x, d.y) &&
@@ -516,91 +498,14 @@ export function MapEngine() {
                 // Trip stops are exempt above: the traveller asked for those by name, so a layer
                 // switch must not delete a stop out of their own itinerary.
                 isLayerVisible(d.type, hiddenMapLayers),
-            )
-            .map((d) => {
-              const isSelected = selectedDestination === d.id;
-              const hb = getHeartbeat(d.id);
-              const isTrending = hb?.signals.includes("trending");
-              const isFestival = hb?.signals.includes("festival");
-              const isSeasonal = hb?.signals.includes("seasonal");
-              const isPerfect  = hb?.signals.includes("perfect-weather");
-              const glowColor = heartbeatGlow(hb);
-              const showPulse = (isTrending || isFestival) && !isSelected;
-              const showDot   = (isSeasonal || isPerfect)  && !isSelected && !showPulse;
-              return (
-                <Label key={d.id} x={d.x} y={d.y} invK={invK} z={isSelected ? 30 : 20}>
-                  <div className="relative">
-                    {/* Pulse ring for trending/festival destinations */}
-                    {showPulse && (
-                      <span
-                        aria-hidden
-                        className="heartbeat-ring pointer-events-none absolute inset-0 rounded-full"
-                        style={{ background: glowColor ? rgba(glowColor, 0.4) : "rgba(22,113,90,0.4)" }}
-                      />
-                    )}
-                    <button
-                      aria-label={d.name}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (down.current?.moved) return;
-                        selectDestination(d.id, d.provinceSlug);
-                        requestFocus({ kind: "point", lng: d.lng, lat: d.lat, zoom: 7 });
-                      }}
-                      className={cn(
-                        "group flex items-center rounded-full border bg-surface/95 shadow-[var(--shadow-e2)] backdrop-blur transition-all duration-150 hover:-translate-y-0.5 hover:scale-[1.06]",
-                        tripOpen
-                          ? "p-0.5"
-                          : d.tier === 1
-                            ? "gap-1.5 py-1 pl-1 pr-2.5"
-                            : d.tier === 2
-                              ? "gap-1.5 py-0.5 pl-0.5 pr-2"
-                              : "gap-1 py-0.5 pl-0.5 pr-1.5",
-                        isSelected ? "border-primary ring-2 ring-primary/30" : "border-border",
-                        // While a trip is open the route has to be the thing you read first. Dimmed,
-                        // never hidden — exploring off-route is the whole premise of the atlas, and
-                        // hiding these would amputate it. Hover restores full weight.
-                        tripOpen && !isSelected && "opacity-40 hover:opacity-100",
-                      )}
-                    >
-                      <PhotoMedallion seed={thumbSeedFor(d.id)} type={d.type} tier={d.tier}>
-                        {/* Seasonal glow dot */}
-                        {showDot && (
-                          <span
-                            aria-hidden
-                            className="seasonal-dot absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface"
-                            style={{ background: glowColor ?? "var(--color-primary)" }}
-                          />
-                        )}
-                        {/* Season emoji badge */}
-                        {hb?.seasonalIcon && !showPulse && (
-                          <span className="absolute -bottom-1 -right-1 text-[9px] leading-none select-none">
-                            {hb.seasonalIcon}
-                          </span>
-                        )}
-                      </PhotoMedallion>
-                      {/* While a trip is open, off-route places keep their medallion but lose
-                          their name. The pills are what collide: eight of them inside a couple of
-                          kilometres around Hoi An turned into an unreadable pile, and the name is
-                          the part you do not need until you decide to look. */}
-                      {!tripOpen && (
-                        <span
-                          className={cn(
-                            "truncate text-foreground",
-                            d.tier === 1
-                              ? "max-w-[7.5rem] text-[11px] font-semibold"
-                              : d.tier === 2
-                                ? "max-w-[6.5rem] text-[10.5px] font-medium"
-                                : "max-w-[5.5rem] text-[10px] font-medium",
-                          )}
-                        >
-                          {d.name}
-                        </span>
-                      )}
-                    </button>
-                  </div>
-                </Label>
-              );
-            })}
+            )}
+            labelK={labelK}
+            invK={invK}
+            selectedId={selectedDestination}
+            tripOpen={tripOpen}
+            onSelect={onSelectDestination}
+          />
+        )}
 
         {/* Trip stop badges. HTML in a <Label>, not SVG: every point-anchored chip in this app is
             counter-scaled HTML so it keeps a constant screen size, while SVG is reserved for
@@ -716,85 +621,13 @@ export function MapEngine() {
       />
 
       <MapControls
+        ref={controlsRef}
         panelOpen={panelOpen}
         onZoomIn={() => cam.setK(cam.scale.get() * 1.5)}
         onZoomOut={() => cam.setK(cam.scale.get() / 1.5)}
         onReset={() => useMapStore.getState().reset()}
       />
       <MapHint />
-    </div>
-  );
-}
-
-/** Overlay element pinned to a map point at constant screen size (shared counter-scale). */
-function Label({
-  x,
-  y,
-  invK,
-  z = 10,
-  children,
-}: {
-  x: number;
-  y: number;
-  invK: ReturnType<typeof useTransform<number, number>>;
-  z?: number;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="pointer-events-none absolute" style={{ left: x, top: y, zIndex: z }}>
-      <motion.div className="pointer-events-auto -translate-x-1/2 -translate-y-1/2 origin-center" style={{ scale: invK }}>
-        {children}
-      </motion.div>
-    </div>
-  );
-}
-
-function MapControls({
-  onZoomIn,
-  onZoomOut,
-  onReset,
-  panelOpen,
-}: {
-  onZoomIn: () => void;
-  onZoomOut: () => void;
-  onReset: () => void;
-  /** The desktop side panel is showing, so the right edge of the visible map has moved. */
-  panelOpen: boolean;
-}) {
-  const t = useT();
-  return (
-    <div
-      className={cn(
-        // The controls belong to the right edge of the VISIBLE map, not of the container. With the
-        // panel open they were rendered underneath it — measured at x 1374–1418 behind a panel
-        // spanning 1040–1440, so zoom, reset and the layer filter were all unreachable.
-        // Mobile is untouched: there the panel is a bottom sheet, not a right column.
-        "absolute bottom-24 right-4 z-20 flex flex-col gap-2.5 transition-[right] duration-300 md:bottom-6",
-        panelOpen ? "md:right-[calc(var(--panel-w)+1.25rem)]" : "md:right-5",
-      )}
-      // The controls sit inside the map's own gesture surface, which listens for pointer-down to
-      // start a pan. Without this, reaching for zoom or the layer filter also grabs the map and a
-      // few pixels of finger travel slide the whole atlas under your hand.
-      onPointerDown={(e) => e.stopPropagation()}
-      onPointerMove={(e) => e.stopPropagation()}
-    >
-      <div className="flex flex-col overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg)] text-[color:var(--glass-text)] shadow-[var(--glass-shadow)] backdrop-blur-xl">
-        <button aria-label={t("map.zoomIn")} onClick={onZoomIn} className="grid h-11 w-11 place-items-center transition-colors hover:bg-[var(--glass-hover)] active:text-[color:var(--glass-gold)]">
-          <Plus size={19} />
-        </button>
-        <div className="mx-2.5 h-px bg-[var(--glass-border)]" />
-        <button aria-label={t("map.zoomOut")} onClick={onZoomOut} className="grid h-11 w-11 place-items-center transition-colors hover:bg-[var(--glass-hover)] active:text-[color:var(--glass-gold)]">
-          <Minus size={19} />
-        </button>
-      </div>
-      <MapLayerFilter />
-      <button
-        aria-label={t("map.reset")}
-        onClick={onReset}
-        className="grid h-11 w-11 place-items-center rounded-2xl border border-[var(--glass-border)] bg-[var(--glass-bg)] text-[color:var(--glass-text)] shadow-[var(--glass-shadow)] backdrop-blur-xl transition-colors hover:bg-[var(--glass-hover)] hover:text-[color:var(--glass-gold)]"
-      >
-        <Locate size={19} />
-      </button>
     </div>
   );
 }
