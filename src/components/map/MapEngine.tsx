@@ -6,6 +6,7 @@ import { type MapModel } from "@/lib/map/projection";
 import { getMapModel } from "@/lib/map/mapModelCache";
 import { useCamera } from "@/lib/map/useCamera";
 import { fitRatioFor, STOP_FIT_PAD } from "@/lib/map/fitView";
+import { dishHome } from "@/lib/food/dishFocus";
 import { stageInsets, useMapViewport } from "@/lib/map/useMapViewport";
 import { COAST_GLOW } from "@/lib/map/regionPalette";
 import { ProvinceLayer } from "./ProvinceLayer";
@@ -126,9 +127,7 @@ export function MapEngine() {
     getMapModel(country)
       .then((m) => alive && setModel(m))
       .catch(() => alive && setError(true));
-    return () => {
-      alive = false;
-    };
+    return () => void (alive = false);
   }, [country]);
 
   useEffect(() => {
@@ -136,7 +135,7 @@ export function MapEngine() {
     const tgt = focusRequest.target;
     // Every target is framed in the part of the map the panel and the search bar leave visible.
     const insets = stageInsets(cam, panelOpen);
-    if (tgt.kind === "reset") cam.fitAll();
+    if (tgt.kind === "reset") cam.fitAll(insets);
     else if (tgt.kind === "province") {
       const shape = model.provinces.find((p) => p.slug === tgt.slug);
       if (shape) cam.focusBox(shape.bbox, insets);
@@ -153,8 +152,9 @@ export function MapEngine() {
   const destinations = useContentStore((s) => s.destinations);
   const regions = getRegions(country);
 
-  // Food layer (026 §Food Explorer Map) — an open dish projects its restaurants.
+  // Food layer (026 §Food Explorer Map) — an open dish projects its restaurants, else lights its home (`dishHome`).
   const openDishData = useFoodStore((s) => s.dish);
+  const litProvince = selectedProvince ?? dishHome(openDishData);
   // ── Trip route ──────────────────────────────────────────────────────────
   // Selecting raw state and deriving with useMemo: a Zustand v5 selector that builds an array
   // re-renders forever (tasks/lessons.md).
@@ -340,8 +340,8 @@ export function MapEngine() {
   const showProvinceLabels = zoomLevel >= 1;
   const provinceNames: ProvinceName[] = showProvinceLabels
     ? provinceLabels
-        .filter((p) => (p.members.some((m) => active.has(m)) || (!!selectedProvince && p.members.includes(selectedProvince))) && inView(p.cx, p.cy))
-        .map((p) => ({ id: p.id, name: t(`province.${p.id}`), cx: p.cx, cy: p.cy, area: p.area, selected: !!selectedProvince && p.members.includes(selectedProvince) }))
+        .filter((p) => (p.members.some((m) => active.has(m)) || (!!litProvince && p.members.includes(litProvince))) && inView(p.cx, p.cy))
+        .map((p) => ({ id: p.id, name: t(`province.${p.id}`), cx: p.cx, cy: p.cy, area: p.area, selected: !!litProvince && p.members.includes(litProvince) }))
     : [];
 
   return (
@@ -395,7 +395,7 @@ export function MapEngine() {
           model={model}
           regions={regions}
           active={active}
-          selectedProvince={selectedProvince}
+          selectedProvince={litProvince}
           hovered={hovered}
           dark={dark}
           cityZoom={zoomLevel >= 5}

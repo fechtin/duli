@@ -32,6 +32,11 @@ export const SHEET_PEEK = 0.55;
 const SHEET_BELOW = 768;
 /** The floating mobile search bar (MobileTopBar), with its fade. */
 const MOBILE_TOP_BAR = 72;
+/**
+ * The floating mobile tab bar (BottomNav): 56 px of tabs lifted 12 px off the bottom edge. It is
+ * always there and sits above the sheet, which covers it whenever a panel is open.
+ */
+const MOBILE_TAB_BAR = 72;
 
 /**
  * The part of a `w x h` map stage that screen furniture hides: THE referee for what the reader can
@@ -42,7 +47,7 @@ const MOBILE_TOP_BAR = 72;
  * rather than look, so the camera never re-frames for it.
  */
 export function coveredInsets(w: number, h: number, panelOpen: boolean, panelW: number): Insets {
-  if (w < SHEET_BELOW) return { ...NO_INSETS, top: MOBILE_TOP_BAR, bottom: panelOpen ? Math.round(h * SHEET_PEEK) : 0 };
+  if (w < SHEET_BELOW) return { ...NO_INSETS, top: MOBILE_TOP_BAR, bottom: panelOpen ? Math.max(MOBILE_TAB_BAR, Math.round(h * SHEET_PEEK)) : MOBILE_TAB_BAR };
   return { ...NO_INSETS, right: panelOpen ? panelW : 0 };
 }
 

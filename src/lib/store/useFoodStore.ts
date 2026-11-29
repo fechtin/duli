@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { fetchDish } from "@/lib/api/food";
+import { dishFocus } from "@/lib/food/dishFocus";
 import { useMapStore } from "@/lib/store/useMapStore";
 import type { DishWithRestaurants } from "@/lib/types";
 
@@ -45,9 +46,9 @@ export const useFoodStore = create<FoodState>((set, get) => ({
         return;
       }
       set({ dish: d, loading: false });
-      // The restaurants are the dish's map layer: frame them above the panel that just opened.
-      const points = d.restaurants.map((r) => [r.lng, r.lat] as [number, number]);
-      if (points.length) useMapStore.getState().requestFocus({ kind: "bounds", points, subject: "dish" });
+      // Frame the restaurants (the dish's map layer), or the home province when it has none.
+      const focus = dishFocus(d);
+      if (focus) useMapStore.getState().requestFocus(focus);
     });
   },
 

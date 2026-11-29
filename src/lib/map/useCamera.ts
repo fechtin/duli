@@ -116,12 +116,17 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
     [limits, goTo],
   );
 
+  /**
+   * The whole country in the part of the container `insets` leave visible. Framed in the full
+   * container, an open panel hid part of it: the side panel pushed the south under the map
+   * controls, and the mobile sheet hid everything below the north.
+   */
   const fitAll = useCallback(
-    (animated = true) => {
+    (insets: Insets = NO_INSETS, animated = true) => {
       if (!model) return;
       const { w, h } = size.current;
       const { min, max } = limits();
-      goTo(fillView({ x0: 0, y0: 0, x1: model.width, y1: model.height }, w, h, NO_INSETS, 0.95, min, max), animated);
+      goTo(fillView({ x0: 0, y0: 0, x1: model.width, y1: model.height }, w, h, insets, 0.95, min, max), animated);
     },
     [model, limits, goTo],
   );
@@ -160,7 +165,7 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
       const first = size.current.w === 1;
       size.current = { w: r.width, h: r.height };
       baseK.current = Math.min(r.width / model.width, r.height / model.height) * 0.95;
-      if (first) fitAll(false);
+      if (first) fitAll(NO_INSETS, false);
     };
     measure();
     const ro = new ResizeObserver(measure);

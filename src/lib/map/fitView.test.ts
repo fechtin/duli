@@ -13,8 +13,8 @@ describe("coveredInsets", () => {
     expect(coveredInsets(1440, 836, false, 400)).toEqual(NO_INSETS);
   });
 
-  it("hides the mobile search bar always, and the sheet at its peek while a panel is open", () => {
-    expect(coveredInsets(390, 844, false, 400)).toEqual({ ...NO_INSETS, top: 72 });
+  it("hides the mobile search and tab bars always, and the sheet at its peek while a panel is open", () => {
+    expect(coveredInsets(390, 844, false, 400)).toEqual({ ...NO_INSETS, top: 72, bottom: 72 });
     expect(coveredInsets(390, 844, true, 400)).toEqual({ ...NO_INSETS, top: 72, bottom: Math.round(844 * SHEET_PEEK) });
   });
 
