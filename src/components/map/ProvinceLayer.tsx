@@ -16,6 +16,13 @@ function shade(hex: string, amt: number): string {
   return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
 }
 
+/**
+ * A stroke width that holds its screen size at city zoom. `--map-stroke` comes from the camera
+ * (useCamera's strokeScale); `vector-effect` alone cannot cancel the camera's CSS scale.
+ */
+const SCALE = "var(--map-stroke, 1)";
+const stroke = (w: number) => `calc(${w}px * ${SCALE})`;
+
 /** What one painted land shape needs — an old province, or a 2025 province made of several. */
 interface Paint {
   key: string;
@@ -93,12 +100,12 @@ export const ProvinceLayer = memo(function ProvinceLayer({
       {/* Coastline glow — two layered strokes; fill+stroke inside a group with GROUP opacity
           so overlapping province paths composite into one uniform silhouette halo (no seams,
           no SVG blur — 025 §Ràng buộc). Land is repainted opaquely on top. */}
-      <g fill={glow.color} stroke={glow.color} strokeWidth={11} strokeLinejoin="round" opacity={cityZoom ? 0 : glow.wide} aria-hidden style={{ transition: "opacity 220ms" }}>
+      <g fill={glow.color} stroke={glow.color} strokeLinejoin="round" opacity={cityZoom ? 0 : glow.wide} aria-hidden style={{ transition: "opacity 220ms", strokeWidth: stroke(11) }}>
         {shapes.map((p) => (
           <path key={p.key} d={p.d} vectorEffect="non-scaling-stroke" />
         ))}
       </g>
-      <g fill={glow.color} stroke={glow.color} strokeWidth={3.5} strokeLinejoin="round" opacity={cityZoom ? 0 : glow.near} aria-hidden style={{ transition: "opacity 220ms" }}>
+      <g fill={glow.color} stroke={glow.color} strokeLinejoin="round" opacity={cityZoom ? 0 : glow.near} aria-hidden style={{ transition: "opacity 220ms", strokeWidth: stroke(3.5) }}>
         {shapes.map((p) => (
           <path key={p.key} d={p.d} vectorEffect="non-scaling-stroke" />
         ))}
@@ -137,7 +144,7 @@ export const ProvinceLayer = memo(function ProvinceLayer({
             fillOpacity={isSelected ? 1 : isHovered ? 0.97 : isActive ? 0.92 : 0.82}
             stroke={isSelected || isHovered ? (dark ? glow.color : "var(--color-surface)") : shade(base, dark ? 0.4 : -0.3)}
             strokeOpacity={isSelected || isHovered ? 0.95 : 0.4}
-            strokeWidth={isSelected ? 1.6 : 0.6}
+            style={{ strokeWidth: stroke(isSelected ? 1.6 : 0.6) }}
             strokeLinejoin="round"
             vectorEffect="non-scaling-stroke"
             className={hit ? "cursor-pointer transition-[fill-opacity] duration-150" : "pointer-events-none transition-[fill-opacity] duration-150"}
@@ -161,8 +168,7 @@ export const ProvinceLayer = memo(function ProvinceLayer({
               fill="none"
               stroke={dark ? glow.color : "var(--color-surface)"}
               strokeOpacity={0.9}
-              strokeWidth={1.2}
-              strokeDasharray="4 3"
+              style={{ strokeWidth: stroke(1.2), strokeDasharray: `calc(4px * ${SCALE}) calc(3px * ${SCALE})` }}
               strokeLinejoin="round"
               vectorEffect="non-scaling-stroke"
               pointerEvents="none"

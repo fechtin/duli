@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { animate, useMotionValue, useMotionTemplate, type AnimationPlaybackControls } from "motion/react";
+import { animate, useMotionValue, useMotionTemplate, useTransform, type AnimationPlaybackControls } from "motion/react";
 import { springCamera } from "@/design/motion";
 import type { MapModel } from "./projection";
 import { boxOf, fitView, type Box, type Insets, type View } from "./fitView";
@@ -31,6 +31,12 @@ const MAX_ZOOM_RATIO = 400;
  * street scale rather than pretending to detail it does not have.
  */
 export const CITY_DETAIL_RATIO = 40;
+
+/**
+ * Up to this zoom (× overview) geometry strokes grow with the map as they always have; past it
+ * they hold their screen width. See `strokeScale`.
+ */
+export const STROKE_FULL_RATIO = 2;
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
@@ -267,6 +273,16 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
 
   const transform = useMotionTemplate`translate(${x}px, ${y}px) scale(${k})`;
 
+  /**
+   * Multiplier for SVG stroke widths inside the camera layer, published as `--map-stroke`.
+   *
+   * `vector-effect: non-scaling-stroke` does not undo the camera: it only cancels scaling INSIDE
+   * the SVG, and the camera scales the SVG's parent with a CSS transform. So a 0.6-unit province
+   * border was 28 screen px at city zoom, a cyan band across the map. Strokes multiplied by this
+   * keep their overview look and stop growing past STROKE_FULL_RATIO.
+   */
+  const strokeScale = useTransform(k, (v) => Math.min(1, (baseK.current * STROKE_FULL_RATIO) / v));
+
   const handlers = useMemo(
     () => ({
       onWheel,
@@ -279,5 +295,5 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
     [onWheel, onPointerDown, onPointerMove, endPointer, onDoubleClick],
   );
 
-  return { containerRef, transform, handlers, fitAll, focusBox, focusPoint, fitPoints, panBy, zoomCenter, scale: k, x, y, size, setK };
+  return { containerRef, transform, strokeScale, handlers, fitAll, focusBox, focusPoint, fitPoints, panBy, zoomCenter, scale: k, x, y, size, setK };
 }

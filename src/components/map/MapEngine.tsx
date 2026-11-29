@@ -170,10 +170,11 @@ export function MapEngine() {
       const pad = 96;
       const next = { x0: (-x - pad) / k, y0: (-y - pad) / k, x1: (w - x + pad) / k, y1: (h - y + pad) / k };
       setLabelK((prev) => (Math.abs(Math.log(k / prev)) > 0.04 ? k : prev));
+      // Skip moves under 24 SCREEN px (well inside the 96px pad). A fixed 6 map units was 280px at
+      // city zoom, so a framed trip day kept a stale box and culled its own last stops.
+      const tol = 24 / k;
       setVp((prev) =>
-        prev && Math.abs(prev.x0 - next.x0) < 6 && Math.abs(prev.y0 - next.y0) < 6 && Math.abs(prev.x1 - next.x1) < 6
-          ? prev
-          : next,
+        prev && [prev.x0 - next.x0, prev.y0 - next.y0, prev.x1 - next.x1, prev.y1 - next.y1].every((d) => Math.abs(d) < tol) ? prev : next,
       );
     };
     const sched = () => {
@@ -413,7 +414,7 @@ export function MapEngine() {
 
       <motion.div
         className="absolute left-0 top-0 origin-top-left"
-        style={{ width: model.width, height: model.height, transform: cam.transform }}
+        style={{ width: model.width, height: model.height, transform: cam.transform, ["--map-stroke" as string]: cam.strokeScale }}
       >
         <motion.div
           className="absolute inset-0"
