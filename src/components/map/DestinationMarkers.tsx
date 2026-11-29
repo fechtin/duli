@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils/cn";
 import { thumbSeedFor } from "@/lib/media/gallery";
 import { PhotoMedallion } from "./PhotoMedallion";
 import { Label } from "./MapLabel";
-import { placeLabels, type LabelCandidate } from "./labelCollision";
+import { placeLabels, type LabelCandidate, type Rect } from "./labelCollision";
 import { heartbeatGlow, rgba } from "./heartbeat";
 import { textWidth } from "./labelMetrics";
 
@@ -39,9 +39,11 @@ const NO_FIXED: readonly LabelCandidate[] = [];
  * Which markers show their name. The selected place always does, then featured, then
  * popular/trending, then the live heartbeat score. Off while a trip is open (see below).
  * `fixed` are pills that own their space ahead of every place name but the selected one (an open
- * dish's restaurants): a name that would touch one collapses to its medallion.
+ * dish's restaurants): a name that would touch one collapses to its medallion. So does a name that
+ * would cross `frame`, the part of the map left visible (useMapViewport): the pill is centred on
+ * its place, so it has no other side to try.
  */
-export function useMarkerNames(items: MarkerDestination[], labelK: number, selectedId: string | null, tripOpen: boolean, fixed: readonly LabelCandidate[] = NO_FIXED) {
+export function useMarkerNames(items: MarkerDestination[], labelK: number, frame: Rect | null, selectedId: string | null, tripOpen: boolean, fixed: readonly LabelCandidate[] = NO_FIXED) {
   const heartbeats = useLivingStore((s) => s.heartbeats);
   return useMemo(() => {
     if (tripOpen) return new Set<string>();
@@ -52,9 +54,9 @@ export function useMarkerNames(items: MarkerDestination[], labelK: number, selec
       ...markerSize(d, true),
       priority: d.id === selectedId ? Infinity : (4 - d.tier) * 1000 + (heartbeats[d.id]?.score ?? 0),
     }));
-    const shown = placeLabels([...fixed, ...names], labelK);
+    const shown = placeLabels([...fixed, ...names], labelK, frame);
     return new Set(items.filter((d) => shown.has(d.id)).map((d) => d.id));
-  }, [items, labelK, selectedId, tripOpen, heartbeats, fixed]);
+  }, [items, labelK, frame, selectedId, tripOpen, heartbeats, fixed]);
 }
 
 interface Props {

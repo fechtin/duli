@@ -2,8 +2,9 @@
 //
 // Every marker pill is counter-scaled to a constant screen size while its anchor rides the map, so
 // two pills collide when their anchors are closer on screen than their half-widths add up to. That
-// distance is `(map distance) x k` and does not depend on panning, which is why placement is a
-// function of the camera scale alone and only needs recomputing on zoom.
+// distance is `(map distance) x k` and does not depend on panning. What panning does change is
+// which names reach the edge of what the reader can see (the `frame` of placeLabelSides), so the
+// placement is recomputed on zoom and whenever that frame moves a few px (useMapViewport).
 
 export interface LabelCandidate {
   id: string;
@@ -17,6 +18,8 @@ export interface LabelCandidate {
   ox?: number;
   /** Higher wins. `Infinity` is never dropped (the selected place). */
   priority: number;
+  /** A name hung to one side (`ox`) that may hang on the other side when its own crosses `frame`. */
+  flip?: boolean;
 }
 
 export interface Rect {
@@ -27,28 +30,60 @@ export interface Rect {
 }
 
 const overlaps = (a: Rect, b: Rect) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+const inside = (a: Rect, b: Rect) => a.x0 >= b.x0 && a.x1 <= b.x1 && a.y0 >= b.y0 && a.y1 <= b.y1;
+
+const GAP = 2;
 
 /**
  * Greedy placement: walk candidates from highest priority down and keep each label whose rectangle
- * clears every label already kept. Returns the ids whose text should show; the rest keep only
- * their medallion. `gap` is extra breathing room in screen px around each pill.
+ * clears every label already kept. Returns the ids whose text should show, each mapped to whether
+ * its name hangs on the mirrored side (`flip`); the rest keep only their medallion.
+ *
+ * `frame` is the part of the map the reader can see, in MAP units (the stage minus `coveredInsets`):
+ * a name must lie wholly inside it, or it would run under the side panel, the sheet, the search bar
+ * or off the screen. A `flip` name that crosses it tries the other side of its disc first. Labels
+ * of `Infinity` priority are fixed obstacles (discs, the selected place) and are never bounded.
+ * The frame and the anchors are both scaled by `k`, so a camera scale a few percent off the real
+ * one moves a name relative to an edge by a few percent of its distance from it.
  *
  * O(n^2) over the markers on screen, which the viewport cull keeps to a few dozen.
  */
-export function placeLabels(items: readonly LabelCandidate[], k: number, gap = 2): Set<string> {
+export function placeLabelSides(items: readonly LabelCandidate[], k: number, frame?: Rect | null): Map<string, boolean> {
   const order = [...items].sort((a, b) => b.priority - a.priority || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const bounds = frame && { x0: frame.x0 * k, y0: frame.y0 * k, x1: frame.x1 * k, y1: frame.y1 * k };
   const kept: Rect[] = [];
-  const shown = new Set<string>();
-  for (const it of order) {
-    const cx = it.x * k + (it.ox ?? 0);
+  const shown = new Map<string, boolean>();
+  const rectOf = (it: LabelCandidate, ox: number): Rect => {
+    const cx = it.x * k + ox;
     const cy = it.y * k;
-    const r = { x0: cx - it.w / 2 - gap, y0: cy - it.h / 2 - gap, x1: cx + it.w / 2 + gap, y1: cy + it.h / 2 + gap };
-    if (it.priority !== Infinity && kept.some((o) => overlaps(o, r))) continue;
-    kept.push(r);
-    shown.add(it.id);
+    return { x0: cx - it.w / 2, y0: cy - it.h / 2, x1: cx + it.w / 2, y1: cy + it.h / 2 };
+  };
+  const pad = (r: Rect): Rect => ({ x0: r.x0 - GAP, y0: r.y0 - GAP, x1: r.x1 + GAP, y1: r.y1 + GAP });
+  for (const it of order) {
+    if (it.priority === Infinity) {
+      kept.push(pad(rectOf(it, it.ox ?? 0)));
+      shown.set(it.id, false);
+      continue;
+    }
+    let r = rectOf(it, it.ox ?? 0);
+    let flipped = false;
+    if (bounds && !inside(r, bounds)) {
+      if (!it.flip || !it.ox) continue;
+      r = rectOf(it, -it.ox);
+      flipped = true;
+      if (!inside(r, bounds)) continue;
+    }
+    const padded = pad(r);
+    if (kept.some((o) => overlaps(o, padded))) continue;
+    kept.push(padded);
+    shown.set(it.id, flipped);
   }
   return shown;
 }
+
+/** `placeLabelSides` for labels that only show or not: the ids whose text should show. */
+export const placeLabels = (items: readonly LabelCandidate[], k: number, frame?: Rect | null): Set<string> =>
+  new Set(placeLabelSides(items, k, frame).keys());
 
 export interface ScreenLabel {
   id: string;

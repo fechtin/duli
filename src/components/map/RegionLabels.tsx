@@ -17,7 +17,7 @@ interface Props {
   places: readonly { id: string; x: number; y: number }[];
   /**
    * Name pills on the map (a dish's restaurants) in map space, rendered with `data-map-pill={id}`:
-   * a disc on the point with the name hanging to its right.
+   * a disc on the point with the name hanging to its right (or left, `data-map-pill-left`).
    * A region name never covers one: the pill is what the reader opened the map for.
    */
   pills: readonly { id: string; x: number; y: number }[];
@@ -92,7 +92,8 @@ export function RegionLabels({ labels, places, pills, invK, cam, containerRef, c
         if (!p) return [];
         const cx = ox + p.x * k;
         const cy = oy + p.y * k;
-        const x0 = cx - el.offsetHeight / 2;
+        // The disc sits on the point; the name runs right of it, or left (`data-map-pill-left`).
+        const x0 = el.dataset.mapPillLeft ? cx + el.offsetHeight / 2 - el.offsetWidth : cx - el.offsetHeight / 2;
         return [{ x0, y0: cy - el.offsetHeight / 2, x1: x0 + el.offsetWidth, y1: cy + el.offsetHeight / 2 }];
       });
       const placed = placeAround(items, {

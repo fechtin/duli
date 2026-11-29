@@ -7,7 +7,7 @@ const pill = (id: string, x: number, y: number, name = "Cao lau Thanh"): MapRest
 describe("layoutPills", () => {
   it("names every restaurant that has room and fans none out", () => {
     const l = layoutPills([pill("a", 0, 0), pill("b", 0, 200)], 1);
-    expect(l.named).toEqual(new Set(["a", "b"]));
+    expect(l.named).toEqual(new Map([["a", false], ["b", false]]));
     expect(l.offsets.size).toBe(0);
   });
 
@@ -25,7 +25,7 @@ describe("layoutPills", () => {
     expect(l.named.has("a")).toBe(false);
     expect(l.named.has("b")).toBe(true);
     const l2 = layoutPills([pill("a", 0, 0), pill("b", 0, 36)], 1);
-    expect(l2.named).toEqual(new Set(["a"]));
+    expect(l2.named).toEqual(new Map([["a", false]]));
     expect(l2.obstacles.some((o) => o.id === "rd:b")).toBe(true);
   });
 

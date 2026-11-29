@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nudgeLeftOf, placeAround, placeLabels, type LabelCandidate, type ScreenLabel } from "./labelCollision";
+import { nudgeLeftOf, placeAround, placeLabelSides, placeLabels, type LabelCandidate, type ScreenLabel } from "./labelCollision";
 
 const pill = (id: string, x: number, y: number, priority: number): LabelCandidate => ({ id, x, y, w: 100, h: 30, priority });
 
@@ -46,6 +46,41 @@ describe("placeLabels", () => {
   it("breaks priority ties by id so the result is stable across renders", () => {
     const shown = placeLabels([pill("z", 0, 0, 1), pill("m", 10, 0, 1)], 1);
     expect(shown).toEqual(new Set(["m"]));
+  });
+});
+
+describe("placeLabelSides within the visible frame", () => {
+  // Map units; at k = 2 the frame is 0..1040 x 0..800 screen px (a 1440 stage, a 400 px panel).
+  const frame = { x0: 0, y0: 0, x1: 520, y1: 400 };
+
+  it("drops a centred name that would run under the panel or off an edge, keeping the rest", () => {
+    // 100 px pills: x=500 -> 950..1050 crosses x1=1040; y=5 -> -5..25 crosses the top.
+    const items = [pill("ok", 200, 200, 1), pill("panel", 500, 200, 9), pill("top", 200, 5, 9)];
+    expect(placeLabels(items, 2, frame)).toEqual(new Set(["ok"]));
+    // The same names show once the camera leaves them room.
+    expect(placeLabels(items, 2)).toEqual(new Set(["ok", "panel", "top"]));
+  });
+
+  it("hangs a flippable name on the other side of its disc when its own side crosses the frame", () => {
+    // Disc at 1000 px; the name 20..120 px right of it would end at 1120, past 1040.
+    const name = { id: "n", x: 500, y: 200, w: 100, h: 24, ox: 70, priority: 1, flip: true };
+    expect(placeLabelSides([name], 2, frame)).toEqual(new Map([["n", true]]));
+    expect(placeLabelSides([{ ...name, x: 300 }], 2, frame)).toEqual(new Map([["n", false]]));
+    // Not flippable: it collapses to its disc instead.
+    expect(placeLabelSides([{ ...name, flip: false }], 2, frame).has("n")).toBe(false);
+  });
+
+  it("collapses a name when neither side fits, or the free side is taken", () => {
+    const wide = { id: "w", x: 500, y: 200, w: 1200, h: 24, ox: 610, priority: 1, flip: true };
+    expect(placeLabelSides([wide], 2, frame).has("w")).toBe(false);
+    const name = { id: "n", x: 500, y: 200, w: 100, h: 24, ox: 70, priority: 1, flip: true };
+    const leftDisc = { id: "d", x: 465, y: 200, w: 28, h: 28, priority: Infinity };
+    expect(placeLabelSides([leftDisc, name], 2, frame).has("n")).toBe(false);
+  });
+
+  it("never bounds a fixed obstacle: a disc or the selected place stays even off screen", () => {
+    const sel = { ...pill("sel", 600, 200, Infinity) };
+    expect(placeLabels([sel], 2, frame).has("sel")).toBe(true);
   });
 });
 

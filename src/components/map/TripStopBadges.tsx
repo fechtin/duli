@@ -5,7 +5,7 @@ import { StopLabel } from "@/components/trip/primitives";
 import { cn } from "@/lib/utils/cn";
 import { Label } from "./MapLabel";
 import { fanOut } from "@/lib/map/fanOut";
-import { placeLabels, type LabelCandidate } from "./labelCollision";
+import { placeLabelSides, type LabelCandidate, type Rect } from "./labelCollision";
 import { textWidth } from "./labelMetrics";
 
 export interface TripBadge {
@@ -33,16 +33,20 @@ const nameWidth = (b: TripBadge) => Math.min(112, textWidth(b.name, "600 11px"))
 /**
  * The day's discs are fixed obstacles (a name must never hide a stop), then names go in visiting
  * order; a name that would touch a disc or a name already placed is left out. The selected stop
- * always keeps its name, as the selected place does. Pure apart from the cached text metrics.
+ * always keeps its name, as the selected place does. A name that would cross `frame` (the part of
+ * the map left visible) hangs to the left of its disc instead, or is left out when that crosses it
+ * too. Returns the named stops, each mapped to whether its name hangs left. Pure apart from the
+ * cached text metrics.
  */
-export function placeStopNames(day: readonly TripBadge[], k: number, selectedId: string | null): Set<string> {
+export function placeStopNames(day: readonly TripBadge[], k: number, selectedId: string | null, frame: Rect | null = null): Map<string, boolean> {
   const discs: LabelCandidate[] = day.map((b) => ({ id: `disc:${b.id}`, x: b.x, y: b.y, w: discWidth(b) + 4, h: DISC + 4, priority: Infinity }));
   const names: LabelCandidate[] = day.map((b) => {
     const w = nameWidth(b);
-    return { id: b.id, x: b.x, y: b.y, w, h: DISC + 6, ox: discWidth(b) / 2 + 6 + w / 2, priority: b.id === selectedId ? Infinity : -b.order };
+    return { id: b.id, x: b.x, y: b.y, w, h: DISC + 6, ox: discWidth(b) / 2 + 6 + w / 2, priority: b.id === selectedId ? Infinity : -b.order, flip: true };
   });
-  const shown = placeLabels([...discs, ...names], k);
-  return new Set(day.filter((b) => shown.has(b.id)).map((b) => b.id));
+  const shown = placeLabelSides([...discs, ...names], k, frame);
+  for (const d of discs) shown.delete(d.id);
+  return shown;
 }
 
 interface Props {
@@ -50,8 +54,10 @@ interface Props {
   /** 0 = whole route. */
   activeDay: number;
   dark: boolean;
-  /** Camera scale, quantised by the caller: placement depends on zoom only, not on pan. */
+  /** Camera scale, quantised by the caller. */
   labelK: number;
+  /** The part of the map left visible, in map units (useMapViewport). */
+  frame: Rect | null;
   selectedId: string | null;
   invK: MotionValue<number>;
   onSelect: (b: TripBadge) => void;
@@ -65,14 +71,14 @@ const FAN_DIST = 36;
  * that would stack at this zoom are fanned out on a ring. Names are then placed against the discs
  * where they are DRAWN, not where the stops stand.
  */
-export function layoutStops(badges: readonly TripBadge[], activeDay: number, k: number, selectedId: string | null) {
+export function layoutStops(badges: readonly TripBadge[], activeDay: number, k: number, selectedId: string | null, frame: Rect | null = null) {
   const lit = badges.filter((b) => activeDay === 0 || b.day === activeDay);
   const offsets = fanOut(lit, k, FAN_DIST);
   const drawn = lit.map((b) => {
     const o = offsets.get(b.id);
     return o ? { ...b, x: b.x + o.dx / k, y: b.y + o.dy / k } : b;
   });
-  const named = activeDay === 0 ? new Set<string>() : placeStopNames(drawn, k, selectedId);
+  const named = activeDay === 0 ? new Map<string, boolean>() : placeStopNames(drawn, k, selectedId, frame);
   return { offsets, named };
 }
 
@@ -95,10 +101,10 @@ export function layoutStops(badges: readonly TripBadge[], activeDay: number, k: 
  * shows its name on hover or keyboard focus. Stops too close to separate even then are fanned out
  * (layoutStops) with a leader back to the true spot.
  */
-export function TripStopBadges({ badges, activeDay, dark, labelK, selectedId, invK, onSelect }: Props) {
+export function TripStopBadges({ badges, activeDay, dark, labelK, frame, selectedId, invK, onSelect }: Props) {
   const { offsets, named } = useMemo(
-    () => layoutStops(badges, activeDay, labelK, selectedId),
-    [badges, activeDay, labelK, selectedId],
+    () => layoutStops(badges, activeDay, labelK, selectedId, frame),
+    [badges, activeDay, labelK, selectedId, frame],
   );
 
   return badges.map((b) => {
@@ -108,6 +114,7 @@ export function TripStopBadges({ badges, activeDay, dark, labelK, selectedId, in
     // stops at once buried the city centre under its own captions.
     const inDay = activeDay !== 0 && activeDay === b.day;
     const showName = inDay && named.has(b.id);
+    const left = showName && named.get(b.id);
     const c = tripDayColor(b.day - 1, dark);
     const disc = (
       <span
@@ -128,7 +135,7 @@ export function TripStopBadges({ badges, activeDay, dark, labelK, selectedId, in
       >
         {/* An invisible copy of the disc sizes the box the Label centres on the stop; the button
             lays its own disc exactly over it (offset by its 1px border and 2px padding) and lets
-            the name run off to the right. */}
+            the name run off to the right, or to the left where the right side is covered. */}
         <div className="relative" style={fan && { transform: `translate(${fan.dx}px, ${fan.dy}px)` }}>
           {/* A fanned-out disc keeps a leader back to where the stop really is. */}
           {fan && (
@@ -147,9 +154,10 @@ export function TripStopBadges({ badges, activeDay, dark, labelK, selectedId, in
               onSelect(b);
             }}
             className={cn(
-              "group absolute -left-[3px] top-1/2 flex -translate-y-1/2 items-center whitespace-nowrap rounded-full border py-0.5 pl-0.5 pr-0.5 transition-opacity",
+              "group absolute top-1/2 flex -translate-y-1/2 items-center whitespace-nowrap rounded-full border py-0.5 pl-0.5 pr-0.5 transition-opacity",
+              left ? "-right-[3px] flex-row-reverse" : "-left-[3px]",
               showName
-                ? "gap-1.5 border-border bg-surface/95 pr-2.5 shadow-[var(--shadow-e2)] backdrop-blur"
+                ? cn("gap-1.5 border-border bg-surface/95 shadow-[var(--shadow-e2)] backdrop-blur", left ? "pl-2.5" : "pr-2.5")
                 : inDay
                   ? "border-transparent hover:gap-1.5 hover:border-border hover:bg-surface/95 hover:pr-2.5 focus-visible:gap-1.5 focus-visible:border-border focus-visible:bg-surface/95 focus-visible:pr-2.5"
                   : onDay

@@ -7,7 +7,7 @@ const stop = (id: string, order: number, x: number, y: number, name = "Pho co Ho
 
 describe("placeStopNames", () => {
   it("names every stop that has room", () => {
-    expect(placeStopNames([stop("a", 1, 0, 0), stop("b", 2, 0, 100)], 1, null)).toEqual(new Set(["a", "b"]));
+    expect([...placeStopNames([stop("a", 1, 0, 0), stop("b", 2, 0, 100)], 1, null).keys()]).toEqual(["a", "b"]);
   });
 
   it("never lets a name cover another stop's disc", () => {
@@ -22,7 +22,7 @@ describe("placeStopNames", () => {
     const shown = placeStopNames([stop("a", 1, 0, 0), stop("b", 2, 30, 30)], 1, null);
     expect(shown.has("a")).toBe(false);
     const apart = placeStopNames([stop("a", 1, 0, 0), stop("b", 2, -200, 31)], 1, null);
-    expect(apart).toEqual(new Set(["a", "b"]));
+    expect([...apart.keys()].sort()).toEqual(["a", "b"]);
   });
 
   it("always names the selected stop, even over a neighbour's disc", () => {
@@ -32,7 +32,7 @@ describe("placeStopNames", () => {
 
   it("separates the same stops once the camera zooms in", () => {
     const stops = [stop("a", 1, 0, 0), stop("b", 2, 40, 0)];
-    expect(placeStopNames(stops, 10, null)).toEqual(new Set(["a", "b"]));
+    expect([...placeStopNames(stops, 10, null).keys()]).toEqual(["a", "b"]);
   });
 });
 

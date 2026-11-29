@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import type { MotionValue } from "motion/react";
 import { Label } from "./MapLabel";
-import { placeLabels, type LabelCandidate } from "./labelCollision";
+import { placeLabels, type LabelCandidate, type Rect } from "./labelCollision";
 import { textWidth } from "./labelMetrics";
 import { markerSize, type MarkerDestination } from "./DestinationMarkers";
 
@@ -32,6 +32,8 @@ interface Props {
   /** Other pills on the map as drawn (an open dish's restaurants), also fixed obstacles. */
   fixed?: readonly LabelCandidate[];
   labelK: number;
+  /** The part of the map left visible (useMapViewport): a name crossing it is left out. */
+  frame: Rect | null;
   invK: MotionValue<number>;
 }
 
@@ -42,7 +44,7 @@ interface Props {
  * names go largest province first (the selected one ahead of all) and a name that would touch a
  * marker or a name already placed is left out. The land is still there to click.
  */
-export function ProvinceLabels({ provinces, markers, named, fixed: pills = NONE, labelK, invK }: Props) {
+export function ProvinceLabels({ provinces, markers, named, fixed: pills = NONE, labelK, frame, invK }: Props) {
   const shown = useMemo(() => {
     const fixed: LabelCandidate[] = [...pills, ...markers.map((d) => ({ id: `m:${d.id}`, x: d.x, y: d.y, ...markerSize(d, named.has(d.id)), priority: Infinity }))];
     const names: LabelCandidate[] = provinces.map((p) => ({
@@ -53,8 +55,8 @@ export function ProvinceLabels({ provinces, markers, named, fixed: pills = NONE,
       h: H,
       priority: p.selected ? Number.MAX_VALUE : p.area,
     }));
-    return placeLabels([...fixed, ...names], labelK);
-  }, [provinces, markers, named, pills, labelK]);
+    return placeLabels([...fixed, ...names], labelK, frame);
+  }, [provinces, markers, named, pills, labelK, frame]);
 
   return provinces
     .filter((p) => shown.has(p.id))

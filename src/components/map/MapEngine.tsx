@@ -5,7 +5,8 @@ import { useTripStore } from "@/lib/store/useTripStore";
 import { type MapModel } from "@/lib/map/projection";
 import { getMapModel } from "@/lib/map/mapModelCache";
 import { useCamera } from "@/lib/map/useCamera";
-import { coveredInsets, fitRatioFor, STOP_FIT_PAD } from "@/lib/map/fitView";
+import { fitRatioFor, STOP_FIT_PAD } from "@/lib/map/fitView";
+import { stageInsets, useMapViewport } from "@/lib/map/useMapViewport";
 import { COAST_GLOW } from "@/lib/map/regionPalette";
 import { ProvinceLayer } from "./ProvinceLayer";
 import { useMapStore } from "@/lib/store/useMapStore";
@@ -29,8 +30,6 @@ import { DestinationMarkers, useMarkerNames, type MarkerDestination } from "./De
 import { ProvinceLabels, type ProvinceName } from "./ProvinceLabels";
 import { TripStopBadges, type TripBadge } from "./TripStopBadges";
 import { RestaurantPills, usePillLayout, type MapRestaurant } from "./RestaurantPills";
-
-type Box = { x0: number; y0: number; x1: number; y1: number };
 
 /** Calm sea: depth gradient + a faint drifting wave band (GPU transform, low opacity). */
 function MapSea() {
@@ -80,10 +79,6 @@ export function MapEngine() {
   const { country: countryName } = useCountryName();
   const [model, setModel] = useState<MapModel | null>(null);
   const [error, setError] = useState(false);
-  const [vp, setVp] = useState<Box | null>(null);
-  // Camera scale for label collision, quantised to ~4% steps so a zoom gesture re-places names a
-  // handful of times rather than every frame. Panning never changes it (see labelCollision).
-  const [labelK, setLabelK] = useState(1);
   const controlsRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLSpanElement>(null);
 
@@ -102,6 +97,7 @@ export function MapEngine() {
   const cam = useCamera(model, { onZoomLevel: setZoomLevel });
   const invK = useTransform(cam.scale, (v) => 1 / v);
   const down = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const { vp, frame, labelK } = useMapViewport(cam, !!model, panelOpen);
 
   const dark = useUIStore((s) => s.theme) === "dark";
   const glow = dark ? COAST_GLOW.dark : COAST_GLOW.light;
@@ -139,9 +135,7 @@ export function MapEngine() {
     if (!model) return;
     const tgt = focusRequest.target;
     // Every target is framed in the part of the map the panel and the search bar leave visible.
-    const el = cam.containerRef.current;
-    const panelW = el ? parseFloat(getComputedStyle(el).getPropertyValue("--panel-w")) || 0 : 0;
-    const insets = coveredInsets(cam.size.current.w, cam.size.current.h, panelOpen, panelW);
+    const insets = stageInsets(cam, panelOpen);
     if (tgt.kind === "reset") cam.fitAll();
     else if (tgt.kind === "province") {
       const shape = model.provinces.find((p) => p.slug === tgt.slug);
@@ -155,42 +149,6 @@ export function MapEngine() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusRequest.nonce, model]);
-
-  // Viewport culling — recompute the visible map-space box on camera moves (rAF-throttled),
-  // so only on-screen markers/labels render (Bible 005 §20).
-  useEffect(() => {
-    if (!model) return;
-    let raf = 0;
-    let pending = false;
-    const update = () => {
-      pending = false;
-      const k = cam.scale.get();
-      const x = cam.x.get();
-      const y = cam.y.get();
-      const { w, h } = cam.size.current;
-      const pad = 96;
-      const next = { x0: (-x - pad) / k, y0: (-y - pad) / k, x1: (w - x + pad) / k, y1: (h - y + pad) / k };
-      setLabelK((prev) => (Math.abs(Math.log(k / prev)) > 0.04 ? k : prev));
-      // Skip moves under 24 SCREEN px (well inside the 96px pad). A fixed 6 map units was 280px at
-      // city zoom, so a framed trip day kept a stale box and culled its own last stops.
-      const tol = 24 / k;
-      setVp((prev) =>
-        prev && [prev.x0 - next.x0, prev.y0 - next.y0, prev.x1 - next.x1, prev.y1 - next.y1].every((d) => Math.abs(d) < tol) ? prev : next,
-      );
-    };
-    const sched = () => {
-      if (!pending) {
-        pending = true;
-        raf = requestAnimationFrame(update);
-      }
-    };
-    const unsub = [cam.x.on("change", sched), cam.y.on("change", sched), cam.scale.on("change", sched)];
-    update();
-    return () => {
-      unsub.forEach((u) => u());
-      cancelAnimationFrame(raf);
-    };
-  }, [cam.x, cam.y, cam.scale, cam.size, model]);
 
   const destinations = useContentStore((s) => s.destinations);
   const regions = getRegions(country);
@@ -341,8 +299,8 @@ export function MapEngine() {
   );
   // An open dish's restaurants are the subject: they place their names first, places yield.
   const pills = useMemo(() => projectedRestaurants.filter((r) => inView(r.x, r.y)), [projectedRestaurants, inView]);
-  const pillLayout = usePillLayout(pills, markers, labelK, selectedDestination);
-  const named = useMarkerNames(markers, labelK, selectedDestination, tripOpen, pillLayout.obstacles);
+  const pillLayout = usePillLayout(pills, markers, labelK, frame, selectedDestination);
+  const named = useMarkerNames(markers, labelK, frame, selectedDestination, tripOpen, pillLayout.obstacles);
 
   const onSelectRestaurant = useCallback(
     (r: MapRestaurant) => {
@@ -472,7 +430,7 @@ export function MapEngine() {
         )}
 
         {/* Province labels (mid zoom, culled to viewport), yielding to every marker. */}
-        <ProvinceLabels provinces={provinceNames} markers={markers} named={named} fixed={pillLayout.obstacles} labelK={labelK} invK={invK} />
+        <ProvinceLabels provinces={provinceNames} markers={markers} named={named} fixed={pillLayout.obstacles} labelK={labelK} frame={frame} invK={invK} />
 
         {/* Ambient heartbeat glow — a soft breathing halo at every destination with a live
             signal, shown at ALL zoom levels. At overview zoom (markers hidden) this is the only
@@ -522,6 +480,7 @@ export function MapEngine() {
           activeDay={tripActiveDay}
           dark={dark}
           labelK={labelK}
+          frame={frame}
           selectedId={selectedDestination}
           invK={invK}
           onSelect={onSelectStop}
