@@ -1,6 +1,7 @@
 import { geoMercator, geoPath } from "d3-geo";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import type { RegionId } from "@/lib/types";
+import { nearParts } from "./nearParts";
 
 export interface ProvinceShape {
   slug: string;
@@ -13,7 +14,11 @@ export interface ProvinceShape {
   /** Projected label/marker anchor (px in map space). */
   cx: number;
   cy: number;
-  /** Projected bbox [x0, y0, x1, y1] (px in map space). */
+  /**
+   * Projected bbox [x0, y0, x1, y1] (px in map space) of the province's main body and the islands
+   * within reach of it (nearParts): what the camera frames. A distant archipelago is drawn with the
+   * province but left out of this box.
+   */
   bbox: [number, number, number, number];
 }
 
@@ -50,6 +55,12 @@ interface ProvinceProps {
 
 const BASE_W = 1000;
 
+/** The part of a province's geometry the camera frames (see nearParts). */
+function framedPart(g: Geometry): Geometry {
+  if (g.type !== "MultiPolygon") return g;
+  return { type: "MultiPolygon", coordinates: nearParts(g.coordinates) };
+}
+
 /** Build projected SVG geometry for the whole country, framed on the mainland. */
 export function buildMapModel(geo: FeatureCollection): MapModel {
   const [w, s, e, n] = (geo.bbox ?? [102, 8.3, 110.2, 23.5]) as number[];
@@ -74,7 +85,7 @@ export function buildMapModel(geo: FeatureCollection): MapModel {
     const p = f.properties as unknown as ProvinceProps;
     const d = path(f as Feature) ?? "";
     const [px, py] = projection(p.centroid) ?? [0, 0];
-    const b = path.bounds(f as Feature);
+    const b = path.bounds(framedPart(f.geometry));
     provinces.push({
       slug: p.slug,
       name: p.name,
