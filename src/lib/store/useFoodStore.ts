@@ -47,7 +47,7 @@ export const useFoodStore = create<FoodState>((set, get) => ({
       set({ dish: d, loading: false });
       // The restaurants are the dish's map layer: frame them above the panel that just opened.
       const points = d.restaurants.map((r) => [r.lng, r.lat] as [number, number]);
-      if (points.length) useMapStore.getState().requestFocus({ kind: "bounds", points, names: "centred" });
+      if (points.length) useMapStore.getState().requestFocus({ kind: "bounds", points, subject: "dish" });
     });
   },
 

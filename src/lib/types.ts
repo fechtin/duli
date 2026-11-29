@@ -295,10 +295,10 @@ export type FocusTarget =
    * Frame an arbitrary set of points — a trip day, a whole route, a dish's restaurants. Carries
    * lng/lat rather than map pixels so the store stays ignorant of the projection. Like every
    * target it is framed in the part of the map the panel leaves visible (`coveredInsets`).
-   * `names` says where each point's name pill hangs: to the right of a trip stop's disc (default),
-   * or centred on the point (a restaurant pill).
+   * `subject` says what the points are: a trip's stops (default) or a dish's restaurants, which
+   * keep a town-level view however close together they stand (`fitRatioFor`).
    */
-  | { kind: "bounds"; points: [number, number][]; names?: "right" | "centred" };
+  | { kind: "bounds"; points: [number, number][]; subject?: "trip" | "dish" };
 
 // ── Food Explorer (Bible 026) ─────────────────────────────────
 export type DishTag =

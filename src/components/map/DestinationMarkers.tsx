@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils/cn";
 import { thumbSeedFor } from "@/lib/media/gallery";
 import { PhotoMedallion } from "./PhotoMedallion";
 import { Label } from "./MapLabel";
-import { placeLabels } from "./labelCollision";
+import { placeLabels, type LabelCandidate } from "./labelCollision";
 import { heartbeatGlow, rgba } from "./heartbeat";
 import { textWidth } from "./labelMetrics";
 
@@ -33,25 +33,28 @@ export function markerSize(d: MarkerDestination, named: boolean): { w: number; h
   return { w: named ? p.chrome + Math.min(p.maxText, textWidth(d.name, p.font)) : p.h, h: p.h };
 }
 
+const NO_FIXED: readonly LabelCandidate[] = [];
+
 /**
  * Which markers show their name. The selected place always does, then featured, then
  * popular/trending, then the live heartbeat score. Off while a trip is open (see below).
+ * `fixed` are pills that own their space ahead of every place name but the selected one (an open
+ * dish's restaurants): a name that would touch one collapses to its medallion.
  */
-export function useMarkerNames(items: MarkerDestination[], labelK: number, selectedId: string | null, tripOpen: boolean) {
+export function useMarkerNames(items: MarkerDestination[], labelK: number, selectedId: string | null, tripOpen: boolean, fixed: readonly LabelCandidate[] = NO_FIXED) {
   const heartbeats = useLivingStore((s) => s.heartbeats);
   return useMemo(() => {
     if (tripOpen) return new Set<string>();
-    return placeLabels(
-      items.map((d) => ({
-        id: d.id,
-        x: d.x,
-        y: d.y,
-        ...markerSize(d, true),
-        priority: d.id === selectedId ? Infinity : (4 - d.tier) * 1000 + (heartbeats[d.id]?.score ?? 0),
-      })),
-      labelK,
-    );
-  }, [items, labelK, selectedId, tripOpen, heartbeats]);
+    const names = items.map((d) => ({
+      id: d.id,
+      x: d.x,
+      y: d.y,
+      ...markerSize(d, true),
+      priority: d.id === selectedId ? Infinity : (4 - d.tier) * 1000 + (heartbeats[d.id]?.score ?? 0),
+    }));
+    const shown = placeLabels([...fixed, ...names], labelK);
+    return new Set(items.filter((d) => shown.has(d.id)).map((d) => d.id));
+  }, [items, labelK, selectedId, tripOpen, heartbeats, fixed]);
 }
 
 interface Props {

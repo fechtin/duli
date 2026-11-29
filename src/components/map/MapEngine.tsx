@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion, useTransform } from "motion/react";
-import { UtensilsCrossed } from "lucide-react";
 import { useFoodStore } from "@/lib/store/useFoodStore";
 import { useTripStore } from "@/lib/store/useTripStore";
 import { type MapModel } from "@/lib/map/projection";
 import { getMapModel } from "@/lib/map/mapModelCache";
 import { useCamera } from "@/lib/map/useCamera";
-import { coveredInsets, fitRatioFor, PILL_FIT_PAD, STOP_FIT_PAD } from "@/lib/map/fitView";
+import { coveredInsets, fitRatioFor, STOP_FIT_PAD } from "@/lib/map/fitView";
 import { COAST_GLOW } from "@/lib/map/regionPalette";
 import { ProvinceLayer } from "./ProvinceLayer";
 import { useMapStore } from "@/lib/store/useMapStore";
@@ -29,6 +28,7 @@ import { RegionLabels } from "./RegionLabels";
 import { DestinationMarkers, useMarkerNames, type MarkerDestination } from "./DestinationMarkers";
 import { ProvinceLabels, type ProvinceName } from "./ProvinceLabels";
 import { TripStopBadges, type TripBadge } from "./TripStopBadges";
+import { RestaurantPills, usePillLayout, type MapRestaurant } from "./RestaurantPills";
 
 type Box = { x0: number; y0: number; x1: number; y1: number };
 
@@ -151,7 +151,7 @@ export function MapEngine() {
       cam.focusPoint(px, py, tgt.zoom, insets, true, tgt.keepCloser);
     } else if (tgt.kind === "bounds") {
       const pts = tgt.points.map((p) => model.project(p));
-      cam.fitPoints(pts, insets, tgt.names === "centred" ? PILL_FIT_PAD : STOP_FIT_PAD, fitRatioFor(pts));
+      cam.fitPoints(pts, insets, STOP_FIT_PAD, fitRatioFor(pts, tgt.subject));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusRequest.nonce, model]);
@@ -339,7 +339,18 @@ export function MapEngine() {
         : [],
     [showMarkers, projectedDestinations, maxMarkerTier, inView, tripStopIds, hiddenMapLayers],
   );
-  const named = useMarkerNames(markers, labelK, selectedDestination, tripOpen);
+  // An open dish's restaurants are the subject: they place their names first, places yield.
+  const pills = useMemo(() => projectedRestaurants.filter((r) => inView(r.x, r.y)), [projectedRestaurants, inView]);
+  const pillLayout = usePillLayout(pills, markers, labelK, selectedDestination);
+  const named = useMarkerNames(markers, labelK, selectedDestination, tripOpen, pillLayout.obstacles);
+
+  const onSelectRestaurant = useCallback(
+    (r: MapRestaurant) => {
+      if (down.current?.moved) return;
+      requestFocus({ kind: "point", lng: r.lng, lat: r.lat, zoom: 9, keepCloser: true });
+    },
+    [requestFocus],
+  );
 
   const onSelectDestination = useCallback(
     (d: MarkerDestination) => {
@@ -461,7 +472,7 @@ export function MapEngine() {
         )}
 
         {/* Province labels (mid zoom, culled to viewport), yielding to every marker. */}
-        <ProvinceLabels provinces={provinceNames} markers={markers} named={named} labelK={labelK} invK={invK} />
+        <ProvinceLabels provinces={provinceNames} markers={markers} named={named} fixed={pillLayout.obstacles} labelK={labelK} invK={invK} />
 
         {/* Ambient heartbeat glow — a soft breathing halo at every destination with a live
             signal, shown at ALL zoom levels. At overview zoom (markers hidden) this is the only
@@ -516,27 +527,8 @@ export function MapEngine() {
           onSelect={onSelectStop}
         />
 
-        {/* Restaurant markers — visible while a dish is open (026 §Food Explorer Map). */}
-        {projectedRestaurants
-          .filter((r) => inView(r.x, r.y))
-          .map((r) => (
-            <Label key={`rest-${r.id}`} x={r.x} y={r.y} invK={invK} z={26}>
-              <button
-                aria-label={r.name} data-map-pill={r.id}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (down.current?.moved) return;
-                  requestFocus({ kind: "point", lng: r.lng, lat: r.lat, zoom: 9 });
-                }}
-                className="group flex items-center gap-1.5 rounded-full border border-accent/50 bg-surface/95 py-1 pl-1 pr-2.5 shadow-[var(--shadow-e2)] backdrop-blur transition-transform duration-150 hover:-translate-y-0.5 hover:scale-[1.06]"
-              >
-                <span className="grid h-6 w-6 place-items-center rounded-full bg-accent/15 text-accent">
-                  <UtensilsCrossed size={13} />
-                </span>
-                <span className="max-w-[8rem] truncate text-[11px] font-semibold text-foreground">{r.name}</span>
-              </button>
-            </Label>
-          ))}
+        {/* Restaurant pills — visible while a dish is open (026 §Food Explorer Map). */}
+        <RestaurantPills items={pills} layout={pillLayout} invK={invK} onSelect={onSelectRestaurant} />
         </motion.div>
 
         {/* Intro overlay — the coastline draws itself in glow color, then fades out. */}

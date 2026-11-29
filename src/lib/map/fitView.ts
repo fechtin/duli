@@ -127,17 +127,28 @@ export function fitView(box: Box, w: number, h: number, insets: Insets, { pad, m
  *
  * One stop has no extent, so the fit alone would land at the camera's street-level limit; it gets
  * a city view instead (the depth where the atlas still has relief, CITY_DETAIL_RATIO). Several
- * stops may need to go much closer: a downtown day stands a few hundred metres apart, and the old
- * fixed minimum span (about 145 km) framed Ho Chi Minh City's three central stops together with
- * the neighbouring province, piling their discs into one. 300x puts a kilometre at roughly 160 px.
+ * trip stops may need to go much closer: a downtown day stands a few hundred metres apart, and the
+ * old fixed minimum span (about 145 km) framed Ho Chi Minh City's three central stops together
+ * with the neighbouring province, piling their discs into one. 300x puts a kilometre at roughly
+ * 160 px.
+ *
+ * A dish's restaurants (`subject: "dish"`) never go past DISH_FIT_RATIO. They are the answer to
+ * "where do I eat this", which reads as a town on a coast, not a street plan: at 300x two Hoi An
+ * restaurants a few hundred metres apart filled the screen with plain ground, no coast, no
+ * province, nothing to say where they are. Pills that still touch at this depth fan out and
+ * de-collide by name instead, as trip stops do (RestaurantPills).
  */
-export const fitRatioFor = (points: readonly (readonly [number, number])[]): number => {
+export const fitRatioFor = (points: readonly (readonly [number, number])[], subject: "trip" | "dish" = "trip"): number => {
+  if (subject === "dish") return DISH_FIT_RATIO;
   const b = boxOf(points);
   return b.x1 - b.x0 > 0 || b.y1 - b.y0 > 0 ? 300 : 40;
 };
 
-/** Room around framed trip stops: each name hangs up to ~130 px to the right of its disc. */
-export const STOP_FIT_PAD: Insets = { top: 56, right: 150, bottom: 56, left: 56 };
+/** Deepest framing for a dish's restaurants: the town and its stretch of coast, with relief. */
+export const DISH_FIT_RATIO = 34;
 
-/** Room around framed restaurant pills: centred on their point, up to ~160 px wide. */
-export const PILL_FIT_PAD: Insets = { top: 40, right: 90, bottom: 40, left: 90 };
+/**
+ * Room around framed stops and restaurants: each name hangs up to ~145 px to the right of its
+ * disc.
+ */
+export const STOP_FIT_PAD: Insets = { top: 56, right: 150, bottom: 56, left: 56 };

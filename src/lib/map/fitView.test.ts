@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addInsets, boxOf, centreView, coveredInsets, fillView, fitRatioFor, fitView, NO_INSETS, SHEET_PEEK } from "./fitView";
+import { addInsets, boxOf, centreView, coveredInsets, DISH_FIT_RATIO, fillView, fitRatioFor, fitView, NO_INSETS, SHEET_PEEK } from "./fitView";
 
 const PAD = { top: 10, right: 10, bottom: 10, left: 10 };
 const opts = { pad: PAD, minK: 0.1, maxK: 1000 };
@@ -95,5 +95,14 @@ describe("fitRatioFor", () => {
   it("gives one stop a city view and several stops room to separate", () => {
     expect(fitRatioFor([[1, 1]])).toBeLessThan(fitRatioFor([[1, 1], [1.001, 1]]));
     expect(fitRatioFor([[1, 1], [1, 1]])).toBe(fitRatioFor([[1, 1]]));
+  });
+
+  it("keeps a dish's restaurants at a town view, however close they stand", () => {
+    const near: [number, number][] = [[1, 1], [1.001, 1]];
+    expect(fitRatioFor(near, "dish")).toBe(DISH_FIT_RATIO);
+    expect(fitRatioFor([[1, 1]], "dish")).toBe(DISH_FIT_RATIO);
+    // Shallower than a trip day and than the depth where the atlas drops its relief (40x).
+    expect(DISH_FIT_RATIO).toBeLessThan(fitRatioFor(near, "trip"));
+    expect(DISH_FIT_RATIO).toBeLessThan(40);
   });
 });

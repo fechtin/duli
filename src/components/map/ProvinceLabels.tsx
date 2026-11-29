@@ -22,12 +22,15 @@ const LIFT = 14;
 const FONT = "500 11px";
 const TRACKING = 0.44;
 const H = 16;
+const NONE: readonly LabelCandidate[] = [];
 
 interface Props {
   provinces: ProvinceName[];
   /** Markers on screen and which of them show their name: they own the space, provinces yield. */
   markers: MarkerDestination[];
   named: Set<string>;
+  /** Other pills on the map as drawn (an open dish's restaurants), also fixed obstacles. */
+  fixed?: readonly LabelCandidate[];
   labelK: number;
   invK: MotionValue<number>;
 }
@@ -39,9 +42,9 @@ interface Props {
  * names go largest province first (the selected one ahead of all) and a name that would touch a
  * marker or a name already placed is left out. The land is still there to click.
  */
-export function ProvinceLabels({ provinces, markers, named, labelK, invK }: Props) {
+export function ProvinceLabels({ provinces, markers, named, fixed: pills = NONE, labelK, invK }: Props) {
   const shown = useMemo(() => {
-    const fixed: LabelCandidate[] = markers.map((d) => ({ id: `m:${d.id}`, x: d.x, y: d.y, ...markerSize(d, named.has(d.id)), priority: Infinity }));
+    const fixed: LabelCandidate[] = [...pills, ...markers.map((d) => ({ id: `m:${d.id}`, x: d.x, y: d.y, ...markerSize(d, named.has(d.id)), priority: Infinity }))];
     const names: LabelCandidate[] = provinces.map((p) => ({
       id: p.id,
       x: p.cx,
@@ -51,7 +54,7 @@ export function ProvinceLabels({ provinces, markers, named, labelK, invK }: Prop
       priority: p.selected ? Number.MAX_VALUE : p.area,
     }));
     return placeLabels([...fixed, ...names], labelK);
-  }, [provinces, markers, named, labelK]);
+  }, [provinces, markers, named, pills, labelK]);
 
   return provinces
     .filter((p) => shown.has(p.id))
