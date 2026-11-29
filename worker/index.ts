@@ -7,6 +7,7 @@ import { createGatewayProvider } from "../src/lib/ai/gatewayProvider";
 import type { AIContext, AIMessage, AIProvider } from "../src/lib/ai";
 import type { Locale } from "../src/lib/i18n/dictionaries";
 import { ok, fail, streamText } from "./respond";
+import { registerContributionRoutes, CONTRIBUTION_PREFIX } from "./contributions";
 import { buildMeta, injectMeta } from "./meta";
 import { splitLocale, withLocale } from "../src/lib/seo/urls";
 import { generateTrip } from "../src/lib/itinerary/plan.ts";
@@ -282,6 +283,7 @@ api.post("/upload", async (c) => {
   if (file.size > 10 * 1024 * 1024)
     return fail(c, "bad_request", "File too large (max 10 MB)", 400);
   const prefix = (form.get("prefix") as string | null) ?? "uploads";
+  if (prefix.startsWith(CONTRIBUTION_PREFIX)) return fail(c, "bad_request", "Reserved prefix", 400);
   const key = `${prefix}/${crypto.randomUUID()}.${ext}`;
   await c.env.UPLOADS.put(key, file.stream(), {
     httpMetadata: { contentType: file.type || "image/jpeg" },
@@ -291,6 +293,8 @@ api.post("/upload", async (c) => {
 
 api.get("/uploads/*", async (c) => {
   const key = c.req.path.replace("/api/v1/uploads/", "");
+  // Ảnh đóng góp chưa duyệt không bao giờ được phục vụ công khai (050).
+  if (key.startsWith(CONTRIBUTION_PREFIX)) return fail(c, "not_found", "File not found", 404);
   const obj = await c.env.UPLOADS.get(key);
   if (!obj) return fail(c, "not_found", "File not found", 404);
   const headers = new Headers();
@@ -298,6 +302,8 @@ api.get("/uploads/*", async (c) => {
   headers.set("Cache-Control", "public, max-age=31536000, immutable");
   return new Response(obj.body, { headers });
 });
+
+registerContributionRoutes(api, requireAuth);
 
 // ── User checkins (requires Firebase auth) ────────────────────
 interface CheckinRow {

@@ -207,6 +207,7 @@ export function Lightbox() {
           <div className="shrink-0 px-5 pb-safe pt-3 text-center" onClick={(e) => e.stopPropagation()}>
             {current.caption && <p className="text-sm text-white/95">{current.caption}</p>}
             <p className="mt-1 text-xs text-white/55">
+              {meta.ai && t("photo.aiLong")}
               {meta.credit && <>© {meta.credit} · </>}
               {meta.sourceUrl ? (
                 <a href={meta.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">

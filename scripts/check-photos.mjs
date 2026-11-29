@@ -151,7 +151,22 @@ for (const [seed, entry] of Object.entries(manifest)) {
   }
 }
 
+// ── I7 · Ảnh AI chỉ dành cho món ăn, và không giả làm ảnh chụp ─────────────────
+// Một món không có ảnh tự do nào thì ảnh minh hoạ AI có nhãn còn hơn ô trống (050). Một NƠI CHỐN
+// thì không: người ta đến đó và đối chiếu, nên ảnh bịa là lời nói dối. Và ảnh AI không có tác
+// giả hay giấy phép — một dòng © trên nó là ghi công giả.
+for (const [seed, entry] of Object.entries(manifest)) {
+  if (!entry?.ai) continue;
+  if (!seed.startsWith("dish-")) fail("I7", `${seed} là ảnh AI nhưng không phải món ăn — nơi chốn phải là ảnh thật`);
+  if (entry.dest) fail("I7", `${seed} là ảnh AI mà gắn dest "${entry.dest}"`);
+  if (entry.credit || entry.license || entry.sourceUrl) {
+    fail("I7", `${seed} là ảnh AI mà mang credit/license/sourceUrl — ảnh AI không có tác giả`);
+  }
+  if (!existsSync(join(root, "public", entry.src))) fail("I7", `${seed}: public${entry.src} không tồn tại`);
+}
+
 // ── Báo cáo ───────────────────────────────────────────────────────────────────
+notes.push(`${Object.values(manifest).filter((e) => e?.ai).length} ảnh minh hoạ AI (chỉ món ăn)`);
 // Không phải mọi khoảng trống đều là lỗi: 44 điểm đến thật sự chưa có ảnh nào, và gradient ở đó
 // là câu trả lời trung thực. Chúng được đếm, không được coi là trượt.
 const withPhotos = allDestinations.filter((d) => photos.heroSeedFor(d.id)).length;

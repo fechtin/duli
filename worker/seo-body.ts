@@ -72,10 +72,12 @@ function bullets(items: string[] | undefined): string {
  * costs more than the missing image does. `alt` carries the place name, which is the whole
  * point: without it these 400-odd photos are invisible to Google Images.
  */
-function figure(seed: string | null | undefined, alt: string, caption?: string): string {
+function figure(seed: string | null | undefined, alt: string, caption?: string, locale?: Locale): string {
   const img = photos.meta(seed);
   if (!img) return "";
-  const credit = [caption, img.credit, img.license].filter(Boolean).join(" · ");
+  // Ảnh AI không có tác giả hay giấy phép; dòng chú thích nói thẳng nó là gì (050).
+  const aiNote = img.ai ? translate(locale ?? "en", "photo.aiLong") : "";
+  const credit = [caption, aiNote, img.credit, img.license].filter(Boolean).join(" · ");
   return (
     `<img src="${esc(img.src)}" alt="${esc(alt)}" style="${S.img}" loading="lazy" decoding="async" />` +
     (credit ? `<p style="${S.cap}">${esc(credit)}</p>` : "")
@@ -355,7 +357,7 @@ export function dishBody(
       { href: `/${cc}/${FOOD_SEGMENT}`, label: t("seo.cuisine") },
     ]) +
       `<h1 style="${S.h1}">${esc(dish.emoji)} ${esc(dish.name)}</h1>` +
-      figure(`dish-${dish.id}`, dish.name) +
+      figure(`dish-${dish.id}`, dish.name, undefined, locale) +
       `<p style="${S.p}">${esc(dish.summary)}</p>` +
       (dish.story ? `<p style="${S.p}">${esc(dish.story)}</p>` : "") +
       (dish.flavor ? `<p style="${S.p}"><strong>${esc(t("seo.flavor"))}:</strong> ${esc(dish.flavor)}</p>` : "") +

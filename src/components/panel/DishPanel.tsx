@@ -1,5 +1,7 @@
 import { useEffect } from "react";
-import { Check, Clock, MapPin, Sparkles, UtensilsCrossed, Wallet } from "lucide-react";
+import { Camera, Check, Clock, MapPin, Sparkles, UtensilsCrossed, Wallet } from "lucide-react";
+import { useUIStore } from "@/lib/store/useUIStore";
+import { photoMeta } from "@/components/ui/IllustratedImage";
 import { getProvinceMeta } from "@/lib/api/content";
 import { useFoodStore } from "@/lib/store/useFoodStore";
 import { useMapStore } from "@/lib/store/useMapStore";
@@ -42,6 +44,7 @@ export function DishPanel() {
   const openDish = useFoodStore((s) => s.openDish);
   const tasted = usePassportStore((s) => s.tasted);
   const toggleTasted = usePassportStore((s) => s.toggleTasted);
+  const openContribute = useUIStore((s) => s.openContribute);
 
   // Refetch the open dish in the new language when the user switches locale.
   useEffect(() => {
@@ -60,6 +63,9 @@ export function DishPanel() {
 
   const origin = getProvinceMeta(dish.originProvince);
   const isTasted = tasted.some((d) => d.id === dish.id);
+  const photo = photoMeta(`dish-${dish.id}`);
+  const aiPhoto = Boolean(photo?.ai);
+  const realPhoto = Boolean(photo) && !aiPhoto;
 
   return (
     <div>
@@ -84,6 +90,22 @@ export function DishPanel() {
           </h1>
         </div>
       </div>
+
+      {/* No real photo yet: say what the picture is, and ask for one (050). */}
+      {!realPhoto && (
+        <div className="flex items-center gap-3 border-b border-border bg-surface-2/60 px-5 py-2.5">
+          <p className="flex-1 text-xs leading-snug text-muted">
+            {t(aiPhoto ? "photo.aiLong" : "photo.noneInvite")}
+          </p>
+          <button
+            onClick={() => openContribute(dish.id)}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1.5 text-xs font-semibold text-primary hover:opacity-90"
+          >
+            <Camera size={13} />
+            {t("contribute.cta")}
+          </button>
+        </div>
+      )}
 
       {/* Summary + taste check */}
       <Section index={0}>

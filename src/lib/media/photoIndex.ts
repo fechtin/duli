@@ -40,6 +40,12 @@ export interface PhotoEntry {
    * Thiếu ngôn ngữ là chuyện bình thường — `captionFor` tự lùi về vi rồi en.
    */
   caption?: Partial<Record<Locale, string>>;
+  /**
+   * Tên mô hình đã SINH ra tấm ảnh này. Có mặt nghĩa là đây không phải ảnh chụp: không tác giả,
+   * không giấy phép, và mọi bề mặt phải nói rõ "ảnh minh hoạ AI" thay cho dòng ©. Chỉ dùng cho
+   * món ăn không có ảnh tự do nào — nơi chốn luôn phải là ảnh thật (check:photos I7).
+   */
+  ai?: string;
 }
 
 export interface PhotoIndex {

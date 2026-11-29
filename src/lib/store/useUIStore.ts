@@ -36,6 +36,8 @@ interface UIState {
   settingsOpen: boolean;
   /** Destination id pending a check-in flow, or null. */
   checkinTarget: string | null;
+  /** Dish id whose "contribute a real photo" sheet is open, or null (050). */
+  contributeDishId: string | null;
   /**
    * Gallery lightbox: the tiles being viewed and which one is showing. Null when closed.
    * Only tiles that actually have a photo are ever put here — a gradient has nothing to enlarge.
@@ -53,6 +55,8 @@ interface UIState {
   setSettingsOpen: (v: boolean) => void;
   openCheckin: (destinationId: string) => void;
   closeCheckin: () => void;
+  openContribute: (dishId: string) => void;
+  closeContribute: () => void;
   openLightbox: (images: { seed: string; caption: string; alt: string }[], index: number) => void;
   closeLightbox: () => void;
   setLightboxIndex: (index: number) => void;
@@ -68,6 +72,7 @@ export const useUIStore = create<UIState>((set, get) => ({
   passportOpen: false,
   settingsOpen: false,
   checkinTarget: null,
+  contributeDishId: null,
   lightbox: null,
   hiddenMapLayers: initialHiddenLayers(),
   mapEra: initialMapEra(),
@@ -116,4 +121,6 @@ export const useUIStore = create<UIState>((set, get) => ({
   setSettingsOpen: (v) => set({ settingsOpen: v }),
   openCheckin: (destinationId) => set({ checkinTarget: destinationId, aiOpen: false }),
   closeCheckin: () => set({ checkinTarget: null }),
+  openContribute: (dishId) => set({ contributeDishId: dishId, aiOpen: false }),
+  closeContribute: () => set({ contributeDishId: null }),
 }));

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils/cn";
+import { useT } from "@/lib/i18n";
 import { photos } from "@/lib/media/gallery";
 import type { PhotoEntry } from "@/lib/media/photoIndex";
 import { AmbientVideo } from "./AmbientVideo";
@@ -97,6 +98,7 @@ export function IllustratedImage({
   ambient = false,
   ambientPriority,
 }: Props) {
+  const t = useT();
   const photo = photos.meta(seed);
   const clip = ambient ? ambientClip(seed) : undefined;
   const [loaded, setLoaded] = useState(false);
@@ -158,6 +160,18 @@ export function IllustratedImage({
           moving the frame. Requires the photo to have painted, so a seed with no photo never gets
           video: the illustrated fallback stays honest (030 §3). */}
       {clip && photo && <AmbientVideo id={seed} sources={clip} posterReady={loaded} priority={ambientPriority} />}
+
+      {/* AI images are always labelled, even on tiles too small for a credit line: a generated
+          bowl of porridge looks exactly like a photo, and people use it to judge what they'll eat. */}
+      {photo?.ai && (
+        <span
+          title={t("photo.aiLong")}
+          // Top-left: panels put their close button top-right, over the hero.
+          className="absolute left-1.5 top-1.5 rounded bg-black/55 px-1 py-px text-[10px] font-semibold leading-tight text-white/90"
+        >
+          {t("photo.ai")}
+        </span>
+      )}
 
       {(caption || (credit && photo?.credit)) && (
         <figcaption
