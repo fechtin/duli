@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef } from "react";
 import { animate, useMotionValue, useMotionTemplate, useTransform, type AnimationPlaybackControls } from "motion/react";
 import { springCamera } from "@/design/motion";
 import type { MapModel } from "./projection";
-import { boxOf, fitView, type Box, type Insets, type View } from "./fitView";
+import { boxOf, centreView, fillView, fitView, NO_INSETS, type Insets, type View } from "./fitView";
 
 interface Options {
   onZoomLevel?: (level: number) => void;
@@ -101,18 +101,6 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
     [k, x, y, stopAnim, reportLevel],
   );
 
-  const fitBox = useCallback(
-    (box: Box, pad: number, animated: boolean) => {
-      const { w, h } = size.current;
-      const bw = Math.max(1, box.x1 - box.x0);
-      const bh = Math.max(1, box.y1 - box.y0);
-      const { min, max } = limits();
-      const nk = clamp(Math.min(w / bw, h / bh) * pad, min, max);
-      goTo({ k: nk, x: w / 2 - nk * ((box.x0 + box.x1) / 2), y: h / 2 - nk * ((box.y0 + box.y1) / 2) }, animated);
-    },
-    [limits, goTo],
-  );
-
   /**
    * Frame map-space points inside the part of the container `insets` leave visible, no closer
    * than `maxRatio` × the overview (see `fitRatioFor`).
@@ -131,28 +119,34 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
   const fitAll = useCallback(
     (animated = true) => {
       if (!model) return;
-      fitBox({ x0: 0, y0: 0, x1: model.width, y1: model.height }, 0.95, animated);
+      const { w, h } = size.current;
+      const { min, max } = limits();
+      goTo(fillView({ x0: 0, y0: 0, x1: model.width, y1: model.height }, w, h, NO_INSETS, 0.95, min, max), animated);
     },
-    [model, fitBox],
+    [model, limits, goTo],
   );
 
+  /** Frame a map-space bbox (a province) in the part of the container `insets` leave visible. */
   const focusBox = useCallback(
-    (bbox: [number, number, number, number], animated = true) => {
-      fitBox({ x0: bbox[0], y0: bbox[1], x1: bbox[2], y1: bbox[3] }, 0.62, animated);
+    (bbox: [number, number, number, number], insets: Insets, animated = true) => {
+      const { w, h } = size.current;
+      const { min, max } = limits();
+      goTo(fillView({ x0: bbox[0], y0: bbox[1], x1: bbox[2], y1: bbox[3] }, w, h, insets, 0.62, min, max), animated);
     },
-    [fitBox],
+    [limits, goTo],
   );
 
   /**
-   * Center on a map-space point at `ratio × overview` zoom (Bible 005 §13 fly-to). `keepCloser`
-   * only pans when the camera is already closer than `ratio`.
+   * Center on a map-space point, in the part of the container `insets` leave visible, at
+   * `ratio x overview` zoom (Bible 005 §13 fly-to). `keepCloser` only pans when the camera is
+   * already closer than `ratio`.
    */
   const focusPoint = useCallback(
-    (px: number, py: number, ratio: number, animated = true, keepCloser = false) => {
+    (px: number, py: number, ratio: number, insets: Insets, animated = true, keepCloser = false) => {
       const { w, h } = size.current;
       const { min, max } = limits();
       const nk = clamp(Math.max(baseK.current * ratio, keepCloser ? k.get() : 0), min, max);
-      goTo({ k: nk, x: w / 2 - nk * px, y: h / 2 - nk * py }, animated);
+      goTo(centreView(px, py, nk, w, h, insets), animated);
     },
     [k, limits, goTo],
   );

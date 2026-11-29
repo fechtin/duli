@@ -7,7 +7,6 @@ import { useTripStore } from "@/lib/store/useTripStore";
 import { useContentStore } from "@/lib/store/useContentStore";
 import { useUIStore } from "@/lib/store/useUIStore";
 import type { TripPlan } from "@/lib/itinerary/types";
-import type { ScreenRect } from "@/lib/types";
 import { Chip } from "@/components/ui/Chip";
 import { IllustratedImage } from "@/components/ui/IllustratedImage";
 import { firstPhotoSeed } from "@/components/ui/IllustratedImage";
@@ -15,21 +14,6 @@ import { heroSeedFor } from "@/lib/media/gallery";
 import { HeroCredit } from "@/components/panel/primitives";
 import { DayTimeline } from "./DayTimeline";
 import { DayTab, StatTile, TripNotice } from "./primitives";
-
-/**
- * Viewport rect of the panel (desktop side panel or mobile sheet) holding `el`: its first
- * absolutely positioned ancestor. Measured from layout offsets, not getBoundingClientRect, because
- * on first open the panel is still sliding in and its transformed rect is not where it will rest.
- */
-function panelRect(el: HTMLElement | null): ScreenRect | undefined {
-  let p = el?.parentElement ?? null;
-  while (p && !/^(absolute|fixed)$/.test(getComputedStyle(p).position)) p = p.parentElement;
-  const base = p?.offsetParent?.getBoundingClientRect();
-  if (!p || !base) return undefined;
-  const left = base.left + p.offsetLeft;
-  const top = base.top + p.offsetTop;
-  return { left, top, right: left + p.offsetWidth, bottom: top + p.offsetHeight };
-}
 
 /**
  * The generated trip.
@@ -47,7 +31,6 @@ export function TripResult({ plan }: { plan: TripPlan }) {
   const requestFocus = useMapStore((s) => s.requestFocus);
   const destinations = useContentStore((s) => s.destinations);
   const tabsRef = useRef<HTMLDivElement>(null);
-  const rootRef = useRef<HTMLDivElement>(null);
 
   // Zustand v5: select raw state, derive with useMemo — a selector returning a fresh array loops.
   const pointsFor = useMemo(() => {
@@ -63,11 +46,11 @@ export function TripResult({ plan }: { plan: TripPlan }) {
     };
   }, [plan, destinations]);
 
-  // Frame whatever is selected, in the part of the map this panel leaves visible. Keyed on the
-  // day so re-selecting the same tab still refires.
+  // Frame whatever is selected (the map frames it in the part this panel leaves visible). Keyed
+  // on the day so re-selecting the same tab still refires.
   useEffect(() => {
     const points = activeDay === 0 ? pointsFor.all : (pointsFor.byDay[activeDay - 1] ?? []);
-    if (points.length) requestFocus({ kind: "bounds", points, avoid: panelRect(rootRef.current) });
+    if (points.length) requestFocus({ kind: "bounds", points });
   }, [activeDay, pointsFor, requestFocus]);
 
   // Keep the selected tab visible. The scroll margin keeps it above the mobile tab bar, which
@@ -87,7 +70,7 @@ export function TripResult({ plan }: { plan: TripPlan }) {
   );
 
   return (
-    <div ref={rootRef}>
+    <div>
       {/* Every other panel opens on a photo, and the mobile sheet's grab handle is styled white
           for exactly that — on a plain surface it would be invisible. */}
       <div className="relative">

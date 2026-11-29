@@ -6,7 +6,7 @@ import { useTripStore } from "@/lib/store/useTripStore";
 import { type MapModel } from "@/lib/map/projection";
 import { getMapModel } from "@/lib/map/mapModelCache";
 import { useCamera } from "@/lib/map/useCamera";
-import { addInsets, fitRatioFor, insetsFrom, NO_INSETS, STOP_FIT_PAD } from "@/lib/map/fitView";
+import { coveredInsets, fitRatioFor, PILL_FIT_PAD, STOP_FIT_PAD } from "@/lib/map/fitView";
 import { COAST_GLOW } from "@/lib/map/regionPalette";
 import { ProvinceLayer } from "./ProvinceLayer";
 import { useMapStore } from "@/lib/store/useMapStore";
@@ -97,6 +97,7 @@ export function MapEngine() {
   const selectProvince = useMapStore((s) => s.selectProvince);
   const selectDestination = useMapStore((s) => s.selectDestination);
   const requestFocus = useMapStore((s) => s.requestFocus);
+  const panelOpen = usePanelOpen();
 
   const cam = useCamera(model, { onZoomLevel: setZoomLevel });
   const invK = useTransform(cam.scale, (v) => 1 / v);
@@ -137,20 +138,20 @@ export function MapEngine() {
   useEffect(() => {
     if (!model) return;
     const tgt = focusRequest.target;
+    // Every target is framed in the part of the map the panel and the search bar leave visible.
+    const el = cam.containerRef.current;
+    const panelW = el ? parseFloat(getComputedStyle(el).getPropertyValue("--panel-w")) || 0 : 0;
+    const insets = coveredInsets(cam.size.current.w, cam.size.current.h, panelOpen, panelW);
     if (tgt.kind === "reset") cam.fitAll();
     else if (tgt.kind === "province") {
       const shape = model.provinces.find((p) => p.slug === tgt.slug);
-      if (shape) cam.focusBox(shape.bbox);
+      if (shape) cam.focusBox(shape.bbox, insets);
     } else if (tgt.kind === "point") {
       const [px, py] = model.project([tgt.lng, tgt.lat]);
-      cam.focusPoint(px, py, tgt.zoom, true, tgt.keepCloser);
+      cam.focusPoint(px, py, tgt.zoom, insets, true, tgt.keepCloser);
     } else if (tgt.kind === "bounds") {
       const pts = tgt.points.map((p) => model.project(p));
-      const box = cam.containerRef.current?.getBoundingClientRect();
-      const covered = box && tgt.avoid ? insetsFrom(box, tgt.avoid) : NO_INSETS;
-      // Below md the search bar floats over the top of the map (MobileTopBar, ~72px with its fade).
-      const furniture = { ...NO_INSETS, top: (box?.width ?? 1e4) < 768 ? 72 : 0 };
-      cam.fitPoints(pts, addInsets(covered, furniture), STOP_FIT_PAD, fitRatioFor(pts));
+      cam.fitPoints(pts, insets, tgt.names === "centred" ? PILL_FIT_PAD : STOP_FIT_PAD, fitRatioFor(pts));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusRequest.nonce, model]);
@@ -205,7 +206,6 @@ export function MapEngine() {
   const hiddenMapLayers = useUIStore((s) => s.hiddenMapLayers);
   // Vietnam's 34 provinces of 2025 unless the traveller asked for the old 63 (MapLayerFilter).
   const mergedEra = useUIStore((s) => s.mapEra) === "2025" && country === "vn";
-  const panelOpen = usePanelOpen();
 
   const tripLegs = useMemo<DayLegs[]>(() => {
     if (!model || !tripPlan) return [];
@@ -457,7 +457,7 @@ export function MapEngine() {
 
         {/* Region labels at the overview, kept out from under the control column. */}
         {!showProvinceLabels && (
-          <RegionLabels labels={regionLabels} places={projectedDestinations} invK={invK} cam={cam} containerRef={cam.containerRef} controlsRef={controlsRef} hintRef={hintRef} />
+          <RegionLabels labels={regionLabels} places={projectedDestinations} pills={projectedRestaurants} invK={invK} cam={cam} containerRef={cam.containerRef} controlsRef={controlsRef} hintRef={hintRef} />
         )}
 
         {/* Province labels (mid zoom, culled to viewport), yielding to every marker. */}
@@ -522,7 +522,7 @@ export function MapEngine() {
           .map((r) => (
             <Label key={`rest-${r.id}`} x={r.x} y={r.y} invK={invK} z={26}>
               <button
-                aria-label={r.name}
+                aria-label={r.name} data-map-pill={r.id}
                 onClick={(e) => {
                   e.stopPropagation();
                   if (down.current?.moved) return;

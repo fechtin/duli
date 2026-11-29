@@ -45,6 +45,9 @@ export const useFoodStore = create<FoodState>((set, get) => ({
         return;
       }
       set({ dish: d, loading: false });
+      // The restaurants are the dish's map layer: frame them above the panel that just opened.
+      const points = d.restaurants.map((r) => [r.lng, r.lat] as [number, number]);
+      if (points.length) useMapStore.getState().requestFocus({ kind: "bounds", points, names: "centred" });
     });
   },
 
@@ -61,7 +64,7 @@ export const useFoodStore = create<FoodState>((set, get) => ({
    * `/{cc}/food?dish=x` lost its dish. A caller that means "index, no dish" says so itself.
    */
   openList: () => {
-    useMapStore.getState().reset();
+    useMapStore.getState().clearSelection();
     set({ listOpen: true });
   },
   closeList: () => set({ listOpen: false }),

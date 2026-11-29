@@ -5,6 +5,7 @@ import { useIsDesktop } from "@/lib/utils/useMediaQuery";
 import { panelTransition } from "@/design/motion";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils/cn";
+import { SHEET_PEEK } from "@/lib/map/fitView";
 
 interface Props {
   open: boolean;
@@ -100,10 +101,9 @@ export function ResponsivePanel({ open, onClose, children, contentKey }: Props) 
           </AnimatePresence>
           <motion.div
             key="sheet"
-            className={cn(
-              "absolute inset-x-0 bottom-0 z-30 flex flex-col overflow-hidden rounded-t-[var(--radius-sheet)] border-t border-border bg-surface shadow-[var(--shadow-e3)] transition-[max-height] duration-300 ease-out",
-              full ? "max-h-[88%]" : "max-h-[55%]",
-            )}
+            className="absolute inset-x-0 bottom-0 z-30 flex flex-col overflow-hidden rounded-t-[var(--radius-sheet)] border-t border-border bg-surface shadow-[var(--shadow-e3)] transition-[max-height] duration-300 ease-out"
+            // The peek is shared with the map, which frames every focus target above it.
+            style={{ maxHeight: full ? "88%" : `${SHEET_PEEK * 100}%` }}
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}

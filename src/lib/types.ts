@@ -292,20 +292,13 @@ export type FocusTarget =
    */
   | { kind: "point"; lng: number; lat: number; zoom: number; keepCloser?: boolean }
   /**
-   * Frame an arbitrary set of points — a trip day, or a whole route. Carries lng/lat rather than
-   * map pixels so the store stays ignorant of the projection. `avoid` is the viewport rect of
-   * whatever covers the map (the panel or sheet that asked): the points are framed in the part of
-   * the map left visible.
+   * Frame an arbitrary set of points — a trip day, a whole route, a dish's restaurants. Carries
+   * lng/lat rather than map pixels so the store stays ignorant of the projection. Like every
+   * target it is framed in the part of the map the panel leaves visible (`coveredInsets`).
+   * `names` says where each point's name pill hangs: to the right of a trip stop's disc (default),
+   * or centred on the point (a restaurant pill).
    */
-  | { kind: "bounds"; points: [number, number][]; avoid?: ScreenRect };
-
-/** A rectangle in viewport (client) px. */
-export interface ScreenRect {
-  left: number;
-  top: number;
-  right: number;
-  bottom: number;
-}
+  | { kind: "bounds"; points: [number, number][]; names?: "right" | "centred" };
 
 // ── Food Explorer (Bible 026) ─────────────────────────────────
 export type DishTag =

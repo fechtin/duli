@@ -26,6 +26,7 @@ interface MapState {
   setZoomLevel: (z: number) => void;
   requestFocus: (target: FocusTarget) => void;
   reset: () => void;
+  clearSelection: () => void;
 }
 
 /**
@@ -86,5 +87,18 @@ export const useMapStore = create<MapState>((set, get) => ({
   reset: () => {
     set({ selectedProvince: null, selectedDestination: null, hovered: null });
     get().requestFocus({ kind: "reset" });
+  },
+
+  /**
+   * Drop the map selection, returning the camera to the overview only when it was framing one.
+   *
+   * `useUrlSync` re-applies an unchanged URL once content is ready. On `/{cc}/food/{dish}` an
+   * unconditional `reset()` there threw away the framing of the dish's restaurants, which lands
+   * in between whenever the dish loads first.
+   */
+  clearSelection: () => {
+    const { selectedProvince, selectedDestination } = get();
+    if (selectedProvince || selectedDestination) get().reset();
+    else set({ hovered: null });
   },
 }));

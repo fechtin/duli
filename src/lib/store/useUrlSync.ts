@@ -147,7 +147,7 @@ export function useUrlSync() {
     else food.closeList();
 
     if (foodIndex) {
-      map.reset();
+      // `openList` above cleared the selection. The camera stays: an open dish frames its own.
     } else if (urlSection === "map" || urlSection === "trips") {
       // Order matters: a province selection would itself switch the section to "map".
       map.reset();

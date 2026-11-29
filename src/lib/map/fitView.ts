@@ -4,8 +4,6 @@
 // centre of the container is not the centre of what the reader can see. Framing therefore happens
 // in a FRAME: the container minus the insets of whatever covers it.
 
-import type { ScreenRect } from "@/lib/types";
-
 export interface Insets {
   top: number;
   right: number;
@@ -28,27 +26,24 @@ export interface View {
 
 export const NO_INSETS: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
 
+/** Share of the stage the mobile sheet covers when it opens: ResponsivePanel's peek height. */
+export const SHEET_PEEK = 0.55;
+/** Below this stage width the panel is a bottom sheet (Tailwind `md`), and a search bar floats on top. */
+const SHEET_BELOW = 768;
+/** The floating mobile search bar (MobileTopBar), with its fade. */
+const MOBILE_TOP_BAR = 72;
+
 /**
- * How much of `container` the docked panel `cover` hides, as an inset from ONE edge.
+ * The part of a `w x h` map stage that screen furniture hides: THE referee for what the reader can
+ * see, used by every camera framing request.
  *
- * A panel is docked to an edge (the side panel to the right, the sheet to the bottom), so the
- * inset is taken from the edge that leaves the most map visible. Both rects in the same space.
+ * The panel counts at its resting size: the desktop side panel at `panelW`, the mobile sheet at its
+ * peek. The sheet opens there for every new panel, and expanding it is the reader choosing to read
+ * rather than look, so the camera never re-frames for it.
  */
-export function insetsFrom(container: ScreenRect, cover: ScreenRect): Insets {
-  const l = Math.max(container.left, cover.left);
-  const r = Math.min(container.right, cover.right);
-  const t = Math.max(container.top, cover.top);
-  const b = Math.min(container.bottom, cover.bottom);
-  if (r <= l || b <= t) return NO_INSETS;
-  const W = container.right - container.left;
-  const H = container.bottom - container.top;
-  const options: [Insets, number][] = [
-    [{ ...NO_INSETS, right: container.right - l }, (l - container.left) * H],
-    [{ ...NO_INSETS, left: r - container.left }, (container.right - r) * H],
-    [{ ...NO_INSETS, bottom: container.bottom - t }, (t - container.top) * W],
-    [{ ...NO_INSETS, top: b - container.top }, (container.bottom - b) * W],
-  ];
-  return options.reduce((best, o) => (o[1] > best[1] ? o : best))[0];
+export function coveredInsets(w: number, h: number, panelOpen: boolean, panelW: number): Insets {
+  if (w < SHEET_BELOW) return { ...NO_INSETS, top: MOBILE_TOP_BAR, bottom: panelOpen ? Math.round(h * SHEET_PEEK) : 0 };
+  return { ...NO_INSETS, right: panelOpen ? panelW : 0 };
 }
 
 export const addInsets = (a: Insets, b: Insets): Insets => ({
@@ -77,18 +72,40 @@ export interface FitOptions {
   maxK: number;
 }
 
+/** The visible frame of a `w x h` container under `insets`; never thinner than MIN_FRAME a side. */
+function frameOf(w: number, h: number, insets: Insets) {
+  const fx0 = insets.left;
+  const fy0 = insets.top;
+  const fx1 = Math.max(fx0, w - insets.right);
+  const fy1 = Math.max(fy0, h - insets.bottom);
+  return { fx0, fy0, fx1, fy1, fw: Math.max(MIN_FRAME, fx1 - fx0), fh: Math.max(MIN_FRAME, fy1 - fy0) };
+}
+
+/** The camera at scale `k` that puts map-space point (`px`,`py`) at the centre of the visible frame. */
+export function centreView(px: number, py: number, k: number, w: number, h: number, insets: Insets): View {
+  const { fx0, fy0, fx1, fy1 } = frameOf(w, h, insets);
+  return { k, x: (fx0 + fx1) / 2 - k * px, y: (fy0 + fy1) / 2 - k * py };
+}
+
+/**
+ * The camera that shows map-space `box` filling `fill` of the visible frame's tighter side, centred
+ * in it (a province: 0.62 leaves its neighbours as context).
+ */
+export function fillView(box: Box, w: number, h: number, insets: Insets, fill: number, minK: number, maxK: number): View {
+  const { fw, fh } = frameOf(w, h, insets);
+  const bw = Math.max(1, box.x1 - box.x0);
+  const bh = Math.max(1, box.y1 - box.y0);
+  const k = Math.max(minK, Math.min(maxK, Math.min(fw / bw, fh / bh) * fill));
+  return centreView((box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2, k, w, h, insets);
+}
+
 /**
  * The camera (scale `k`, translate `x`,`y`) that fits map-space `box` inside the part of a
  * `w × h` container left by `insets`, centred in that part. A zero-size box (one stop) lands at
  * `maxK`, which is why the caller's `maxK` is the only thing between a one-stop day and street level.
  */
 export function fitView(box: Box, w: number, h: number, insets: Insets, { pad, minK, maxK }: FitOptions): View {
-  const fx0 = insets.left;
-  const fy0 = insets.top;
-  const fx1 = Math.max(fx0, w - insets.right);
-  const fy1 = Math.max(fy0, h - insets.bottom);
-  const fw = Math.max(MIN_FRAME, fx1 - fx0);
-  const fh = Math.max(MIN_FRAME, fy1 - fy0);
+  const { fx0, fy0, fx1, fy1, fw, fh } = frameOf(w, h, insets);
   // Padding gives way in a narrow frame: at most a quarter of the frame on each side.
   const px = Math.min(pad.left + pad.right, fw / 2);
   const py = Math.min(pad.top + pad.bottom, fh / 2);
@@ -121,3 +138,6 @@ export const fitRatioFor = (points: readonly (readonly [number, number])[]): num
 
 /** Room around framed trip stops: each name hangs up to ~130 px to the right of its disc. */
 export const STOP_FIT_PAD: Insets = { top: 56, right: 150, bottom: 56, left: 56 };
+
+/** Room around framed restaurant pills: centred on their point, up to ~160 px wide. */
+export const PILL_FIT_PAD: Insets = { top: 40, right: 90, bottom: 40, left: 90 };

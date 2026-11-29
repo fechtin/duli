@@ -15,6 +15,11 @@ interface Props {
   labels: { id: string; name: string; cx: number; cy: number }[];
   /** Destinations in map space: the ones with a live glow are spots a name should not cover. */
   places: readonly { id: string; x: number; y: number }[];
+  /**
+   * Name pills on the map (a dish's restaurants) in map space, rendered with `data-map-pill={id}`.
+   * A region name never covers one: the pill is what the reader opened the map for.
+   */
+  pills: readonly { id: string; x: number; y: number }[];
   invK: MotionValue<number>;
   cam: Camera;
   /** The map container: label and controls rectangles are measured relative to it. */
@@ -38,11 +43,11 @@ interface Slot {
  * overview their names are wider than the regions they name: on a phone "VUNG THU DO SEOUL" ran
  * into "GANGWON" and "HONAM (JEOLLA)" into the Busan name. So all names are placed together, in
  * screen space, on every camera move (labelCollision.placeAround): each steps a little away from
- * its centroid until it clears the names already placed, the control column and the hint, preferring spots
- * that leave the live place glows uncovered; a name with nowhere to go is hidden. Placement writes
- * motion values directly, without a React render.
+ * its centroid until it clears the names already placed, the control column, the hint and any
+ * restaurant pill, preferring spots that leave the live place glows uncovered; a name with nowhere
+ * to go is hidden. Placement writes motion values directly, without a React render.
  */
-export function RegionLabels({ labels, places, invK, cam, containerRef, controlsRef, hintRef }: Props) {
+export function RegionLabels({ labels, places, pills, invK, cam, containerRef, controlsRef, hintRef }: Props) {
   const heartbeats = useLivingStore((s) => s.heartbeats);
   const glows = useMemo(() => places.filter((p) => heartbeatGlow(heartbeats[p.id])), [places, heartbeats]);
   const els = useRef(new Map<string, HTMLSpanElement>());
@@ -78,9 +83,19 @@ export function RegionLabels({ labels, places, invK, cam, containerRef, controls
         // Longest names first: they have the fewest spots that fit, the short ones move around them.
         return [{ id: r.id, x: ox + r.cx * k, y: oy + r.cy * k, w, h: el.offsetHeight, priority: w }];
       });
+      // Pills are counter-scaled, so their layout size is their screen size; the centre comes from
+      // the camera rather than a measured rect, which may still be a frame behind it.
+      const pillAt = new Map(pills.map((p) => [p.id, p]));
+      const pillRects = [...(containerRef.current?.querySelectorAll<HTMLElement>("[data-map-pill]") ?? [])].flatMap((el) => {
+        const p = pillAt.get(el.dataset.mapPill ?? "");
+        if (!p) return [];
+        const cx = ox + p.x * k;
+        const cy = oy + p.y * k;
+        return [{ x0: cx - el.offsetWidth / 2, y0: cy - el.offsetHeight / 2, x1: cx + el.offsetWidth / 2, y1: cy + el.offsetHeight / 2 }];
+      });
       const placed = placeAround(items, {
         obstacles: ctl ? [rel(ctl)] : [],
-        blocked: hint ? [rel(hint)] : [],
+        blocked: [...(hint ? [rel(hint)] : []), ...pillRects],
         points: glows.map((p) => ({ x: ox + p.x * k, y: oy + p.y * k })),
       });
       for (const [id, p] of placed) {
@@ -106,7 +121,7 @@ export function RegionLabels({ labels, places, invK, cam, containerRef, controls
       if (raf) cancelAnimationFrame(raf);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cam.x, cam.y, cam.scale, containerRef, controlsRef, hintRef, labels, glows]);
+  }, [cam.x, cam.y, cam.scale, containerRef, controlsRef, hintRef, labels, glows, pills]);
 
   return labels.map((r) => {
     const s = slotFor(r.id);

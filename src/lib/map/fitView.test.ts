@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addInsets, boxOf, fitRatioFor, fitView, insetsFrom, NO_INSETS } from "./fitView";
+import { addInsets, boxOf, centreView, coveredInsets, fillView, fitRatioFor, fitView, NO_INSETS, SHEET_PEEK } from "./fitView";
 
 const PAD = { top: 10, right: 10, bottom: 10, left: 10 };
 const opts = { pad: PAD, minK: 0.1, maxK: 1000 };
@@ -7,24 +7,42 @@ const opts = { pad: PAD, minK: 0.1, maxK: 1000 };
 /** Screen position of a map point under a view. */
 const at = (v: { k: number; x: number; y: number }, [x, y]: [number, number]) => [v.x + v.k * x, v.y + v.k * y];
 
-describe("insetsFrom", () => {
-  const container = { left: 0, top: 64, right: 1440, bottom: 900 };
-
-  it("reads a right-docked side panel as a right inset", () => {
-    expect(insetsFrom(container, { left: 1040, top: 64, right: 1440, bottom: 900 })).toEqual({ ...NO_INSETS, right: 400 });
+describe("coveredInsets", () => {
+  it("hides the desktop side panel at its width", () => {
+    expect(coveredInsets(1440, 836, true, 400)).toEqual({ ...NO_INSETS, right: 400 });
+    expect(coveredInsets(1440, 836, false, 400)).toEqual(NO_INSETS);
   });
 
-  it("reads a bottom sheet as a bottom inset", () => {
-    const phone = { left: 0, top: 0, right: 390, bottom: 844 };
-    expect(insetsFrom(phone, { left: 0, top: 101, right: 390, bottom: 844 })).toEqual({ ...NO_INSETS, bottom: 743 });
-  });
-
-  it("ignores a cover that does not overlap the map", () => {
-    expect(insetsFrom(container, { left: 0, top: 0, right: 1440, bottom: 64 })).toEqual(NO_INSETS);
+  it("hides the mobile search bar always, and the sheet at its peek while a panel is open", () => {
+    expect(coveredInsets(390, 844, false, 400)).toEqual({ ...NO_INSETS, top: 72 });
+    expect(coveredInsets(390, 844, true, 400)).toEqual({ ...NO_INSETS, top: 72, bottom: Math.round(844 * SHEET_PEEK) });
   });
 
   it("adds up", () => {
     expect(addInsets({ ...NO_INSETS, top: 72 }, { ...NO_INSETS, bottom: 10 })).toEqual({ ...NO_INSETS, top: 72, bottom: 10 });
+  });
+});
+
+describe("centreView / fillView", () => {
+  const phone = { ...NO_INSETS, top: 72, bottom: 464 };
+
+  it("puts a point at the centre of the visible frame, not of the container", () => {
+    const v = centreView(100, 50, 3, 390, 844, phone);
+    expect(at(v, [100, 50])).toEqual([195, (72 + 380) / 2]);
+  });
+
+  it("fills the tighter side of the visible frame and centres the box in it", () => {
+    const v = fillView({ x0: 0, y0: 0, x1: 100, y1: 100 }, 390, 844, phone, 0.62, 0.1, 1000);
+    expect(v.k).toBeCloseTo((308 * 0.62) / 100);
+    expect(at(v, [50, 50])[1]).toBeCloseTo(226);
+    const [, top] = at(v, [0, 0]);
+    const [, bottom] = at(v, [100, 100]);
+    expect(top).toBeGreaterThan(72);
+    expect(bottom).toBeLessThan(380);
+  });
+
+  it("clamps to the camera's limits", () => {
+    expect(fillView({ x0: 0, y0: 0, x1: 1, y1: 1 }, 390, 844, NO_INSETS, 1, 0.1, 50).k).toBe(50);
   });
 });
 
