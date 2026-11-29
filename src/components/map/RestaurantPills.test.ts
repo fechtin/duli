@@ -19,19 +19,21 @@ describe("layoutPills", () => {
     expect(Math.hypot(p.x - q.x, p.y - q.y)).toBeGreaterThanOrEqual(30);
   });
 
-  it("keeps the name of the first-ranked of two colliding restaurants; the other keeps its disc", () => {
-    // b's disc sits where a's name would run.
+  it("hangs a name whose own side is taken on the other side of its disc", () => {
+    // b's disc sits where a's name would run: a's name goes left instead.
     const l = layoutPills([pill("a", 0, 0), pill("b", 60, 0)], 1);
-    expect(l.named.has("a")).toBe(false);
-    expect(l.named.has("b")).toBe(true);
+    expect(l.named).toEqual(new Map([["a", true], ["b", false]]));
+    // b just below a: the first-ranked keeps its side, b's name hangs left, clear of a's.
     const l2 = layoutPills([pill("a", 0, 0), pill("b", 0, 36)], 1);
-    expect(l2.named).toEqual(new Map([["a", false]]));
+    expect(l2.named).toEqual(new Map([["a", false], ["b", true]]));
     expect(l2.obstacles.some((o) => o.id === "rd:b")).toBe(true);
   });
 
   it("yields only to a fixed obstacle (the selected place)", () => {
     const sel = { id: "m:sel", x: 80, y: 0, w: 60, h: 30, priority: 0 };
-    expect(layoutPills([pill("a", 0, 0)], 1, [sel]).named.has("a")).toBe(false);
+    expect(layoutPills([pill("a", 0, 0)], 1, [sel]).named).toEqual(new Map([["a", true]]));
+    const both = [sel, { ...sel, id: "m:sel2", x: -80 }];
+    expect(layoutPills([pill("a", 0, 0)], 1, both).named.has("a")).toBe(false);
     expect(layoutPills([pill("a", 0, 0)], 1).named.has("a")).toBe(true);
   });
 
@@ -43,8 +45,8 @@ describe("layoutPills", () => {
   });
 
   it("places by zoom: pills that collide far out separate closer in", () => {
-    const pills = [pill("a", 0, 0), pill("b", 1, 0.2)];
-    expect(layoutPills(pills, 10).named.size).toBe(1);
-    expect(layoutPills(pills, 400).named.size).toBe(2);
+    const pills = [pill("a", 0, 0), pill("b", 1, 0), pill("c", 2, 0)];
+    expect(layoutPills(pills, 10).named.size).toBe(2);
+    expect(layoutPills(pills, 400).named.size).toBe(3);
   });
 });

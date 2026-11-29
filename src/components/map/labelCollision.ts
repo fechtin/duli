@@ -41,8 +41,9 @@ const GAP = 2;
  *
  * `frame` is the part of the map the reader can see, in MAP units (the stage minus `coveredInsets`):
  * a name must lie wholly inside it, or it would run under the side panel, the sheet, the search bar
- * or off the screen. A `flip` name that crosses it tries the other side of its disc first. Labels
- * of `Infinity` priority are fixed obstacles (discs, the selected place) and are never bounded.
+ * or off the screen. A `flip` name that crosses it, or that would touch a label already kept, hangs
+ * on the other side of its disc instead. Labels of `Infinity` priority are fixed obstacles (discs,
+ * the selected place) and are never bounded.
  * The frame and the anchors are both scaled by `k`, so a camera scale a few percent off the real
  * one moves a name relative to an edge by a few percent of its distance from it.
  *
@@ -65,18 +66,18 @@ export function placeLabelSides(items: readonly LabelCandidate[], k: number, fra
       shown.set(it.id, false);
       continue;
     }
-    let r = rectOf(it, it.ox ?? 0);
-    let flipped = false;
-    if (bounds && !inside(r, bounds)) {
-      if (!it.flip || !it.ox) continue;
-      r = rectOf(it, -it.ox);
-      flipped = true;
-      if (!inside(r, bounds)) continue;
+    // Its own side first; a flippable name whose own side crosses the frame or is taken tries
+    // the other.
+    const sides = it.flip && it.ox ? [false, true] : [false];
+    for (const flipped of sides) {
+      const r = rectOf(it, flipped ? -it.ox! : (it.ox ?? 0));
+      if (bounds && !inside(r, bounds)) continue;
+      const padded = pad(r);
+      if (kept.some((o) => overlaps(o, padded))) continue;
+      kept.push(padded);
+      shown.set(it.id, flipped);
+      break;
     }
-    const padded = pad(r);
-    if (kept.some((o) => overlaps(o, padded))) continue;
-    kept.push(padded);
-    shown.set(it.id, flipped);
   }
   return shown;
 }

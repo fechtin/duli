@@ -12,15 +12,18 @@ describe("placeStopNames", () => {
 
   it("never lets a name cover another stop's disc", () => {
     // b's disc sits 40px right of a, inside where a's name would run; b's own name has room.
+    // a's name hangs left of its disc instead.
     const shown = placeStopNames([stop("a", 1, 0, 0), stop("b", 2, 40, 0)], 1, null);
-    expect(shown.has("a")).toBe(false);
-    expect(shown.has("b")).toBe(true);
+    expect(shown).toEqual(new Map([["a", true], ["b", false]]));
+    // With a disc on both sides, a keeps only its disc.
+    const boxed = placeStopNames([stop("a", 1, 0, 0), stop("b", 2, 40, 0), stop("c", 3, -40, 0)], 1, null);
+    expect(boxed.has("a")).toBe(false);
   });
 
   it("names two close stops once neither name reaches the other's disc", () => {
-    // b just below and right of a sits in a's name; moved left and down, both fit.
+    // b just below and right of a sits in a's name, which hangs left; moved apart, both hang right.
     const shown = placeStopNames([stop("a", 1, 0, 0), stop("b", 2, 30, 30)], 1, null);
-    expect(shown.has("a")).toBe(false);
+    expect(shown.get("a")).toBe(true);
     const apart = placeStopNames([stop("a", 1, 0, 0), stop("b", 2, -200, 31)], 1, null);
     expect([...apart.keys()].sort()).toEqual(["a", "b"]);
   });

@@ -4,7 +4,7 @@ import { tripDayColor } from "@/lib/map/tripPalette";
 import { StopLabel } from "@/components/trip/primitives";
 import { cn } from "@/lib/utils/cn";
 import { Label } from "./MapLabel";
-import { fanOut } from "@/lib/map/fanOut";
+import { FAN_DIST, fanOut } from "@/lib/map/fanOut";
 import { placeLabelSides, type LabelCandidate, type Rect } from "./labelCollision";
 import { textWidth } from "./labelMetrics";
 
@@ -32,11 +32,10 @@ const nameWidth = (b: TripBadge) => Math.min(112, textWidth(b.name, "600 11px"))
 
 /**
  * The day's discs are fixed obstacles (a name must never hide a stop), then names go in visiting
- * order; a name that would touch a disc or a name already placed is left out. The selected stop
- * always keeps its name, as the selected place does. A name that would cross `frame` (the part of
- * the map left visible) hangs to the left of its disc instead, or is left out when that crosses it
- * too. Returns the named stops, each mapped to whether its name hangs left. Pure apart from the
- * cached text metrics.
+ * order; a name that would touch a disc or a name already placed, or cross `frame` (the part of
+ * the map left visible), hangs to the left of its disc instead, and is left out when that side
+ * fails too. The selected stop always keeps its name, as the selected place does. Returns the
+ * named stops, each mapped to whether its name hangs left. Pure apart from the cached text metrics.
  */
 export function placeStopNames(day: readonly TripBadge[], k: number, selectedId: string | null, frame: Rect | null = null): Map<string, boolean> {
   const discs: LabelCandidate[] = day.map((b) => ({ id: `disc:${b.id}`, x: b.x, y: b.y, w: discWidth(b) + 4, h: DISC + 4, priority: Infinity }));
@@ -62,9 +61,6 @@ interface Props {
   invK: MotionValue<number>;
   onSelect: (b: TripBadge) => void;
 }
-
-/** Discs closer than this (screen px, centre to centre) are fanned out: a "1.2" disc is ~30 wide. */
-const FAN_DIST = 36;
 
 /**
  * Where each stop's disc is drawn: the stops of the active day (every stop, on the whole route)
@@ -116,6 +112,21 @@ export function TripStopBadges({ badges, activeDay, dark, labelK, frame, selecte
     const showName = inDay && named.has(b.id);
     const left = showName && named.get(b.id);
     const c = tripDayColor(b.day - 1, dark);
+    // Another day's stop, while one day is selected: a plain dot at the stop, under everything of
+    // the selected day. Drawn as a full numbered disc it stacked with its own day's discs on top of
+    // and around the selected stops (it is never fanned, never an obstacle for their names), and
+    // in a city with stops on several days that pile was the loudest thing on the map.
+    if (!onDay) {
+      return (
+        <Label key={`trip-${b.id}`} x={b.x} y={b.y} invK={invK} z={18}>
+          <span
+            aria-hidden
+            className="pointer-events-none block h-2 w-2 rounded-full opacity-70"
+            style={{ background: c.line, boxShadow: "0 0 0 1.5px var(--color-surface)" }}
+          />
+        </Label>
+      );
+    }
     const disc = (
       <span
         className="grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-[11px] font-bold"
@@ -130,7 +141,7 @@ export function TripStopBadges({ badges, activeDay, dark, labelK, frame, selecte
         x={b.x}
         y={b.y}
         invK={invK}
-        z={showName ? 28 : onDay ? 27 : 22}
+        z={showName ? 28 : 27}
         className={inDay ? "hover:!z-[29] focus-within:!z-[29]" : undefined}
       >
         {/* An invisible copy of the disc sizes the box the Label centres on the stop; the button
@@ -160,9 +171,7 @@ export function TripStopBadges({ badges, activeDay, dark, labelK, frame, selecte
                 ? cn("gap-1.5 border-border bg-surface/95 shadow-[var(--shadow-e2)] backdrop-blur", left ? "pl-2.5" : "pr-2.5")
                 : inDay
                   ? "border-transparent hover:gap-1.5 hover:border-border hover:bg-surface/95 hover:pr-2.5 focus-visible:gap-1.5 focus-visible:border-border focus-visible:bg-surface/95 focus-visible:pr-2.5"
-                  : onDay
-                    ? "border-transparent"
-                    : "border-transparent opacity-45",
+                  : "border-transparent",
             )}
           >
             {disc}

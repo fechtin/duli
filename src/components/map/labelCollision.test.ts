@@ -70,6 +70,13 @@ describe("placeLabelSides within the visible frame", () => {
     expect(placeLabelSides([{ ...name, flip: false }], 2, frame).has("n")).toBe(false);
   });
 
+  it("hangs a flippable name on the other side when its own side is taken", () => {
+    const name = { id: "n", x: 300, y: 200, w: 100, h: 24, ox: 70, priority: 1, flip: true };
+    const rightDisc = { id: "d", x: 335, y: 200, w: 28, h: 28, priority: Infinity };
+    expect(placeLabelSides([rightDisc, name], 2, frame).get("n")).toBe(true);
+    expect(placeLabelSides([rightDisc, { ...name, flip: false }], 2, frame).has("n")).toBe(false);
+  });
+
   it("collapses a name when neither side fits, or the free side is taken", () => {
     const wide = { id: "w", x: 500, y: 200, w: 1200, h: 24, ox: 610, priority: 1, flip: true };
     expect(placeLabelSides([wide], 2, frame).has("w")).toBe(false);
