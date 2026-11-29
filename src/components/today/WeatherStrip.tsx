@@ -35,7 +35,21 @@ export function WeatherStrip({ country }: { country: CountryCode }) {
   if (!rows.length) return null;
 
   return (
-    <FeedSection title={t("today.weather")}>
+    <FeedSection
+      title={t("today.weather")}
+      aside={
+        // CC BY 4.0 asks for the credit; it belongs next to the numbers it covers, not in a footer.
+        <a
+          href="https://open-meteo.com/"
+          target="_blank"
+          rel="noopener"
+          title={t("footer.weatherCredits")}
+          className="shrink-0 text-xs text-faint transition-colors hover:text-muted"
+        >
+          Open-Meteo
+        </a>
+      }
+    >
       {/* One compact row: it is context for the page, not its subject. Five even columns on a
           desktop (a 2-column grid left an orphan tile and out-weighed the photos), a swipe row on
           a phone. */}

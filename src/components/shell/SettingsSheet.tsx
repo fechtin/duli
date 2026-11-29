@@ -159,6 +159,14 @@ export function SettingsSheet() {
                 })}
               </div>
             </div>
+
+            {/* Source notes — moved off the page footers, where they read as legal small print.
+                Each photo still carries its own author and licence; weather is credited beside
+                the weather. */}
+            <div className="flex flex-col gap-1 border-t border-[var(--sb-border)] px-5 pb-5 pt-4 text-[11px] leading-relaxed text-[color:var(--sb-text-faint)]">
+              <p>{t("footer.photoCredits")}</p>
+              <p>{t("footer.weatherCredits")}</p>
+            </div>
           </motion.div>
         </motion.div>
       )}
