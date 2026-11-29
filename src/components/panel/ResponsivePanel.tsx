@@ -82,7 +82,12 @@ export function ResponsivePanel({ open, onClose, children, contentKey }: Props) 
             <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center pt-2.5">
               <span className="h-1.5 w-10 rounded-full bg-white/70 shadow-[0_1px_3px_rgba(0,0,0,0.45)]" />
             </div>
-            <div key={contentKey} className="no-scrollbar overflow-y-auto overscroll-contain pb-safe">
+            {/* The tab bar floats above the sheet (049) — it is the app's primary navigation, so a
+                panel may never cover it. The bottom padding clears it: bar (68px) + its lift. */}
+            <div
+              key={contentKey}
+              className="no-scrollbar overflow-y-auto overscroll-contain pb-[calc(max(0.75rem,env(safe-area-inset-bottom))+5rem)]"
+            >
               {children}
             </div>
           </motion.div>

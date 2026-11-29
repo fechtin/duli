@@ -5,7 +5,6 @@ import { fetchDishes } from "@/lib/api/food";
 import { useAsync } from "@/lib/utils/useAsync";
 import { useCountryStore } from "@/lib/store/useCountryStore";
 import { useFoodStore } from "@/lib/store/useFoodStore";
-import { useUIStore } from "@/lib/store/useUIStore";
 import { useI18n, useT } from "@/lib/i18n";
 import { useCountryName } from "@/lib/country/useCountryName";
 import { AppLink } from "@/components/ui/AppLink";
@@ -30,7 +29,6 @@ export function FoodListPanel() {
   const country = useCountryStore((s) => s.country);
   const { country: countryName } = useCountryName();
   const openDish = useFoodStore((s) => s.openDish);
-  const closeMobile = useUIStore((s) => s.setSidebarMobileOpen);
 
   const { data: dishes, loading } = useAsync(() => fetchDishes(locale, country), [locale, country]);
 
@@ -48,10 +46,7 @@ export function FoodListPanel() {
     );
   }
 
-  const open = (id: string) => {
-    openDish(id);
-    closeMobile(false);
-  };
+  const open = (id: string) => openDish(id);
 
   return (
     <div className="px-5 pb-8 pt-6">

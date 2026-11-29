@@ -7,6 +7,7 @@ import { useCountryStore } from "@/lib/store/useCountryStore";
 import { countryLabel } from "@/lib/country";
 import { getProvinceMeta } from "@/lib/api/content";
 import { useFoodStore } from "@/lib/store/useFoodStore";
+import { useSectionStore } from "@/lib/store/useSectionStore";
 import { alternatesOf, DEFAULT_LOCALE, HREFLANG, splitLocale, withLocale } from "./urls";
 
 // Dynamic document head + JSON-LD per selection (Bible 004 §10 SEO).
@@ -79,6 +80,7 @@ export function useDocumentMeta() {
   const openDishId = useFoodStore((s) => s.openDishId);
   const dish = useFoodStore((s) => s.dish);
   const foodListOpen = useFoodStore((s) => s.listOpen);
+  const section = useSectionStore((s) => s.section);
 
   // The cuisine index names its own size, and only the dish list knows it. `fetchDishes` is
   // cached per country+locale, so this resolves off the request the panel already made.
@@ -160,6 +162,13 @@ export function useDocumentMeta() {
         inLanguage: locale,
         numberOfItems: dishCount,
       };
+    } else if (section === "map" || section === "trips") {
+      // The two tab landings (049). Same copy as worker/meta.ts, from the same dictionary keys.
+      const countryName = countryLabel(country, locale);
+      const name = t(section === "map" ? "seo.mapTitle" : "seo.tripsTitle", { country: countryName });
+      title = `${name} | ${brand}`;
+      description = t(section === "map" ? "seo.mapDesc" : "seo.tripsDesc", { country: countryName });
+      ld = { "@context": "https://schema.org", "@type": "WebPage", name, description, inLanguage: locale };
     }
 
     document.title = title;
@@ -190,5 +199,6 @@ export function useDocumentMeta() {
     dish,
     foodListOpen,
     dishCount,
+    section,
   ]);
 }

@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Moon, Sun, X } from "lucide-react";
+import { BookMarked, Check, ChevronRight, Moon, Sun, X } from "lucide-react";
+import { LoginButton } from "@/components/auth/LoginButton";
 import { useUIStore } from "@/lib/store/useUIStore";
 import { useCountryStore } from "@/lib/store/useCountryStore";
 import { COUNTRIES, COUNTRY_CODES } from "@/lib/country";
@@ -8,8 +9,9 @@ import { useI18n, useT } from "@/lib/i18n";
 import { duration, easeOut } from "@/design/motion";
 import { cn } from "@/lib/utils/cn";
 
-/** Settings sheet — gathers language + light/night in one place (029).
- *  Bottom sheet on mobile, centered dialog on desktop. */
+/** "Cá nhân" (049, was the Settings sheet of 029): account, passport, appearance, country and
+ *  language in one place — the fifth tab of the mobile bar. Bottom sheet on mobile, centered
+ *  dialog on desktop. */
 export function SettingsSheet() {
   const t = useT();
   const { locale, setLocale, locales } = useI18n();
@@ -18,6 +20,7 @@ export function SettingsSheet() {
   const theme = useUIStore((s) => s.theme);
   const toggleTheme = useUIStore((s) => s.toggleTheme);
   const country = useCountryStore((s) => s.country);
+  const setPassportOpen = useUIStore((s) => s.setPassportOpen);
 
   return (
     <AnimatePresence>
@@ -39,13 +42,31 @@ export function SettingsSheet() {
             className="sidebar-theme w-full max-w-md rounded-t-[var(--radius-sheet)] border border-[var(--sb-border-strong)] bg-[var(--sb-bg)] pb-safe text-[color:var(--sb-text)] shadow-[var(--sb-shadow)] md:mb-0 md:rounded-[var(--radius-panel)]"
           >
             <div className="flex items-center justify-between px-5 pt-5">
-              <h2 className="font-display text-base font-semibold">{t("settings.title")}</h2>
+              <h2 className="font-display text-base font-semibold">{t("me.title")}</h2>
               <button
                 aria-label={t("settings.close")}
                 onClick={() => setOpen(false)}
                 className="grid h-9 w-9 place-items-center rounded-full text-[color:var(--sb-text-dim)] transition-colors hover:bg-[var(--sb-hover)] hover:text-[color:var(--sb-text)]"
               >
                 <X size={18} />
+              </button>
+            </div>
+
+            {/* Account + passport — moved here from the mobile header and bottom bar (049) */}
+            <div className="flex items-center gap-2 px-5 pt-5">
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-[var(--sb-border)]">
+                <LoginButton />
+              </div>
+              <button
+                onClick={() => {
+                  setOpen(false);
+                  setPassportOpen(true);
+                }}
+                className="flex min-h-12 flex-1 items-center gap-3 rounded-2xl border border-[var(--sb-border)] px-4 text-sm font-medium transition-colors hover:bg-[var(--sb-hover)]"
+              >
+                <BookMarked size={18} className="text-[color:var(--sb-gold)]" />
+                <span className="flex-1 text-left">{t("nav.passport")}</span>
+                <ChevronRight size={16} className="text-[color:var(--sb-text-dim)]" />
               </button>
             </div>
 

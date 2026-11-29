@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { useFoodStore } from "@/lib/store/useFoodStore";
+import { useSectionStore } from "@/lib/store/useSectionStore";
 import type { FocusTarget } from "@/lib/types";
 
 interface FocusRequest {
@@ -43,6 +44,13 @@ const dismissDish = () => {
   if (useFoodStore.getState().openDishId) useFoodStore.getState().closeDish();
 };
 
+/**
+ * Picking a place puts the reader in the map tab (049), so closing its panel lands on `/{cc}/map`
+ * rather than dropping them out of the map onto the "Hôm nay" feed at `/{cc}`. Same reasoning
+ * as `dismissDish`: one intent, many call sites, so it lives on the store.
+ */
+const enterMap = () => useSectionStore.getState().setSection("map");
+
 export const useMapStore = create<MapState>((set, get) => ({
   selectedProvince: null,
   selectedDestination: null,
@@ -51,13 +59,19 @@ export const useMapStore = create<MapState>((set, get) => ({
   focusRequest: { target: { kind: "reset" }, nonce: 0 },
 
   selectProvince: (slug) => {
-    if (slug) dismissDish();
+    if (slug) {
+      dismissDish();
+      enterMap();
+    }
     set({ selectedProvince: slug, selectedDestination: null });
     if (slug) get().requestFocus({ kind: "province", slug });
   },
 
   selectDestination: (id, provinceSlug) => {
-    if (id) dismissDish();
+    if (id) {
+      dismissDish();
+      enterMap();
+    }
     set((s) => ({
       selectedDestination: id,
       selectedProvince: provinceSlug ?? s.selectedProvince,

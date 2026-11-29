@@ -4,7 +4,7 @@ import flowerCalendar from "@/data/living/flower-calendar.json";
 import seasonalCalendar from "@/data/living/seasonal-calendar.json";
 import { useMapStore } from "@/lib/store/useMapStore";
 import { hasPhoto } from "@/components/ui/IllustratedImage";
-import { calendarSeed, focusDestinationById } from "./navHelpers";
+import { calendarSeed, focusDestinationById } from "./livingCards";
 
 /**
  * Ids whose card is honestly blank, mirrored from `scripts/check-photos.mjs`. `ho-chi-minh-city`

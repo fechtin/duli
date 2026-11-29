@@ -1,5 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { alternatesOf, DEFAULT_LOCALE, SEO_LOCALES, splitLocale, withLocale } from "./urls";
+import {
+  alternatesOf,
+  DEFAULT_LOCALE,
+  mapPath,
+  SECTION_SEGMENTS,
+  sectionOfSegment,
+  SEO_LOCALES,
+  splitLocale,
+  tripsPath,
+  withLocale,
+} from "./urls";
+import geoVn from "@/data/generated/geo-meta.vn.json";
+import geoKr from "@/data/generated/geo-meta.kr.json";
 
 // This module is the contract three independent renderers agree on: the Worker's canonical +
 // hreflang, the client router's history writes, and the sitemap. If they disagree by one
@@ -81,6 +93,30 @@ describe("alternatesOf", () => {
     const alts = alternatesOf("/vn/quang-nam/hoi-an-ancient-town");
     for (const { path } of alts) {
       expect(alternatesOf(splitLocale(path).path)).toEqual(alts);
+    }
+  });
+});
+
+describe("section segments (049)", () => {
+  it("names the tab a first segment opens, and leaves provinces to the caller", () => {
+    expect(sectionOfSegment(undefined)).toBe("today");
+    expect(sectionOfSegment("map")).toBe("map");
+    expect(sectionOfSegment("trips")).toBe("trips");
+    expect(sectionOfSegment("food")).toBe("food");
+    expect(sectionOfSegment("quang-nam")).toBeNull();
+  });
+
+  it("builds the tab paths every renderer must agree on", () => {
+    expect(mapPath("vn")).toBe("/vn/map");
+    expect(tripsPath("kr")).toBe("/kr/trips");
+    expect(withLocale("en", mapPath("vn"))).toBe("/en/vn/map");
+  });
+
+  it("never collides with a province slug in either atlas", () => {
+    // A province called "map" would become unreachable: the router answers the section first.
+    for (const geo of [geoVn, geoKr]) {
+      const slugs = new Set(geo.provinces.map((p: { slug: string }) => p.slug));
+      for (const seg of SECTION_SEGMENTS) expect(slugs.has(seg)).toBe(false);
     }
   });
 });

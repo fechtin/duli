@@ -12,7 +12,17 @@
 
 import * as db from "./db";
 import type { D1Like } from "./db";
-import { countryBody, countryName, destinationBody, dishBody, foodBody, homeBody, provinceBody } from "./seo-body";
+import {
+  countryBody,
+  countryName,
+  destinationBody,
+  dishBody,
+  foodBody,
+  homeBody,
+  mapBody,
+  provinceBody,
+  tripsBody,
+} from "./seo-body";
 import {
   absoluteFor,
   countryLd,
@@ -22,15 +32,19 @@ import {
   foodIndexLd,
   galleryUrls,
   provinceLd,
+  sectionLd,
 } from "./seo-jsonld";
+import { tripPresets } from "../src/data/trip-presets";
 import { translate, type Locale } from "../src/lib/i18n/dictionaries";
 import {
   alternatesOf,
   DEFAULT_LOCALE,
   FOOD_SEGMENT,
   HREFLANG,
+  MAP_SEGMENT,
   OG_LOCALE,
   splitLocale,
+  TRIPS_SEGMENT,
   withLocale,
 } from "../src/lib/seo/urls";
 import { COUNTRY_ORDER } from "../src/lib/country/names";
@@ -124,6 +138,36 @@ export async function buildMeta(env: Env, url: URL): Promise<PageMeta> {
   }
 
   const [provinceSlug, destSlug] = segments;
+
+  // "/vn/map", "/vn/trips" — the two tab landings (049). Section segments share the province
+  // rung, so like `food` they are answered before the bundle lookup would 404 them. Neither has
+  // children: a second segment is a typo, and a typo is a 404.
+  if (provinceSlug === MAP_SEGMENT || provinceSlug === TRIPS_SEGMENT) {
+    if (destSlug) return notFound(origin, locale, path, t);
+    const isMap = provinceSlug === MAP_SEGMENT;
+    const sectionPath = `/${country}/${provinceSlug}`;
+    const name = t(isMap ? "seo.mapTitle" : "seo.tripsTitle", { country: label });
+    const description = clamp(t(isMap ? "seo.mapDesc" : "seo.tripsDesc", { country: label }));
+    let body: string;
+    if (isMap) {
+      const provinces = await db.getProvinceIndex(env.DB, country);
+      if (!provinces.length) return notFound(origin, locale, path, t);
+      body = mapBody(country, locale, provinces);
+    } else {
+      body = tripsBody(country, locale, tripPresets.filter((p) => p.country === country));
+    }
+    return {
+      ...base,
+      title: `${name} | ${BRAND}`,
+      description,
+      url: abs(sectionPath),
+      canonical: abs(sectionPath),
+      type: "website",
+      jsonLd: sectionLd(abs, country, label, name, description, sectionPath, locale),
+      body,
+      path: sectionPath,
+    };
+  }
 
   // "/vn/food[/dish]" — the cuisine index and its dishes. `food` shares the province rung, so
   // both have to be answered before the bundle lookup below turns them into a 404.

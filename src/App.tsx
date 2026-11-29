@@ -1,5 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
-import { MapEngine } from "@/components/map/MapEngine";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { PanelContainer } from "@/components/panel/PanelContainer";
 import { TopBar } from "@/components/shell/TopBar";
 import { MobileTopBar } from "@/components/shell/MobileTopBar";
@@ -13,10 +12,15 @@ import { useContentStore } from "@/lib/store/useContentStore";
 import { useCountryStore } from "@/lib/store/useCountryStore";
 import { useUrlSync } from "@/lib/store/useUrlSync";
 import { useI18n } from "@/lib/i18n";
-import { LeftSidebar } from "@/components/sidebar/LeftSidebar";
 import { useAuthStore } from "@/lib/store/useAuthStore";
+import { useActiveTab } from "@/lib/store/tabs";
+import { TodayPage } from "@/components/today/TodayPage";
+import { cn } from "@/lib/utils/cn";
 
 const Overlays = lazy(() => import("@/components/Overlays"));
+const loadMap = () => import("@/components/map/MapEngine").then((m) => ({ default: m.MapEngine }));
+const MapEngine = lazy(loadMap);
+const TripsHome = lazy(() => import("@/components/trips/TripsHome").then((m) => ({ default: m.TripsHome })));
 
 export default function App() {
   const applyTheme = useUIStore((s) => s.applyTheme);
@@ -24,6 +28,20 @@ export default function App() {
   const loadContent = useContentStore((s) => s.load);
   const country = useCountryStore((s) => s.country);
   const { locale } = useI18n();
+  const tab = useActiveTab();
+
+  // The map is no longer the first screen (049), so its chunk and its geometry wait until the
+  // reader goes there — then it stays mounted, hidden rather than unmounted, so coming back keeps
+  // the camera where it was. `visibility`, never `display:none`: the camera measures its box.
+  const mapVisible = tab === "map" || tab === "food";
+  const [mapMounted, setMapMounted] = useState(mapVisible);
+  if (mapVisible && !mapMounted) setMapMounted(true);
+
+  // Warm the map chunk once the first screen is idle, so the first tap on "Bản đồ" is instant.
+  useEffect(() => {
+    const id = window.setTimeout(() => void loadMap(), 2500);
+    return () => window.clearTimeout(id);
+  }, []);
 
   useUrlSync();
   useDocumentMeta();
@@ -61,16 +79,29 @@ export default function App() {
       {/* Page subject + the province link graph — see the component for why the map can't be it. */}
       <CrawlNav />
 
-      <MapEngine />
-
-      <LeftSidebar />
-
       <TopBar />
       <MobileTopBar />
-      <WeatherWidget />
       <BottomNav />
 
-      <PanelContainer />
+      {/* The stage: everything below the desktop top bar. Panels are absolute inside it, so they
+          start under the bar rather than behind it. */}
+      <div className="absolute inset-x-0 bottom-0 top-0 md:top-16">
+        {mapMounted && (
+          <div className={cn("absolute inset-0", !mapVisible && "invisible")} aria-hidden={!mapVisible}>
+            <Suspense fallback={null}>
+              <MapEngine />
+            </Suspense>
+            {mapVisible && <WeatherWidget />}
+          </div>
+        )}
+        {tab === "today" && <TodayPage />}
+        {tab === "trips" && (
+          <Suspense fallback={null}>
+            <TripsHome />
+          </Suspense>
+        )}
+        <PanelContainer />
+      </div>
       <OfflineIndicator />
       <Suspense fallback={null}>
         <Overlays />

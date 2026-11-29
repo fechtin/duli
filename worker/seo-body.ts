@@ -146,6 +146,59 @@ export function countryBody(
 }
 
 /**
+ * The bare map (`/{cc}/map`, 049). A crawler can't use an SVG map, so what it gets is the same
+ * thing the map offers a reader: every province, linked.
+ */
+export function mapBody(cc: string, locale: Locale, provinces: { slug: string; name: string }[]): string {
+  const t = (k: string, p?: Record<string, string | number>) => translate(locale, k, p);
+  const label = countryName(cc, locale);
+  const items = provinces
+    .map((p) => `<li style="margin:0 0 .4rem">${link(withLocale(locale, `/${cc}/${p.slug}`), p.name)}</li>`)
+    .join("");
+  return shell(
+    crumbs(locale, [
+      { href: "/", label: "FechTin Go" },
+      { href: `/${cc}`, label },
+    ]) +
+      `<h1 style="${S.h1}">${esc(t("seo.mapTitle", { country: label }))}</h1>` +
+      `<p style="${S.p}">${esc(t("seo.mapDesc", { country: label }))}</p>` +
+      `<ul style="${S.ul}">${items}</ul>`,
+  );
+}
+
+/**
+ * The itineraries tab (`/{cc}/trips`, 049): every ready-made itinerary, grouped under the
+ * province it starts from. A preset has no page of its own (a trip is a `?trip=` overlay), so
+ * each group links to its province — the page a reader would plan the trip from.
+ */
+export function tripsBody(
+  cc: string,
+  locale: Locale,
+  presets: { provinceSlug: string; labelKey: string }[],
+): string {
+  const t = (k: string, p?: Record<string, string | number>) => translate(locale, k, p);
+  const label = countryName(cc, locale);
+  const groups = new Map<string, string[]>();
+  for (const p of presets) groups.set(p.provinceSlug, [...(groups.get(p.provinceSlug) ?? []), t(p.labelKey)]);
+  const sections = [...groups]
+    .map(
+      ([slug, labels]) =>
+        `<h2 style="${S.h2}">${link(withLocale(locale, `/${cc}/${slug}`), t(`province.${slug}`))}</h2>` +
+        bullets(labels),
+    )
+    .join("");
+  return shell(
+    crumbs(locale, [
+      { href: "/", label: "FechTin Go" },
+      { href: `/${cc}`, label },
+    ]) +
+      `<h1 style="${S.h1}">${esc(t("seo.tripsTitle", { country: label }))}</h1>` +
+      `<p style="${S.p}">${esc(t("seo.tripsDesc", { country: label }))}</p>` +
+      sections,
+  );
+}
+
+/**
  * The cuisine index (`/{cc}/food`) — every dish, with its photo and one line of copy.
  *
  * The country page already links each dish, but as a bare name in a flat run of ninety list

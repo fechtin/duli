@@ -4,6 +4,7 @@ import { useFoodStore } from "./useFoodStore";
 import { useTripStore } from "./useTripStore";
 import { useContentStore, findDestinationBySlug } from "./useContentStore";
 import { useCountryStore } from "./useCountryStore";
+import { useSectionStore } from "./useSectionStore";
 import { getProvinceMeta } from "@/lib/api/content";
 import { isCountryCode } from "@/lib/country";
 import {
@@ -11,9 +12,11 @@ import {
   destinationPath,
   dishPath,
   foodPath,
-  FOOD_SEGMENT,
+  mapPath,
   provincePath,
+  sectionOfSegment,
   splitLocale,
+  tripsPath,
   withLocale,
 } from "@/lib/seo/urls";
 import type { CountryCode } from "@/lib/types";
@@ -23,7 +26,9 @@ import type { CountryCode } from "@/lib/types";
  * then sync the URL). Two shapes share the space after the country:
  *   /{country}/{province}/{destination}   — the map hierarchy
  *   /{country}/food/{dish}                — the cuisine index and its dishes (043)
- * `food` is the one first segment that is a section rather than a province.
+ *   /{country}/map, /{country}/trips      — tab landings (049); bare /{country} is "Hôm nay"
+ * `food`, `map` and `trips` are the first segments that name a section rather than a province
+ * (`SECTION_SEGMENTS`); every one is answered before the province lookup.
  *
  * Each deeper layer PUSHES a history entry so the browser Back button steps back one layer
  * (dish → destination → province → map); shallower moves REPLACE, so closing never leaves
@@ -44,8 +49,17 @@ import type { CountryCode } from "@/lib/types";
  * open while drilling into places. Half a rung expresses that without renumbering anything —
  * opening a trip still pushes (so Back closes it) and closing still replaces.
  */
-function depthOf(hasDish: boolean, hasDest: boolean, hasProvinceOrFood: boolean, hasTrip = false) {
-  const base = hasDish ? 3 : hasDest ? 2 : hasProvinceOrFood ? 1 : 0;
+function depthOf(
+  hasDish: boolean,
+  hasDest: boolean,
+  hasProvinceOrFood: boolean,
+  hasTrip = false,
+  hasSection = false,
+) {
+  // `/{cc}/map` and `/{cc}/trips` (049) sit a quarter rung above the "Hôm nay" feed at `/{cc}`:
+  // entering one from the feed pushes (Back returns to the feed), and a province opened from the
+  // map pushes again, so Back out of it lands on the bare map rather than skipping to the feed.
+  const base = hasDish ? 3 : hasDest ? 2 : hasProvinceOrFood ? 1 : hasSection ? 0.25 : 0;
   return hasTrip ? base + 0.5 : base;
 }
 
@@ -78,9 +92,17 @@ function currentUrlDepth() {
   // Both shapes have two segments, but they sit on different rungs: `/vn/food/pho-bo` is a dish
   // (3) and `/vn/quang-nam/hoi-an` a destination (2). Reading the second segment alone would put
   // a dish on the destination rung and make Back out of it replace instead of pop.
-  const isFood = segments[0] === FOOD_SEGMENT;
+  const section = sectionOfSegment(segments[0]);
+  const isFood = section === "food";
+  const isTab = section === "map" || section === "trips";
   const hasDish = (isFood && Boolean(segments[1])) || q.has("dish");
-  return depthOf(hasDish, !isFood && Boolean(segments[1]), Boolean(segments[0]), q.has("trip"));
+  return depthOf(
+    hasDish,
+    !isFood && !isTab && Boolean(segments[1]),
+    isFood || section === null,
+    q.has("trip"),
+    isTab,
+  );
 }
 
 export function useUrlSync() {
@@ -91,6 +113,9 @@ export function useUrlSync() {
   // Subscribed for the dependency array only — the effect reads .getState(), see its comment.
   const tripId = useTripStore((s) => s.tripId);
   const country = useCountryStore((s) => s.country);
+  const section = useSectionStore((s) => s.section);
+  const tabTaps = useSectionStore((s) => s.tabTaps);
+  const seenTaps = useRef(0);
   const ready = useContentStore((s) => s.ready);
   const applied = useRef(false);
   const prevDepth = useRef(currentUrlDepth());
@@ -107,7 +132,8 @@ export function useUrlSync() {
     // `/vn/food/pho-bo` — the second segment is a dish id, not a destination slug. `?dish=` is
     // the pre-043 form: the Worker 301s it, but an in-app history entry can still carry one, so
     // it is accepted here and the write-back below rewrites it to the path form.
-    const foodIndex = provinceSlug === FOOD_SEGMENT;
+    const urlSection = sectionOfSegment(provinceSlug);
+    const foodIndex = urlSection === "food";
     const dishId = (foodIndex && destSlug) || new URLSearchParams(window.location.search).get("dish");
 
     // Country first — province lookups below are resolved against the active atlas.
@@ -122,6 +148,10 @@ export function useUrlSync() {
 
     if (foodIndex) {
       map.reset();
+    } else if (urlSection === "map" || urlSection === "trips") {
+      // Order matters: a province selection would itself switch the section to "map".
+      map.reset();
+      useSectionStore.getState().setSection(urlSection);
     } else if (provinceSlug && getProvinceMeta(provinceSlug, cc)) {
       if (destSlug) {
         const d = findDestinationBySlug(provinceSlug, destSlug);
@@ -138,7 +168,9 @@ export function useUrlSync() {
         map.selectProvince(provinceSlug);
       }
     } else {
+      // The bare country path — the "Hôm nay" feed — or a slug that names nothing.
       map.reset();
+      useSectionStore.getState().setSection("today");
     }
 
     // Reconcile the dish layer. Read the id LIVE rather than off the `food` snapshot taken
@@ -192,6 +224,7 @@ export function useUrlSync() {
     const cc = useCountryStore.getState().country;
     const { openDishId: dishId, listOpen } = useFoodStore.getState();
     const tripId = useTripStore.getState().tripId;
+    const tab = useSectionStore.getState().section;
 
     // An open dish is the page's subject and takes the URL outright (043) — one dish, one URL,
     // whatever map view it was opened over. Below it, a map selection outranks the index even
@@ -206,6 +239,10 @@ export function useUrlSync() {
       path = provincePath(cc, live.selectedProvince);
     } else if (listOpen) {
       path = foodPath(cc);
+    } else if (tab === "map") {
+      path = mapPath(cc);
+    } else if (tab === "trips") {
+      path = tripsPath(cc);
     }
     path = localised(path);
     // Build the query rather than appending one parameter. The old single-append form silently
@@ -221,13 +258,17 @@ export function useUrlSync() {
       Boolean(live.selectedDestination),
       Boolean(live.selectedProvince) || listOpen,
       Boolean(tripId),
+      tab !== "today",
     );
     const current = window.location.pathname + window.location.search;
+    // A tab tap is a navigation whichever way it moves (see `useSectionStore.tabTaps`).
+    const tapped = useSectionStore.getState().tabTaps !== seenTaps.current;
+    seenTaps.current = useSectionStore.getState().tabTaps;
     if (path !== current) {
-      // Deeper than before → push a real back-target; same/shallower → replace in place.
-      if (nextDepth > prevDepth.current) window.history.pushState(null, "", path);
+      // Deeper than before, or a tab tap → push a real back-target; otherwise replace in place.
+      if (tapped || nextDepth > prevDepth.current) window.history.pushState(null, "", path);
       else window.history.replaceState(null, "", path);
     }
     prevDepth.current = nextDepth;
-  }, [selectedProvince, selectedDestination, openDishId, foodListOpen, country, tripId]);
+  }, [selectedProvince, selectedDestination, openDishId, foodListOpen, country, tripId, section, tabTaps]);
 }

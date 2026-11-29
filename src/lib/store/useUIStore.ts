@@ -16,21 +16,12 @@ function initialHiddenLayers(): string[] {
   return (window.localStorage.getItem("via.map.hiddenLayers") ?? "").split(",").filter(Boolean);
 }
 
-function initialCollapsed(): boolean {
-  if (typeof window === "undefined") return false;
-  return window.localStorage.getItem("via.sidebar.collapsed") === "1";
-}
-
 interface UIState {
   theme: Theme;
   searchOpen: boolean;
   aiOpen: boolean;
   passportOpen: boolean;
-  /** Left sidebar collapsed to the 72px icon rail (desktop, persisted). */
-  sidebarCollapsed: boolean;
-  /** Left sidebar drawer open (mobile only). */
-  sidebarMobileOpen: boolean;
-  /** Settings sheet (language + theme) open. */
+  /** The personal sheet ("Cá nhân", 049): account, passport, language, theme, country. */
   settingsOpen: boolean;
   /** Destination id pending a check-in flow, or null. */
   checkinTarget: string | null;
@@ -47,8 +38,6 @@ interface UIState {
   setSearchOpen: (v: boolean) => void;
   setAiOpen: (v: boolean) => void;
   setPassportOpen: (v: boolean) => void;
-  toggleSidebar: () => void;
-  setSidebarMobileOpen: (v: boolean) => void;
   setSettingsOpen: (v: boolean) => void;
   openCheckin: (destinationId: string) => void;
   closeCheckin: () => void;
@@ -64,8 +53,6 @@ export const useUIStore = create<UIState>((set, get) => ({
   searchOpen: false,
   aiOpen: false,
   passportOpen: false,
-  sidebarCollapsed: initialCollapsed(),
-  sidebarMobileOpen: false,
   settingsOpen: false,
   checkinTarget: null,
   lightbox: null,
@@ -106,12 +93,6 @@ export const useUIStore = create<UIState>((set, get) => ({
   setSearchOpen: (v) => set({ searchOpen: v }),
   setAiOpen: (v) => set({ aiOpen: v }),
   setPassportOpen: (v) => set({ passportOpen: v }),
-  toggleSidebar: () => {
-    const next = !get().sidebarCollapsed;
-    set({ sidebarCollapsed: next });
-    window.localStorage.setItem("via.sidebar.collapsed", next ? "1" : "0");
-  },
-  setSidebarMobileOpen: (v) => set({ sidebarMobileOpen: v }),
   setSettingsOpen: (v) => set({ settingsOpen: v }),
   openCheckin: (destinationId) => set({ checkinTarget: destinationId, aiOpen: false }),
   closeCheckin: () => set({ checkinTarget: null }),

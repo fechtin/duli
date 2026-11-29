@@ -95,6 +95,26 @@ export function countryLd(
   ]);
 }
 
+/** A tab landing (`/{cc}/map`, `/{cc}/trips`, 049): a plain WebPage under its country. */
+export function sectionLd(
+  abs: Abs,
+  cc: string,
+  countryLabel: string,
+  name: string,
+  description: string,
+  path: string,
+  locale: Locale,
+): object {
+  return graph([
+    { "@type": "WebPage", name, description, url: abs(path), inLanguage: locale },
+    breadcrumb(abs, [
+      { name: "FechTin Go", path: "/" },
+      { name: countryLabel, path: `/${cc}` },
+      { name, path },
+    ]),
+  ]);
+}
+
 /**
  * The cuisine index (`/{cc}/food`) — a CollectionPage whose ItemList names every dish and links
  * to its own page. This is the only structured place the dishes are enumerated: before it

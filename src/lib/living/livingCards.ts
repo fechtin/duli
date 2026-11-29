@@ -1,22 +1,21 @@
 import { destinations } from "@/data/destinations";
 import { destinationsKr } from "@/data/kr";
-import { krHeroIds, krHiddenGemIds, krSeasonalCalendar } from "@/data/kr/living";
+import { krSeasonalCalendar } from "@/data/kr/living";
 import { krSeasonalState } from "@/data/kr/living-i18n";
 import seasonalCalendar from "@/data/living/seasonal-calendar.json";
-import { localizeSeasonalState } from "@/lib/living/livingI18n";
+import flowerCalendar from "@/data/living/flower-calendar.json";
+import { localizeFlower, localizeSeasonalState } from "@/lib/living/livingI18n";
 import {
   CALENDAR_DESTINATION,
   CALENDAR_PROVINCE,
   CALENDAR_SEED_OVERRIDES,
-  HERO_PLACES,
-  type HeroPlace,
 } from "@/lib/living/calendarJoin";
 import { thumbSeedFor } from "@/lib/media/gallery";
 import type { Locale } from "@/lib/i18n";
 import type { CountryCode, Destination } from "@/lib/types";
 import { useContentStore } from "@/lib/store/useContentStore";
 import { useMapStore } from "@/lib/store/useMapStore";
-import { useUIStore } from "@/lib/store/useUIStore";
+import { destinationPath, provincePath } from "@/lib/seo/urls";
 
 /**
  * The Korea atlas points its living calendars straight at real destination ids, so names,
@@ -31,34 +30,9 @@ const krById = new Map<string, Destination>(destinationsKr.map((d) => [d.id, d])
  */
 const krName = (d: Destination) =>
   useContentStore.getState().destinations.find((x) => x.id === d.id)?.name ?? d.name;
-const krSummary = (d: Destination) =>
-  useContentStore.getState().destinations.find((x) => x.id === d.id)?.summary ?? d.summary;
 
 /** Translate fn shape (matches i18n `t`) so these non-hook helpers stay hook-free. */
 type TFn = (key: string, params?: Record<string, string | number>) => string;
-
-export { HERO_PLACES, type HeroPlace };
-
-const dayOfYear = () =>
-  Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000);
-
-/** Day-of-year rotation so the hero changes every day (027 §Hero Image). */
-export function heroOfTheDay(country: CountryCode = "vn"): HeroPlace {
-  const doy = dayOfYear();
-  if (country === "kr") {
-    const ids = krHeroIds.filter((id) => krById.has(id));
-    const d = krById.get(ids[doy % ids.length])!;
-    return {
-      id: d.id,
-      seed: thumbSeedFor(d.id),
-      lng: d.lng,
-      lat: d.lat,
-      name: krName(d),
-      subtitle: krSummary(d),
-    };
-  }
-  return HERO_PLACES[doy % HERO_PLACES.length];
-}
 
 /**
  * The photo for a living-calendar card, DERIVED from the same table that decides where the card
@@ -117,79 +91,81 @@ export function seasonalHighlights(
   }));
 }
 
-const HIDDEN_GEMS = [
-  "son-doong-cave",
-  "tra-su-forest",
-  "dray-nur-waterfall",
-  "ma-pi-leng-pass",
-  "bai-sao-beach",
-  "hon-mun-island",
-  "buon-don",
-  "mieu-ba-chua-xu",
-];
-
-export interface GemOfDay {
-  id: string;
-  name: string;
-  summary: string;
-  seed: string;
-}
-
-/** Hidden Gem of the day — rotates daily, resolved from the authoring destinations. */
-export function gemOfTheDay(country: CountryCode = "vn"): GemOfDay | null {
-  const doy = dayOfYear();
-  if (country === "kr") {
-    const ids = krHiddenGemIds.filter((id) => krById.has(id));
-    const d = krById.get(ids[doy % ids.length]);
-    return d ? { id: d.id, name: krName(d), summary: krSummary(d), seed: thumbSeedFor(d.id) } : null;
-  }
-  const id = HIDDEN_GEMS[doy % HIDDEN_GEMS.length];
-  const dest = destinations.find((d) => d.id === id || d.slug === id);
-  if (!dest) return null;
-  return {
-    id: dest.id,
-    name: dest.name,
-    summary: dest.summary,
-    seed: thumbSeedFor(dest.id),
-  };
-}
-
-/** Fly the map to a lng/lat and dismiss the mobile drawer. */
-export function focusPoint(lng: number, lat: number, zoom = 7): void {
-  useMapStore.getState().requestFocus({ kind: "point", lng, lat, zoom });
-  useUIStore.getState().setSidebarMobileOpen(false);
-}
+type FlowerEntry = { destinationId: string; flower: string; icon: string };
 
 /**
- * "Show me this" for a destination id coming from the living calendars or content: open the
- * panel that describes it, and fly the map there. Every living-calendar id reaches one; the
- * `reset()` at the end is for an id from nowhere, not a documented gap.
+ * Everything "in season" this month (049): the seasonal calendar first, then flowers for places
+ * it did not already name. Korea has no flower calendar — its seasonal one already says
+ * "hoa anh đào", so there is nothing to merge.
  */
-export function focusDestinationById(id: string, country: CountryCode = "vn"): void {
+export function inSeason(limit: number, t: TFn, locale: Locale, country: CountryCode = "vn"): SeasonalHighlight[] {
+  const seasonal = seasonalHighlights(limit, t, locale, country);
+  if (country === "kr" || seasonal.length >= limit) return seasonal;
+  const month = new Date().getMonth() + 1;
+  const named = new Set(seasonal.map((s) => s.id));
+  const flowers = ((flowerCalendar as Record<string, FlowerEntry[]>)[String(month)] ?? [])
+    .filter((e) => !named.has(e.destinationId))
+    .map((e) => ({
+      id: e.destinationId,
+      name: t(`place.${e.destinationId}`),
+      state: localizeFlower(month, e.destinationId, e.flower, locale),
+      icon: e.icon,
+      seed: calendarSeed(e.destinationId),
+    }));
+  return [...seasonal, ...flowers].slice(0, limit);
+}
+
+/** Where a living-calendar card goes: the URL it names, and the in-app action that gets there. */
+export interface LivingTarget {
+  /** Locale-free path for `AppLink`. */
+  path: string;
+  go: () => void;
+}
+
+const flyTo = (lng: number, lat: number, zoom = 7) =>
+  useMapStore.getState().requestFocus({ kind: "point", lng, lat, zoom });
+
+/**
+ * "Show me this" for an id from the living calendars or content: the panel that describes it,
+ * and the map framed on it. Returned as a path + action pair because every card is an `AppLink`
+ * (049) — a crawler follows the path, a reader gets the action, and both name the same place.
+ *
+ * `null` is an id from nowhere. `livingCards.test` asserts no calendar id lands there.
+ */
+export function livingTarget(id: string, country: CountryCode = "vn"): LivingTarget | null {
   if (country === "kr") {
     const d = krById.get(id);
-    if (d) {
-      useMapStore.getState().selectDestination(d.id, d.provinceSlug);
-      return focusPoint(d.lng, d.lat);
-    }
-    useMapStore.getState().reset();
-    return useUIStore.getState().setSidebarMobileOpen(false);
+    if (!d) return null;
+    return {
+      path: destinationPath("kr", d.provinceSlug, d.slug),
+      go: () => {
+        useMapStore.getState().selectDestination(d.id, d.provinceSlug);
+        flyTo(d.lng, d.lat);
+      },
+    };
   }
 
   const province = CALENDAR_PROVINCE[id];
   if (province) {
-    // selectProvince already frames the province, so no focusPoint here.
-    useMapStore.getState().selectProvince(province);
-    return useUIStore.getState().setSidebarMobileOpen(false);
+    // selectProvince already frames the province, so no flyTo here.
+    return { path: provincePath("vn", province), go: () => useMapStore.getState().selectProvince(province) };
   }
 
   const destId = CALENDAR_DESTINATION[id] ?? id;
   const dest = destinations.find((d) => d.id === destId || d.slug === destId);
-  if (dest) {
-    useMapStore.getState().selectDestination(dest.id, dest.provinceSlug);
-    return focusPoint(dest.lng, dest.lat);
-  }
+  if (!dest) return null;
+  return {
+    path: destinationPath("vn", dest.provinceSlug, dest.slug),
+    go: () => {
+      useMapStore.getState().selectDestination(dest.id, dest.provinceSlug);
+      flyTo(dest.lng, dest.lat);
+    },
+  };
+}
 
-  useMapStore.getState().reset();
-  useUIStore.getState().setSidebarMobileOpen(false);
+/** Imperative form of `livingTarget` — an unknown id zooms back out rather than doing nothing. */
+export function focusDestinationById(id: string, country: CountryCode = "vn"): void {
+  const target = livingTarget(id, country);
+  if (target) target.go();
+  else useMapStore.getState().reset();
 }

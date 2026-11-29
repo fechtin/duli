@@ -15,6 +15,7 @@ import type { TripParams } from "@/lib/api/trip";
 import { activeCountry } from "@/lib/store/useCountryStore";
 import { useMapStore } from "@/lib/store/useMapStore";
 import type { TripPlan } from "@/lib/itinerary/types";
+import { rememberTrip } from "@/lib/trip/recentTrips";
 
 export type TripStatus = "idle" | "form" | "loading" | "ready" | "error";
 
@@ -84,8 +85,11 @@ export const useTripStore = create<TripState>((set, get) => ({
     fetchTripPlan(params, activeCountry())
       .then((plan) => {
         if (get().tripId !== id) return; // a newer request won
-        if (plan) set({ plan, status: "ready" });
-        else set({ status: "error" });
+        if (plan) {
+          set({ plan, status: "ready" });
+          // Only a trip that actually rendered is worth a shortcut back to it.
+          rememberTrip(id);
+        } else set({ status: "error" });
       })
       .catch(() => {
         if (get().tripId === id) set({ status: "error" });

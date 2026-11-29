@@ -6,6 +6,9 @@ import { useMapStore } from "@/lib/store/useMapStore";
 import { useT } from "@/lib/i18n";
 import { provincePath } from "@/lib/seo/urls";
 import { AppLink } from "@/components/ui/AppLink";
+import { useActiveTab } from "@/lib/store/tabs";
+import { countryLabel } from "@/lib/country";
+import { useI18n } from "@/lib/i18n";
 
 /**
  * The parts of a page a crawler and a screen reader need, that a map cannot give them.
@@ -32,18 +35,25 @@ export function CrawlNav() {
   const selectedDestination = useMapStore((s) => s.selectedDestination);
   const openDishId = useFoodStore((s) => s.openDishId);
   const foodListOpen = useFoodStore((s) => s.listOpen);
+  const tab = useActiveTab();
+  const { locale } = useI18n();
 
   // A panel is showing the page's subject and owns the <h1>. Deliberately not `usePanelOpen`,
   // which also counts an open trip — a trip canonicalises onto /{cc}, so the country heading is
   // the right one there. The cuisine index DOES own its heading: /{cc}/food is its own URL, and
   // leaving this on emitted two <h1>s, "Việt Nam" above "Ẩm thực".
+  //
+  // 049: the "Hôm nay" and Lịch trình pages are pages, not map views, and render a visible <h1>
+  // of their own. The bare map (`/{cc}/map`) is the one view still left to this component, and
+  // it names the map, matching the title the Worker and useDocumentMeta give that URL.
   const panelOwnsHeading = Boolean(
-    selectedDestination || selectedProvince || openDishId || foodListOpen,
+    selectedDestination || selectedProvince || openDishId || foodListOpen || tab === "today" || tab === "trips",
   );
+  const heading = tab === "map" ? t("seo.mapTitle", { country: countryLabel(country, locale) }) : countryName;
 
   return (
     <>
-      {!panelOwnsHeading && <h1 className="sr-only">{countryName}</h1>}
+      {!panelOwnsHeading && <h1 className="sr-only">{heading}</h1>}
       <nav aria-label={t("seo.places")} className="sr-only">
         <ul>
           {getProvinces(country).map((p) => (

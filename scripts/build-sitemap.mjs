@@ -20,7 +20,16 @@ import { destinations } from "../src/data/destinations.ts";
 import { destinationsKr } from "../src/data/kr/index.ts";
 import { dishes } from "../src/data/food.ts";
 import { dishesKr } from "../src/data/kr/index.ts";
-import { DEFAULT_LOCALE, FOOD_SEGMENT, HREFLANG, SEO_LOCALES, withLocale } from "../src/lib/seo/urls.ts";
+import {
+  DEFAULT_LOCALE,
+  FOOD_SEGMENT,
+  HREFLANG,
+  MAP_SEGMENT,
+  SEO_LOCALES,
+  TRIPS_SEGMENT,
+  withLocale,
+} from "../src/lib/seo/urls.ts";
+import { tripPresets } from "../src/data/trip-presets.ts";
 import { SITE_URL } from "./site.ts";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -116,6 +125,7 @@ function datesBySlug(sources) {
 }
 
 const provinceContentDate = gitDate("src/data/provinceContent.ts");
+const tripPresetsDate = gitDate("src/data/trip-presets.ts");
 
 // ── Entries ───────────────────────────────────────────────────
 /** @type {{path: string, query?: string, lastmod?: string, images?: string[]}[]} */
@@ -170,8 +180,16 @@ for (const { cc, geo, destinations: allDests, dishes: allDishes, sources } of AT
     ? [{ path: `/${cc}/${FOOD_SEGMENT}`, lastmod: countryDate }]
     : [];
 
+  // The tab landings (049). The map lists every province, so it is always worth a URL; the
+  // itineraries page only when the atlas has presets — without them it is a heading and a form.
+  const tabEntries = [{ path: `/${cc}/${MAP_SEGMENT}`, lastmod: countryDate }];
+  if (tripPresets.some((p) => p.country === cc)) {
+    tabEntries.push({ path: `/${cc}/${TRIPS_SEGMENT}`, lastmod: tripPresetsDate });
+  }
+
   entries.push(
     { path: `/${cc}`, lastmod: countryDate },
+    ...tabEntries,
     ...foodEntries,
     ...provinceEntries,
     ...destEntries,

@@ -1,3 +1,5 @@
+import type { FestivalOccurrence } from "../../lib/living/todayFeed";
+
 // Living layer cho atlas Hàn Quốc (027/025): lịch mùa, lễ hội, hero và hidden gem.
 // Khác bản Việt Nam, các mục ở đây tham chiếu THẲNG id điểm đến trong src/data/kr —
 // nên tên, toạ độ và ảnh được lấy từ chính dữ liệu điểm đến, không cần bảng ánh xạ riêng.
@@ -15,6 +17,8 @@ export interface KrFestivalEntry {
   icon: string;
   destinationIds: string[];
   description: string;
+  /** Dated runs (049), each with the page that states them — `check:content` enforces it. */
+  occurrences?: FestivalOccurrence[];
 }
 
 /** Điểm đến "đang vào mùa" theo tháng. */
@@ -94,6 +98,7 @@ export const krFestivals: KrFestivalEntry[] = [
     id: "kr-seollal", name: "Seollal (Tết âm lịch)", months: [1, 2], icon: "🏮",
     destinationIds: ["gyeongbokgung", "bukchon-hanok-village"],
     description: "Tết âm lịch Hàn Quốc: mặc hanbok, ăn canh bánh gạo tteokguk, cung điện mở cửa miễn phí.",
+    occurrences: [{ start: "2027-02-06", end: "2027-02-09", sourceUrl: "https://biz.heraldcorp.com/article/10791105" }],
   },
   {
     id: "kr-jinhae-cherry", name: "Mùa hoa anh đào", months: [3, 4], icon: "🌸",
@@ -104,6 +109,7 @@ export const krFestivals: KrFestivalEntry[] = [
     id: "kr-buddha-birthday", name: "Lễ Phật đản (đèn lồng)", months: [4, 5], icon: "🪔",
     destinationIds: ["bulguksa", "haedong-yonggungsa", "beomeosa"],
     description: "Hàng nghìn đèn lồng giấy phủ kín sân chùa, kèm diễu hành đèn lồng ở Seoul.",
+    occurrences: [{ start: "2027-05-13", end: "2027-05-13", sourceUrl: "https://www.officeholidays.com/countries/south-korea/2027" }],
   },
   {
     id: "kr-boryeong-mud", name: "Lễ hội bùn Boryeong", months: [7], icon: "🎉",
@@ -114,6 +120,7 @@ export const krFestivals: KrFestivalEntry[] = [
     id: "kr-chuseok", name: "Chuseok (Trung thu)", months: [9, 10], icon: "🌕",
     destinationIds: ["hahoe-folk-village", "korean-folk-village"],
     description: "Tết mùa màng lớn nhất năm: về quê tảo mộ, làm bánh songpyeon, chơi trò dân gian.",
+    occurrences: [{ start: "2027-09-14", end: "2027-09-16", sourceUrl: "https://biz.heraldcorp.com/article/10791105" }],
   },
   {
     id: "kr-andong-mask", name: "Lễ hội mặt nạ Andong", months: [9, 10], icon: "🎭",
@@ -146,6 +153,7 @@ export const krFestivals: KrFestivalEntry[] = [
     id: "kr-seoul-lantern", name: "Lễ hội đèn lồng Seoul", months: [12, 1], icon: "🏮",
     destinationIds: ["cheonggyecheon"],
     description: "Mùa này lễ hội đèn lồng Seoul chạy từ 11/12 đến 31/1 (lịch 2026–27), thắp đèn dọc suối Cheonggyecheon giữa trung tâm thành phố.",
+    occurrences: [{ start: "2026-12-11", end: "2027-01-31", sourceUrl: "https://www.sto.or.kr/tourism03/view?stBusinessSeq=14" }],
   },
   {
     id: "kr-christmas-markets", name: "Chợ Giáng sinh mùa đông", months: [11, 12, 1], icon: "🎄",

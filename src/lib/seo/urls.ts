@@ -118,6 +118,41 @@ export function destinationPath(country: string, provinceSlug: string, slug: str
  */
 export const FOOD_SEGMENT = "food";
 
+/**
+ * The bare map (049). `/{cc}` became the "Hôm nay" feed, so the map with nothing selected needs
+ * a URL of its own. A province or destination URL still shows the map — this is only its empty
+ * state. Same namespace rule as `FOOD_SEGMENT`: checked before any province lookup.
+ */
+export const MAP_SEGMENT = "map";
+
+/** The itineraries tab (049): a landing page of presets, not a trip — a trip is still `?trip=`. */
+export const TRIPS_SEGMENT = "trips";
+
+/** Every first segment that names a section rather than a province. `urls.test` pins that no
+ *  province slug in either atlas collides with one. */
+export const SECTION_SEGMENTS: readonly string[] = [FOOD_SEGMENT, MAP_SEGMENT, TRIPS_SEGMENT];
+
+/**
+ * The section a URL's first segment names, before any province lookup. `today` is the bare
+ * country path; `null` means "a province slug, or nothing we know" — the caller resolves it.
+ */
+export type UrlSection = "today" | "map" | "food" | "trips";
+export function sectionOfSegment(first: string | undefined): UrlSection | null {
+  if (!first) return "today";
+  if (first === MAP_SEGMENT) return "map";
+  if (first === TRIPS_SEGMENT) return "trips";
+  if (first === FOOD_SEGMENT) return "food";
+  return null;
+}
+
+export function mapPath(country: string): string {
+  return `${countryPath(country)}/${MAP_SEGMENT}`;
+}
+
+export function tripsPath(country: string): string {
+  return `${countryPath(country)}/${TRIPS_SEGMENT}`;
+}
+
 /** The cuisine index: `/vn/food`. A real page, sibling to a province — not an overlay. */
 export function foodPath(country: string): string {
   return `${countryPath(country)}/${FOOD_SEGMENT}`;

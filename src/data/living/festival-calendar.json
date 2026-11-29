@@ -8,7 +8,8 @@
       "icon": "🏮",
       "mood": "festive",
       "destinationIds": ["hoi-an-old-town", "hue-imperial-city", "ha-noi-old-quarter", "ho-chi-minh-city"],
-      "description": "Lễ lớn nhất năm: nhà nào cũng gói bánh chưng, cắm hoa đào, đêm giao thừa ra đường xem pháo hoa."
+      "description": "Lễ lớn nhất năm: nhà nào cũng gói bánh chưng, cắm hoa đào, đêm giao thừa ra đường xem pháo hoa.",
+      "occurrences": [{ "start": "2027-02-06", "end": "2027-02-10", "sourceUrl": "https://hatinh.gov.vn/vi/bai-viet/tet-nguyen-dan-2027-cong-chuc-vien-chuc-duoc-nghi-7-ngay-lien-tuc" }]
     },
     {
       "id": "chua-huong",
@@ -48,7 +49,8 @@
       "icon": "🌕",
       "mood": "festive",
       "destinationIds": ["hoi-an-old-town", "ha-noi-old-quarter"],
-      "description": "Hội An treo đèn lồng khắp phố, Hàng Mã Hà Nội bày kín lồng đèn và đồ chơi."
+      "description": "Hội An treo đèn lồng khắp phố, Hàng Mã Hà Nội bày kín lồng đèn và đồ chơi.",
+      "occurrences": [{ "start": "2027-09-15", "end": "2027-09-15", "sourceUrl": "https://baolamdong.vn/am-duong-lich-ngay-15-thang-9-nam-2027.html" }]
     },
     {
       "id": "tam-giac-mach",
@@ -58,7 +60,8 @@
       "icon": "🌼",
       "mood": "bloom",
       "destinationIds": ["ha-giang-loop", "dong-van-old-town"],
-      "description": "Hoa tam giác mạch nở hồng cả cao nguyên đá Đồng Văn."
+      "description": "Hoa tam giác mạch nở hồng cả cao nguyên đá Đồng Văn.",
+      "occurrences": [{ "start": "2026-10-25", "end": "2026-12-31", "sourceUrl": "https://daibieunhandan.vn/tuyen-quang-khai-mac-le-hoi-hoa-tam-giac-mach-2026-10440479.html" }]
     },
     {
       "id": "festival-hoa-da-lat",
@@ -68,7 +71,8 @@
       "icon": "🌺",
       "mood": "festive",
       "destinationIds": ["da-lat-city"],
-      "description": "Lễ hội hoa lớn nhất Tây Nguyên, hoa bày ra khắp đường phố Đà Lạt."
+      "description": "Lễ hội hoa lớn nhất Tây Nguyên, hoa bày ra khắp đường phố Đà Lạt.",
+      "occurrences": [{ "start": "2026-12-12", "end": "2026-12-31", "sourceUrl": "https://baolamdong.vn/festival-hoa-da-lat-lan-thu-xi-nam-2026-se-khai-mac-ngay-12-12-474757.html" }]
     },
     {
       "id": "giang-sinh",
@@ -78,7 +82,8 @@
       "icon": "🎄",
       "mood": "festive",
       "destinationIds": ["da-lat-city", "hoi-an-old-town", "ho-chi-minh-city"],
-      "description": "Đà Lạt lạnh se trong sương, Hội An đèn lồng, Sài Gòn đổ ra đường xem đèn đêm Noel."
+      "description": "Đà Lạt lạnh se trong sương, Hội An đèn lồng, Sài Gòn đổ ra đường xem đèn đêm Noel.",
+      "occurrences": [{ "start": "2026-12-24", "end": "2026-12-25", "fixedDate": true }]
     },
     {
       "id": "kate",
