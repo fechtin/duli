@@ -7,7 +7,7 @@ import { useFoodStore } from "@/lib/store/useFoodStore";
 import { useI18n } from "@/lib/i18n";
 import { useCountryName } from "@/lib/country/useCountryName";
 import { AppLink } from "@/components/ui/AppLink";
-import { SiteFooter } from "@/components/shell/SiteFooter";
+import { PageHeader, PageShell, SECTION_TITLE } from "@/components/shell/PageShell";
 import { hasPhoto } from "@/components/ui/IllustratedImage";
 import { DishThumb } from "./DishThumb";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -55,68 +55,61 @@ export function FoodPage() {
     );
 
   return (
-    <div className="absolute inset-0 overflow-y-auto overscroll-contain bg-background">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pb-32 pt-[calc(env(safe-area-inset-top)+5rem)] md:px-6 md:pb-16 md:pt-8">
-        <header className="flex flex-col gap-1">
-          {/* `/{cc}/food` is its own indexable URL, so this page owns the <h1> — see 040. */}
-          <h1 className="font-display text-[26px] font-bold text-foreground md:text-4xl">{t("seo.cuisine")}</h1>
-          {dishes && (
-            <p className="text-sm leading-relaxed text-muted md:text-base">
-              {t("seo.cuisineDesc", { count: dishes.length, country: countryName })}
-            </p>
-          )}
-        </header>
+    <PageShell>
+      {/* `/{cc}/food` is its own indexable URL, so this page owns the <h1> — see 040. */}
+      <PageHeader
+        title={t("seo.cuisine")}
+        subtitle={dishes ? t("seo.cuisineDesc", { count: dishes.length, country: countryName }) : undefined}
+      />
 
-        {loading || !dishes ? (
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            {Array.from({ length: 8 }, (_, i) => (
-              <Skeleton key={i} className="h-[190px] w-full" />
+      {loading || !dishes ? (
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          {Array.from({ length: 8 }, (_, i) => (
+            <Skeleton key={i} className="h-[190px] w-full" />
+          ))}
+        </div>
+      ) : (
+        <>
+          <div ref={top} className="no-scrollbar -mx-4 flex scroll-mt-24 gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
+            <button className={chip(region === null)} onClick={() => pick(null)} aria-pressed={region === null}>
+              {t("food.all")}
+              <span className="font-medium opacity-75">{dishes.length}</span>
+            </button>
+            {groups.map((g) => (
+              <button key={g.key} className={chip(region === g.key)} onClick={() => pick(g.key)} aria-pressed={region === g.key}>
+                {t(g.labelKey)}
+                <span className="font-medium opacity-75">{g.dishes.length}</span>
+              </button>
             ))}
           </div>
-        ) : (
-          <>
-            <div ref={top} className="no-scrollbar -mx-4 flex scroll-mt-24 gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
-              <button className={chip(region === null)} onClick={() => pick(null)} aria-pressed={region === null}>
-                {t("food.all")}
-                <span className="font-medium opacity-75">{dishes.length}</span>
-              </button>
-              {groups.map((g) => (
-                <button key={g.key} className={chip(region === g.key)} onClick={() => pick(g.key)} aria-pressed={region === g.key}>
-                  {t(g.labelKey)}
-                  <span className="font-medium opacity-75">{g.dishes.length}</span>
-                </button>
-              ))}
-            </div>
 
-            {shown.map((g) => {
-              const list = region ? g.dishes : g.dishes.slice(0, PER_REGION);
-              return (
-                <section key={g.key} className="flex flex-col gap-3">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h2 className="font-display text-[17px] font-semibold text-foreground md:text-xl">{t(g.labelKey)}</h2>
-                    <span className="shrink-0 text-[13px] text-muted">{t("food.count", { count: g.dishes.length })}</span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4 lg:grid-cols-6">
-                    {list.map((d) => (
-                      <DishCard key={d.id} dish={d} country={country} onOpen={() => openDish(d.id)} />
-                    ))}
-                  </div>
-                  {!region && g.dishes.length > PER_REGION && (
-                    <button
-                      onClick={() => pick(g.key)}
-                      className="min-h-11 rounded-2xl border border-border-strong bg-surface text-sm font-semibold text-primary"
-                    >
-                      {t("food.more", { count: g.dishes.length })}
-                    </button>
-                  )}
-                </section>
-              );
-            })}
-          </>
-        )}
-        <SiteFooter />
-      </div>
-    </div>
+          {shown.map((g) => {
+            const list = region ? g.dishes : g.dishes.slice(0, PER_REGION);
+            return (
+              <section key={g.key} className="flex flex-col gap-3">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h2 className={SECTION_TITLE}>{t(g.labelKey)}</h2>
+                  <span className="shrink-0 text-[13px] text-muted">{t("food.count", { count: g.dishes.length })}</span>
+                </div>
+                <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4 lg:grid-cols-6">
+                  {list.map((d) => (
+                    <DishCard key={d.id} dish={d} country={country} onOpen={() => openDish(d.id)} />
+                  ))}
+                </div>
+                {!region && g.dishes.length > PER_REGION && (
+                  <button
+                    onClick={() => pick(g.key)}
+                    className="min-h-11 rounded-2xl border border-border-strong bg-surface text-sm font-semibold text-primary"
+                  >
+                    {t("food.more", { count: g.dishes.length })}
+                  </button>
+                )}
+              </section>
+            );
+          })}
+        </>
+      )}
+    </PageShell>
   );
 }
 

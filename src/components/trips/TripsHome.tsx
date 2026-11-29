@@ -3,7 +3,7 @@ import { History, Route } from "lucide-react";
 import { tripPresets } from "@/data/trip-presets";
 import { IllustratedImage } from "@/components/ui/IllustratedImage";
 import { AppLink } from "@/components/ui/AppLink";
-import { SiteFooter } from "@/components/shell/SiteFooter";
+import { PageHeader, PageShell, SECTION_TITLE } from "@/components/shell/PageShell";
 import { decodeTripId } from "@/lib/api/trip";
 import { getProvinces } from "@/lib/api/content";
 import { inSeason, livingTarget } from "@/lib/living/livingCards";
@@ -11,6 +11,8 @@ import { recentTrips } from "@/lib/trip/recentTrips";
 import { useCountryStore } from "@/lib/store/useCountryStore";
 import { useTripStore } from "@/lib/store/useTripStore";
 import { useI18n } from "@/lib/i18n";
+import { Rail, gridTail } from "@/components/today/primitives";
+import { cn } from "@/lib/utils/cn";
 import { PresetList } from "./PresetList";
 import { openPreset, presetParams, tripHref } from "./tripLinks";
 
@@ -63,105 +65,103 @@ export function TripsHome() {
     : t("trips.subtitleNoPresets");
 
   return (
-    <div className="absolute inset-0 overflow-y-auto overscroll-contain bg-background">
-      <div className="mx-auto flex max-w-5xl flex-col gap-7 px-4 pb-32 pt-[calc(env(safe-area-inset-top)+5rem)] md:px-6 md:pb-16 md:pt-8">
-        <header className="flex flex-col gap-1">
-          <h1 className="font-display text-[26px] font-bold text-foreground md:text-4xl">{t("trips.title")}</h1>
-          <p className="text-sm text-muted md:text-base">{subtitle}</p>
-        </header>
+    <PageShell>
+      <PageHeader title={t("trips.title")} subtitle={subtitle} />
 
-        {recent.length > 0 && (
-          <section className="flex flex-col gap-3">
-            <h2 className="font-display text-[17px] font-semibold text-foreground">{t("trips.recent")}</h2>
-            <ul className="flex flex-col gap-2">
-              {recent.map(({ id, params }) => (
-                <li key={id}>
-                  <AppLink
-                    to={tripHref(country, params!)}
-                    onNavigate={() => useTripStore.getState().openTrip(id)}
-                    className="flex min-h-14 items-center gap-3 rounded-2xl border border-border bg-surface px-3.5 py-2"
-                  >
-                    <History size={18} className="shrink-0 text-primary" />
-                    <span className="text-[15px] text-foreground">
-                      {t(`province.${params!.originProvince}`)} · {t("trip.form.dayCount", { count: params!.days })} ·{" "}
-                      {t(`trip.style.${params!.style}`)}
-                    </span>
-                  </AppLink>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        <section className="sidebar-theme flex flex-col gap-4 rounded-[22px] bg-[var(--sb-bg)] p-5 text-[color:var(--sb-text)] md:p-7">
-          <div className="flex flex-col gap-1">
-            <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[color:var(--sb-gold)]">
-              {t("trips.create")}
-            </span>
-            <h2 className="font-display text-xl font-bold">{t("trips.where")}</h2>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {shownProvinces.map((slug) => (
-              <button
-                key={slug}
-                onClick={() => openForm(slug)}
-                className="min-h-11 rounded-full border border-[var(--sb-border-strong)] bg-[var(--sb-hover)] px-4 text-sm font-medium transition-colors hover:border-white/40"
-              >
-                {t(`province.${slug}`)}
-              </button>
-            ))}
-            {!allProvinces && picker.length > PICKER_SHOWN && (
-              <button
-                onClick={() => setAllProvinces(true)}
-                className="min-h-11 rounded-full bg-white px-4 text-sm font-semibold text-[#13262a] transition-colors hover:bg-white/90"
-              >
-                {t("trips.otherProvince")}
-              </button>
-            )}
-          </div>
-          <span className="text-[13px] text-[color:var(--sb-text-dim)]">{t("trips.next")}</span>
-        </section>
-
-        {seasonal.length > 0 && (
-          <section className="flex flex-col gap-3">
-            <div className="flex flex-col gap-0.5">
-              <h2 className="font-display text-[17px] font-semibold text-foreground md:text-xl">{t("trips.inSeason")}</h2>
-              <span className="text-[13px] text-muted">{t("trips.inSeasonSub")}</span>
-            </div>
-            <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 md:mx-0 md:grid md:grid-cols-[repeat(auto-fill,minmax(240px,1fr))] md:px-0">
-              {seasonal.map(({ preset, seed, why, place }) => (
+      {recent.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <h2 className={SECTION_TITLE}>{t("trips.recent")}</h2>
+          <ul className="flex flex-col gap-2">
+            {recent.map(({ id, params }) => (
+              <li key={id}>
                 <AppLink
-                  key={preset.id}
-                  to={tripHref(country, presetParams(preset))}
-                  onNavigate={() => openPreset(preset)}
-                  className="flex w-[260px] shrink-0 flex-col overflow-hidden rounded-[18px] border border-border bg-surface md:w-auto"
+                  to={tripHref(country, params!)}
+                  onNavigate={() => useTripStore.getState().openTrip(id)}
+                  className="flex min-h-14 items-center gap-3 rounded-2xl border border-border bg-surface px-3.5 py-2"
                 >
-                  <div className="h-[140px] overflow-hidden">
-                    <IllustratedImage seed={seed} alt={place} rounded={false} className="h-full w-full object-cover" />
-                  </div>
-                  <div className="flex flex-col gap-1 p-3.5">
-                    <span className="flex items-center gap-1.5 text-[15px] font-semibold text-foreground">
-                      <Route size={15} className="shrink-0 text-primary" />
-                      {t(preset.labelKey)}
-                    </span>
-                    <span className="text-[13px] text-muted">
-                      {place} · {why}
-                    </span>
-                  </div>
+                  <History size={18} className="shrink-0 text-primary" />
+                  <span className="text-[15px] text-foreground">
+                    {t(`province.${params!.originProvince}`)} · {t("trip.form.dayCount", { count: params!.days })} ·{" "}
+                    {t(`trip.style.${params!.style}`)}
+                  </span>
                 </AppLink>
-              ))}
-            </div>
-          </section>
-        )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
-        {presets.length > 0 && (
-          <section className="flex flex-col gap-3">
-            <h2 className="font-display text-[17px] font-semibold text-foreground md:text-xl">{t("trips.presets")}</h2>
-            <PresetList presets={presets} country={country} />
-          </section>
-        )}
-        <SiteFooter />
-      </div>
-    </div>
+      <section className="sidebar-theme flex flex-col gap-4 rounded-[22px] bg-[var(--sb-bg)] p-5 text-[color:var(--sb-text)] md:p-7">
+        <div className="flex flex-col gap-1">
+          <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[color:var(--sb-gold)]">
+            {t("trips.create")}
+          </span>
+          <h2 className="font-display text-xl font-bold">{t("trips.where")}</h2>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {shownProvinces.map((slug) => (
+            <button
+              key={slug}
+              onClick={() => openForm(slug)}
+              className="min-h-11 rounded-full border border-[var(--sb-border-strong)] bg-[var(--sb-hover)] px-4 text-sm font-medium transition-colors hover:border-white/40"
+            >
+              {t(`province.${slug}`)}
+            </button>
+          ))}
+          {!allProvinces && picker.length > PICKER_SHOWN && (
+            <button
+              onClick={() => setAllProvinces(true)}
+              className="min-h-11 rounded-full bg-white px-4 text-sm font-semibold text-[#13262a] transition-colors hover:bg-white/90"
+            >
+              {t("trips.otherProvince")}
+            </button>
+          )}
+        </div>
+        <span className="text-[13px] text-[color:var(--sb-text-dim)]">{t("trips.next")}</span>
+      </section>
+
+      {seasonal.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <div className="flex flex-col gap-0.5">
+            <h2 className={SECTION_TITLE}>{t("trips.inSeason")}</h2>
+            <span className="text-[13px] text-muted">{t("trips.inSeasonSub")}</span>
+          </div>
+          {/* Same rail as "Đang vào mùa" on Today: fixed columns, never a ragged last row. */}
+          <Rail>
+            {seasonal.map(({ preset, seed, why, place }, i) => (
+              <AppLink
+                key={preset.id}
+                to={tripHref(country, presetParams(preset))}
+                onNavigate={() => openPreset(preset)}
+                className={cn(
+                  "flex w-[260px] shrink-0 flex-col overflow-hidden rounded-[18px] border border-border bg-surface md:w-auto",
+                  gridTail(i, seasonal.length),
+                )}
+              >
+                <div className="h-[140px] overflow-hidden">
+                  <IllustratedImage seed={seed} alt={place} rounded={false} className="h-full w-full object-cover" />
+                </div>
+                <div className="flex flex-col gap-1 p-3.5">
+                  <span className="flex items-center gap-1.5 text-[15px] font-semibold text-foreground">
+                    <Route size={15} className="shrink-0 text-primary" />
+                    {t(preset.labelKey)}
+                  </span>
+                  <span className="text-[13px] text-muted">
+                    {place} · {why}
+                  </span>
+                </div>
+              </AppLink>
+            ))}
+          </Rail>
+        </section>
+      )}
+
+      {presets.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <h2 className={SECTION_TITLE}>{t("trips.presets")}</h2>
+          <PresetList presets={presets} country={country} />
+        </section>
+      )}
+    </PageShell>
   );
 }

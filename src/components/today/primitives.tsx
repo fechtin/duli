@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SECTION_TITLE } from "@/components/shell/PageShell";
 
 /** A feed section: heading on the left, an optional link on the right (049). */
 export function FeedSection({
@@ -13,7 +14,7 @@ export function FeedSection({
   return (
     <section className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="font-display text-[17px] font-semibold text-foreground md:text-xl">{title}</h2>
+        <h2 className={SECTION_TITLE}>{title}</h2>
         {aside}
       </div>
       {children}
