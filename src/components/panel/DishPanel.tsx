@@ -72,7 +72,8 @@ export function DishPanel() {
       {/* Hero */}
       <div className="relative">
         {/* Credit top-left like every panel hero: the image's own line would sit under the
-            title. An AI picture has no author (I7); HeroCredit puts its "AI" label in that slot. */}
+            title. An AI picture gets no badge on the photo at all: the strip right under the
+            hero already says it is AI-made, and a chip over the photo said it a second time. */}
         <DishThumb id={dish.id} alt={dish.name} iconSize={48} emptyRatio="16/9" aiLabel={false} className="w-full md:rounded-none" />
         <HeroCredit seed={`dish-${dish.id}`} />
         <div
