@@ -149,6 +149,7 @@ export const ko: Record<TranslationKey, string> = {
   "offline.body": "새로운 콘텐츠 일부는 불러오지 못할 수 있습니다. 이미 본 지도와 페이지는 그대로 이용할 수 있습니다.",
 
   "common.viewMore": "더 보기",
+  "common.viewLess": "접기",
   "common.retry": "다시 시도",
   "common.error": "콘텐츠를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
   "common.region": "권역",
@@ -256,7 +257,6 @@ export const ko: Record<TranslationKey, string> = {
   "trips.more": "{provinces}개 지역 더 보기 · 일정 {count}개",
   "food.all": "전체",
   "food.count": "{count}가지",
-  "food.more": "{count}가지 모두 보기",
   "weather.cond.sunny": "맑음",
   "weather.cond.partly-cloudy": "구름 조금",
   "weather.cond.cloudy": "흐림",

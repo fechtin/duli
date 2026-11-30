@@ -149,6 +149,7 @@ export const ja: Record<TranslationKey, string> = {
   "offline.body": "新しいコンテンツの一部は読み込めない場合があります。閲覧済みの地図やページはそのままご利用いただけます。",
 
   "common.viewMore": "もっと見る",
+  "common.viewLess": "閉じる",
   "common.retry": "再試行",
   "common.error": "読み込めませんでした。少し時間をおいて、もう一度お試しください。",
   "common.region": "地方",
@@ -256,7 +257,6 @@ export const ja: Record<TranslationKey, string> = {
   "trips.more": "ほかの{provinces}地域を見る・{count}コース",
   "food.all": "すべて",
   "food.count": "{count}品",
-  "food.more": "{count}品をすべて見る",
   "weather.cond.sunny": "晴れ",
   "weather.cond.partly-cloudy": "晴れ時々曇り",
   "weather.cond.cloudy": "曇り",

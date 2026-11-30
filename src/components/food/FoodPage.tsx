@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { getProvinceMeta, getRegions } from "@/lib/api/content";
 import { fetchDishes } from "@/lib/api/food";
 import { useAsync } from "@/lib/utils/useAsync";
@@ -15,7 +16,7 @@ import { dishPath } from "@/lib/seo/urls";
 import { cn } from "@/lib/utils/cn";
 import type { CountryCode, Dish, RegionId } from "@/lib/types";
 
-/** Dishes shown per region before "Xem cả N món" — fills 2, 3 and 6 columns without an orphan. */
+/** Dishes shown per region before "Xem them" — fills 2, 3 and 6 columns without an orphan. */
 const PER_REGION = 6;
 
 /**
@@ -43,9 +44,27 @@ export function FoodPage() {
   const groups = useMemo(() => groupByRegion(dishes ?? [], country), [dishes, country]);
   const shown = region ? groups.filter((g) => g.key === region) : groups;
 
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set());
+
   const pick = (key: string | null) => {
     setRegion(key);
     top.current?.scrollIntoView({ block: "start" });
+  };
+
+  // Collapsing a long group would leave the reader far below it, so bring its heading back
+  // into view when it was scrolled past.
+  const toggle = (key: string) => {
+    const closing = expanded.has(key);
+    setExpanded((s) => {
+      const next = new Set(s);
+      if (closing) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+    if (closing) {
+      const el = document.getElementById(`food-${key}`);
+      if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+    }
   };
 
   const chip = (on: boolean) =>
@@ -84,9 +103,10 @@ export function FoodPage() {
           </div>
 
           {shown.map((g) => {
-            const list = region ? g.dishes : g.dishes.slice(0, PER_REGION);
+            const open = expanded.has(g.key);
+            const list = region || open ? g.dishes : g.dishes.slice(0, PER_REGION);
             return (
-              <section key={g.key} className="flex flex-col gap-3">
+              <section key={g.key} id={`food-${g.key}`} className="flex scroll-mt-24 flex-col gap-3">
                 <div className="flex items-baseline justify-between gap-3">
                   <h2 className={SECTION_TITLE}>{t(g.labelKey)}</h2>
                   <span className="shrink-0 text-[13px] text-muted">{t("food.count", { count: g.dishes.length })}</span>
@@ -96,12 +116,17 @@ export function FoodPage() {
                     <DishCard key={d.id} dish={d} country={country} onOpen={() => openDish(d.id)} />
                   ))}
                 </div>
+                {/* A quiet text toggle that expands the group in place. It used to be a full-width
+                    bordered button that jumped to the region filter: heavier than the cards it
+                    served, and it moved the reader somewhere else to see six more dishes. */}
                 {!region && g.dishes.length > PER_REGION && (
                   <button
-                    onClick={() => pick(g.key)}
-                    className="min-h-11 rounded-2xl border border-border-strong bg-surface text-sm font-semibold text-primary"
+                    onClick={() => toggle(g.key)}
+                    aria-expanded={open}
+                    className="inline-flex min-h-11 items-center gap-1 self-center px-3 text-[13px] font-semibold text-primary hover:underline"
                   >
-                    {t("food.more", { count: g.dishes.length })}
+                    {t(open ? "common.viewLess" : "common.viewMore")}
+                    <ChevronDown size={15} className={cn("transition-transform", open && "rotate-180")} />
                   </button>
                 )}
               </section>

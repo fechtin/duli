@@ -150,6 +150,7 @@ export const zh: Record<TranslationKey, string> = {
   "offline.body": "部分新内容可能无法加载。你浏览过的地图和页面仍可使用。",
 
   "common.viewMore": "查看更多",
+  "common.viewLess": "收起",
   "common.retry": "重试",
   "common.error": "无法加载此内容。请稍后再试。",
   "common.region": "区域",
@@ -257,7 +258,6 @@ export const zh: Record<TranslationKey, string> = {
   "trips.more": "再看{provinces}个地区 · {count}条行程",
   "food.all": "全部",
   "food.count": "{count}道",
-  "food.more": "查看全部{count}道",
   "weather.cond.sunny": "晴天",
   "weather.cond.partly-cloudy": "少云",
   "weather.cond.cloudy": "多云",

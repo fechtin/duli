@@ -149,6 +149,7 @@ export const en: Record<TranslationKey, string> = {
   "offline.body": "Some new content may not load. The map and pages you've viewed still work.",
 
   "common.viewMore": "View more",
+  "common.viewLess": "Show less",
   "common.retry": "Retry",
   "common.error": "We couldn't load this. Please try again in a moment.",
   "common.region": "Region",
@@ -256,7 +257,6 @@ export const en: Record<TranslationKey, string> = {
   "trips.more": "Show {provinces} more provinces · {count} itineraries",
   "food.all": "All",
   "food.count": "{count} dishes",
-  "food.more": "See all {count} dishes",
   "weather.cond.sunny": "Sunny",
   "weather.cond.partly-cloudy": "Partly cloudy",
   "weather.cond.cloudy": "Cloudy",

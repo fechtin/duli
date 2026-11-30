@@ -154,6 +154,7 @@ export const vi = {
   "offline.body": "Một số nội dung mới có thể chưa tải được. Bản đồ và dữ liệu đã xem vẫn dùng được.",
 
   "common.viewMore": "Xem thêm",
+  "common.viewLess": "Thu gọn",
   "common.retry": "Thử lại",
   "common.error": "Không thể tải nội dung này. Hãy thử lại sau giây lát.",
   "common.region": "Vùng",
@@ -263,7 +264,6 @@ export const vi = {
   "trips.more": "Xem thêm {provinces} tỉnh · {count} lịch trình",
   "food.all": "Tất cả",
   "food.count": "{count} món",
-  "food.more": "Xem cả {count} món",
   "weather.cond.sunny": "Nắng đẹp",
   "weather.cond.partly-cloudy": "Nắng nhẹ",
   "weather.cond.cloudy": "Nhiều mây",
