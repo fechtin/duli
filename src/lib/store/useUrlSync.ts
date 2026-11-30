@@ -161,7 +161,10 @@ export function useUrlSync() {
     pendingDish.current = null;
 
     // Country first — province lookups below are resolved against the active atlas.
+    const switchedAtlas = useCountryStore.getState().country !== cc;
     useCountryStore.getState().setCountry(cc);
+    // A new atlas starts at its overview; the last focus target belongs to the old geometry.
+    const unframe = () => (switchedAtlas ? map.reset() : map.clearSelection());
 
     const route = resolveRoute(segments, unknownHead, (slug) => Boolean(getProvinceMeta(slug, cc)));
     // `/vn/food/pho-bo` — the second segment is a dish id, not a destination slug. `?dish=` is
@@ -199,7 +202,12 @@ export function useUrlSync() {
       // `openList` above cleared the selection. The camera stays: an open dish frames its own.
     } else if (route.kind === "section" && route.section !== "today") {
       // Order matters: a province selection would itself switch the section to "map".
-      map.reset();
+      // `unframe`, not `reset` (here and for the bare path below): this pass re-runs on
+      // the same URL once content is ready, and by then a `?trip=` link's day 1 is already
+      // framed; an unconditional reset (run after the trip panel's own effect, since App is its
+      // ancestor) sent the camera back to the overview. With nothing selected there is nothing
+      // to un-frame, and the initial camera is the overview anyway.
+      unframe();
       useSectionStore.getState().setSection(route.section);
     } else if (route.kind === "province") {
       if (place) {
@@ -215,7 +223,7 @@ export function useUrlSync() {
       }
     } else {
       // The bare country path: the Today feed.
-      map.reset();
+      unframe();
       useSectionStore.getState().setSection("today");
     }
 
