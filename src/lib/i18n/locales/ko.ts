@@ -76,7 +76,6 @@ export const ko: Record<TranslationKey, string> = {
   "lightbox.prev": "이전 사진",
   "lightbox.next": "다음 사진",
   "lightbox.open": "사진 확대",
-  "photo.ai": "AI",
   "photo.aiLong": "AI로 생성한 이미지입니다. 직접 맛보고 실제 사진을 공유해 주세요",
   "photo.noneInvite": "이 음식의 실제 사진이 아직 없습니다. 드셔 보고 사진을 찍으셨나요?",
   "contribute.cta": "실제 사진 보내기",

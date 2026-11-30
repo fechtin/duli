@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils/cn";
-import { useT } from "@/lib/i18n";
 import { photos } from "@/lib/media/gallery";
 import type { PhotoEntry } from "@/lib/media/photoIndex";
 import { AmbientVideo } from "./AmbientVideo";
@@ -79,11 +78,6 @@ interface Props {
    */
   credit?: boolean;
   /**
-   * Draw the "AI" label on a generated picture. Always on, except where the owner draws the same
-   * label itself in its own badge slot (`HeroCredit` on a panel hero): never both, never neither.
-   */
-  aiLabel?: boolean;
-  /**
    * Give the photo motion (Bible 030). A CSS Ken Burns settle by default; if the seed has
    * curated real footage, that plays instead — see `ambientClip`.
    */
@@ -100,11 +94,9 @@ export function IllustratedImage({
   className,
   rounded = true,
   credit = true,
-  aiLabel = true,
   ambient = false,
   ambientPriority,
 }: Props) {
-  const t = useT();
   const photo = photos.meta(seed);
   const clip = ambient ? ambientClip(seed) : undefined;
   const [loaded, setLoaded] = useState(false);
@@ -167,18 +159,8 @@ export function IllustratedImage({
           video: the illustrated fallback stays honest (030 §3). */}
       {clip && photo && <AmbientVideo id={seed} sources={clip} posterReady={loaded} priority={ambientPriority} />}
 
-      {/* AI images are always labelled, even on tiles too small for a credit line: a generated
-          bowl of porridge looks exactly like a photo, and people use it to judge what they'll eat. */}
-      {aiLabel && photo?.ai && (
-        <span
-          title={t("photo.aiLong")}
-          // Top-left: panels put their close button top-right, over the hero.
-          className="absolute left-1.5 top-1.5 rounded bg-black/55 px-1 py-px text-[10px] font-semibold leading-tight text-white/90"
-        >
-          {t("photo.ai")}
-        </span>
-      )}
-
+      {/* No "AI" chip over generated pictures (owner's call, 2026-11-30): it cluttered every
+          dish tile. The disclosure lives in DishPanel's strip under the hero instead. */}
       {(caption || (credit && photo?.credit)) && (
         <figcaption
           className={cn(

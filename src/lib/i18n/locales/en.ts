@@ -76,7 +76,6 @@ export const en: Record<TranslationKey, string> = {
   "lightbox.prev": "Previous photo",
   "lightbox.next": "Next photo",
   "lightbox.open": "Enlarge photo",
-  "photo.ai": "AI",
   "photo.aiLong": "AI-generated illustration, waiting for you to discover this dish and share a real photo",
   "photo.noneInvite": "No real photo of this dish yet. Have you eaten it and taken one?",
   "contribute.cta": "Share a real photo",

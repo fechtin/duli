@@ -76,7 +76,6 @@ export const ja: Record<TranslationKey, string> = {
   "lightbox.prev": "前の写真",
   "lightbox.next": "次の写真",
   "lightbox.open": "写真を拡大",
-  "photo.ai": "AI",
   "photo.aiLong": "AIが生成したイメージ画像です。実際に味わって、本物の写真を投稿してください",
   "photo.noneInvite": "この料理の実際の写真はまだありません。食べたときに撮った写真はありますか？",
   "contribute.cta": "写真を投稿",

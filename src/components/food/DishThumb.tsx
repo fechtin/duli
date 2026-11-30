@@ -18,7 +18,6 @@ export function DishThumb({
   className,
   imgClassName,
   iconSize = 28,
-  aiLabel = true,
   emptyRatio = ratio,
 }: {
   id: string;
@@ -29,8 +28,6 @@ export function DishThumb({
   className?: string;
   imgClassName?: string;
   iconSize?: number;
-  /** Off only for a hero whose `HeroCredit` draws the AI label in the credit's slot. */
-  aiLabel?: boolean;
 }) {
   const seed = `dish-${id}`;
   if (hasPhoto(seed)) {
@@ -42,7 +39,6 @@ export function DishThumb({
         rounded={false}
         // A hero draws its credit itself (`HeroCredit`), clear of its title; a tile has no room.
         credit={false}
-        aiLabel={aiLabel}
         className={cn(className, imgClassName)}
       />
     );

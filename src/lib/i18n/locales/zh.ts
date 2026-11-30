@@ -77,7 +77,6 @@ export const zh: Record<TranslationKey, string> = {
   "lightbox.prev": "上一张",
   "lightbox.next": "下一张",
   "lightbox.open": "放大图片",
-  "photo.ai": "AI",
   "photo.aiLong": "AI 生成的示意图，等你亲自品尝并分享实拍照片",
   "photo.noneInvite": "这道菜还没有实拍照片。你吃过并拍下来了吗？",
   "contribute.cta": "分享实拍照片",

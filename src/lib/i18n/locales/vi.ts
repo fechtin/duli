@@ -81,7 +81,6 @@ export const vi = {
   "lightbox.prev": "Ảnh trước",
   "lightbox.next": "Ảnh sau",
   "lightbox.open": "Phóng to ảnh",
-  "photo.ai": "AI",
   "photo.aiLong": "Ảnh minh hoạ do AI tạo, đang chờ bạn khám phá và đóng góp ảnh thật",
   "photo.noneInvite": "Món này chưa có ảnh thật. Bạn đã ăn và chụp lại chưa?",
   "contribute.cta": "Gửi ảnh thật",
