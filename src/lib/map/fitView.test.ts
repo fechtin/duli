@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addInsets, boxOf, centreView, coveredInsets, DISH_FIT_RATIO, fillView, fitRatioFor, fitView, NO_INSETS, OVERVIEW_EXTENT_COST, OVERVIEW_MARGIN, overviewView, SHEET_PEEK, STOP_FIT_MARGIN, STOP_FIT_PAD } from "./fitView";
+import { addInsets, boxOf, centreView, coveredInsets, DISH_FIT_RATIO, fillView, fitRatioFor, fitView, NO_INSETS, OVERVIEW_EXTENT_COST, OVERVIEW_MARGIN, overviewView, SHEET_FULL, SHEET_PEEK, sheetShift, STOP_FIT_MARGIN, STOP_FIT_PAD } from "./fitView";
 import { fanOut, FAN_DIST } from "./fanOut";
 
 const PAD = { top: 10, right: 10, bottom: 10, left: 10 };
@@ -21,8 +21,39 @@ describe("coveredInsets", () => {
 
   it("counts the map hint at the bottom only when asked (the overview), under any bar that already covers it", () => {
     expect(coveredInsets(1440, 836, false, 400, true)).toEqual({ ...NO_INSETS, bottom: 72 });
-    expect(coveredInsets(390, 844, false, 400, true)).toEqual({ ...NO_INSETS, top: 72, bottom: 72 });
+    // On a phone the hint stands on the tab bar, so the overview reserves the bar and the pill.
+    expect(coveredInsets(390, 844, false, 400, true)).toEqual({ ...NO_INSETS, top: 72, bottom: 136 });
     expect(coveredInsets(390, 844, true, 400, true).bottom).toBe(Math.round(844 * SHEET_PEEK));
+  });
+
+  it("hides the expanded sheet only when asked, and never on a desktop", () => {
+    expect(coveredInsets(390, 844, true, 400, false, true).bottom).toBe(Math.round(844 * SHEET_FULL));
+    expect(coveredInsets(1440, 836, true, 400, false, true)).toEqual({ ...NO_INSETS, right: 400 });
+  });
+});
+
+describe("sheetShift", () => {
+  const box = { x0: 100, y0: 100, x1: 200, y1: 180 };
+
+  it("is zero at the peek and on a desktop", () => {
+    expect(sheetShift(390, 844, false)).toBe(0);
+    expect(sheetShift(1440, 836, true)).toBe(0);
+  });
+
+  it("slides a peek framing up into the strip the expanded sheet leaves, at the same scale", () => {
+    for (const [w, h] of [[390, 844], [360, 780]]) {
+      const peek = coveredInsets(w, h, true, 0);
+      const full = coveredInsets(w, h, true, 0, false, true);
+      const v = fillView(box, w, h, peek, 0.62, 0.1, 1000);
+      const shifted = { ...v, y: v.y + sheetShift(w, h, true) };
+      const [, cy] = at(shifted, [150, 140]);
+      // The framed centre lands mid-strip, between the search bar and the sheet's top edge.
+      expect(cy).toBeCloseTo((full.top + (h - full.bottom)) / 2, 6);
+      expect(cy).toBeGreaterThan(full.top);
+      expect(cy).toBeLessThan(h - full.bottom);
+      // Collapsing undoes it exactly: the peek framing comes back.
+      expect(shifted.y - sheetShift(w, h, true)).toBe(v.y);
+    }
   });
 
   it("adds up", () => {

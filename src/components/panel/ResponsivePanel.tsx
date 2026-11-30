@@ -1,11 +1,12 @@
-import { useRef, useState, type ReactNode, type TouchEvent, type UIEvent, type WheelEvent } from "react";
+import { useEffect, useRef, useState, type ReactNode, type TouchEvent, type UIEvent, type WheelEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { useIsDesktop } from "@/lib/utils/useMediaQuery";
 import { panelTransition } from "@/design/motion";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils/cn";
-import { SHEET_PEEK } from "@/lib/map/fitView";
+import { SHEET_FULL, SHEET_PEEK } from "@/lib/map/fitView";
+import { useUIStore } from "@/lib/store/useUIStore";
 
 interface Props {
   open: boolean;
@@ -32,6 +33,12 @@ export function ResponsivePanel({ open, onClose, children, contentKey }: Props) 
   // 88%. Keyed on `contentKey` like `scrolledKey`: newly swapped content opens at the peek again.
   const [fullKey, setFullKey] = useState<string | undefined | null>(null);
   const full = fullKey === contentKey;
+  // The map keeps what it framed in sight above the expanded sheet (fitView.sheetShift), so it
+  // has to know the snap. Closing or swapping content (a new key opens at the peek) reports peek.
+  const setSheetFull = useUIStore((s) => s.setSheetFull);
+  const sheetFull = !isDesktop && open && full;
+  useEffect(() => setSheetFull(sheetFull), [sheetFull, setSheetFull]);
+  useEffect(() => () => setSheetFull(false), [setSheetFull]);
   const onScroll = (e: UIEvent<HTMLDivElement>) => {
     const past = e.currentTarget.scrollTop > 4;
     if (past !== scrolled) setScrolledKey(past ? contentKey : null);
@@ -103,7 +110,7 @@ export function ResponsivePanel({ open, onClose, children, contentKey }: Props) 
             key="sheet"
             className="absolute inset-x-0 bottom-0 z-30 flex flex-col overflow-hidden rounded-t-[var(--radius-sheet)] border-t border-border bg-surface shadow-[var(--shadow-e3)] transition-[max-height] duration-300 ease-out"
             // The peek is shared with the map, which frames every focus target above it.
-            style={{ maxHeight: full ? "88%" : `${SHEET_PEEK * 100}%` }}
+            style={{ maxHeight: `${(full ? SHEET_FULL : SHEET_PEEK) * 100}%` }}
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}

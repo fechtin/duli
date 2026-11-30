@@ -3,6 +3,7 @@ import type { MotionValue } from "motion/react";
 import { coveredInsets, type Box, type Insets } from "./fitView";
 import type { MapModel } from "./projection";
 import { zoomLevel } from "./zoomLevel";
+import { useUIStore } from "@/lib/store/useUIStore";
 
 interface Camera {
   containerRef: React.RefObject<HTMLDivElement | null>;
@@ -13,11 +14,14 @@ interface Camera {
   y: MotionValue<number>;
 }
 
-/** `coveredInsets` for the live map container, with the side panel at its CSS width. */
-export function stageInsets(cam: Camera, panelOpen: boolean, hint = false): Insets {
+/**
+ * `coveredInsets` for the live map container, with the side panel at its CSS width. Framing asks
+ * for the resting sheet (the default); only what is on screen right now passes `sheetFull`.
+ */
+export function stageInsets(cam: Camera, panelOpen: boolean, hint = false, sheetFull = false): Insets {
   const el = cam.containerRef.current;
   const panelW = el ? parseFloat(getComputedStyle(el).getPropertyValue("--panel-w")) || 0 : 0;
-  return coveredInsets(cam.size.current.w, cam.size.current.h, panelOpen, panelW, hint);
+  return coveredInsets(cam.size.current.w, cam.size.current.h, panelOpen, panelW, hint, sheetFull);
 }
 
 /** Screen px of the cull box beyond each container edge: markers just off screen are already there. */
@@ -41,12 +45,16 @@ const near = (a: Box | null, b: Box, tol: number) =>
  *   re-places names a handful of times rather than every frame;
  * - `frame`: the map-space box the reader can actually see, the container minus `coveredInsets`
  *   (side panel, sheet peek, search bar). No name may cross it (labelCollision.placeLabelSides).
- * It also reports the zoom level (`onZoomLevel`), measured in that same frame (zoomLevel.ts).
+ *   With the sheet expanded that is the strip above it.
+ * It also reports the zoom level (`onZoomLevel`), measured in the frame at the sheet's peek
+ * (zoomLevel.ts): expanding the sheet does not bring the camera any closer, and measured in the
+ * strip every view would read as street level.
  */
 export function useMapViewport(cam: Camera, model: MapModel | null, panelOpen: boolean, onZoomLevel: (level: number) => void) {
   const [vp, setVp] = useState<Box | null>(null);
   const [frame, setFrame] = useState<Box | null>(null);
   const [labelK, setLabelK] = useState(1);
+  const sheetFull = useUIStore((s) => s.sheetFull);
 
   useEffect(() => {
     if (!model) return;
@@ -58,13 +66,14 @@ export function useMapViewport(cam: Camera, model: MapModel | null, panelOpen: b
       const x = cam.x.get();
       const y = cam.y.get();
       const { w, h } = cam.size.current;
-      const ins = stageInsets(cam, panelOpen);
+      const ins = stageInsets(cam, panelOpen, false, sheetFull);
+      const rest = stageInsets(cam, panelOpen);
       const cull = { x0: (-x - CULL_PAD) / k, y0: (-y - CULL_PAD) / k, x1: (w - x + CULL_PAD) / k, y1: (h - y + CULL_PAD) / k };
       const seen = { x0: (ins.left - x) / k, y0: (ins.top - y) / k, x1: (w - ins.right - x) / k, y1: (h - ins.bottom - y) / k };
       setLabelK((prev) => (Math.abs(Math.log(k / prev)) > 0.04 ? k : prev));
       setVp((prev) => (near(prev, cull, CULL_TOL / k) ? prev : cull));
       setFrame((prev) => (near(prev, seen, FRAME_TOL / k) ? prev : seen));
-      onZoomLevel(zoomLevel(k, cam.baseK.current, w - ins.left - ins.right, h - ins.top - ins.bottom, model.width, model.height));
+      onZoomLevel(zoomLevel(k, cam.baseK.current, w - rest.left - rest.right, h - rest.top - rest.bottom, model.width, model.height));
     };
     const sched = () => {
       if (!pending) {
@@ -79,7 +88,7 @@ export function useMapViewport(cam: Camera, model: MapModel | null, panelOpen: b
       cancelAnimationFrame(raf);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cam.x, cam.y, cam.scale, cam.size, model, panelOpen, onZoomLevel]);
+  }, [cam.x, cam.y, cam.scale, cam.size, model, panelOpen, sheetFull, onZoomLevel]);
 
   return { vp, frame, labelK };
 }

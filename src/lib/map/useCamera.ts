@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef } from "react";
 import { animate, useMotionValue, useMotionTemplate, useTransform, type AnimationPlaybackControls } from "motion/react";
 import { springCamera } from "@/design/motion";
 import type { MapModel } from "./projection";
-import { boxOf, centreView, fillView, fitView, NO_INSETS, overviewView, type Insets, type View } from "./fitView";
+import { boxOf, centreView, fillView, fitView, NO_INSETS, overviewView, sheetShift, type Insets, type View } from "./fitView";
+import { useUIStore } from "@/lib/store/useUIStore";
 import { mainlandK } from "./zoomLevel";
 
 /**
@@ -62,24 +63,43 @@ export function useCamera(model: MapModel | null) {
     [k, limits],
   );
 
+  // Views are framed at the sheet's peek; while it is expanded they slide up into the strip it
+  // leaves (sheetShift). `yTarget` is where `y` is headed, so a snap change mid-glide adds to it.
+  const sheetFull = useUIStore((s) => s.sheetFull);
+  const shiftY = useRef(0);
+  const yTarget = useRef(0);
+
   /** Move (or glide) the camera to a computed view. */
   const goTo = useCallback(
     (v: View, animated: boolean) => {
       stopAnim();
+      const vy = v.y + shiftY.current;
+      yTarget.current = vy;
       if (animated) {
         anim.current = [
           animate(k, v.k, springCamera),
           animate(x, v.x, springCamera),
-          animate(y, v.y, springCamera),
+          animate(y, vy, springCamera),
         ];
       } else {
         k.set(v.k);
         x.set(v.x);
-        y.set(v.y);
+        y.set(vy);
       }
     },
     [k, x, y, stopAnim],
   );
+
+  useEffect(() => {
+    if (size.current.w === 1) return; // not measured yet: nothing framed to keep in sight
+    const next = sheetShift(size.current.w, size.current.h, sheetFull);
+    const delta = next - shiftY.current;
+    shiftY.current = next;
+    if (!delta) return;
+    const from = y.isAnimating() ? yTarget.current : y.get();
+    yTarget.current = from + delta;
+    anim.current.push(animate(y, from + delta, springCamera));
+  }, [sheetFull, y]);
 
   /**
    * Frame map-space points inside the part of the container `insets` leave visible, no closer

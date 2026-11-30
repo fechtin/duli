@@ -40,28 +40,49 @@ const MOBILE_TOP_BAR = 72;
  */
 const MOBILE_TAB_BAR = 72;
 /**
- * The one-time map hint (MapHint): a 32 px pill lifted 32 px off the bottom of the stage, plus
- * 8 px clear. It shows at the overview only, so only the overview counts it (`hint`).
+ * The one-time map hint (MapHint): a 32 px pill plus 8 px clear. It shows at the overview only, so
+ * only the overview counts it (`hint`). On a desktop it is lifted 32 px off the bottom of the
+ * stage; on a phone it stands on the tab bar (8 px past the bar's band), or the bar hides it, and
+ * may wrap to two lines (48 px) beside the control column.
  */
 const MAP_HINT = 72;
+const MOBILE_MAP_HINT = MOBILE_TAB_BAR + 8 + 48 + 8;
+
+/** Share of the stage the expanded mobile sheet covers: ResponsivePanel's full height. */
+export const SHEET_FULL = 0.88;
 
 /**
  * The part of a `w x h` map stage that screen furniture hides: THE referee for what the reader can
  * see, used by every camera framing request.
  *
  * The panel counts at its resting size: the desktop side panel at `panelW`, the mobile sheet at its
- * peek. The sheet opens there for every new panel, and expanding it is the reader choosing to read
- * rather than look, so the camera never re-frames for it.
+ * peek. Framing always happens there; the expanded sheet (`sheetFull`) leaves only a strip under
+ * the search bar, too thin to frame a province in, so the camera keeps its framing and slides it
+ * into that strip instead (`sheetShift`).
  */
-export function coveredInsets(w: number, h: number, panelOpen: boolean, panelW: number, hint = false): Insets {
+export function coveredInsets(w: number, h: number, panelOpen: boolean, panelW: number, hint = false, sheetFull = false): Insets {
   const sheet = w < SHEET_BELOW;
-  const bottom = sheet ? (panelOpen ? Math.max(MOBILE_TAB_BAR, Math.round(h * SHEET_PEEK)) : MOBILE_TAB_BAR) : 0;
+  const share = sheetFull ? SHEET_FULL : SHEET_PEEK;
+  const bottom = sheet ? (panelOpen ? Math.max(MOBILE_TAB_BAR, Math.round(h * share)) : MOBILE_TAB_BAR) : 0;
   return {
     top: sheet ? MOBILE_TOP_BAR : 0,
     right: !sheet && panelOpen ? panelW : 0,
-    bottom: hint ? Math.max(bottom, MAP_HINT) : bottom,
+    bottom: hint ? Math.max(bottom, sheet ? MOBILE_MAP_HINT : MAP_HINT) : bottom,
     left: 0,
   };
+}
+
+/**
+ * How far (screen px, negative = up) the camera slides while the mobile sheet is expanded: the
+ * distance from the centre of the peek frame to the centre of the strip the expanded sheet leaves.
+ * What was framed (a province, a place, a trip day) keeps its scale and stays in sight, and
+ * collapsing the sheet slides it back to exactly the peek framing. Refitting the strip instead
+ * would zoom a province out to a sliver and the collapse would land somewhere else.
+ */
+export function sheetShift(w: number, h: number, sheetFull: boolean): number {
+  if (!sheetFull || w >= SHEET_BELOW) return 0;
+  const midY = (ins: Insets) => (ins.top + Math.max(ins.top, h - ins.bottom)) / 2;
+  return midY(coveredInsets(w, h, true, 0, false, true)) - midY(coveredInsets(w, h, true, 0));
 }
 
 export const addInsets = (a: Insets, b: Insets): Insets => ({

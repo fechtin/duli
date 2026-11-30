@@ -46,6 +46,12 @@ interface UIState {
   /** Map layers switched OFF. Empty = show everything (see `src/lib/map/layers.ts`). */
   hiddenMapLayers: string[];
   mapEra: MapEra;
+  /**
+   * The mobile sheet is expanded (88%) rather than at its peek. Written by ResponsivePanel, the
+   * only thing that knows; the map camera reads it to keep its focus in sight (fitView.sheetShift).
+   */
+  sheetFull: boolean;
+  setSheetFull: (v: boolean) => void;
 
   toggleTheme: () => void;
   applyTheme: () => void;
@@ -76,6 +82,8 @@ export const useUIStore = create<UIState>((set, get) => ({
   lightbox: null,
   hiddenMapLayers: initialHiddenLayers(),
   mapEra: initialMapEra(),
+  sheetFull: false,
+  setSheetFull: (v) => set({ sheetFull: v }),
 
   setMapEra: (era) => {
     set({ mapEra: era });
