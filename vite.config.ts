@@ -67,7 +67,7 @@ export default defineConfig({
     environment: "node",
     globals: true,
     // scripts/ too: the build-time libraries there decide what lands in shipped data.
-    include: ["src/**/*.test.ts", "src/**/*.test.tsx", "scripts/**/*.test.mjs"],
+    include: ["src/**/*.test.ts", "src/**/*.test.tsx", "scripts/**/*.test.mjs", "worker/**/*.test.ts"],
   },
   build: {
     target: "es2022",

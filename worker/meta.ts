@@ -178,12 +178,11 @@ export async function buildMeta(env: Env, url: URL): Promise<PageMeta> {
     if (!dish) return notFound(origin, locale, path, t);
 
     const cuisine = t("seo.cuisine");
-    const name = dish.emoji ? `${dish.emoji} ${dish.name}` : dish.name;
     const description = clamp(dish.summary || dish.story);
     const thisPath = `/${country}/${FOOD_SEGMENT}/${dish.id}`;
     return {
       ...base,
-      title: `${name} — ${cuisine} | ${BRAND}`,
+      title: `${dish.name} — ${cuisine} | ${BRAND}`,
       description,
       url: abs(thisPath),
       // Self-referencing at last. Pre-043 this had to point back at `/{cc}?dish=` because the

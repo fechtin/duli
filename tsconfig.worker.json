@@ -19,5 +19,7 @@
       "@data/*": ["./data/*"]
     }
   },
-  "include": ["worker"]
+  "include": ["worker"],
+  // Tests run under vitest in Node (node:sqlite stands in for D1), not in the Workers runtime.
+  "exclude": ["worker/**/*.test.ts"]
 }

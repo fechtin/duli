@@ -117,7 +117,7 @@ export function countryBody(
   cc: string,
   locale: Locale,
   provinces: { slug: string; name: string }[],
-  dishes: { id: string; name: string; emoji?: string }[] = [],
+  dishes: { id: string; name: string }[] = [],
 ): string {
   const t = (k: string, p?: Record<string, string | number>) => translate(locale, k, p);
   const items = provinces
@@ -130,7 +130,7 @@ export function countryBody(
     .map(
       (d) =>
         `<li style="margin:0 0 .4rem">` +
-        `${link(withLocale(locale, `/${cc}/${FOOD_SEGMENT}/${d.id}`), `${d.emoji ?? "🍽️"} ${d.name}`)}</li>`,
+        `${link(withLocale(locale, `/${cc}/${FOOD_SEGMENT}/${d.id}`), d.name)}</li>`,
     )
     .join("");
 
@@ -210,16 +210,15 @@ export function tripsBody(
 export function foodBody(
   cc: string,
   locale: Locale,
-  dishes: { id: string; name: string; emoji?: string; summary?: string }[],
+  dishes: { id: string; name: string; summary?: string }[],
 ): string {
   const t = (k: string, p?: Record<string, string | number>) => translate(locale, k, p);
   const label = countryName(cc, locale);
   const items = dishes
     .map((d) => {
       const href = withLocale(locale, `/${cc}/${FOOD_SEGMENT}/${d.id}`);
-      const name = `${d.emoji ?? "🍽️"} ${d.name}`;
       return (
-        `<li style="${S.item}"><h3 style="${S.h3}">${link(href, name)}</h3>` +
+        `<li style="${S.item}"><h3 style="${S.h3}">${link(href, d.name)}</h3>` +
         (d.summary ? `<p style="${S.dim}">${esc(d.summary)}</p>` : "") +
         `</li>`
       );
@@ -347,7 +346,7 @@ export function destinationBody(
 export function dishBody(
   cc: string,
   locale: Locale,
-  dish: { id: string; name: string; emoji: string; summary: string; story: string; ingredients: string[]; flavor: string },
+  dish: { id: string; name: string; summary: string; story: string; ingredients: string[]; flavor: string },
 ): string {
   const t = (k: string) => translate(locale, k);
   return shell(
@@ -356,7 +355,7 @@ export function dishBody(
       { href: `/${cc}`, label: countryName(cc, locale) },
       { href: `/${cc}/${FOOD_SEGMENT}`, label: t("seo.cuisine") },
     ]) +
-      `<h1 style="${S.h1}">${esc(dish.emoji)} ${esc(dish.name)}</h1>` +
+      `<h1 style="${S.h1}">${esc(dish.name)}</h1>` +
       figure(`dish-${dish.id}`, dish.name, undefined, locale) +
       `<p style="${S.p}">${esc(dish.summary)}</p>` +
       (dish.story ? `<p style="${S.p}">${esc(dish.story)}</p>` : "") +
