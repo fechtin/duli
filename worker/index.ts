@@ -187,7 +187,7 @@ api.get("/trip/plan", async (c) => {
 });
 
 // ── Search ────────────────────────────────────────────────────
-api.get("/search", async (c) => ok(c, await search(c.env.DB, c.req.query("q") ?? "", cty(c)), 60));
+api.get("/search", async (c) => ok(c, await search(c.env.DB, c.req.query("q") ?? "", cty(c), loc(c)), 60));
 
 // ── AI ────────────────────────────────────────────────────────
 /**

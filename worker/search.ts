@@ -1,4 +1,5 @@
-import { aliasOf, nameScore, normalize, provinceScore } from "../src/lib/api/search";
+import { aliasOf, homeScore, nameScore, normalize, provinceScore } from "../src/lib/api/search";
+import { translate, type Locale } from "../src/lib/i18n/dictionaries";
 import type { D1Like } from "./db";
 
 /**
@@ -12,6 +13,10 @@ import type { D1Like } from "./db";
  *   name ("hoi an" finds "Hoi An" spelled with its marks through "hoi-an-...").
  * - `rankByName` then scores every candidate with the client's own `nameScore`, so a query that
  *   carries diacritics keeps the meaning it has in the app.
+ *
+ * Dishes are also found through their home province ("hue" -> the Hue dishes): a second query
+ * fetches the dishes of the provinces that matched, scored with the client's `homeScore`, which
+ * keeps them below the province itself and below any dish whose own name matches.
  */
 
 export type SearchKind = "province" | "destination" | "dish";
@@ -111,7 +116,20 @@ export function candidateSql(columns: string, table: string, alias = false): str
 
 const slugWords = (slug: string) => slug.replace(/-/g, " ");
 
-export async function search(db: D1Like, raw: string, country: string): Promise<SearchHit[]> {
+type DishRow = { id: string; slug: string; name: string; name_en: string; origin_province: string | null };
+const DISH_COLUMNS = "id, slug, name, name_en, origin_province";
+
+/** Dishes from `count` provinces (bound as ?2..): the candidates a province-name query surfaces. */
+export function homeDishSql(count: number): string {
+  const slots = Array.from({ length: count }, (_, i) => `?${i + 2}`).join(", ");
+  return (
+    `SELECT ${DISH_COLUMNS} FROM dishes WHERE country = ?1 AND origin_province IN (${slots}) ` +
+    `ORDER BY length(name), name LIMIT ${CANDIDATES}`
+  );
+}
+
+/** `locale` only localises the dish subtitle; titles stay the base (Vietnamese) names. */
+export async function search(db: D1Like, raw: string, country: string, locale = "vi"): Promise<SearchHit[]> {
   const q = raw.trim();
   if (!normalize(q)) return [];
   const params = [country, ...likeParams(q)];
@@ -122,23 +140,34 @@ export async function search(db: D1Like, raw: string, country: string): Promise<
       .all<T>()
       .then((r) => r.results);
 
-  const [provinces, dests, dishes] = await Promise.all([
+  const [provinces, dests, named] = await Promise.all([
     fetch<{ slug: string; name: string; name_en: string; region_name: string }>(
       "slug, name, name_en, region_name", "provinces", true),
     fetch<{ id: string; slug: string; name: string; name_en: string; province_slug: string }>(
       "id, slug, name, name_en, province_slug", "destinations"),
-    fetch<{ id: string; slug: string; name: string; name_en: string; origin_province: string | null }>(
-      "id, slug, name, name_en, origin_province", "dishes"),
+    fetch<DishRow>(DISH_COLUMNS, "dishes"),
   ]);
 
   const names = (r: { name: string; name_en: string; slug: string }) => [r.name, r.name_en, slugWords(r.slug)];
+  const rankedProvinces = rankByName(provinces, q, names, LIMITS.province, (query, n, p) => provinceScore(query, n, p.slug));
+  const homes = new Map(rankedProvinces.map(({ row }) => [row.slug, row]));
+  const fromHome = homes.size
+    ? (await db.prepare(homeDishSql(homes.size)).bind(country, ...homes.keys()).all<DishRow>()).results
+    : [];
+  const dishes = [...new Map([...named, ...fromHome].map((d) => [d.id, d])).values()];
+  const dishScore = (query: string, n: string[], d: DishRow) => {
+    const home = d.origin_province ? homes.get(d.origin_province) : undefined;
+    return nameScore(query, n) || (home ? homeScore(query, [home.name, home.name_en], home.slug) : 0);
+  };
+  const cuisine = translate(locale as Locale, "seo.cuisine");
+
   return mergeHits([
-    as(rankByName(provinces, q, names, LIMITS.province, (query, n, p) => provinceScore(query, n, p.slug)), (p) => (
+    as(rankedProvinces, (p) => (
       { kind: "province", id: p.slug, title: p.name, subtitle: p.region_name, provinceSlug: p.slug })),
     as(rankByName(dests, q, names, LIMITS.destination), (d) => (
       { kind: "destination", id: d.id, title: d.name, subtitle: "", provinceSlug: d.province_slug })),
     // No emoji in a dish title: it is too often the wrong food (the client draws a thumb instead).
-    as(rankByName(dishes, q, names, LIMITS.dish), (d) => (
-      { kind: "dish", id: d.id, title: d.name, subtitle: "Ẩm thực", provinceSlug: d.origin_province ?? "" })),
+    as(rankByName(dishes, q, names, LIMITS.dish, dishScore), (d) => (
+      { kind: "dish", id: d.id, title: d.name, subtitle: cuisine, provinceSlug: d.origin_province ?? "" })),
   ]);
 }

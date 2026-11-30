@@ -109,6 +109,29 @@ describe("search (SQLite)", () => {
     expect(hits.map((h) => h.id)).toEqual(["lam-dong"]);
   });
 
+  sqlite.prepare("INSERT INTO provinces VALUES ('thua-thien-hue', 'Thừa Thiên Huế', 'Thua Thien Hue', 'Bắc Trung Bộ', 'vn')").run();
+  const hueDish = sqlite.prepare("INSERT INTO dishes VALUES (?, ?, ?, ?, 'thua-thien-hue', '', 'vn')");
+  hueDish.run("com-hen", "com-hen", "Cơm hến", "Clam rice");
+  hueDish.run("bun-bo-hue", "bun-bo-hue", "Bún bò Huế", "Hue beef noodles");
+  sqlite.prepare("INSERT INTO dishes VALUES ('hue-tea', 'hue-tea', 'Hue tea', 'Hue tea', 'ha-noi', '', 'vn')").run();
+
+  it("finds dishes by their home province, after the province and the name matches", async () => {
+    const hits = await search(db, "hue", "vn");
+    // Name hits first ("Hue tea" by prefix, "Hue beef noodles" by its English prefix), then the
+    // province, then the dish that only its province names.
+    expect(hits.map((h) => h.id)).toEqual(["hue-tea", "bun-bo-hue", "thua-thien-hue", "com-hen"]);
+    // Typed with its marks, the province still surfaces its dishes.
+    expect((await search(db, "Huế", "vn")).map((h) => h.id)).toContain("com-hen");
+  });
+
+  it("localises the dish subtitle, falling back to Vietnamese", async () => {
+    const sub = async (locale?: string) => (await search(db, "pho bo", "vn", locale))[0].subtitle;
+    expect(await sub("en")).toBe("Food");
+    expect(await sub("ko")).toBe("음식");
+    expect(await sub()).toBe("Ẩm thực");
+    expect(await sub("xx")).toBe("Ẩm thực");
+  });
+
   it("returns nothing for a blank query", async () => {
     expect(await search(db, "   ", "vn")).toEqual([]);
   });

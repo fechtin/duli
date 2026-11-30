@@ -150,6 +150,15 @@ describe("searchContent ranking", () => {
     expect(run("thit bo").map((x) => x.id)).toEqual(["pho-bo"]);
   });
 
+  it("finds a dish by its home province, below the province and the name hits", () => {
+    const ids = run("quang nam", 20).map((x) => x.id);
+    expect(ids[0]).toBe("quang-nam");
+    expect(ids).toContain("cao-lau");
+    expect(ids.indexOf("com-ga-hoi-an")).toBeGreaterThan(0);
+    // A nickname of the province counts too.
+    expect(run("hoian", 20).map((x) => x.id)).toContain("cao-lau");
+  });
+
   it("dish titles carry no emoji and name their province", () => {
     const d = run("cao lau").find((x) => x.kind === "dish")!;
     expect(d.title).toBe("Cao lầu");

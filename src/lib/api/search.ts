@@ -119,6 +119,17 @@ function scoreSecondary(texts: string[], q: Query): number {
   return Math.max(0, ...texts.map((t) => SECONDARY[position(normalize(t), q.folded)]));
 }
 
+/**
+ * How well a query names the province an item comes from ("hue" -> the Hue dishes): secondary
+ * text, so it surfaces the item below the province itself and below any item whose own name
+ * matches. A nickname of that province counts as a whole-name secondary hit.
+ */
+export function homeScore(query: string, provinceNames: string[], provinceSlug: string): number {
+  const q = toQuery(query);
+  if (!q) return 0;
+  return Math.max(scoreSecondary(provinceNames.filter(Boolean), q), aliasOf(query) === provinceSlug ? SECONDARY[4] : 0);
+}
+
 // A small nudge so that on an equal match the broader thing comes first (province > place > dish).
 const KIND_BONUS: Record<SearchResultKind, number> = { province: 2, destination: 1, dish: 0 };
 
@@ -154,7 +165,7 @@ export function searchContent(
   const q = toQuery(query);
   if (!q) return [];
   const results: SearchResult[] = [];
-  const provinceName = new Map(provinces.map((p) => [p.slug, p.name]));
+  const bySlug = new Map(provinces.map((p) => [p.slug, p]));
 
   for (const p of provinces) {
     const name = provinceScore(query, [p.name, p.nameEn, p.slug.replace(/-/g, " ")], p.slug);
@@ -164,7 +175,7 @@ export function searchContent(
   }
 
   for (const d of destinations) {
-    const prov = provinceName.get(d.provinceSlug) ?? "";
+    const prov = bySlug.get(d.provinceSlug)?.name ?? "";
     const s = scoreNames([d.name, d.nameEn], q) || scoreSecondary([...d.tags, prov], q);
     if (s > 0)
       results.push({ kind: "destination", id: d.id, title: d.name, subtitle: prov, provinceSlug: d.provinceSlug, score: s + KIND_BONUS.destination });
@@ -173,13 +184,19 @@ export function searchContent(
   // Food Explorer (026 §Search) — find a dish without knowing its province. No emoji in the
   // title: the row carries a quiet category icon, and an emoji is too often the wrong food.
   for (const d of dishes) {
-    const s = scoreNames([d.name, d.nameEn], q) || scoreSecondary([...d.tags, ...d.ingredients], q);
+    const home = bySlug.get(d.originProvince);
+    const s =
+      scoreNames([d.name, d.nameEn], q) ||
+      Math.max(
+        scoreSecondary([...d.tags, ...d.ingredients], q),
+        home ? homeScore(query, [home.name, home.nameEn], home.slug) : 0,
+      );
     if (s > 0)
       results.push({
         kind: "dish",
         id: d.id,
         title: d.name,
-        subtitle: provinceName.get(d.originProvince) ?? "",
+        subtitle: home?.name ?? "",
         provinceSlug: d.originProvince,
         score: s + KIND_BONUS.dish,
       });
