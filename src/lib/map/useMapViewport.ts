@@ -11,10 +11,10 @@ interface Camera {
 }
 
 /** `coveredInsets` for the live map container, with the side panel at its CSS width. */
-export function stageInsets(cam: Camera, panelOpen: boolean): Insets {
+export function stageInsets(cam: Camera, panelOpen: boolean, hint = false): Insets {
   const el = cam.containerRef.current;
   const panelW = el ? parseFloat(getComputedStyle(el).getPropertyValue("--panel-w")) || 0 : 0;
-  return coveredInsets(cam.size.current.w, cam.size.current.h, panelOpen, panelW);
+  return coveredInsets(cam.size.current.w, cam.size.current.h, panelOpen, panelW, hint);
 }
 
 /** Screen px of the cull box beyond each container edge: markers just off screen are already there. */

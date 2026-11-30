@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef } from "react";
 import { animate, useMotionValue, useMotionTemplate, useTransform, type AnimationPlaybackControls } from "motion/react";
 import { springCamera } from "@/design/motion";
 import type { MapModel } from "./projection";
-import { boxOf, centreView, fillView, fitView, NO_INSETS, type Insets, type View } from "./fitView";
+import { boxOf, centreView, fillView, fitView, NO_INSETS, overviewView, type Insets, type View } from "./fitView";
 
 interface Options {
   onZoomLevel?: (level: number) => void;
@@ -49,6 +49,8 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
 
   const size = useRef({ w: 1, h: 1 });
   const baseK = useRef(1);
+  /** The scale of the last country overview: the camera may always zoom out that far. */
+  const overviewK = useRef(Infinity);
   const anim = useRef<AnimationPlaybackControls[]>([]);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinchPrev = useRef<{ dist: number; cx: number; cy: number } | null>(null);
@@ -59,7 +61,12 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
   }, []);
 
 
-  const limits = useCallback(() => ({ min: baseK.current * 0.85, max: baseK.current * MAX_ZOOM_RATIO }), []);
+  // `baseK` (the mainland filling the container) stays the unit every zoom ratio is measured in;
+  // an overview that frames the archipelagos can sit below 0.85 of it, so the floor gives way.
+  const limits = useCallback(
+    () => ({ min: Math.min(baseK.current * 0.85, overviewK.current), max: baseK.current * MAX_ZOOM_RATIO }),
+    [],
+  );
 
   const reportLevel = useCallback(() => {
     if (!onZoomLevel) return;
@@ -117,18 +124,20 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
   );
 
   /**
-   * The whole country in the part of the container `insets` leave visible. Framed in the full
-   * container, an open panel hid part of it: the side panel pushed the south under the map
-   * controls, and the mobile sheet hid everything below the north.
+   * The whole country (the archipelagos too, where they cost little: overviewView) in the part
+   * of the container `insets` leave visible. Framed in the full container, an open panel hid part of it: the side panel pushed the
+   * south under the map controls, and the mobile sheet hid everything below the north.
    */
   const fitAll = useCallback(
     (insets: Insets = NO_INSETS, animated = true) => {
       if (!model) return;
       const { w, h } = size.current;
-      const { min, max } = limits();
-      goTo(fillView({ x0: 0, y0: 0, x1: model.width, y1: model.height }, w, h, insets, 0.95, min, max), animated);
+      const [x0, y0, x1, y1] = model.extent;
+      const v = overviewView({ x0, y0, x1, y1 }, { x0: 0, y0: 0, x1: model.width, y1: model.height }, w, h, insets);
+      overviewK.current = v.k;
+      goTo(v, animated);
     },
-    [model, limits, goTo],
+    [model, goTo],
   );
 
   /** Frame a map-space bbox (a province) in the part of the container `insets` leave visible. */

@@ -39,6 +39,12 @@ export interface MapModel {
   provinces: ProvinceShape[];
   /** Vietnam only: the 34 provinces of 1 July 2025 (see src/data/vn-merger-2025.ts). */
   merged: MergedShape[];
+  /**
+   * Projected bbox [x0, y0, x1, y1] of everything drawn, the distant archipelagos included
+   * (Hoang Sa, Truong Sa, Dokdo): what the country overview frames. `width` x `height` is only the
+   * mainland box, which the Truong Sa reach far past to the east and south.
+   */
+  extent: [number, number, number, number];
   /** Project [lng, lat] into map px space. */
   project: (lnglat: [number, number]) => [number, number];
 }
@@ -112,5 +118,8 @@ export function buildMapModel(geo: FeatureCollection): MapModel {
     return p ? [p[0], p[1]] : [0, 0];
   };
 
-  return { width, height, provinces, merged, project };
+  const eb = path.bounds(geo);
+  const extent: [number, number, number, number] = [eb[0][0], eb[0][1], eb[1][0], eb[1][1]];
+
+  return { width, height, provinces, merged, extent, project };
 }

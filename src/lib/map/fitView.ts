@@ -39,6 +39,11 @@ const MOBILE_TOP_BAR = 72;
  * always there and sits above the sheet, which covers it whenever a panel is open.
  */
 const MOBILE_TAB_BAR = 72;
+/**
+ * The one-time map hint (MapHint): a 32 px pill lifted 32 px off the bottom of the stage, plus
+ * 8 px clear. It shows at the overview only, so only the overview counts it (`hint`).
+ */
+const MAP_HINT = 72;
 
 /**
  * The part of a `w x h` map stage that screen furniture hides: THE referee for what the reader can
@@ -48,9 +53,15 @@ const MOBILE_TAB_BAR = 72;
  * peek. The sheet opens there for every new panel, and expanding it is the reader choosing to read
  * rather than look, so the camera never re-frames for it.
  */
-export function coveredInsets(w: number, h: number, panelOpen: boolean, panelW: number): Insets {
-  if (w < SHEET_BELOW) return { ...NO_INSETS, top: MOBILE_TOP_BAR, bottom: panelOpen ? Math.max(MOBILE_TAB_BAR, Math.round(h * SHEET_PEEK)) : MOBILE_TAB_BAR };
-  return { ...NO_INSETS, right: panelOpen ? panelW : 0 };
+export function coveredInsets(w: number, h: number, panelOpen: boolean, panelW: number, hint = false): Insets {
+  const sheet = w < SHEET_BELOW;
+  const bottom = sheet ? (panelOpen ? Math.max(MOBILE_TAB_BAR, Math.round(h * SHEET_PEEK)) : MOBILE_TAB_BAR) : 0;
+  return {
+    top: sheet ? MOBILE_TOP_BAR : 0,
+    right: !sheet && panelOpen ? panelW : 0,
+    bottom: hint ? Math.max(bottom, MAP_HINT) : bottom,
+    left: 0,
+  };
 }
 
 export const addInsets = (a: Insets, b: Insets): Insets => ({
@@ -183,3 +194,29 @@ export const STOP_FIT_PAD: Insets = {
  * pill on the bottom edge of a desktop map (836 px tall) and the badges of a fanned pile past it.
  */
 export const STOP_FIT_MARGIN = 0.08;
+
+/**
+ * Breathing room around the country overview: 5% of the frame a side. Framed edge to edge, Lung Cu
+ * touched the header and the Truong Sa ran off the bottom of a desktop map.
+ */
+export const OVERVIEW_MARGIN = 0.05;
+
+/**
+ * How much smaller the overview may draw the mainland to bring the distant archipelagos into the
+ * frame. Wide stages pay little for them; a portrait phone would halve the mainland, the very
+ * thing a reader picks provinces on, so there the archipelagos stay a pan away.
+ */
+export const OVERVIEW_EXTENT_COST = 0.8;
+
+/**
+ * The country overview inside the visible frame, with OVERVIEW_MARGIN around it: everything drawn
+ * (`extent`, the archipelagos included) when that keeps the mainland at OVERVIEW_EXTENT_COST of
+ * its own fit or more, otherwise the `mainland` box. No zoom limits: the camera's floor follows
+ * the overview, not the other way round (useCamera).
+ */
+export function overviewView(extent: Box, mainland: Box, w: number, h: number, insets: Insets): View {
+  const fit = (box: Box) => fitView(box, w, h, insets, { pad: NO_INSETS, margin: OVERVIEW_MARGIN, minK: 0, maxK: Infinity });
+  const all = fit(extent);
+  const main = fit(mainland);
+  return all.k >= OVERVIEW_EXTENT_COST * main.k ? all : main;
+}

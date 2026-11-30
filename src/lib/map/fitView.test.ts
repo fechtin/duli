@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addInsets, boxOf, centreView, coveredInsets, DISH_FIT_RATIO, fillView, fitRatioFor, fitView, NO_INSETS, SHEET_PEEK, STOP_FIT_MARGIN, STOP_FIT_PAD } from "./fitView";
+import { addInsets, boxOf, centreView, coveredInsets, DISH_FIT_RATIO, fillView, fitRatioFor, fitView, NO_INSETS, OVERVIEW_EXTENT_COST, OVERVIEW_MARGIN, overviewView, SHEET_PEEK, STOP_FIT_MARGIN, STOP_FIT_PAD } from "./fitView";
 import { fanOut, FAN_DIST } from "./fanOut";
 
 const PAD = { top: 10, right: 10, bottom: 10, left: 10 };
@@ -17,6 +17,12 @@ describe("coveredInsets", () => {
   it("hides the mobile search and tab bars always, and the sheet at its peek while a panel is open", () => {
     expect(coveredInsets(390, 844, false, 400)).toEqual({ ...NO_INSETS, top: 72, bottom: 72 });
     expect(coveredInsets(390, 844, true, 400)).toEqual({ ...NO_INSETS, top: 72, bottom: Math.round(844 * SHEET_PEEK) });
+  });
+
+  it("counts the map hint at the bottom only when asked (the overview), under any bar that already covers it", () => {
+    expect(coveredInsets(1440, 836, false, 400, true)).toEqual({ ...NO_INSETS, bottom: 72 });
+    expect(coveredInsets(390, 844, false, 400, true)).toEqual({ ...NO_INSETS, top: 72, bottom: 72 });
+    expect(coveredInsets(390, 844, true, 400, true).bottom).toBe(Math.round(844 * SHEET_PEEK));
   });
 
   it("adds up", () => {
@@ -134,5 +140,45 @@ describe("fitRatioFor", () => {
     // Shallower than a trip day and than the depth where the atlas drops its relief (40x).
     expect(DISH_FIT_RATIO).toBeLessThan(fitRatioFor(near, "trip"));
     expect(DISH_FIT_RATIO).toBeLessThan(40);
+  });
+});
+
+describe("overviewView", () => {
+  // The VN atlas: mainland box 1000 x 1934; everything drawn (Truong Sa to the south-east) wider.
+  const mainland = { x0: 0, y0: 0, x1: 1000, y1: 1934 };
+  const extent = { x0: 17, y0: 14, x1: 1821, y1: 2031 };
+
+  /** Asserts `box` sits inside the visible frame with OVERVIEW_MARGIN, filling its tighter side. */
+  const expectFramed = (v: { k: number; x: number; y: number }, box: typeof extent, w: number, h: number, ins: typeof NO_INSETS) => {
+    const [ax, ay] = at(v, [box.x0, box.y0]);
+    const [bx, by] = at(v, [box.x1, box.y1]);
+    const fw = w - ins.left - ins.right;
+    const fh = h - ins.top - ins.bottom;
+    const eps = 0.5;
+    expect(ax).toBeGreaterThanOrEqual(ins.left + OVERVIEW_MARGIN * fw - eps);
+    expect(bx).toBeLessThanOrEqual(w - ins.right - OVERVIEW_MARGIN * fw + eps);
+    expect(ay).toBeGreaterThanOrEqual(ins.top + OVERVIEW_MARGIN * fh - eps);
+    expect(by).toBeLessThanOrEqual(h - ins.bottom - OVERVIEW_MARGIN * fh + eps);
+    expect(Math.min(ax - ins.left, w - ins.right - bx) < OVERVIEW_MARGIN * fw + 1 || Math.min(ay - ins.top, h - ins.bottom - by) < OVERVIEW_MARGIN * fh + 1).toBe(true);
+  };
+
+  it.each([
+    ["desktop", 1440, 836, coveredInsets(1440, 836, false, 400, true)],
+    ["desktop, panel open", 1440, 836, coveredInsets(1440, 836, true, 400, true)],
+    ["tablet", 820, 1116, coveredInsets(820, 1116, false, 400, true)],
+    // The sheet leaves a short, wide frame: height binds, so the archipelagos come almost free.
+    ["phone, sheet open", 390, 844, coveredInsets(390, 844, true, 400, true)],
+  ] as const)("frames everything drawn, archipelagos included, where they cost little (%s)", (_, w, h, ins) => {
+    const v = overviewView(extent, mainland, w, h, ins);
+    expectFramed(v, extent, w, h, ins);
+    expect(v.k).toBeGreaterThanOrEqual(OVERVIEW_EXTENT_COST * overviewView(mainland, mainland, w, h, ins).k);
+  });
+
+  it.each([
+    ["phone", 390, 844, coveredInsets(390, 844, false, 400, true)],
+    ["small phone", 360, 740, coveredInsets(360, 740, false, 400, true)],
+  ] as const)("frames the mainland when the archipelagos would shrink it too far (%s)", (_, w, h, ins) => {
+    const v = overviewView(extent, mainland, w, h, ins);
+    expectFramed(v, mainland, w, h, ins);
   });
 });

@@ -133,8 +133,8 @@ export function MapEngine() {
   useEffect(() => {
     if (!model) return;
     const tgt = focusRequest.target;
-    // Every target is framed in the part of the map the panel and the search bar leave visible.
-    const insets = stageInsets(cam, panelOpen);
+    // Every target is framed in the part of the map the panel and bars (and, at the overview, the hint) leave visible.
+    const insets = stageInsets(cam, panelOpen, tgt.kind === "reset");
     if (tgt.kind === "reset") cam.fitAll(insets);
     else if (tgt.kind === "province") {
       const shape = model.provinces.find((p) => p.slug === tgt.slug);
