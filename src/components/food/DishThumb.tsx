@@ -15,10 +15,10 @@ export function DishThumb({
   id,
   alt,
   ratio = "4/3",
-  credit = false,
   className,
   imgClassName,
   iconSize = 28,
+  aiLabel = true,
   emptyRatio = ratio,
 }: {
   id: string;
@@ -26,10 +26,11 @@ export function DishThumb({
   ratio?: "16/9" | "4/3" | "1/1";
   /** A hero can afford less height when there is no picture to show. */
   emptyRatio?: "16/9" | "4/3" | "1/1";
-  credit?: boolean;
   className?: string;
   imgClassName?: string;
   iconSize?: number;
+  /** Off only for a hero whose `HeroCredit` draws the AI label in the credit's slot. */
+  aiLabel?: boolean;
 }) {
   const seed = `dish-${id}`;
   if (hasPhoto(seed)) {
@@ -39,7 +40,9 @@ export function DishThumb({
         alt={alt}
         ratio={ratio}
         rounded={false}
-        credit={credit}
+        // A hero draws its credit itself (`HeroCredit`), clear of its title; a tile has no room.
+        credit={false}
+        aiLabel={aiLabel}
         className={cn(className, imgClassName)}
       />
     );

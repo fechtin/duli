@@ -79,6 +79,11 @@ interface Props {
    */
   credit?: boolean;
   /**
+   * Draw the "AI" label on a generated picture. Always on, except where the owner draws the same
+   * label itself in its own badge slot (`HeroCredit` on a panel hero): never both, never neither.
+   */
+  aiLabel?: boolean;
+  /**
    * Give the photo motion (Bible 030). A CSS Ken Burns settle by default; if the seed has
    * curated real footage, that plays instead — see `ambientClip`.
    */
@@ -95,6 +100,7 @@ export function IllustratedImage({
   className,
   rounded = true,
   credit = true,
+  aiLabel = true,
   ambient = false,
   ambientPriority,
 }: Props) {
@@ -163,7 +169,7 @@ export function IllustratedImage({
 
       {/* AI images are always labelled, even on tiles too small for a credit line: a generated
           bowl of porridge looks exactly like a photo, and people use it to judge what they'll eat. */}
-      {photo?.ai && (
+      {aiLabel && photo?.ai && (
         <span
           title={t("photo.aiLong")}
           // Top-left: panels put their close button top-right, over the hero.

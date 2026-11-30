@@ -12,7 +12,7 @@ import { DishThumb } from "@/components/food/DishThumb";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { MapLinks } from "@/components/ui/MapLinks";
 import { cn } from "@/lib/utils/cn";
-import { Section, Divider, InfoRow } from "./primitives";
+import { Section, Divider, InfoRow, HeroCredit } from "./primitives";
 import type { Restaurant, RestaurantLabel } from "@/lib/types";
 
 // 026 §Restaurant Categories — label chip styles; text comes from the i18n dictionary.
@@ -71,7 +71,10 @@ export function DishPanel() {
     <div>
       {/* Hero */}
       <div className="relative">
-        <DishThumb id={dish.id} alt={dish.name} credit iconSize={48} emptyRatio="16/9" className="w-full md:rounded-none" />
+        {/* Credit top-left like every panel hero: the image's own line would sit under the
+            title. An AI picture has no author (I7); HeroCredit puts its "AI" label in that slot. */}
+        <DishThumb id={dish.id} alt={dish.name} iconSize={48} emptyRatio="16/9" aiLabel={false} className="w-full md:rounded-none" />
+        <HeroCredit seed={`dish-${dish.id}`} />
         <div
           className="absolute inset-x-0 bottom-0 p-5 pt-16"
           style={{

@@ -2,6 +2,7 @@ import { type ReactNode } from "react";
 import { motion } from "motion/react";
 import { duration, easeOut } from "@/design/motion";
 import { photoMeta } from "@/components/ui/IllustratedImage";
+import { useT } from "@/lib/i18n";
 
 /** A revealed section — progressive disclosure with a gentle rise (Bible 003 §2.4). */
 export function Section({ title, index = 0, children }: { title?: string; index?: number; children: ReactNode }) {
@@ -40,11 +41,17 @@ export function Divider() {
  * close button and top-centre is the mobile grab handle.
  */
 export function HeroCredit({ seed }: { seed: string | undefined }) {
-  const credit = photoMeta(seed)?.credit;
-  if (!credit) return null;
-  return (
-    <span className="absolute left-4 top-3.5 max-w-[60%] truncate rounded-full bg-black/35 px-2 py-0.5 text-[11px] text-white/80 backdrop-blur-sm">
-      © {credit}
-    </span>
-  );
+  const t = useT();
+  const photo = photoMeta(seed);
+  const badge = "absolute left-4 top-3.5 max-w-[60%] truncate rounded-full bg-black/35 px-2 py-0.5 text-[11px] backdrop-blur-sm";
+  // A generated picture has no author to credit (I7); its "AI" label takes the credit's slot,
+  // so the image is rendered with `aiLabel={false}` and the label is never drawn twice.
+  if (photo?.ai)
+    return (
+      <span title={t("photo.aiLong")} className={`${badge} font-semibold text-white/90`}>
+        {t("photo.ai")}
+      </span>
+    );
+  if (!photo?.credit) return null;
+  return <span className={`${badge} text-white/80`}>© {photo.credit}</span>;
 }
