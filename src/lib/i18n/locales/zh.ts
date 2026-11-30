@@ -60,6 +60,7 @@ export const zh: Record<TranslationKey, string> = {
   "map.regions": "区域",
   "map.provinces": "省份",
   "map.hint": "拖动移动 · 滚动缩放 · 点击探索",
+  "map.hintTouch": "拖动移动 · 双指缩放 · 点按探索",
   "map.loading": "正在绘制{country}地图…",
 
   "search.placeholder": "查找省份、景点、美食…",

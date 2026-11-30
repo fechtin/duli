@@ -64,6 +64,7 @@ export const vi = {
   "map.regions": "vùng",
   "map.provinces": "tỉnh thành",
   "map.hint": "Kéo để di chuyển · Lăn chuột để phóng to · Nhấp để khám phá",
+  "map.hintTouch": "Kéo để di chuyển · Chụm để phóng to · Chạm để khám phá",
   "map.loading": "Đang dựng bản đồ {country}…",
 
   "search.placeholder": "Tìm tỉnh, địa điểm, món ăn…",

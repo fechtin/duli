@@ -59,6 +59,7 @@ export const en: Record<TranslationKey, string> = {
   "map.regions": "regions",
   "map.provinces": "provinces",
   "map.hint": "Drag to move · Scroll to zoom · Click to explore",
+  "map.hintTouch": "Drag to move · Pinch to zoom · Tap to explore",
   "map.loading": "Drawing the map of {country}…",
 
   "search.placeholder": "Find a province, place, food…",

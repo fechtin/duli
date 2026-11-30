@@ -59,6 +59,7 @@ export const ko: Record<TranslationKey, string> = {
   "map.regions": "권역",
   "map.provinces": "성·시",
   "map.hint": "드래그하여 이동 · 스크롤하여 확대 · 클릭하여 탐색",
+  "map.hintTouch": "드래그하여 이동 · 핀치하여 확대 · 탭하여 탐색",
   "map.loading": "{country} 지도를 그리는 중…",
 
   "search.placeholder": "성·시, 명소, 음식을 찾아보세요…",

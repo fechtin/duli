@@ -59,6 +59,7 @@ export const ja: Record<TranslationKey, string> = {
   "map.regions": "地方",
   "map.provinces": "省",
   "map.hint": "ドラッグで移動 · スクロールで拡大 · クリックでさがす",
+  "map.hintTouch": "ドラッグで移動 · ピンチで拡大 · タップでさがす",
   "map.loading": "{country}の地図を描いています…",
 
   "search.placeholder": "省、スポット、グルメをさがす…",
