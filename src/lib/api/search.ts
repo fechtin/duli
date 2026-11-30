@@ -1,4 +1,6 @@
-import { normalize } from "@/lib/utils/normalize";
+// Relative on purpose: the Worker bundles this file (worker/search.ts), and wrangler's esbuild
+// does not resolve the "@/" alias for subpaths. Type-only "@/" imports are fine.
+import { normalize } from "../utils/normalize";
 import type { DestinationLight, Dish, ProvinceMeta } from "@/lib/types";
 
 export { normalize };

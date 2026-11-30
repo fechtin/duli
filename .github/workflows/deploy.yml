@@ -39,6 +39,12 @@ jobs:
           npm run check:zh
           npm run check:provinces
           npm run check:photos
+      # Bundle the Worker without deploying. Vitest and tsc resolve the "@/" alias, wrangler's
+      # esbuild does not for runtime subpath imports, so a Worker-only resolve error used to pass
+      # every check above and fail only at the deploy step. The empty dist/ satisfies the assets
+      # directory check; the real SPA is built in the deploy job.
+      - name: Worker bundle (dry run)
+        run: mkdir -p dist && npx wrangler deploy --dry-run --outdir /tmp/worker-dry-run
 
   deploy:
     needs: verify
