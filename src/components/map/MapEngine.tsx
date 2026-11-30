@@ -95,10 +95,10 @@ export function MapEngine() {
   const requestFocus = useMapStore((s) => s.requestFocus);
   const panelOpen = usePanelOpen();
 
-  const cam = useCamera(model, { onZoomLevel: setZoomLevel });
+  const cam = useCamera(model);
   const invK = useTransform(cam.scale, (v) => 1 / v);
   const down = useRef<{ x: number; y: number; moved: boolean } | null>(null);
-  const { vp, frame, labelK } = useMapViewport(cam, !!model, panelOpen);
+  const { vp, frame, labelK } = useMapViewport(cam, model, panelOpen, setZoomLevel);
 
   const dark = useUIStore((s) => s.theme) === "dark";
   const glow = dark ? COAST_GLOW.dark : COAST_GLOW.light;

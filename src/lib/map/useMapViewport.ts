@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import type { MotionValue } from "motion/react";
 import { coveredInsets, type Box, type Insets } from "./fitView";
+import type { MapModel } from "./projection";
+import { zoomLevel } from "./zoomLevel";
 
 interface Camera {
   containerRef: React.RefObject<HTMLDivElement | null>;
   size: React.RefObject<{ w: number; h: number }>;
+  baseK: React.RefObject<number>;
   scale: MotionValue<number>;
   x: MotionValue<number>;
   y: MotionValue<number>;
@@ -38,14 +41,15 @@ const near = (a: Box | null, b: Box, tol: number) =>
  *   re-places names a handful of times rather than every frame;
  * - `frame`: the map-space box the reader can actually see, the container minus `coveredInsets`
  *   (side panel, sheet peek, search bar). No name may cross it (labelCollision.placeLabelSides).
+ * It also reports the zoom level (`onZoomLevel`), measured in that same frame (zoomLevel.ts).
  */
-export function useMapViewport(cam: Camera, ready: boolean, panelOpen: boolean) {
+export function useMapViewport(cam: Camera, model: MapModel | null, panelOpen: boolean, onZoomLevel: (level: number) => void) {
   const [vp, setVp] = useState<Box | null>(null);
   const [frame, setFrame] = useState<Box | null>(null);
   const [labelK, setLabelK] = useState(1);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!model) return;
     let raf = 0;
     let pending = false;
     const update = () => {
@@ -60,6 +64,7 @@ export function useMapViewport(cam: Camera, ready: boolean, panelOpen: boolean) 
       setLabelK((prev) => (Math.abs(Math.log(k / prev)) > 0.04 ? k : prev));
       setVp((prev) => (near(prev, cull, CULL_TOL / k) ? prev : cull));
       setFrame((prev) => (near(prev, seen, FRAME_TOL / k) ? prev : seen));
+      onZoomLevel(zoomLevel(k, cam.baseK.current, w - ins.left - ins.right, h - ins.top - ins.bottom, model.width, model.height));
     };
     const sched = () => {
       if (!pending) {
@@ -74,7 +79,7 @@ export function useMapViewport(cam: Camera, ready: boolean, panelOpen: boolean) 
       cancelAnimationFrame(raf);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cam.x, cam.y, cam.scale, cam.size, ready, panelOpen]);
+  }, [cam.x, cam.y, cam.scale, cam.size, model, panelOpen, onZoomLevel]);
 
   return { vp, frame, labelK };
 }

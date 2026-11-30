@@ -3,10 +3,7 @@ import { animate, useMotionValue, useMotionTemplate, useTransform, type Animatio
 import { springCamera } from "@/design/motion";
 import type { MapModel } from "./projection";
 import { boxOf, centreView, fillView, fitView, NO_INSETS, overviewView, type Insets, type View } from "./fitView";
-
-interface Options {
-  onZoomLevel?: (level: number) => void;
-}
+import { mainlandK } from "./zoomLevel";
 
 /**
  * How far in the camera may go, as a multiple of the whole-country fit.
@@ -17,20 +14,9 @@ interface Options {
  * labels are 120 wide. No amount of label suppression fixes a scale problem.
  *
  * 400× puts a kilometre at roughly 210 pixels, which is the point at which places 500 m apart
- * stop touching. See `CITY_DETAIL_RATIO` in MapEngine for what the map stops drawing up there.
+ * stop touching. See `CITY_DETAIL_RATIO` (zoomLevel.ts) for what the map stops drawing up there.
  */
 const MAX_ZOOM_RATIO = 400;
-
-/**
- * Where the atlas runs out of geometry.
- *
- * The province outlines are mapshaper-simplified for a country-wide view; past roughly 40× fit,
- * a "coastline" is a handful of straight segments kilometres long and the coastal glow inflates
- * into a white band across half the screen. That reads as a broken map. Beyond this ratio the map
- * drops the decorative relief and shows a plain ground instead — honest about being a pin board at
- * street scale rather than pretending to detail it does not have.
- */
-export const CITY_DETAIL_RATIO = 40;
 
 /**
  * Up to this zoom (× overview) geometry strokes grow with the map as they always have; past it
@@ -41,7 +27,7 @@ export const STROKE_FULL_RATIO = 2;
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
 /** Screen-space camera over a fixed map of `model.width × model.height` px. */
-export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {}) {
+export function useCamera(model: MapModel | null) {
   const containerRef = useRef<HTMLDivElement>(null);
   const k = useMotionValue(1);
   const x = useMotionValue(0);
@@ -68,24 +54,12 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
     [],
   );
 
-  const reportLevel = useCallback(() => {
-    if (!onZoomLevel) return;
-    const ratio = k.get() / baseK.current;
-    // Levels 0..4 (Bible 005 §4) from zoom ratio thresholds.
-    // Level 5 is "closer than the atlas has geometry for". Past it the map stops drawing coastal
-    // detail it does not have — see ProvinceLayer's `cityZoom`.
-    const level =
-      ratio < 1.4 ? 0 : ratio < 3 ? 1 : ratio < 6 ? 2 : ratio < 11 ? 3 : ratio < CITY_DETAIL_RATIO ? 4 : 5;
-    onZoomLevel(level);
-  }, [k, onZoomLevel]);
-
   const setK = useCallback(
     (next: number) => {
       const { min, max } = limits();
       k.set(clamp(next, min, max));
-      reportLevel();
     },
-    [k, limits, reportLevel],
+    [k, limits],
   );
 
   /** Move (or glide) the camera to a computed view. */
@@ -94,7 +68,7 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
       stopAnim();
       if (animated) {
         anim.current = [
-          animate(k, v.k, { ...springCamera, onUpdate: reportLevel }),
+          animate(k, v.k, springCamera),
           animate(x, v.x, springCamera),
           animate(y, v.y, springCamera),
         ];
@@ -102,10 +76,9 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
         k.set(v.k);
         x.set(v.x);
         y.set(v.y);
-        reportLevel();
       }
     },
-    [k, x, y, stopAnim, reportLevel],
+    [k, x, y, stopAnim],
   );
 
   /**
@@ -173,7 +146,7 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
       const r = el.getBoundingClientRect();
       const first = size.current.w === 1;
       size.current = { w: r.width, h: r.height };
-      baseK.current = Math.min(r.width / model.width, r.height / model.height) * 0.95;
+      baseK.current = mainlandK(r.width, r.height, model.width, model.height);
       if (first) fitAll(NO_INSETS, false);
     };
     measure();
@@ -196,9 +169,8 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
       x.set(px - wx * nk);
       y.set(py - wy * nk);
       k.set(nk);
-      reportLevel();
     },
-    [k, x, y, limits, reportLevel],
+    [k, x, y, limits],
   );
 
   const onWheel = useCallback(
@@ -303,5 +275,5 @@ export function useCamera(model: MapModel | null, { onZoomLevel }: Options = {})
     [onWheel, onPointerDown, onPointerMove, endPointer, onDoubleClick],
   );
 
-  return { containerRef, transform, strokeScale, handlers, fitAll, focusBox, focusPoint, fitPoints, panBy, zoomCenter, scale: k, x, y, size, setK };
+  return { containerRef, transform, strokeScale, handlers, fitAll, focusBox, focusPoint, fitPoints, panBy, zoomCenter, scale: k, x, y, size, baseK, setK };
 }
