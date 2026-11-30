@@ -18,12 +18,13 @@ import {
   foodPath,
   mapPath,
   provincePath,
-  sectionOfSegment,
   splitLocale,
   tripsPath,
   withLocale,
 } from "@/lib/seo/urls";
 import type { CountryCode } from "@/lib/types";
+import { depthOf, depthOfUrl } from "./urlDepth";
+import { applyFormLayer, applyTripLayer, formHomeOf, tripLayerOf, writeTripLayer } from "./tripUrl";
 
 /**
  * Two-way sync between selection state and the URL (Bible 005 §3.3 — navigate by camera,
@@ -45,27 +46,6 @@ import type { CountryCode } from "@/lib/types";
  * The country prefix is the source of truth for which atlas is on screen; the persisted
  * useCountryStore value only decides where a bare "/" lands.
  */
-
-/**
- * Layer depth of the current selection, used to decide push vs replace.
- *
- * A trip is orthogonal to the province → destination → dish hierarchy: it is a context you keep
- * open while drilling into places. Half a rung expresses that without renumbering anything —
- * opening a trip still pushes (so Back closes it) and closing still replaces.
- */
-function depthOf(
-  hasDish: boolean,
-  hasDest: boolean,
-  hasProvinceOrFood: boolean,
-  hasTrip = false,
-  hasSection = false,
-) {
-  // `/{cc}/map` and `/{cc}/trips` (049) sit a quarter rung above the "Hôm nay" feed at `/{cc}`:
-  // entering one from the feed pushes (Back returns to the feed), and a province opened from the
-  // map pushes again, so Back out of it lands on the bare map rather than skipping to the feed.
-  const base = hasDish ? 3 : hasDest ? 2 : hasProvinceOrFood ? 1 : hasSection ? 0.25 : 0;
-  return hasTrip ? base + 0.5 : base;
-}
 
 /**
  * Split the path into country + selection. Legacy links minted before the country prefix
@@ -100,22 +80,7 @@ function localised(path: string): string {
 }
 
 function currentUrlDepth() {
-  const { segments } = parsePath(window.location.pathname);
-  const q = new URLSearchParams(window.location.search);
-  // Both shapes have two segments, but they sit on different rungs: `/vn/food/pho-bo` is a dish
-  // (3) and `/vn/quang-nam/hoi-an` a destination (2). Reading the second segment alone would put
-  // a dish on the destination rung and make Back out of it replace instead of pop.
-  const section = sectionOfSegment(segments[0]);
-  const isFood = section === "food";
-  const isTab = section === "map" || section === "trips";
-  const hasDish = (isFood && Boolean(segments[1])) || q.has("dish");
-  return depthOf(
-    hasDish,
-    !isFood && !isTab && Boolean(segments[1]),
-    isFood || section === null,
-    q.has("trip"),
-    isTab,
-  );
+  return depthOfUrl(parsePath(window.location.pathname).segments, window.location.search);
 }
 
 export function useUrlSync() {
@@ -125,6 +90,7 @@ export function useUrlSync() {
   const foodListOpen = useFoodStore((s) => s.listOpen);
   // Subscribed for the dependency array only — the effect reads .getState(), see its comment.
   const tripId = useTripStore((s) => s.tripId);
+  const tripStatus = useTripStore((s) => s.status);
   const country = useCountryStore((s) => s.country);
   const section = useSectionStore((s) => s.section);
   const tabTaps = useSectionStore((s) => s.tabTaps);
@@ -193,6 +159,13 @@ export function useUrlSync() {
     }
     useSectionStore.getState().setNotFound(null);
 
+    // The trip layer goes on BEFORE the selection and the form AFTER it (see tripUrl.ts): a
+    // trip clears the selection when it opens, and a province the same URL names sits on top of
+    // it; the form clears it too, but its path names the province it returns to, not a selection.
+    const tripLayer = tripLayerOf(window.location.search, (slug) => Boolean(getProvinceMeta(slug, cc)));
+    const formHome = tripLayer?.kind === "form" && route.kind === "province" ? route.province : null;
+    applyTripLayer(tripLayer);
+
     // The cuisine index shares the province rung but resolves against no geometry. A dish URL
     // opens the index underneath it, so closing the dish lands on the list.
     if (route.kind === "food") food.openList();
@@ -209,6 +182,9 @@ export function useUrlSync() {
       // to un-frame, and the initial camera is the overview anyway.
       unframe();
       useSectionStore.getState().setSection(route.section);
+    } else if (formHome) {
+      // The form is open over this province: leave it unselected, `applyFormLayer` keeps it as
+      // the place Back returns to. The camera is the form's to frame.
     } else if (route.kind === "province") {
       if (place) {
         map.selectDestination(place.id, route.province);
@@ -256,14 +232,7 @@ export function useUrlSync() {
       food.closeDish();
     }
 
-    // Reconcile the trip layer, which rides alongside rather than on top of the map context.
-    const tripParam = new URLSearchParams(window.location.search).get("trip");
-    const trip = useTripStore.getState();
-    if (tripParam) {
-      if (trip.tripId !== tripParam) trip.openTrip(tripParam);
-    } else if (trip.tripId) {
-      trip.close();
-    }
+    applyFormLayer(tripLayer, formHome);
 
     // Upgrade a legacy (country-less) link in place, keeping the same history entry.
     if (legacy) {
@@ -299,7 +268,8 @@ export function useUrlSync() {
     if (pendingDish.current && !useFoodStore.getState().openDishId) return;
     const cc = useCountryStore.getState().country;
     const { openDishId: dishId, listOpen } = useFoodStore.getState();
-    const tripId = useTripStore.getState().tripId;
+    const trip = useTripStore.getState();
+    const formHome = formHomeOf(trip);
     const tab = useSectionStore.getState().section;
 
     // An open dish is the page's subject and takes the URL outright (043) — one dish, one URL,
@@ -313,6 +283,10 @@ export function useUrlSync() {
       if (d) path = destinationPath(cc, d.provinceSlug, d.slug);
     } else if (live.selectedProvince) {
       path = provincePath(cc, live.selectedProvince);
+    } else if (formHome) {
+      // The form opened from a province keeps that province's path, so Back closes the form
+      // onto its panel instead of skipping it (the form clears the selection to surface).
+      path = provincePath(cc, formHome);
     } else if (listOpen) {
       path = foodPath(cc);
     } else if (tab === "map") {
@@ -325,15 +299,15 @@ export function useUrlSync() {
     // dropped every other parameter on the first selection change, which `tasks/lessons.md`
     // records biting twice. `?dish=` used to live here too, until 043 gave it a path.
     const q = new URLSearchParams();
-    if (tripId) q.set("trip", tripId);
+    writeTripLayer(q, trip);
     const qs = q.toString();
     if (qs) path += `?${qs}`;
 
     const nextDepth = depthOf(
       Boolean(dishId),
       Boolean(live.selectedDestination),
-      Boolean(live.selectedProvince) || listOpen,
-      Boolean(tripId),
+      Boolean(live.selectedProvince || formHome) || listOpen,
+      trip.status !== "idle",
       tab !== "today",
     );
     const current = window.location.pathname + window.location.search;
@@ -355,5 +329,5 @@ export function useUrlSync() {
       else window.history.replaceState(null, "", path);
     }
     prevDepth.current = nextDepth;
-  }, [selectedProvince, selectedDestination, openDishId, foodListOpen, country, tripId, section, tabTaps]);
+  }, [selectedProvince, selectedDestination, openDishId, foodListOpen, country, tripId, tripStatus, section, tabTaps]);
 }

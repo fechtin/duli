@@ -33,7 +33,11 @@ interface TripState {
   /** The province whose panel opened the form, so closing the form goes back to it. */
   returnTo: string | null;
 
-  openForm: (originProvince: string) => void;
+  /**
+   * `returnTo` defaults to the province selected now (the panel the CTA sits in). The URL passes
+   * it explicitly: on cold load of `/vn/lam-dong?plan=lam-dong` nothing is selected yet.
+   */
+  openForm: (originProvince: string, returnTo?: string | null) => void;
   setParams: (patch: Partial<TripParams>) => void;
   generate: (params?: TripParams) => void;
   /** Deep-link entry: parse `?trip=`, validate, regenerate. */
@@ -58,15 +62,13 @@ export const useTripStore = create<TripState>((set, get) => ({
   expanded: true,
   returnTo: null,
 
-  openForm: (originProvince) => {
+  openForm: (originProvince, returnTo = useMapStore.getState().selectedProvince) => {
     // The trip is the panel stack's BASE layer, so a province still selected would keep its own
     // panel on top and the form would never appear — the CTA would look broken. Clearing the
     // selection makes the trip the context; drilling into a place from it stacks back on top.
     // The camera keeps the origin framed (and the map lights it, `useLitProvince`): the reader
     // is planning for that province and must not be dropped at the country overview.
-    const map = useMapStore.getState();
-    const returnTo = map.selectedProvince;
-    map.reset({ kind: "province", slug: originProvince });
+    useMapStore.getState().reset({ kind: "province", slug: originProvince });
     set({
       returnTo,
       status: "form",
