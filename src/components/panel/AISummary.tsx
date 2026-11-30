@@ -4,6 +4,19 @@ import { useT } from "@/lib/i18n";
 
 type TFn = (key: string, params?: Record<string, string | number>) => string;
 
+const EN_MONTHS = /^(January|February|March|April|May|June|July|August|September|October|November|December)\b/;
+
+/**
+ * Fit a capitalised data phrase ("April–May", "Half a day") into the middle of a
+ * sentence. Only the first letter is lowered — lowercasing the whole string turned "April–May" into
+ * "april–may" and would do the same to any place name inside it — and English month names keep
+ * their capital.
+ */
+export function midSentence(phrase: string): string {
+  if (EN_MONTHS.test(phrase)) return phrase;
+  return phrase.charAt(0).toLowerCase() + phrase.slice(1);
+}
+
 /**
  * The panel already prints the description directly above this block (and the story below it),
  * so the guide's job here is to add what is NOT on screen yet — when to go, how long to plan,
@@ -15,15 +28,15 @@ function buildSummary(ctx: AIContext, t: TFn): string {
   if (dest) {
     const tip = dest.travelTips[0] ? ` ${dest.travelTips[0]}` : "";
     return t("ai.summary.dest", {
-      time: dest.bestTime.toLowerCase(),
-      duration: dest.visitDuration.toLowerCase(),
+      time: midSentence(dest.bestTime),
+      duration: midSentence(dest.visitDuration),
       tip,
     });
   }
   // bestTime is the one province field the panel never renders anywhere else.
   if (bundle?.content?.bestTime) {
     return t("ai.summary.province", {
-      time: bundle.content.bestTime.toLowerCase(),
+      time: midSentence(bundle.content.bestTime),
       count: bundle.destinations.length,
     });
   }
