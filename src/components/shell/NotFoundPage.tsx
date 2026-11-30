@@ -5,10 +5,10 @@ import { AppLink } from "@/components/ui/AppLink";
 import { PageHeader, PageShell, SECTION_TITLE } from "@/components/shell/PageShell";
 import { getProvinces } from "@/lib/api/content";
 import { fetchDishes } from "@/lib/api/food";
-import { searchContent, type SearchResult } from "@/lib/api/search";
+import type { SearchResult } from "@/lib/api/search";
 import { useI18n } from "@/lib/i18n";
 import { destinationPath, dishPath, provincePath, splitLocale } from "@/lib/seo/urls";
-import { suggestionQueries } from "@/lib/seo/route";
+import { suggestFor } from "@/lib/seo/suggest";
 import { goToTab, tabPath } from "@/lib/store/tabs";
 import { useContentStore } from "@/lib/store/useContentStore";
 import { useCountryStore } from "@/lib/store/useCountryStore";
@@ -43,16 +43,11 @@ export function NotFoundPage() {
   const destinations = useContentStore((s) => s.destinations);
   const { data: dishes } = useAsync(() => fetchDishes(locale, country), [locale, country]);
 
-  // "Did you mean": the bad segment read as words, through the same search the overlay uses.
+  // "Did you mean": the bad segment through the overlay's search, then a typo match (suggestFor).
   // An unknown country prefix has no atlas to search, so it gets none.
   const suggestions = useMemo(() => {
     if (!notFound || notFound.missing === "page") return [];
-    const provinces = getProvinces(country);
-    for (const q of suggestionQueries(notFound.slug)) {
-      const hits = searchContent(q, provinces, destinations, 4, dishes ?? []);
-      if (hits.length) return hits;
-    }
-    return [];
+    return suggestFor(notFound.slug, getProvinces(country), destinations, dishes ?? []);
   }, [notFound, country, destinations, dishes]);
 
   const linkOf = (r: SearchResult): { to: string; go: () => void; title: string; sub: string } | null => {
