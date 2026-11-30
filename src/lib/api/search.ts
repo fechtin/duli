@@ -86,6 +86,33 @@ function scoreNames(names: string[], q: Query): number {
   return best;
 }
 
+function toQuery(query: string): Query | null {
+  const folded = normalize(query);
+  if (!folded) return null;
+  const m = marked(query);
+  return { folded, marked: m !== folded ? m : null };
+}
+
+/**
+ * A query against an item's names alone (the first is the one on screen), 0 when none match.
+ * The Worker's `/api/search` ranks its rows with this, so the two searches cannot drift apart.
+ */
+export function nameScore(query: string, names: string[]): number {
+  const q = toQuery(query);
+  return q ? scoreNames(names, q) : 0;
+}
+
+/** The province a nickname or old name points at ("dalat", "saigon"), if any. */
+export function aliasOf(query: string): string | undefined {
+  const folded = normalize(query);
+  return aliases[folded] ?? aliases[folded.replace(/\s+/g, "")];
+}
+
+/** `nameScore` for a province, where a nickname also counts, as an indirect hit (`ALIAS`). */
+export function provinceScore(query: string, names: string[], slug: string): number {
+  return Math.max(nameScore(query, names), aliasOf(query) === slug ? ALIAS : 0);
+}
+
 function scoreSecondary(texts: string[], q: Query): number {
   return Math.max(0, ...texts.map((t) => SECONDARY[position(normalize(t), q.folded)]));
 }
@@ -122,17 +149,13 @@ export function searchContent(
   limit = 8,
   dishes: Dish[] = [],
 ): SearchResult[] {
-  const folded = normalize(query);
-  if (!folded) return [];
-  const m = marked(query);
-  const q: Query = { folded, marked: m !== folded ? m : null };
-  const aliasSlug = aliases[folded] ?? aliases[folded.replace(/\s+/g, "")];
+  const q = toQuery(query);
+  if (!q) return [];
   const results: SearchResult[] = [];
   const provinceName = new Map(provinces.map((p) => [p.slug, p.name]));
 
   for (const p of provinces) {
-    const direct = scoreNames([p.name, p.nameEn, p.slug.replace(/-/g, " ")], q);
-    const name = Math.max(direct, aliasSlug === p.slug ? ALIAS : 0);
+    const name = provinceScore(query, [p.name, p.nameEn, p.slug.replace(/-/g, " ")], p.slug);
     const s = name || scoreSecondary([p.regionName], q);
     if (s > 0)
       results.push({ kind: "province", id: p.slug, title: p.name, subtitle: p.regionName, provinceSlug: p.slug, score: s + KIND_BONUS.province });

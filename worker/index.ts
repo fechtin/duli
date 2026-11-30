@@ -9,6 +9,7 @@ import type { Locale } from "../src/lib/i18n/dictionaries";
 import { ok, fail, streamText } from "./respond";
 import { registerContributionRoutes, CONTRIBUTION_PREFIX } from "./contributions";
 import { buildMeta, injectMeta } from "./meta";
+import { search } from "./search";
 import { splitLocale, withLocale } from "../src/lib/seo/urls";
 import { generateTrip } from "../src/lib/itinerary/plan.ts";
 import { ENGINE_VERSION } from "../src/lib/itinerary/config.ts";
@@ -186,32 +187,7 @@ api.get("/trip/plan", async (c) => {
 });
 
 // ── Search ────────────────────────────────────────────────────
-api.get("/search", async (c) => {
-  const q = (c.req.query("q") ?? "").toLowerCase().trim();
-  if (!q) return ok(c, [], 60);
-  const like = `%${q}%`;
-  const country = cty(c);
-  const provinces = await c.env.DB.prepare(
-    "SELECT slug, name, region_name FROM provinces WHERE country = ? AND (lower(name) LIKE ? OR lower(name_en) LIKE ?) LIMIT 6",
-  )
-    .bind(country, like, like)
-    .all<{ slug: string; name: string; region_name: string }>();
-  const dests = await c.env.DB.prepare(
-    "SELECT id, name, province_slug FROM destinations WHERE country = ? AND (lower(name) LIKE ? OR lower(name_en) LIKE ?) LIMIT 8",
-  )
-    .bind(country, like, like)
-    .all<{ id: string; name: string; province_slug: string }>();
-  const dishRows = await c.env.DB.prepare(
-    "SELECT id, name, emoji, origin_province FROM dishes WHERE country = ? AND (lower(name) LIKE ? OR lower(name_en) LIKE ?) LIMIT 5",
-  )
-    .bind(country, like, like)
-    .all<{ id: string; name: string; emoji: string | null; origin_province: string | null }>();
-  return ok(c, [
-    ...provinces.results.map((p) => ({ kind: "province", id: p.slug, title: p.name, subtitle: p.region_name, provinceSlug: p.slug })),
-    ...dests.results.map((d) => ({ kind: "destination", id: d.id, title: d.name, subtitle: "", provinceSlug: d.province_slug })),
-    ...dishRows.results.map((d) => ({ kind: "dish", id: d.id, title: `${d.emoji ?? "🍽️"} ${d.name}`, subtitle: "Ẩm thực", provinceSlug: d.origin_province ?? "" })),
-  ], 60);
-});
+api.get("/search", async (c) => ok(c, await search(c.env.DB, c.req.query("q") ?? "", cty(c)), 60));
 
 // ── AI ────────────────────────────────────────────────────────
 /**
