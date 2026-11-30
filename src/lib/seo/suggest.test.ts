@@ -4,7 +4,7 @@ import type { DestinationLight, Dish } from "@/lib/types";
 import { distance, suggestFor } from "./suggest";
 
 const place = (id: string, name: string, nameEn: string, provinceSlug: string): DestinationLight => ({
-  id, slug: id, provinceSlug, name, nameEn, type: "nature", lng: 0, lat: 0, summary: "", tags: [], badges: [], featured: false,
+  id, slug: id, provinceSlug, name, nameEn, type: "unesco", lng: 0, lat: 0, summary: "", tags: [], badges: [], featured: false,
 });
 const dish = (id: string, name: string, nameEn: string, originProvince: string): Dish => ({
   id, name, nameEn, emoji: "", summary: "", story: "", originProvince, provinceSlugs: [originProvince],
