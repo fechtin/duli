@@ -18,6 +18,7 @@ import { useCountryStore } from "@/lib/store/useCountryStore";
 import { getRegions } from "@/lib/api/content";
 import { useT } from "@/lib/i18n";
 import { useCountryName } from "@/lib/country/useCountryName";
+import { profileOf } from "@/lib/country/profile";
 import { isLayerVisible } from "@/lib/map/layers";
 import { TripRouteLayer } from "./TripRouteLayer";
 import type { DayLegs } from "./TripRouteLayer";
@@ -163,7 +164,7 @@ export function MapEngine() {
   const tripOpen = Boolean(tripPlan);
   const hiddenMapLayers = useUIStore((s) => s.hiddenMapLayers);
   // Vietnam's 34 provinces of 2025 unless the traveller asked for the old 63 (MapLayerFilter).
-  const mergedEra = useUIStore((s) => s.mapEra) === "2025" && country === "vn";
+  const mergedEra = useUIStore((s) => s.mapEra) === "2025" && !!profileOf(country).borderEras;
 
   const tripLegs = useMemo<DayLegs[]>(() => {
     if (!model || !tripPlan) return [];
@@ -251,7 +252,7 @@ export function MapEngine() {
   }, [model, destinations]);
 
   const projectedFlags = useMemo(() => {
-    if (!model || country !== "vn") return [];
+    if (!model || !profileOf(country).islandFlags) return [];
     return ISLAND_FLAGS.map((f) => {
       const [x, y] = model.project([f.lng, f.lat]);
       return { ...f, x, y };

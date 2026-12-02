@@ -1,4 +1,4 @@
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import { cors } from "hono/cors";
 import * as db from "./db";
 import type { D1Like } from "./db";
@@ -12,6 +12,8 @@ import { registerCommentRoutes, type CommentUser } from "./comments";
 import { buildMeta, injectMeta } from "./meta";
 import { search } from "./search";
 import { splitLocale, withLocale } from "../src/lib/seo/urls";
+import { DEFAULT_COUNTRY, parseCountry } from "../src/lib/country/names";
+import type { CountryCode } from "../src/lib/types";
 import { generateTrip } from "../src/lib/itinerary/plan.ts";
 import { ENGINE_VERSION } from "../src/lib/itinerary/config.ts";
 import { itineraryPatterns } from "../src/data/itinerary-patterns.ts";
@@ -111,15 +113,30 @@ const app = new Hono<{ Bindings: Env }>();
 const api = app.basePath("/api/v1");
 api.use("*", cors());
 
+/**
+ * The atlas a request names: absent means the default (old clients send none), a known code is
+ * itself, anything else is `null` — and a request about an atlas we do not have is a 400, not
+ * the Vietnamese answer. "Anything that isn't kr is vn" is what this replaced.
+ */
+function requestedCountry(value: unknown): CountryCode | null {
+  if (value === undefined || value === null || value === "") return DEFAULT_COUNTRY;
+  return parseCountry(value) ?? null;
+}
+const unknownCountry = (c: Context) => fail(c, "unknown_country", "Unknown country", 400);
+
+// Every route reading `?country=` goes through `cty`, which can then trust it.
+api.use("*", async (c, next) => {
+  if (requestedCountry(c.req.query("country")) === null) return unknownCountry(c);
+  await next();
+});
+
 api.get("/health", (c) => ok(c, { status: "ok" }, 0));
 
 // ── Content from D1 ───────────────────────────────────────────
 const loc = (c: { req: { query: (k: string) => string | undefined } }) => c.req.query("locale");
-/** Which atlas the request is about; Vietnam stays the default so old clients keep working. */
-const cty = (c: { req: { query: (k: string) => string | undefined } }) => {
-  const q = c.req.query("country");
-  return q === "kr" ? "kr" : "vn";
-};
+/** Which atlas the request is about — already validated by the middleware above. */
+const cty = (c: { req: { query: (k: string) => string | undefined } }): CountryCode =>
+  requestedCountry(c.req.query("country")) ?? DEFAULT_COUNTRY;
 
 api.get("/regions", async (c) => ok(c, await db.getRegions(c.env.DB, cty(c)), 3600));
 api.get("/provinces", async (c) => ok(c, await db.getProvinces(c.env.DB, loc(c), cty(c)), 3600));
@@ -217,8 +234,9 @@ function aiProvider(env: Env): AIProvider {
 }
 
 /** Content is looked up here, from D1 — the client sends ids only, never the facts themselves. */
-async function aiContext(env: Env, body: Record<string, unknown>): Promise<AIContext> {
-  const country = body.country === "kr" ? "kr" : "vn";
+async function aiContext(env: Env, body: Record<string, unknown>): Promise<AIContext | null> {
+  const country = requestedCountry(body.country);
+  if (!country) return null;
   const locale = (body.locale as Locale) ?? "vi";
   const destinationId = body.destinationId as string | undefined;
   const destination = destinationId
@@ -250,15 +268,18 @@ api.post("/ai/chat", async (c) => {
   const body = await c.req.json<Record<string, unknown>>();
   const messages = sanitizeMessages(body.messages);
   if (!messages.length) return fail(c, "bad_request", "No messages", 400);
-  return streamText(aiProvider(c.env).streamChat(messages, await aiContext(c.env, body)));
+  const ctx = await aiContext(c.env, body);
+  return ctx ? streamText(aiProvider(c.env).streamChat(messages, ctx)) : unknownCountry(c);
 });
 api.post("/ai/summary", async (c) => {
   const body = await c.req.json<Record<string, unknown>>();
-  return streamText(aiProvider(c.env).summary(await aiContext(c.env, body)));
+  const ctx = await aiContext(c.env, body);
+  return ctx ? streamText(aiProvider(c.env).summary(ctx)) : unknownCountry(c);
 });
 api.post("/ai/caption", async (c) => {
   const body = await c.req.json<Record<string, unknown>>();
-  return ok(c, { caption: await aiProvider(c.env).caption(await aiContext(c.env, body)) }, 0);
+  const ctx = await aiContext(c.env, body);
+  return ctx ? ok(c, { caption: await aiProvider(c.env).caption(ctx) }, 0) : unknownCountry(c);
 });
 
 // ── File uploads → R2 ────────────────────────────────────────
@@ -341,6 +362,8 @@ api.post("/me/checkins", async (c) => {
     provinceSlug: string; caption: string; photoSeed: string;
     photoUrl?: string; createdAt: number; country?: string;
   }>();
+  const country = requestedCountry(body.country);
+  if (!country) return unknownCountry(c);
 
   await c.env.DB.prepare(
     `INSERT OR REPLACE INTO checkins
@@ -350,7 +373,7 @@ api.post("/me/checkins", async (c) => {
     .bind(
       body.id, uid, body.destinationId, body.destinationName,
       body.provinceSlug, body.caption, body.photoSeed,
-      body.photoUrl ?? null, body.createdAt, body.country === "kr" ? "kr" : "vn",
+      body.photoUrl ?? null, body.createdAt, country,
     )
     .all();
 
@@ -385,7 +408,7 @@ app.all("*", async (c) => {
   // now, so send them there rather than letting them resolve to a second copy.
   const legacyDish = url.searchParams.get("dish");
   if (legacyDish) {
-    const cc = first === "kr" ? "kr" : "vn";
+    const cc = parseCountry(first) ?? DEFAULT_COUNTRY;
     const rest = new URLSearchParams(url.search);
     rest.delete("dish");
     const qs = rest.toString();
@@ -395,7 +418,7 @@ app.all("*", async (c) => {
 
   // Links minted before the country prefix (/{province}/…) are indexed and shared — send
   // crawlers to the canonical /vn/… form instead of letting them 404 into the SPA.
-  if (first && first !== "vn" && first !== "kr" && !first.includes(".") && !STATIC_PREFIXES.includes(first)) {
+  if (first && !parseCountry(first) && !first.includes(".") && !STATIC_PREFIXES.includes(first)) {
     const row = await c.env.DB.prepare("SELECT slug FROM provinces WHERE slug = ? AND country = 'vn'")
       .bind(first)
       .first<{ slug: string }>();

@@ -3,8 +3,8 @@
 // Output: public/geo/<cc>-provinces.json      (geometry + props, lazy-loaded by the map)
 //         src/data/generated/geo-meta.<cc>.json (provinces + regions, no geometry)
 //
-// Run: npm run data:build          (vn, the default)
-//      npm run data:build -- kr    (or: node scripts/build-map.mjs kr)
+// Run: npm run data:build                       (every country)
+//      node --experimental-strip-types scripts/build-map.mjs kr   (one)
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -15,7 +15,19 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
 const r = (p) => resolve(root, p);
 
-const cc = (process.argv[2] ?? "vn").toLowerCase();
+const cc = (process.argv[2] ?? "").toLowerCase();
+if (!cc) {
+  // No argument: every atlas, one child each — this script keeps one country in module scope.
+  const { execFileSync } = await import("node:child_process");
+  const { COUNTRY_ORDER } = await import("../src/lib/country/names.ts");
+  for (const code of COUNTRY_ORDER) {
+    execFileSync(process.execPath, ["--experimental-strip-types", fileURLToPath(import.meta.url), code], { stdio: "inherit" });
+  }
+  process.exit(0);
+}
+const { COUNTRY_PROFILES } = await import("../src/lib/country/profile.ts");
+const { ATLAS_CONTENT } = await import("../src/data/atlases.ts");
+if (!ATLAS_CONTENT[cc]) throw new Error(`[build-map] unknown country "${cc}" — add it to CountryCode first`);
 const registry = await import(`../data/registry/${cc}.mjs`);
 const { regions, provinces, mainlandBounds, source } = registry;
 
@@ -23,9 +35,7 @@ const { regions, provinces, mainlandBounds, source } = registry;
 // so the localized NAMES have to ride along with it — otherwise a Korean page renders Korean
 // prose over a map still labelled in Vietnamese. Same aggregate the D1 seed reads, so the map
 // and the API can't disagree.
-const i18nIndex =
-  cc === "kr" ? await import("../src/data/kr/i18n/index.ts") : await import("../src/data/i18n/index.ts");
-const provinceTranslations = cc === "kr" ? i18nIndex.provinceI18nKr : i18nIndex.provinceI18n;
+const provinceTranslations = ATLAS_CONTENT[cc].provinceI18n;
 const CONTENT_LOCALES = ["en", "ko", "ja", "zh"];
 
 /** { ko: "꽝남성", … } for one province — omitted entirely when nothing is known. */
@@ -120,7 +130,7 @@ const geo = {
   type: "FeatureCollection",
   bbox: mainlandBounds,
   features,
-  ...(cc === "vn" ? { merged: await buildMerged2025() } : {}),
+  ...(COUNTRY_PROFILES[cc].borderEras ? { merged: await buildMerged2025() } : {}),
 };
 
 /**

@@ -1,4 +1,4 @@
-import { getCountry } from "@/lib/country";
+import { DEFAULT_COUNTRY, getCountry } from "@/lib/country";
 import { activeCountry } from "@/lib/store/useCountryStore";
 import { apiGet } from "./client";
 import { getStoredLocale } from "@/lib/i18n";
@@ -74,7 +74,7 @@ const lightCache = new Map<string, Promise<DestinationLight[]>>();
 /** Query string carrying country (omitted for the default atlas) and locale (omitted for vi). */
 function query(locale: Locale | undefined, cc: CountryCode): string {
   const parts: string[] = [];
-  if (cc !== "vn") parts.push(`country=${cc}`);
+  if (cc !== DEFAULT_COUNTRY) parts.push(`country=${cc}`);
   if (locale && locale !== "vi") parts.push(`locale=${locale}`);
   return parts.length ? `?${parts.join("&")}` : "";
 }

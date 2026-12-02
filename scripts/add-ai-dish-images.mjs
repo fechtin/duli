@@ -18,8 +18,8 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve, join, extname, basename } from "node:path";
 import sharp from "sharp";
-import { dishes } from "../src/data/food.ts";
-import { dishesKr } from "../src/data/kr/index.ts";
+import { ATLAS_CONTENT } from "../src/data/atlases.ts";
+import { COUNTRY_ORDER } from "../src/lib/country/names.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const MANIFEST = join(root, "src/data/generated/image-manifest.json");
@@ -33,7 +33,7 @@ if (!inDir) {
 
 const XMP = `<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/"><Iptc4xmpExt:DigitalSourceType>http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia</Iptc4xmpExt:DigitalSourceType></rdf:Description></rdf:RDF></x:xmpmeta>`;
 
-const dishIds = new Set([...dishes, ...dishesKr].map((d) => d.id));
+const dishIds = new Set(COUNTRY_ORDER.flatMap((cc) => ATLAS_CONTENT[cc].dishes).map((d) => d.id));
 const manifest = JSON.parse(readFileSync(MANIFEST, "utf8"));
 mkdirSync(OUT_DIR, { recursive: true });
 

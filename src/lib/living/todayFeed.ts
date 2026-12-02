@@ -2,6 +2,7 @@
 // every rule about what counts as "today" is tested here rather than eyeballed in a browser.
 
 import type { CountryCode } from "@/lib/types";
+import { profileOf } from "@/lib/country/profile";
 
 /** One dated run of a festival. A date without a source is never written — see check:content. */
 export interface FestivalOccurrence {
@@ -26,12 +27,23 @@ export type FestivalWhen =
   /** No dated run near: the calendar only knows its months, and the card says so. */
   | { kind: "months"; months: number[] };
 
-/** UTC offset of each atlas, in hours. The day turns over in Hà Nội, not in the reader's browser. */
-const UTC_OFFSET: Record<CountryCode, number> = { vn: 7, kr: 9 };
+/** A wall-clock reading in `timeZone`: what a calendar or a clock on the wall there shows. */
+export function zonedParts(timeZone: string, now: Date = new Date()): { date: string; hour: number } {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(now);
+  const get = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value ?? "";
+  return { date: `${get("year")}-${get("month")}-${get("day")}`, hour: Number(get("hour")) };
+}
 
-/** Today's calendar date in the atlas's own timezone, as `YYYY-MM-DD`. */
+/** Today's calendar date in the atlas's own timezone, as `YYYY-MM-DD`. The day turns over in Hà Nội, not in the reader's browser. */
 export function atlasDate(country: CountryCode, now: Date = new Date()): string {
-  return new Date(now.getTime() + UTC_OFFSET[country] * 3600_000).toISOString().slice(0, 10);
+  return zonedParts(profileOf(country).timeZone, now).date;
 }
 
 const dayNumber = (ymd: string) => Math.round(Date.parse(`${ymd}T00:00:00Z`) / 86400_000);

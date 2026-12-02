@@ -1,15 +1,10 @@
-import seasonalCalendar from "@/data/living/seasonal-calendar.json";
-import { krSeasonalCalendar } from "@/data/kr/living";
-import { krSeasonalState } from "@/data/kr/living-i18n";
-import { destinationsKr } from "@/data/kr";
-import { localizeSeasonalState } from "@/lib/living/livingI18n";
 import type { Locale } from "@/lib/i18n";
 import type { CountryCode } from "@/lib/types";
 import { countryLabel } from "@/lib/country";
-import { useContentStore } from "@/lib/store/useContentStore";
-
-/** Translate fn shape (matches i18n `t`) so this pure module stays hook-free. */
-type TFn = (key: string, params?: Record<string, string | number>) => string;
+import { profileOf } from "@/lib/country/profile";
+import { livingOf } from "@/lib/living/atlases";
+import type { TFn } from "@/lib/living/livingAtlas";
+import { zonedParts } from "@/lib/living/todayFeed";
 
 export type BriefPeriod = "morning" | "afternoon" | "evening" | "weekend" | "holiday";
 
@@ -20,11 +15,9 @@ export interface BriefContent {
   month: number;
 }
 
-type SeasonEntry = { destinationId: string; state: string; icon: string; mood: string };
-
-/** Local hour in the atlas being explored (UTC+7 Vietnam, UTC+9 Korea). */
+/** Local hour in the atlas being explored — "good morning" is morning there. */
 function localHour(country: CountryCode): number {
-  return (new Date().getUTCHours() + (country === "kr" ? 9 : 7)) % 24;
+  return zonedParts(profileOf(country).timeZone).hour;
 }
 function currentMonth(): number {
   return new Date().getMonth() + 1;
@@ -50,43 +43,26 @@ export function getBriefPeriod(country: CountryCode = "vn"): BriefPeriod {
 export function generateBrief(t: TFn, locale: Locale, country: CountryCode = "vn"): BriefContent {
   const month = currentMonth();
   const period = getBriefPeriod(country);
-  const isKr = country === "kr";
   // Some languages name the month ("November") instead of numbering it; templates pick either.
   const monthName = new Intl.DateTimeFormat(locale, { month: "long" }).format(new Date(2000, month - 1, 1));
-
-  const seasonal = (
-    (isKr ? krSeasonalCalendar : (seasonalCalendar as Record<string, SeasonEntry[]>))[String(month)] ?? []
-  ).slice(0, 2) as SeasonEntry[];
-  // Korea's calendar uses real destination ids, and the authoring data is Vietnamese — so prefer
-  // the localized copy the API already loaded into the content store (same rule as the sidebar
-  // cards in navHelpers), falling back to the source name. Vietnam's parallel calendar namespace
-  // resolves through the dictionary.
-  const placeName = (id: string) =>
-    isKr
-      ? (useContentStore.getState().destinations.find((d) => d.id === id)?.name ??
-        destinationsKr.find((d) => d.id === id)?.name ??
-        id)
-      : t(`place.${id}`);
-  const stateOf = (e: SeasonEntry) =>
-    isKr
-      ? krSeasonalState(month, e.destinationId, e.state, locale)
-      : localizeSeasonalState(month, e.destinationId, e.state, locale);
+  // The first two places in season, already named and localized by the atlas's living layer.
+  const seasonal = livingOf(country).seasonal(month, 2, t, locale);
 
   const aiRecommendation =
     seasonal.length > 1
       ? t("brief.aiRec.multi", {
           month,
           monthName,
-          a: placeName(seasonal[0].destinationId),
-          b: placeName(seasonal[1].destinationId),
-          state: stateOf(seasonal[0]),
+          a: seasonal[0].name,
+          b: seasonal[1].name,
+          state: seasonal[0].state,
         })
       : seasonal.length === 1
         ? t("brief.aiRec.single", {
             month,
             monthName,
-            name: placeName(seasonal[0].destinationId),
-            state: stateOf(seasonal[0]),
+            name: seasonal[0].name,
+            state: seasonal[0].state,
           })
         : t("brief.aiRec.single", { month, monthName, name: countryLabel(country, locale), state: "" });
 

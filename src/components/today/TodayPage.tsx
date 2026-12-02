@@ -5,7 +5,7 @@ import { PageHeader, PageShell } from "@/components/shell/PageShell";
 import { generateBrief } from "@/lib/living/briefGenerator";
 import { atlasDate } from "@/lib/living/todayFeed";
 import { inSeason, livingTarget } from "@/lib/living/livingCards";
-import { COUNTRIES, COUNTRY_CODES, countryLabel } from "@/lib/country";
+import { COUNTRIES, COUNTRY_CODES, countryLabel, profileOf } from "@/lib/country";
 import { switchCountry } from "@/lib/country/switch";
 import { countryPath } from "@/lib/seo/urls";
 import { useCountryStore } from "@/lib/store/useCountryStore";
@@ -18,8 +18,6 @@ import { SeasonSection } from "./SeasonSection";
 import { FestivalList } from "./FestivalList";
 import { PickCard } from "./PickCard";
 import { TodayHero } from "./TodayHero";
-
-const TIME_ZONE = { vn: "Asia/Ho_Chi_Minh", kr: "Asia/Seoul" } as const;
 
 /**
  * "Hôm nay" (049) — the home page. The map used to be the first screen, and a map is the same
@@ -44,7 +42,7 @@ export function TodayPage() {
     weekday: "long",
     day: "numeric",
     month: "long",
-    timeZone: TIME_ZONE[country],
+    timeZone: profileOf(country).timeZone,
   }).format(new Date());
 
   return (

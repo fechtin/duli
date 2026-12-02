@@ -2,7 +2,7 @@ import geoMetaVn from "@/data/generated/geo-meta.vn.json";
 import geoMetaKr from "@/data/generated/geo-meta.kr.json";
 import type { CountryCode, ProvinceMeta, Region } from "@/lib/types";
 import type { Locale } from "@/lib/i18n/dictionaries";
-import { COUNTRY_LABELS } from "./names";
+import { COUNTRY_LABELS, parseCountry } from "./names";
 
 /**
  * The country dimension. Each atlas ships its own geometry (`public/geo/<cc>-provinces.json`,
@@ -10,8 +10,9 @@ import { COUNTRY_LABELS } from "./names";
  * it carries no geometry so it stays a few KB). Editorial content lives in D1 and is fetched
  * per country; see src/lib/api/content.ts.
  *
- * Adding a country = registry file (data/registry/<cc>.mjs) → `npm run data:build -- <cc>`
- * → one entry here → content.
+ * Adding a country = registry file (data/registry/<cc>.mjs) → `npm run data:build` → add the
+ * code to `CountryCode` and fill every `Record<CountryCode, …>` the compiler then names (here,
+ * ./names, ./profile, src/data/atlases.ts, src/lib/living/atlases.ts …) → content.
  */
 
 interface GeoMeta {
@@ -50,10 +51,11 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
 
 export const COUNTRY_CODES = Object.keys(COUNTRIES) as CountryCode[];
 
-export const DEFAULT_COUNTRY: CountryCode = "vn";
+export { DEFAULT_COUNTRY, parseCountry } from "./names";
+export { profileOf } from "./profile";
 
 export function isCountryCode(value: string | undefined | null): value is CountryCode {
-  return !!value && value in COUNTRIES;
+  return parseCountry(value) !== undefined;
 }
 
 export function getCountry(code: CountryCode): CountryConfig {

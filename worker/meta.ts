@@ -47,7 +47,7 @@ import {
   TRIPS_SEGMENT,
   withLocale,
 } from "../src/lib/seo/urls";
-import { COUNTRY_ORDER } from "../src/lib/country/names";
+import { COUNTRY_ORDER, DEFAULT_COUNTRY, parseCountry } from "../src/lib/country/names";
 
 interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> };
@@ -90,8 +90,9 @@ export async function buildMeta(env: Env, url: URL): Promise<PageMeta> {
   const raw = path.split("/").filter(Boolean);
   // URLs are /{country}/{province}/{destination}; links minted before the country prefix
   // (/{province}/…) still resolve against Vietnam.
-  const country = raw[0] === "kr" || raw[0] === "vn" ? raw[0] : "vn";
-  const segments = raw[0] === "kr" || raw[0] === "vn" ? raw.slice(1) : raw;
+  const named = parseCountry(raw[0]);
+  const country = named ?? DEFAULT_COUNTRY;
+  const segments = named ? raw.slice(1) : raw;
   const label = countryName(country, locale);
 
   const base = { locale };

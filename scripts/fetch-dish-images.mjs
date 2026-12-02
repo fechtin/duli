@@ -16,8 +16,9 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
-import { dishes } from "../src/data/food.ts";
-import { dishesKr } from "../src/data/kr/index.ts";
+import { ATLAS_CONTENT } from "../src/data/atlases.ts";
+import { parseCountry } from "../src/lib/country/names.ts";
+import { COUNTRY_PROFILES } from "../src/lib/country/profile.ts";
 import {
   sleep, downloadWebp, firstHit, wikiTitle, wikiLead, commonsCategory, commonsSearch, openverse,
   stock, stockAvailable, FOOD_CUE,
@@ -34,16 +35,13 @@ const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(",").map((s) => s
 
 // ── Atlas selection ──
 // Each atlas brings its dishes and the wiki language its names are written in.
-const ATLASES = {
-  vn: { dishes, nameLang: "vi" },
-  kr: { dishes: dishesKr, nameLang: "ko" },
-};
-const cc = (process.argv[2] ?? process.env.COUNTRY ?? "vn").toLowerCase();
-const atlas = ATLASES[cc];
-if (!atlas) {
-  console.error(`[fetch-dish-images] unknown country "${cc}" (expected: ${Object.keys(ATLASES).join(", ")})`);
+const arg = (process.argv[2] ?? process.env.COUNTRY ?? "vn").toLowerCase();
+const cc = parseCountry(arg);
+if (!cc) {
+  console.error(`[fetch-dish-images] unknown country "${arg}" (expected: ${Object.keys(ATLAS_CONTENT).join(", ")})`);
   process.exit(1);
 }
+const atlas = { dishes: ATLAS_CONTENT[cc].dishes, nameLang: COUNTRY_PROFILES[cc].language };
 
 // Regional dishes are named "<dish> <place>" — Wikipedia and Commons carry the bare dish, so
 // "Bún cá Kiên Giang" also has to be tried as "Bún cá". Stripping is only safe when what

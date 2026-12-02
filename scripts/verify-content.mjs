@@ -19,24 +19,25 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
-import { destinations } from "../src/data/destinations.ts";
-import { destinationsKr } from "../src/data/kr/index.ts";
+import { ATLAS_CONTENT } from "../src/data/atlases.ts";
+import { COUNTRY_LABELS, parseCountry } from "../src/lib/country/names.ts";
+import { COUNTRY_PROFILES } from "../src/lib/country/profile.ts";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
 const r = (p) => resolve(root, p);
 
-const ATLASES = {
-  vn: { destinations, countryEn: "Vietnam", wikiLangs: ["en", "vi"] },
-  kr: { destinations: destinationsKr, countryEn: "South Korea", wikiLangs: ["en", "ko"] },
-};
-
-const cc = (process.argv[2] ?? process.env.COUNTRY ?? "kr").toLowerCase();
-const atlas = ATLASES[cc];
-if (!atlas) {
-  console.error(`[verify] unknown country "${cc}" (expected: ${Object.keys(ATLASES).join(", ")})`);
+const arg = (process.argv[2] ?? process.env.COUNTRY ?? "kr").toLowerCase();
+const cc = parseCountry(arg);
+if (!cc) {
+  console.error(`[verify] unknown country "${arg}" (expected: ${Object.keys(COUNTRY_LABELS).join(", ")})`);
   process.exit(1);
 }
+const atlas = {
+  destinations: ATLAS_CONTENT[cc].destinations,
+  countryEn: COUNTRY_LABELS[cc].en,
+  wikiLangs: ["en", COUNTRY_PROFILES[cc].language],
+};
 
 const UA = "VietnamAtlas/1.0 (https://github.com/fechtin/duli; educational tourism map)";
 const WARN_KM = 1.5;

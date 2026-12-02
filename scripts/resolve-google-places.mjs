@@ -20,12 +20,10 @@
 // biasing ranks the right candidate first without hiding a genuinely mis-pinned place, which is
 // what lets a same-name-far-pin land in the audit list below instead of vanishing.
 import { readFileSync, writeFileSync } from "node:fs";
-import { destinations } from "../src/data/destinations.ts";
-import { restaurants } from "../src/data/food/restaurants.ts";
-import { destinationsKr, restaurantsKr } from "../src/data/kr/index.ts";
-import { destinationI18nKr, restaurantI18nKr } from "../src/data/kr/i18n/index.ts";
-import { vi } from "../src/lib/i18n/locales/vi.ts";
-import { ko } from "../src/lib/i18n/locales/ko.ts";
+import { ATLAS_CONTENT } from "../src/data/atlases.ts";
+import { COUNTRY_ORDER } from "../src/lib/country/names.ts";
+import { COUNTRY_PROFILES } from "../src/lib/country/profile.ts";
+import { dictionaries } from "../src/lib/i18n/dictionaries.ts";
 import { distanceKm, pickPlace, relates } from "./lib/place-match.mjs";
 
 const OUT = new URL("../src/data/generated/google-places.json", import.meta.url);
@@ -99,8 +97,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  * that resolves far less often.
  */
 function localName(entry, atlas) {
-  if (atlas.cc === "kr") return atlas.overlaysFor(entry)[entry.id]?.ko?.name || entry.nameEn || entry.name;
-  return entry.name || entry.nameEn;
+  // The source rows are written in Vietnamese, so for Vietnam the source name IS the local one.
+  if (atlas.lang === "vi") return entry.name || entry.nameEn;
+  return atlas.overlaysFor(entry)[entry.id]?.[atlas.lang]?.name || entry.nameEn || entry.name;
 }
 
 /**
@@ -111,7 +110,7 @@ function localName(entry, atlas) {
 function queryVariants(entry, atlas) {
   const primary = localName(entry, atlas);
   if (!VARIANTS) return [primary];
-  const province = (atlas.cc === "kr" ? ko : vi)[`province.${entry.provinceSlug}`];
+  const province = (dictionaries[atlas.lang] ?? dictionaries.en)[`province.${entry.provinceSlug}`];
   const out = [primary];
   if (province && !primary.includes(province)) out.push(`${primary}, ${province}`);
   if (entry.nameEn && entry.nameEn !== primary) out.push(entry.nameEn);
@@ -166,22 +165,16 @@ const pick = (query, places) =>
     reject: (p, q) => NOISE.some((re) => re.test(p.title) && !re.test(q)),
   });
 
-const ATLASES = [
-  {
-    cc: "vn",
-    lang: "vi",
-    region: "VN",
-    entries: [...destinations, ...restaurants],
-    overlaysFor: () => ({}),
-  },
-  {
-    cc: "kr",
-    lang: "ko",
-    region: "KR",
-    entries: [...destinationsKr, ...restaurantsKr],
-    overlaysFor: (entry) => (entry.dishId ? restaurantI18nKr : destinationI18nKr),
-  },
-].filter((a) => !ONLY_COUNTRY || a.cc === ONLY_COUNTRY);
+const ATLASES = COUNTRY_ORDER.map((cc) => {
+  const content = ATLAS_CONTENT[cc];
+  return {
+    cc,
+    lang: COUNTRY_PROFILES[cc].language,
+    region: cc.toUpperCase(),
+    entries: [...content.destinations, ...content.restaurants],
+    overlaysFor: (entry) => (entry.dishId ? content.restaurantI18n : content.destinationI18n),
+  };
+}).filter((a) => !ONLY_COUNTRY || a.cc === ONLY_COUNTRY);
 
 // Always start from what is already resolved: this script only ever adds and updates, so a
 // `--limit=5` smoke test cannot silently throw the rest of the manifest away.

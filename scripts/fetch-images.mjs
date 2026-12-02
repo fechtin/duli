@@ -39,8 +39,9 @@ import { writeFileSync, mkdirSync, existsSync, readFileSync, unlinkSync } from "
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import sharp from "sharp";
-import { destinations } from "../src/data/destinations.ts";
-import { destinationsKr } from "../src/data/kr/index.ts";
+import { ATLAS_CONTENT } from "../src/data/atlases.ts";
+import { COUNTRY_LABELS, parseCountry } from "../src/lib/country/names.ts";
+import { COUNTRY_PROFILES } from "../src/lib/country/profile.ts";
 import {
   wikiTitle, wikiLead, wikidataImage, commonsCategory, commonsGeo, commonsSearch, openverse,
   commonsAttribution, downloadWebp, sleep, tokens, titleMatches, stock, stockAll, stockAvailable,
@@ -50,18 +51,26 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
 const r = (p) => resolve(root, p);
 
-const cc = (process.argv[2] ?? process.env.COUNTRY ?? "vn").toLowerCase();
-// `qid` is the Wikidata country entity, used by wikidataImage to reject a same-named place
-// abroad on a FACT about the subject rather than on how its title reads.
-const ATLASES = {
-  vn: { destinations, countryEn: "Vietnam", wikiLangs: ["en", "vi"], qid: "Q881" },
-  kr: { destinations: destinationsKr, countryEn: "South Korea", wikiLangs: ["en", "ko"], qid: "Q884" },
+const arg = (process.argv[2] ?? process.env.COUNTRY ?? "vn").toLowerCase();
+const cc = parseCountry(arg);
+// What only this script needs to know about a country. `qid` is the Wikidata country entity, used
+// by wikidataImage to reject a same-named place abroad on a FACT about the subject rather than on
+// how its title reads; `titleWord` is the romanized native name a photo title may carry instead
+// of the English one.
+const SEARCH = {
+  vn: { qid: "Q881", titleWord: "viet ?nam" },
+  kr: { qid: "Q884", titleWord: "hanguk" },
 };
-const atlas = ATLASES[cc];
-if (!atlas) {
-  console.error(`[fetch-images] unknown country "${cc}" (expected: ${Object.keys(ATLASES).join(", ")})`);
+if (!cc || !SEARCH[cc]) {
+  console.error(`[fetch-images] unknown country "${arg}" (expected: ${Object.keys(SEARCH).join(", ")})`);
   process.exit(1);
 }
+const atlas = {
+  destinations: ATLAS_CONTENT[cc].destinations,
+  countryEn: COUNTRY_LABELS[cc].en,
+  wikiLangs: ["en", COUNTRY_PROFILES[cc].language],
+  ...SEARCH[cc],
+};
 
 const geo = JSON.parse(readFileSync(r(`src/data/generated/geo-meta.${cc}.json`), "utf8"));
 const provinceEn = new Map(geo.provinces.map((p) => [p.slug, p.nameEn]));
@@ -121,7 +130,7 @@ function geoCue(d) {
   const distinctive = tokens(`${d.nameEn} ${d.name}`, opts).filter((t) => !GENERIC_EN.has(t));
   if (distinctive.length) return undefined;
   const prov = provinceEn.get(d.provinceSlug);
-  const words = [prov, d.provinceSlug.replace(/-/g, " "), atlas.countryEn, cc === "vn" ? "viet ?nam" : "hanguk"]
+  const words = [prov, d.provinceSlug.replace(/-/g, " "), atlas.countryEn, atlas.titleWord]
     .filter(Boolean)
     .map(esc);
   return new RegExp(words.join("|"), "i");

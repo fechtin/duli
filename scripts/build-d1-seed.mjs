@@ -9,13 +9,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
-import { destinations } from "../src/data/destinations.ts";
-import { provinceContent } from "../src/data/provinceContent.ts";
-import { destinationI18n, provinceI18n } from "../src/data/i18n/index.ts";
-import { dishI18n, restaurantI18n } from "../src/data/i18n/food/index.ts";
-import { dishes, restaurants } from "../src/data/food.ts";
-import { destinationsKr, provinceContentKr, dishesKr, restaurantsKr } from "../src/data/kr/index.ts";
-import { destinationI18nKr, provinceI18nKr, dishI18nKr, restaurantI18nKr } from "../src/data/kr/i18n/index.ts";
+import { ATLAS_CONTENT } from "../src/data/atlases.ts";
+import { COUNTRY_ORDER } from "../src/lib/country/names.ts";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
@@ -23,33 +18,8 @@ const r = (p) => resolve(root, p);
 
 const geoMeta = (cc) => JSON.parse(readFileSync(r(`src/data/generated/geo-meta.${cc}.json`), "utf8"));
 
-/** One entry per atlas. */
-const ATLASES = [
-  {
-    cc: "vn",
-    geo: geoMeta("vn"),
-    provinceContent,
-    destinations,
-    dishes,
-    restaurants,
-    destinationI18n,
-    provinceI18n,
-    dishI18n,
-    restaurantI18n,
-  },
-  {
-    cc: "kr",
-    geo: geoMeta("kr"),
-    provinceContent: provinceContentKr,
-    destinations: destinationsKr,
-    dishes: dishesKr,
-    restaurants: restaurantsKr,
-    destinationI18n: destinationI18nKr,
-    provinceI18n: provinceI18nKr,
-    dishI18n: dishI18nKr,
-    restaurantI18n: restaurantI18nKr,
-  },
-];
+/** One entry per atlas, in reader order. */
+const ATLASES = COUNTRY_ORDER.map((cc) => ({ cc, geo: geoMeta(cc), ...ATLAS_CONTENT[cc] }));
 
 const q = (v) => (v === null || v === undefined ? "NULL" : `'${String(v).replace(/'/g, "''")}'`);
 const j = (v) => q(JSON.stringify(v ?? []));

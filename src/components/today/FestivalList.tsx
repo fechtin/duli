@@ -1,15 +1,12 @@
-import festivalCalendar from "@/data/living/festival-calendar.json";
-import { krFestivals, type KrFestivalEntry } from "@/data/kr/living";
-import { krFestivalDescription, krFestivalName } from "@/data/kr/living-i18n";
 import { AppLink } from "@/components/ui/AppLink";
-import { livingTarget } from "@/lib/living/livingCards";
-import { localizeFestivalDescription, localizeFestivalName } from "@/lib/living/livingI18n";
+import { livingOf } from "@/lib/living/atlases";
+import type { LivingFestival } from "@/lib/living/livingAtlas";
 import { upcomingFestivals, type FestivalWhen } from "@/lib/living/todayFeed";
 import type { CountryCode } from "@/lib/types";
 import { useI18n } from "@/lib/i18n";
 import { FeedSection } from "./primitives";
 
-type Festival = KrFestivalEntry;
+type Festival = LivingFestival;
 
 type TFn = (k: string, p?: Record<string, string | number>) => string;
 
@@ -67,23 +64,18 @@ function whenText(when: FestivalWhen, t: TFn): string {
 /** "Lễ hội sắp tới" — ongoing first, then the soonest dated, then the ones only known by month. */
 export function FestivalList({ country, today }: { country: CountryCode; today: string }) {
   const { t, locale } = useI18n();
-  const source: Festival[] =
-    country === "kr" ? krFestivals : (festivalCalendar as { festivals: Festival[] }).festivals;
-  const items = upcomingFestivals(source, today, 4);
+  const living = livingOf(country);
+  const items = upcomingFestivals(living.festivals, today, 4);
   if (!items.length) return null;
 
-  const name = (f: Festival) =>
-    country === "kr" ? krFestivalName(f.id, f.name, locale) : localizeFestivalName(f.id, f.name, locale);
-  const description = (f: Festival) =>
-    country === "kr"
-      ? krFestivalDescription(f.id, f.description, locale)
-      : localizeFestivalDescription(f.id, f.description, locale);
+  const name = (f: Festival) => living.festivalName(f, locale);
+  const description = (f: Festival) => living.festivalDescription(f, locale);
 
   return (
     <FeedSection title={t("today.festivals")}>
       <ul className="flex flex-col gap-2.5">
         {items.map(({ festival: f, when }) => {
-          const target = livingTarget(f.destinationIds[0] ?? "", country);
+          const target = living.target(f.destinationIds[0] ?? "");
           const inner = (
             <>
               <Badge when={when} t={t} />

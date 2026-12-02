@@ -16,10 +16,8 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
-import { destinations } from "../src/data/destinations.ts";
-import { destinationsKr } from "../src/data/kr/index.ts";
-import { dishes } from "../src/data/food.ts";
-import { dishesKr } from "../src/data/kr/index.ts";
+import { ATLAS_CONTENT, ATLAS_FILES } from "../src/data/atlases.ts";
+import { COUNTRY_ORDER } from "../src/lib/country/names.ts";
 import {
   DEFAULT_LOCALE,
   FOOD_SEGMENT,
@@ -66,24 +64,13 @@ const geoMeta = (cc) => JSON.parse(readFileSync(r(`src/data/generated/geo-meta.$
 const SEED = readFileSync(r("db/seed.sql"), "utf8");
 const seeded = (id) => SEED.includes(`'${id}'`);
 
-// Destinations are declared in BOTH the atlas entry file and its regions/ directory — a sweep
-// of regions/ alone silently dated nothing for Vietnam.
-const ATLASES = [
-  {
-    cc: "vn",
-    geo: geoMeta("vn"),
-    destinations,
-    dishes,
-    sources: ["src/data/destinations.ts", "src/data/regions"],
-  },
-  {
-    cc: "kr",
-    geo: geoMeta("kr"),
-    destinations: destinationsKr,
-    dishes: dishesKr,
-    sources: ["src/data/kr/index.ts", "src/data/kr/regions"],
-  },
-];
+const ATLASES = COUNTRY_ORDER.map((cc) => ({
+  cc,
+  geo: geoMeta(cc),
+  destinations: ATLAS_CONTENT[cc].destinations,
+  dishes: ATLAS_CONTENT[cc].dishes,
+  sources: ATLAS_FILES[cc].sources,
+}));
 
 // ── Dates ─────────────────────────────────────────────────────
 /** ISO date (YYYY-MM-DD) of the last commit touching a file, or null outside a git checkout. */

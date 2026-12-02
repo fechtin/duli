@@ -1,5 +1,7 @@
 import { Fragment } from "react";
 import { mergedProvinceOf } from "@/data/vn-merger-2025";
+import { profileOf } from "@/lib/country/profile";
+import type { CountryCode } from "@/lib/types";
 import { useI18n, useT } from "@/lib/i18n";
 import { useMapStore } from "@/lib/store/useMapStore";
 import { provincePath } from "@/lib/seo/urls";
@@ -13,11 +15,12 @@ import { AppLink } from "@/components/ui/AppLink";
  * Đồng's own page, which provinces joined it). Unchanged provinces get nothing.
  * The other provinces are real links, so the merger is also a path between their pages.
  */
-export function MergerNote({ slug, country }: { slug: string; country: string }) {
+export function MergerNote({ slug, country }: { slug: string; country: CountryCode }) {
   const t = useT();
   const { locale } = useI18n();
   const selectProvince = useMapStore((s) => s.selectProvince);
-  const merged = country === "vn" ? mergedProvinceOf(slug) : undefined;
+  // The merger table speaks Vietnamese slugs; only an atlas with border eras asks it.
+  const merged = profileOf(country).borderEras ? mergedProvinceOf(slug) : undefined;
   if (!merged || merged.members.length < 2) return null;
 
   const keepsName = merged.members[0] === slug;

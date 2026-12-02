@@ -24,7 +24,8 @@ import {
   HERO_PLACES,
 } from "../src/lib/living/calendarJoin.ts";
 import { destinations } from "../src/data/destinations.ts";
-import { destinationsKr } from "../src/data/kr/index.ts";
+import { ATLAS_CONTENT } from "../src/data/atlases.ts";
+import { COUNTRY_ORDER } from "../src/lib/country/names.ts";
 import { creditLooksRaw } from "./lib/credit.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -36,7 +37,7 @@ const seasonal = read("src/data/living/seasonal-calendar.json");
 const flower = read("src/data/living/flower-calendar.json");
 const festival = read("src/data/living/festival-calendar.json");
 
-const allDestinations = [...destinations, ...destinationsKr];
+const allDestinations = COUNTRY_ORDER.flatMap((cc) => ATLAS_CONTENT[cc].destinations);
 const destIds = new Set(allDestinations.map((d) => d.id));
 
 const livingIds = [

@@ -15,15 +15,22 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve, relative } from "node:path";
+import { ATLAS_FILES } from "../src/data/atlases.ts";
+import { COUNTRY_ORDER } from "../src/lib/country/names.ts";
+import { COUNTRY_PROFILES } from "../src/lib/country/profile.ts";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
 
-// Cyrillic is checked everywhere; the Latin-run check only runs on the Korea atlas, where a
-// Latin word in the middle of CJK prose is almost always a slip. The Vietnam files quote
-// romanised dish names constantly ("bánh canh hẹ"), so the same rule there is pure noise.
-const CYRILLIC_DIRS = ["src/data/i18n", "src/data/i18n/food", "src/data/kr/i18n"];
-const LATIN_DIRS = ["src/data/kr/i18n"];
+// Cyrillic is checked everywhere; the Latin-run check only runs on atlases whose own language is
+// not written in Latin script, where a Latin word in the middle of CJK prose is almost always a
+// slip. Vietnamese IS Latin script and its files quote dish names constantly ("bánh canh hẹ"), so
+// the same rule there is pure noise — as it would be for Malay, Indonesian or Tagalog.
+const LATIN_SCRIPT = new Set(["vi", "en", "ms", "id", "tl"]);
+const CYRILLIC_DIRS = COUNTRY_ORDER.flatMap((cc) => ATLAS_FILES[cc].i18n);
+const LATIN_DIRS = COUNTRY_ORDER.filter((cc) => !LATIN_SCRIPT.has(COUNTRY_PROFILES[cc].language)).flatMap(
+  (cc) => ATLAS_FILES[cc].i18n,
+);
 const CJK_LOCALES = ["ko", "ja", "zh"];
 
 // Measurement units written in Latin are normal in all three languages ("7.42km", "5m").

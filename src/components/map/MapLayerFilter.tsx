@@ -6,6 +6,7 @@ import { useT } from "@/lib/i18n";
 import { MAP_LAYERS } from "@/lib/map/layers";
 import { useUIStore, type MapEra } from "@/lib/store/useUIStore";
 import { useCountryStore } from "@/lib/store/useCountryStore";
+import { profileOf } from "@/lib/country/profile";
 import { cn } from "@/lib/utils/cn";
 
 /**
@@ -27,7 +28,7 @@ export function MapLayerFilter() {
   const filtering = hidden.length > 0;
   const era = useUIStore((s) => s.mapEra);
   const setEra = useUIStore((s) => s.setMapEra);
-  const isVietnam = useCountryStore((s) => s.country) === "vn";
+  const hasEras = !!profileOf(useCountryStore((s) => s.country)).borderEras;
 
   return (
     <div className="relative">
@@ -91,7 +92,7 @@ export function MapLayerFilter() {
 
             {/* Vietnam's borders by era — 34 provinces since 1 July 2025, or the 63 before.
                 A view choice, not a filter, so it does not light the "filter on" dot. */}
-            {isVietnam && (
+            {hasEras && (
               <div className="mt-3 border-t border-[var(--glass-border)] pt-2.5">
                 <span className="text-[11px] font-semibold uppercase tracking-wide">{t("map.era")}</span>
                 <div role="radiogroup" aria-label={t("map.era")} className="mt-1.5 flex flex-col gap-1">

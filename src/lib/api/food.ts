@@ -1,6 +1,7 @@
 import { apiGet } from "./client";
 import { getStoredLocale } from "@/lib/i18n";
 import { activeCountry } from "@/lib/store/useCountryStore";
+import { DEFAULT_COUNTRY } from "@/lib/country/names";
 import type { Locale } from "@/lib/i18n";
 import type { CountryCode, Dish, DishWithRestaurants } from "@/lib/types";
 
@@ -10,7 +11,7 @@ import type { CountryCode, Dish, DishWithRestaurants } from "@/lib/types";
 /** Query string: country (omitted for the default atlas) + locale (omitted for the base vi). */
 function query(locale: Locale, cc: CountryCode): string {
   const parts: string[] = [];
-  if (cc !== "vn") parts.push(`country=${cc}`);
+  if (cc !== DEFAULT_COUNTRY) parts.push(`country=${cc}`);
   if (locale !== "vi") parts.push(`locale=${locale}`);
   return parts.length ? `?${parts.join("&")}` : "";
 }

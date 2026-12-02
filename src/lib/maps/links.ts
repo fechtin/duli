@@ -1,4 +1,5 @@
 import type { CountryCode } from "@/lib/types";
+import { profileOf, type CountryProfile } from "@/lib/country/profile";
 
 /**
  * Deep links to external map apps, so a place in the atlas can be opened where the user's own
@@ -68,12 +69,17 @@ export interface PlaceIds {
   naver?: string;
 }
 
+/** Local map apps a country's profile can name (`CountryProfile.localMap`), each with its own link. */
+const LOCAL_MAPS: Record<NonNullable<CountryProfile["localMap"]>, (place: MapPlace, ids: PlaceIds) => MapLink> = {
+  naver: (place, ids) => ({ provider: "naver", name: "Naver Map", url: naverMapUrl(place, ids.naver) }),
+};
+
 /** Every map app worth opening a place in, in the order they should be shown. */
 export function mapLinks(place: MapPlace, country: CountryCode, ids: PlaceIds = {}): MapLink[] {
   const links: MapLink[] = [
     { provider: "google", name: "Google Maps", url: googleMapsUrl(place, ids.google) },
   ];
-  if (country === "kr")
-    links.push({ provider: "naver", name: "Naver Map", url: naverMapUrl(place, ids.naver) });
+  const local = profileOf(country).localMap;
+  if (local) links.push(LOCAL_MAPS[local](place, ids));
   return links;
 }

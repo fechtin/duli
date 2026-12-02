@@ -22,18 +22,18 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
-import { destinations } from "../src/data/destinations.ts";
-import { destinationsKr } from "../src/data/kr/index.ts";
+import { ATLAS_CONTENT } from "../src/data/atlases.ts";
+import { DEFAULT_COUNTRY, parseCountry } from "../src/lib/country/names.ts";
 import { titleMatches, fold } from "./lib/image-sources.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const r = (p) => resolve(__dirname, "..", p);
 
-const cc = (process.argv.find((a) => /^(vn|kr)$/.test(a)) ?? "vn").toLowerCase();
+const cc = process.argv.slice(2).map(parseCountry).find(Boolean) ?? DEFAULT_COUNTRY;
 const jsonAt = process.argv.indexOf("--json");
 const outPath = jsonAt > -1 ? process.argv[jsonAt + 1] : null;
 
-const places = cc === "kr" ? destinationsKr : destinations;
+const places = ATLAS_CONTENT[cc].destinations;
 const geo = JSON.parse(readFileSync(r(`src/data/generated/geo-meta.${cc}.json`), "utf8"));
 const provinceEn = new Map(geo.provinces.map((p) => [p.slug, p.nameEn]));
 const manifest = JSON.parse(readFileSync(r("src/data/generated/image-manifest.json"), "utf8"));
