@@ -13,11 +13,10 @@
 // Duyệt xong: ảnh vào public/img/, manifest có đủ provenance, thumb dựng sẵn. Rồi `git push`.
 
 import { createServer } from "node:http";
-import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, rmSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve, extname } from "node:path";
-import sharp from "sharp";
-import { forbidsDerivatives, downloadWebp } from "./lib/image-sources.mjs";
+import { MANIFEST, THUMB_DIR, LG_DIR, MAX_TILES, photosOf, storePhoto } from "./lib/photo-store.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const r = (p) => resolve(root, p);
@@ -25,21 +24,6 @@ const PORT = Number(process.env.PORT ?? 5180);
 
 const QUEUE = r("tasks/review-queue.json");
 const REJECTED = r("tasks/review-rejected.json");
-const MANIFEST = r("src/data/generated/image-manifest.json");
-const THUMB_DIR = r("public/img/thumb");
-const LG_DIR = r("public/img/lg");
-/** Nơi tấm vừa duyệt được tải về trước khi cắt ra các bản. Xoá ngay sau đó. */
-const TMP_DIR = r("public/img/_tmp");
-
-/** Trần ảnh mỗi điểm đến — giữ khớp với MAX_TILES trong src/lib/media/gallery.ts. */
-const MAX_TILES = 10;
-
-/** Bản hiển thị: đủ cho ô gallery và ảnh bìa, không hơn — đây là bản MỌI người tải. */
-const DISPLAY_W = 1280;
-/** Bản cho lightbox: chỉ tải khi người dùng mở phóng to. */
-const LG_W = 2048;
-/** Dưới ngưỡng này thì bản lớn không nét hơn bản thường, đừng tốn byte. */
-const LG_MIN_SRC = 1600;
 
 const readJson = (p, fallback) => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : fallback);
 const send = (res, code, body, type = "application/json") =>
@@ -62,84 +46,22 @@ function dropDestination(destId) {
 }
 
 /**
- * Duyệt một ứng viên cho một seed: tải bản gốc về, cắt ra bản hiển thị + bản lớn + thumb,
- * rồi ghi manifest kèm đủ provenance.
+ * Duyệt một ứng viên: tải bản gốc về, cắt ra bản hiển thị + bản lớn + thumb, rồi ghi manifest
+ * kèm đủ provenance — tất cả trong `storePhoto`, đường chung với fetch-images.
  *
  * KHÔNG ghi caption ở đây. Người duyệt chỉ làm việc mà chỉ người mới làm được — đúng chỗ
  * chưa, đẹp chưa. Caption viết sau, theo ảnh, 5 thứ tiếng, bằng scripts/apply-captions.mjs.
  */
-/**
- * Seed cho một ảnh mới. Seed KHÔNG còn là chỗ đặt trước khai báo sẵn trong dữ liệu điểm đến —
- * nó chỉ là khoá trong manifest và là tên file. Vậy nên sinh ra lúc cần, không đăng ký trước.
- */
-function nextSeed(manifest, destId) {
-  for (let n = 1; n <= 99; n++) {
-    const seed = `${destId}-${n}`;
-    if (!manifest[seed]) return seed;
-  }
-  throw new Error(`${destId}: hết chỗ đặt tên seed`);
-}
-
 async function approve({ destId, n }) {
   const queue = readJson(QUEUE, []);
   const dest = queue.find((q) => q.id === destId);
   const cand = dest?.candidates.find((c) => c.n === n);
   if (!cand) throw new Error(`không thấy ứng viên ${n} của ${destId}`);
-  const seed = nextSeed(readJson(MANIFEST, {}), destId);
 
   // Tải Ở ĐÂY, không phải lúc gom. Bước gom chỉ hotlink ảnh xem trước từ CDN của nguồn, nên
   // chỉ tấm thực sự được chọn mới tốn băng thông và chỗ trên đĩa.
-  mkdirSync(TMP_DIR, { recursive: true });
-  const srcFile = `${TMP_DIR}/${seed}.webp`;
-  await downloadWebp(cand.url, srcFile, { width: LG_W, quality: 80 });
-  const meta = await sharp(srcFile).metadata();
-
-  mkdirSync(r("public/img"), { recursive: true });
-  await sharp(srcFile).resize({ width: DISPLAY_W, withoutEnlargement: true }).webp({ quality: 74 })
-    .toFile(r(`public/img/${seed}.webp`));
-
-  // Bản lớn chỉ tạo khi nguồn thật sự lớn hơn bản hiển thị — nếu không thì nó chỉ là cùng một
-  // ảnh nặng gấp đôi, và chi phí đó rơi vào người mở lightbox mà chẳng nét thêm.
-  let hasLg = false;
-  if ((meta.width ?? 0) >= LG_MIN_SRC) {
-    mkdirSync(LG_DIR, { recursive: true });
-    await sharp(srcFile).resize({ width: LG_W, withoutEnlargement: true }).webp({ quality: 78 })
-      .toFile(`${LG_DIR}/${seed}.webp`);
-    hasLg = true;
-  }
-
-  // Thumb marker dựng TRƯỚC khi ghi manifest — trừ ảnh ND, thứ không được phép cắt cúp.
-  // Thứ tự này quan trọng: server chết giữa chừng thì để lại file thừa (vô hại, build-thumbs dọn
-  // được) chứ không để lại một bản ghi manifest trỏ vào bộ tài sản còn thiếu. Đã xảy ra thật với
-  // phong-nha-cave-2 ngày 17/08.
-  if (!forbidsDerivatives(cand.license || "")) {
-    mkdirSync(THUMB_DIR, { recursive: true });
-    await sharp(srcFile).resize(96, 96, { fit: "cover", position: "attention" }).webp({ quality: 70 })
-      .toFile(`${THUMB_DIR}/${seed}.webp`);
-  }
-  try { rmSync(srcFile); } catch {}
-
   const manifest = readJson(MANIFEST, {});
-  // `dest` + `order` là thứ để src/lib/media/gallery.ts dựng lại gallery từ manifest. Không có
-  // chúng thì ảnh vẫn tải về nhưng không bao giờ xuất hiện trong thư viện của điểm đến.
-  const siblings = Object.values(manifest).filter((v) => v.dest === destId);
-  const order = siblings.length ? Math.max(...siblings.map((v) => v.order ?? 0)) + 1 : 0;
-  manifest[seed] = {
-    src: `/img/${seed}.webp`,
-    dest: destId,
-    order: manifest[seed]?.order ?? order,
-    credit: cand.credit ?? "",
-    license: cand.license || "Wikimedia Commons",
-    sourceTitle: cand.sourceTitle ?? "",
-    sourceUrl: cand.sourceUrl ?? "",
-    via: cand.via,
-    // `width` giữ đúng nghĩa như mọi bản ghi khác: kích thước ẢNH GỐC ở nguồn, không phải
-    // kích thước bản ta lưu. Nó là thứ cho biết sau này còn phóng to được nữa hay không.
-    width: cand.srcWidth ?? cand.width ?? meta.width ?? 0,
-    ...(hasLg ? { lg: true } : {}),
-    // Ngày địa phương. toISOString() trả về UTC, và ở +07/+09 thì trước trưa nó lùi mất một ngày.
-    reviewedAt: new Date().toLocaleDateString("sv-SE"),
-  };
+  const { seed, hasLg } = await storePhoto(manifest, destId, cand, { reviewed: true });
   writeFileSync(MANIFEST, JSON.stringify(manifest, null, 0));
 
   // Ứng viên vừa dùng không được đề xuất lại cho seed khác.
@@ -152,12 +74,7 @@ async function approve({ destId, n }) {
 }
 
 /** Anh em cùng điểm đến, đã sắp theo `order`. */
-function siblingsOf(manifest, dest) {
-  return Object.entries(manifest)
-    .filter(([, v]) => v.dest === dest)
-    .sort((a, b) => (a[1].order ?? 0) - (b[1].order ?? 0))
-    .map(([k]) => k);
-}
+const siblingsOf = (manifest, dest) => photosOf(manifest, dest).map(([k]) => k);
 
 /** Ghi lại `order` 0..n theo đúng mảng truyền vào. */
 function writeOrder(manifest, ordered) {

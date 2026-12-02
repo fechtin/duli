@@ -8,8 +8,8 @@
 //                       missing or older than STALE_MONTHS.
 //   4. Numeric facts  — pull numbers out of `facts` and say whether they appear in the article
 //                       extract. Advisory only: absence is a prompt to look, not a verdict.
-//   5. Integrity      — duplicate ids/slugs, `nearby` pointing at nothing, gallery seeds with
-//                       no entry in the image manifest.
+//   5. Integrity      — duplicate ids/slugs, `nearby` pointing at nothing. (Photos are
+//                       `npm run check:photos`' job since 045.)
 //
 // Pin a stubborn lookup by adding "<destination-id>": "<Wikipedia title>" to
 // scripts/.verify-map.json (checked in, same idea as .curate-map.json).
@@ -47,9 +47,6 @@ const TODAY = process.env.TODAY ?? new Date().toISOString().slice(0, 10);
 
 const PINS = existsSync(r("scripts/.verify-map.json"))
   ? JSON.parse(readFileSync(r("scripts/.verify-map.json"), "utf8"))
-  : {};
-const MANIFEST = existsSync(r("src/data/generated/image-manifest.json"))
-  ? JSON.parse(readFileSync(r("src/data/generated/image-manifest.json"), "utf8"))
   : {};
 
 const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
@@ -213,9 +210,6 @@ function integrityIssues(places) {
   for (const d of places) {
     for (const n of d.nearby ?? []) {
       if (!bySlug.has(n) && !byId.has(n)) issues.push(`\`${d.id}\`.nearby → \`${n}\` does not exist`);
-    }
-    for (const g of d.gallery ?? []) {
-      if (!MANIFEST[g.seed]) issues.push(`\`${d.id}\` gallery seed \`${g.seed}\` has no image in the manifest`);
     }
   }
   return issues;

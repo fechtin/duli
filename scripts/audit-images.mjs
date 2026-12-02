@@ -25,6 +25,7 @@ import { dirname, resolve } from "node:path";
 import { ATLAS_CONTENT } from "../src/data/atlases.ts";
 import { DEFAULT_COUNTRY, parseCountry } from "../src/lib/country/names.ts";
 import { titleMatches, fold } from "./lib/image-sources.mjs";
+import { photosOf } from "./lib/photo-store.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const r = (p) => resolve(__dirname, "..", p);
@@ -59,9 +60,8 @@ const VALIDATED_VIA = /^(wikipedia|commons-category|commons-geo|commons-search|o
 const rows = [];
 for (const d of places) {
   const prov = provinceEn.get(d.provinceSlug) ?? "";
-  for (const g of d.gallery ?? []) {
-    const m = manifest[g.seed];
-    if (!m) continue;
+  // The manifest is the only record of which photos a place has (045) — `d.gallery` is gone.
+  for (const [seed, m] of photosOf(manifest, d.id)) {
     const title = m.sourceTitle ?? "";
     // Commons filenames routinely run the words together — "TempleHonChen.jpeg",
     // "Phatdiemk-77.jpg", "BinhLieu by phone.jpg". Splitting on whitespace finds no tokens in
@@ -87,7 +87,7 @@ for (const d of places) {
         : anchored && trustedVia
           ? "anchored"
           : "SUSPECT";
-    rows.push({ seed: g.seed, id: d.id, name: d.nameEn, via: m.via ?? "?", title, verdict });
+    rows.push({ seed, id: d.id, name: d.nameEn, via: m.via ?? "?", title, verdict });
   }
 }
 

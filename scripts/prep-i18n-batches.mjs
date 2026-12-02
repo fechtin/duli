@@ -45,7 +45,6 @@ for (const d of destinations) {
     visitDuration: d.visitDuration,
     ticket: d.ticket,
     openingHours: d.openingHours,
-    galleryCaptions: (d.gallery ?? []).map((g) => g.caption),
   });
 }
 

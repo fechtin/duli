@@ -16,16 +16,19 @@
 //   exact Wikipedia title (EN then local) → Wikipedia search → Wikidata P18 → Commons category
 //   → Commons geosearch (name-validated) → Commons full-text → Openverse
 //
-// Writes src/data/generated/image-manifest.json: { src, credit, license, sourceTitle, sourceUrl,
-// via, width } per gallery seed.
+// Every photo is stored through scripts/lib/photo-store.mjs — the same path the review page uses —
+// so it lands with `dest` + `order` (what photoIndex reads), a thumb and, when the source is big
+// enough, a lightbox copy. Before 051 this script still wrote the pre-045 shape and filtered on
+// `d.gallery`, a field 045 deleted: it selected 0 destinations, and anything it had stored would
+// never have shown.
 //
 // Modes:
-//   npm run images:fetch                 → fill only seeds with no image yet (Vietnam)
+//   npm run images:fetch                 → top every destination up to TILES photos (Vietnam)
 //   npm run images:fetch -- kr           → same, for the Korea atlas
+//   TILES=3                              → how many photos the unreviewed path aims for (default 3)
 //   LIMIT=8                              → stop after 8 destinations (sampling before a full run)
 //   ONLY=slug-a,slug-b                   → restrict to these destination ids
-//   REFETCH=scripts/.refetch-seeds.json  → re-fetch exactly the listed seeds (overwrite)
-//   FORCE=1                              → re-fetch every seed
+//   REFETCH=scripts/.refetch-seeds.json  → replace exactly the listed seeds (audit-images --json)
 //   DRY=1                                → resolve and report, download nothing, write nothing
 //
 // Chế độ có người duyệt (xem scripts/review-server.mjs):
@@ -35,17 +38,17 @@
 //   PROPOSE=1 UPGRADE=1                  → đề xuất cả cho ô đã có ảnh, để thay bằng ảnh đẹp hơn
 //   PROPOSE=1 ALL_SOURCES=1              → bật lại chuỗi free-culture (mặc định chỉ Pexels)
 
-import { writeFileSync, mkdirSync, existsSync, readFileSync, unlinkSync } from "node:fs";
+import { writeFileSync, existsSync, readFileSync, unlinkSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
-import sharp from "sharp";
 import { ATLAS_CONTENT } from "../src/data/atlases.ts";
 import { COUNTRY_LABELS, parseCountry } from "../src/lib/country/names.ts";
 import { COUNTRY_PROFILES } from "../src/lib/country/profile.ts";
 import {
   wikiTitle, wikiLead, wikidataImage, commonsCategory, commonsGeo, commonsSearch, openverse,
-  commonsAttribution, downloadWebp, sleep, tokens, titleMatches, stock, stockAll, stockAvailable,
+  commonsAttribution, sleep, tokens, titleMatches, stock, stockAll, stockAvailable,
 } from "./lib/image-sources.mjs";
+import { MANIFEST, MAX_TILES, photosOf, storePhoto } from "./lib/photo-store.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");
@@ -74,8 +77,7 @@ const atlas = {
 
 const geo = JSON.parse(readFileSync(r(`src/data/generated/geo-meta.${cc}.json`), "utf8"));
 const provinceEn = new Map(geo.provinces.map((p) => [p.slug, p.nameEn]));
-const OUT_DIR = r("public/img");
-const manifestPath = r("src/data/generated/image-manifest.json");
+const manifestPath = MANIFEST;
 
 // Words that never identify a *place*. Kept here rather than in the shared STOP set because
 // several are ordinary food words too — "chua" is `chùa` (pagoda) here and *sour* in a dish name.
@@ -198,9 +200,6 @@ async function collect(d, need, used, stepOpts) {
 // human reviewer the trade inverts: gather generously, let a person pick. Everything below
 // only runs under PROPOSE=1 and writes nothing into the manifest.
 
-/** Trần ảnh mỗi điểm đến — giữ khớp với MAX_TILES trong src/lib/media/gallery.ts. */
-const MAX_TILES = 10;
-
 /** How generous to be. 0.34 lets a one-in-three token match through; strict is 1.0 / 0.6. */
 const PROPOSE_RATIO = 0.34;
 const PROPOSE_MAX = 5;
@@ -266,18 +265,21 @@ function namesThePlace(d, pick) {
 
 // ── Entry ────────────────────────────────────────────────────────────────────
 const dry = process.env.DRY === "1";
-const force = process.env.FORCE === "1";
+/** No reviewer on this path, so it stops at a few: the rest is what `npm run review` is for. */
+const tiles = Math.min(MAX_TILES, Number(process.env.TILES ?? 3));
 const limit = Number(process.env.LIMIT ?? 0);
 const only = process.env.ONLY ? new Set(process.env.ONLY.split(",").map((s) => s.trim())) : null;
 const refetchPath = process.env.REFETCH;
 const refetchSeeds =
   refetchPath && existsSync(r(refetchPath)) ? new Set(JSON.parse(readFileSync(r(refetchPath), "utf8"))) : null;
 
-mkdirSync(OUT_DIR, { recursive: true });
 const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, "utf8")) : {};
-const fillFn = force ? () => true : refetchSeeds ? (s) => refetchSeeds.has(s) : (s) => !manifest[s];
 
-let places = atlas.destinations.filter((d) => (d.gallery ?? []).length);
+let places = atlas.destinations;
+if (refetchSeeds) {
+  const dests = new Set([...refetchSeeds].map((s) => manifest[s]?.dest).filter(Boolean));
+  places = places.filter((d) => dests.has(d.id));
+}
 if (only) places = places.filter((d) => only.has(d.id));
 // Duyệt tay thì nên chia lô, và lô đáng làm trước là `featured`: chúng lên trang chủ nên mỗi ô
 // trống ở đó đắt hơn hẳn một ô trống ở điểm ít ai mở.
@@ -293,7 +295,7 @@ if (limit) places = places.slice(0, limit);
 // Reserve source titles already kept, so a refetch never duplicates one onto another seed.
 const used = new Set();
 for (const [seed, m] of Object.entries(manifest)) {
-  if (m.sourceTitle && !fillFn(seed)) used.add(m.sourceTitle);
+  if (m.sourceTitle && !refetchSeeds?.has(seed)) used.add(m.sourceTitle);
 }
 
 if (!dry) writeFileSync(LOCK, String(process.pid));
@@ -306,7 +308,7 @@ const upgrade = process.env.UPGRADE === "1";
 const allSources = process.env.ALL_SOURCES === "1";
 const mode = propose
   ? `PROPOSE ${allSources ? "mọi nguồn" : "chỉ Pexels"}${upgrade ? " · kể cả ô đã có ảnh" : ""}`
-  : dry ? "DRY" : force ? "FORCE all" : refetchSeeds ? `REFETCH ${refetchSeeds.size}` : "fill missing";
+  : `${dry ? "DRY · " : ""}${refetchSeeds ? `REFETCH ${refetchSeeds.size}` : `top up to ${tiles}`}`;
 console.log(`[fetch-images] ${cc.toUpperCase()} · ${places.length} destinations · ${mode}`);
 if (propose && !stockAvailable()) console.log("  · chưa có PEXELS_API_KEY — chỉ dùng nguồn free-culture");
 
@@ -410,41 +412,31 @@ const stats = { done: 0, images: 0, failed: 0, unfilled: [], via: {} };
 let sinceSave = 0;
 
 for (const d of places) {
-  const toFill = (d.gallery ?? []).map((g) => g.seed).filter(fillFn);
-  const picks = await collect(d, toFill.length, used);
+  const have = photosOf(manifest, d.id);
+  // `null` = a new seed; a string = that seed's photo is being replaced in place.
+  const toFill = refetchSeeds
+    ? have.map(([seed]) => seed).filter((seed) => refetchSeeds.has(seed))
+    : Array(Math.max(0, tiles - have.length)).fill(null);
+  const picks = toFill.length ? await collect(d, toFill.length, used) : [];
 
   for (let i = 0; i < toFill.length; i++) {
-    const seed = toFill[i];
     const pick = picks[i];
-    if (!pick) { stats.unfilled.push(seed); continue; }
+    if (!pick) { stats.unfilled.push(toFill[i] ?? d.id); continue; }
+    used.add(pick.sourceTitle || pick.url);
+    stats.via[pick.via] = (stats.via[pick.via] ?? 0) + 1;
     if (dry) {
-      console.log(`  ${d.nameEn}\n    ${seed} ← [${pick.via}] ${pick.sourceTitle}`);
-      used.add(pick.sourceTitle || pick.url);
+      console.log(`  ${d.nameEn}\n    ${toFill[i] ?? "+"} ← [${pick.via}] ${pick.sourceTitle}`);
       stats.images++;
-      stats.via[pick.via] = (stats.via[pick.via] ?? 0) + 1;
       continue;
     }
     try {
-      const file = `${OUT_DIR}/${seed}.webp`;
-      await downloadWebp(pick.url, file);
       if (pick.credit === undefined || pick.license === undefined) {
         const attr = await commonsAttribution(pick.file);
         pick.credit ??= attr.credit;
         pick.license ??= attr.license;
       }
-      const meta = await sharp(file).metadata();
-      used.add(pick.sourceTitle || pick.url);
-      manifest[seed] = {
-        src: `/img/${seed}.webp`,
-        credit: pick.credit ?? "",
-        license: pick.license || "Wikimedia Commons",
-        sourceTitle: pick.sourceTitle ?? "",
-        sourceUrl: pick.sourceUrl ?? "",
-        via: pick.via,
-        width: meta.width ?? 0,
-      };
+      await storePhoto(manifest, d.id, pick, { replace: toFill[i] ?? undefined });
       stats.images++;
-      stats.via[pick.via] = (stats.via[pick.via] ?? 0) + 1;
       sinceSave++;
     } catch {
       stats.failed++;
@@ -463,7 +455,7 @@ for (const d of places) {
 }
 
 if (!dry) writeFileSync(manifestPath, JSON.stringify(manifest, null, 0));
-const covered = atlas.destinations.filter((d) => (d.gallery ?? []).some((g) => manifest[g.seed])).length;
+const covered = atlas.destinations.filter((d) => photosOf(manifest, d.id).length).length;
 console.log(`\n[fetch-images] ${stats.images} picks · ${stats.failed} failed · ${stats.unfilled.length} unfilled`);
 console.log(`[fetch-images] via: ${JSON.stringify(stats.via)}`);
 console.log(`[fetch-images] coverage: ${covered}/${atlas.destinations.length} ${cc.toUpperCase()} destinations`);
