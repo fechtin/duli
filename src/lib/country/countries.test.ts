@@ -15,7 +15,7 @@ const ROOT = process.cwd();
 describe("parseCountry", () => {
   it("accepts every registered code and nothing else", () => {
     for (const cc of COUNTRY_ORDER) expect(parseCountry(cc)).toBe(cc);
-    for (const bad of ["", "VN", "jp", "toString", "constructor", "__proto__", undefined, null, 7]) {
+    for (const bad of ["", "VN", "zz", "toString", "constructor", "__proto__", undefined, null, 7]) {
       expect(parseCountry(bad)).toBeUndefined();
     }
   });

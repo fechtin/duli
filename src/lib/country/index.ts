@@ -1,5 +1,6 @@
 import geoMetaVn from "@/data/generated/geo-meta.vn.json";
 import geoMetaKr from "@/data/generated/geo-meta.kr.json";
+import geoMetaJp from "@/data/generated/geo-meta.jp.json";
 import type { CountryCode, ProvinceMeta, Region } from "@/lib/types";
 import type { Locale } from "@/lib/i18n/dictionaries";
 import { COUNTRY_LABELS, parseCountry } from "./names";
@@ -46,6 +47,13 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
     flag: "🇰🇷",
     geoFile: "geo/kr-provinces.json",
     geoMeta: geoMetaKr as unknown as GeoMeta,
+  },
+  jp: {
+    code: "jp",
+    label: COUNTRY_LABELS.jp,
+    flag: "🇯🇵",
+    geoFile: "geo/jp-provinces.json",
+    geoMeta: geoMetaJp as unknown as GeoMeta,
   },
 };
 

@@ -1,6 +1,10 @@
 import { destinationsKr } from "@/data/kr";
 import { krFestivals, krSeasonalCalendar } from "@/data/kr/living";
 import { krFestivalDescription, krFestivalName, krSeasonalState } from "@/data/kr/living-i18n";
+import { destinationsJp } from "@/data/jp";
+import {
+  jpFestivalDescription, jpFestivalName, jpFestivals, jpSeasonalCalendar, jpSeasonalState,
+} from "@/data/jp/living";
 import type { CountryCode } from "@/lib/types";
 import { placeAtlas, type LivingAtlas } from "./livingAtlas";
 import { vnLiving } from "./vnLiving";
@@ -18,6 +22,14 @@ export const LIVING: Record<CountryCode, LivingAtlas> = {
     seasonalState: krSeasonalState,
     festivalName: krFestivalName,
     festivalDescription: krFestivalDescription,
+  }),
+  jp: placeAtlas("jp", {
+    destinations: destinationsJp,
+    calendar: jpSeasonalCalendar,
+    festivals: jpFestivals,
+    seasonalState: jpSeasonalState,
+    festivalName: jpFestivalName,
+    festivalDescription: jpFestivalDescription,
   }),
 };
 

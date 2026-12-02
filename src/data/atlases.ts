@@ -16,6 +16,8 @@ import { destinationI18n, provinceI18n } from "./i18n/index.ts";
 import { dishI18n, restaurantI18n } from "./i18n/food/index.ts";
 import { destinationsKr, dishesKr, provinceContentKr, restaurantsKr } from "./kr/index.ts";
 import { destinationI18nKr, dishI18nKr, provinceI18nKr, restaurantI18nKr } from "./kr/i18n/index.ts";
+import { destinationsJp, dishesJp, provinceContentJp, restaurantsJp } from "./jp/index.ts";
+import { destinationI18nJp, dishI18nJp, provinceI18nJp, restaurantI18nJp } from "./jp/i18n/index.ts";
 
 /** Everything one atlas authors: Vietnamese source rows plus their en/ko/ja/zh overlays. */
 export interface AtlasContent {
@@ -58,6 +60,16 @@ export const ATLAS_CONTENT: Record<CountryCode, AtlasContent> = {
     dishI18n: dishI18nKr,
     restaurantI18n: restaurantI18nKr,
   },
+  jp: {
+    destinations: destinationsJp,
+    provinceContent: provinceContentJp,
+    dishes: dishesJp,
+    restaurants: restaurantsJp,
+    destinationI18n: destinationI18nJp,
+    provinceI18n: provinceI18nJp,
+    dishI18n: dishI18nJp,
+    restaurantI18n: restaurantI18nJp,
+  },
 };
 
 /** Where each atlas's content is authored, for scripts that read or lint files rather than values. */
@@ -74,4 +86,5 @@ export interface AtlasFiles {
 export const ATLAS_FILES: Record<CountryCode, AtlasFiles> = {
   vn: { sources: ["src/data/destinations.ts", "src/data/regions"], i18n: ["src/data/i18n", "src/data/i18n/food"] },
   kr: { sources: ["src/data/kr/index.ts", "src/data/kr/regions"], i18n: ["src/data/kr/i18n"] },
+  jp: { sources: ["src/data/jp/index.ts", "src/data/jp/regions"], i18n: ["src/data/jp/i18n"] },
 };

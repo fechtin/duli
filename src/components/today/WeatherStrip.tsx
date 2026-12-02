@@ -20,6 +20,7 @@ const COND_ICON: Record<WeatherCondition, LucideIcon> = {
 const CITIES: Record<CountryCode, string[]> = {
   vn: ["ha-noi", "da-nang", "da-lat", "ho-chi-minh", "phu-quoc"],
   kr: ["seoul", "busan", "jeju", "gangneung", "gyeongju"],
+  jp: ["tokyo", "osaka", "kyoto", "sapporo", "naha"],
 };
 
 /**

@@ -1,4 +1,6 @@
 // Vietnamese — the source language (Bible 009 §5). All other locales mirror these keys.
+import { jpPlaces } from "./places/jp.ts";
+
 export const vi = {
   "app.name": "FechTin Go",
   "app.tagline": "Khám phá {country} qua một tấm bản đồ sống",
@@ -585,6 +587,8 @@ export const vi = {
   "trip.preset.nbClassic3": "Ninh Bình cổ điển · 3 ngày",
   "trip.preset.nbHeritage3": "Di sản Hoa Lư · 3 ngày",
   "trip.preset.nbNature4": "Thiên nhiên Ninh Bình · 4 ngày",
+  // Japan atlas place names (./places/jp.ts).
+  ...jpPlaces.vi,
 };
 
 export type TranslationKey = keyof typeof vi;

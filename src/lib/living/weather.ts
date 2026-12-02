@@ -26,6 +26,12 @@ export const CITY_COORDS: Record<string, { lat: number; lng: number; name: strin
   "gyeongju":   { lat: 35.856,  lng: 129.225, name: "Gyeongju" },
   "jeonju":     { lat: 35.824,  lng: 127.148, name: "Jeonju" },
   "daegu":      { lat: 35.872,  lng: 128.601, name: "Daegu" },
+  // Japan atlas
+  "tokyo":      { lat: 35.681,  lng: 139.767, name: "Tokyo" },
+  "osaka":      { lat: 34.702,  lng: 135.496, name: "Osaka" },
+  "kyoto":      { lat: 34.985,  lng: 135.759, name: "Kyoto" },
+  "sapporo":    { lat: 43.069,  lng: 141.351, name: "Sapporo" },
+  "naha":       { lat: 26.212,  lng: 127.681, name: "Naha" },
 };
 
 // Destination → city key mapping

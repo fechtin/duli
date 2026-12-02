@@ -1,4 +1,5 @@
 import type { TranslationKey } from "./vi";
+import { jpPlaces } from "./places/jp.ts";
 
 export const ja: Record<TranslationKey, string> = {
   "app.name": "FechTin Go",
@@ -577,4 +578,6 @@ export const ja: Record<TranslationKey, string> = {
   "trip.preset.nbClassic3": "ニンビン定番 · 3日間",
   "trip.preset.nbHeritage3": "ホアルーの遺産 · 3日間",
   "trip.preset.nbNature4": "ニンビンの自然 · 4日間",
+  // Japan atlas place names (./places/jp.ts).
+  ...jpPlaces.ja,
 };

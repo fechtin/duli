@@ -40,6 +40,7 @@ interface CountryBadgeSpec {
 const COUNTRY_BADGES: Record<CountryCode, CountryBadgeSpec> = {
   vn: { flag: "🇻🇳", name: "Việt Nam", provinceTotal: 63, spanAt: 10, halfAt: 30, conquerAt: 40 },
   kr: { flag: "🇰🇷", name: "Hàn Quốc", provinceTotal: 17, spanAt: 5, halfAt: 9, conquerAt: 20 },
+  jp: { flag: "🇯🇵", name: "Nhật Bản", provinceTotal: 47, spanAt: 8, halfAt: 24, conquerAt: 30 },
 };
 
 let counter = 0;

@@ -1,4 +1,5 @@
 import type { TranslationKey } from "./vi";
+import { jpPlaces } from "./places/jp.ts";
 
 export const zh: Record<TranslationKey, string> = {
   "app.name": "FechTin Go",
@@ -578,4 +579,6 @@ export const zh: Record<TranslationKey, string> = {
   "trip.preset.nbClassic3": "宁平经典 · 3天",
   "trip.preset.nbHeritage3": "华闾遗产 · 3天",
   "trip.preset.nbNature4": "宁平自然 · 4天",
+  // Japan atlas place names (./places/jp.ts).
+  ...jpPlaces.zh,
 };

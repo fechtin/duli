@@ -26,6 +26,8 @@ export interface CountryProfile {
 export const COUNTRY_PROFILES: Record<CountryCode, CountryProfile> = {
   vn: { timeZone: "Asia/Ho_Chi_Minh", language: "vi", borderEras: true, islandFlags: true },
   kr: { timeZone: "Asia/Seoul", language: "ko", localMap: "naver" },
+  // Google Maps is what locals use in Japan too — no second provider.
+  jp: { timeZone: "Asia/Tokyo", language: "ja" },
 };
 
 export function profileOf(cc: CountryCode): CountryProfile {

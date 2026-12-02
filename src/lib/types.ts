@@ -76,7 +76,7 @@ export type DishI18n = Partial<Record<ContentLocale, DishTranslation>>;
 export type RestaurantI18n = Partial<Record<ContentLocale, RestaurantTranslation>>;
 
 /** Atlases the app can show. Each has its own geometry, registry and content (see src/lib/country). */
-export type CountryCode = "vn" | "kr";
+export type CountryCode = "vn" | "kr" | "jp";
 
 export type VnRegionId =
   | "northeast"
@@ -97,7 +97,19 @@ export type KrRegionId =
   | "gyeongnam"
   | "jeju";
 
-export type RegionId = VnRegionId | KrRegionId;
+/** JNTO's nine travel areas (data/registry/jp.mjs). */
+export type JpRegionId =
+  | "hokkaido"
+  | "tohoku"
+  | "kanto"
+  | "chubu"
+  | "kansai"
+  | "chugoku"
+  | "shikoku"
+  | "kyushu"
+  | "okinawa";
+
+export type RegionId = VnRegionId | KrRegionId | JpRegionId;
 
 export interface Region {
   id: RegionId;

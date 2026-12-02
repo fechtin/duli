@@ -45,6 +45,11 @@ const HUBS: Record<CountryCode, { name: string; lng: number; lat: number }[]> = 
     { name: "Seoul", lng: 126.978, lat: 37.5665 },
     { name: "Busan", lng: 129.0756, lat: 35.1796 },
   ],
+  // The two arrival airports' cities a Vietnamese traveller flies into (Narita/Haneda, Kansai).
+  jp: [
+    { name: "Tokyo", lng: 139.7671, lat: 35.6812 },
+    { name: "Osaka", lng: 135.4959, lat: 34.7025 },
+  ],
 };
 
 /** Great-circle distance in km. */
