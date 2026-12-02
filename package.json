@@ -26,6 +26,7 @@
     "images:thumbs": "node scripts/build-thumbs.mjs",
     "images:ai-dishes": "node --experimental-strip-types scripts/add-ai-dish-images.mjs",
     "contrib": "node --experimental-strip-types scripts/dish-contributions.mjs",
+    "comments": "node scripts/comments.mjs",
     "images:propose": "PROPOSE=1 node --env-file-if-exists=.env --experimental-strip-types scripts/fetch-images.mjs",
     "review": "node scripts/review-server.mjs",
     "maps:naver": "node --experimental-strip-types scripts/resolve-naver-places.mjs",

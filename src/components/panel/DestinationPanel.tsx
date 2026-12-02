@@ -21,6 +21,7 @@ import { Gallery } from "./Gallery";
 import { galleryFor, heroSeedFor, thumbSeedFor } from "@/lib/media/gallery";
 import { Section, InfoRow, Divider, HeroCredit } from "./primitives";
 import { HeartbeatSection } from "./HeartbeatSection";
+import { Comments } from "./Comments";
 
 export function DestinationPanel({ id }: { id: string }) {
   const t = useT();
@@ -196,7 +197,12 @@ export function DestinationPanel({ id }: { id: string }) {
         </>
       )}
 
-      {/* 9. Ticket icon footer spacer */}
+      <Divider />
+
+      {/* 9. What readers say */}
+      <Comments kind="destination" targetId={dest.id} index={6} />
+
+      {/* 10. Ticket icon footer spacer */}
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-2 px-5 pb-8 pt-2 text-xs text-faint">
         <Ticket size={13} /> {dest.tags.map((tag) => tagLabel(tag, locale)).join(" · ")}
       </motion.div>

@@ -8,6 +8,7 @@ import type { AIContext, AIMessage, AIProvider } from "../src/lib/ai";
 import type { Locale } from "../src/lib/i18n/dictionaries";
 import { ok, fail, streamText } from "./respond";
 import { registerContributionRoutes, CONTRIBUTION_PREFIX } from "./contributions";
+import { registerCommentRoutes, type CommentUser } from "./comments";
 import { buildMeta, injectMeta } from "./meta";
 import { search } from "./search";
 import { splitLocale, withLocale } from "../src/lib/seo/urls";
@@ -55,16 +56,16 @@ async function getJwks(): Promise<Record<string, CryptoKey>> {
   return imported;
 }
 
-async function verifyFirebaseToken(token: string, projectId: string): Promise<string | null> {
+interface TokenClaims { sub: string; aud: string; iss: string; exp: number; iat: number; name?: string; picture?: string }
+
+async function verifyFirebaseToken(token: string, projectId: string): Promise<TokenClaims | null> {
   try {
     const parts = token.split(".");
     if (parts.length !== 3) return null;
 
     const header = JSON.parse(atob(parts[0])) as { kid: string; alg: string };
     const payloadRaw = parts[1].replace(/-/g, "+").replace(/_/g, "/");
-    const payload = JSON.parse(atob(payloadRaw)) as {
-      sub: string; aud: string; iss: string; exp: number; iat: number;
-    };
+    const payload = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(payloadRaw), (ch) => ch.charCodeAt(0)))) as TokenClaims;
 
     const now = Math.floor(Date.now() / 1000);
     if (payload.exp < now) return null;
@@ -80,17 +81,29 @@ async function verifyFirebaseToken(token: string, projectId: string): Promise<st
       c.charCodeAt(0),
     );
     const valid = await crypto.subtle.verify({ name: "RSASSA-PKCS1-v1_5" }, key, sig, data);
-    return valid ? payload.sub : null;
+    return valid ? payload : null;
   } catch {
     return null;
   }
 }
 
-async function requireAuth(c: { req: { header: (k: string) => string | undefined }; env: Env }): Promise<string | null> {
+type AuthCtx = { req: { header: (k: string) => string | undefined }; env: Env };
+
+async function claimsOf(c: AuthCtx): Promise<TokenClaims | null> {
   const token = c.req.header("Authorization")?.replace("Bearer ", "");
   if (!token) return null;
   const projectId = c.env.FIREBASE_PROJECT_ID ?? "fechtingo";
   return verifyFirebaseToken(token, projectId);
+}
+
+async function requireAuth(c: AuthCtx): Promise<string | null> {
+  return (await claimsOf(c))?.sub ?? null;
+}
+
+/** The signed-in person as the verified token names them — never as the request body claims. */
+async function requireUser(c: AuthCtx): Promise<CommentUser | null> {
+  const p = await claimsOf(c);
+  return p ? { uid: p.sub, name: p.name ?? "", picture: p.picture ?? "" } : null;
 }
 
 // ── App ────────────────────────────────────────────────────────
@@ -280,6 +293,7 @@ api.get("/uploads/*", async (c) => {
 });
 
 registerContributionRoutes(api, requireAuth);
+registerCommentRoutes(api, requireUser);
 
 // ── User checkins (requires Firebase auth) ────────────────────
 interface CheckinRow {

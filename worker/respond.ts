@@ -5,8 +5,12 @@ import type { Context } from "hono";
 let seq = 0;
 const requestId = () => `req_${Date.now().toString(36)}_${(seq++).toString(36)}`;
 
-export function ok<T>(c: Context, data: T, cacheSeconds = 300) {
-  c.header("Cache-Control", `public, max-age=${cacheSeconds}, stale-while-revalidate=86400`);
+/** `cacheSeconds: "no-store"` for answers that change under the reader (comment threads). */
+export function ok<T>(c: Context, data: T, cacheSeconds: number | "no-store" = 300) {
+  c.header(
+    "Cache-Control",
+    cacheSeconds === "no-store" ? "no-store" : `public, max-age=${cacheSeconds}, stale-while-revalidate=86400`,
+  );
   return c.json({
     success: true,
     data,

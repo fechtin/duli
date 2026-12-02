@@ -2,6 +2,9 @@ import type { Checkin } from "@/lib/types";
 import { auth } from "@/lib/firebase";
 
 export async function authHeader(): Promise<Record<string, string>> {
+  // Right after a page load Firebase is still restoring the session and `currentUser` is null,
+  // so a request sent then would go out anonymous. Wait for the restore first.
+  await auth?.authStateReady();
   const token = await auth?.currentUser?.getIdToken();
   return token ? { Authorization: `Bearer ${token}` } : {};
 }

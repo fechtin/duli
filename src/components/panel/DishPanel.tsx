@@ -13,6 +13,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { MapLinks } from "@/components/ui/MapLinks";
 import { cn } from "@/lib/utils/cn";
 import { Section, Divider, InfoRow, HeroCredit } from "./primitives";
+import { Comments } from "./Comments";
 import type { Restaurant, RestaurantLabel } from "@/lib/types";
 
 // 026 §Restaurant Categories — label chip styles; text comes from the i18n dictionary.
@@ -169,6 +170,10 @@ export function DishPanel() {
           )}
         </div>
       </Section>
+
+      <Divider />
+
+      <Comments kind="dish" targetId={dish.id} index={5} />
     </div>
   );
 }
