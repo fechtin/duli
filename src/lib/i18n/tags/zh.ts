@@ -289,4 +289,10 @@ export const tagsZh: Record<TagKey, string> = {
   "độc lập": "独立",
   "ẩm thực": "美食",
   "ẩm thực đường phố": "街头小吃",
+  // Japan atlas (051)
+  "Thần đạo": "神道",
+  "anime": "动漫",
+  "quán bar": "酒吧",
+  "suối nước nóng": "温泉",
+  "đèn lồng": "灯笼",
 };

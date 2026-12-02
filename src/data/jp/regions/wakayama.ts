@@ -1,0 +1,116 @@
+import type { Destination, ProvinceContent } from "@/lib/types";
+
+type ProvinceEditorial = Omit<ProvinceContent, "destinationIds">;
+
+export const wakayamaDestinations: Destination[] = [
+  {
+    id: "koyasan-okunoin",
+    slug: "koyasan-okunoin",
+    provinceSlug: "wakayama",
+    name: "Nghĩa trang Okunoin (núi Kōya)",
+    nameEn: "Okunoin, Mount Koya",
+    type: "temple",
+    lng: 135.60574,
+    lat: 34.22304,
+    summary: "Con đường đá dài khoảng hai cây số xuyên rừng tuyết tùng và hàng trăm nghìn ngôi mộ, dẫn tới nơi an nghỉ của đại sư Kūkai.",
+    story:
+      "Năm 816, nhà sư Kūkai, người Nhật quen gọi là Kōbō Daishi, được triều đình cho lập đạo tràng trên núi Kōya, và từ đó cả một thị trấn chùa mọc lên giữa núi. Okunoin là phần sâu nhất: từ cầu Ichi-no-hashi, con đường lát đá đi khoảng hai cây số dưới những cây tuyết tùng mấy trăm năm tuổi, hai bên là mộ và tháp đá phủ rêu của lãnh chúa, nhà sư, cả bia tưởng niệm của các công ty thời nay. Cuối đường là Tōrō-dō, sảnh đèn với hàng nghìn ngọn đèn lồng, và phía sau là lăng nơi tín đồ tin rằng Kūkai vẫn đang ngồi thiền chứ không qua đời. Qua cầu Gobyō-bashi thì không được chụp ảnh, và cũng không ai muốn chụp: chỗ đó chỉ có tiếng tụng kinh và mùi hương. Tôi khuyên đi lúc sáng sớm, khi sương còn treo giữa các thân cây và con đường gần như vắng người.",
+    facts: [
+      "Kūkai lập đạo tràng trên núi Kōya năm 816; tín đồ tin ông nhập định tại Okunoin từ năm 835.",
+      "Núi Kōya là một phần di sản thế giới 'Các thánh địa và đường hành hương ở dãy núi Kii' (2004).",
+      "Trong Tōrō-dō có những ngọn đèn được thắp liên tục từ thời Heian, trong đó có ngọn 'đèn của người đàn bà nghèo'.",
+      "Tōrō-dō mở lại ban đêm vào những dịp đặc biệt: đêm 1/1, lễ đèn 13/8 và 1–3/10.",
+    ],
+    travelTips: [
+      "Đi bộ từ cầu Ichi-no-hashi để trọn con đường, rồi về bằng bus từ trạm Okunoin-mae.",
+      "Ngủ một đêm ở shukubō (nhà trọ trong chùa) để dự buổi tụng kinh sáng và ăn cơm chay shōjin.",
+      "Trên núi lạnh hơn Osaka rõ rệt; mùa đông có tuyết, mang áo ấm và giày chống trơn.",
+    ],
+    bestTime: "Tháng 5–6 và 10–11",
+    visitDuration: "2 giờ",
+    ticket: "",
+    openingHours: "Đường nghĩa trang mở cả ngày; Tōrō-dō 06:00–17:00 (khu thờ dưới hầm đến 16:45)",
+    badges: ["unesco", "verified"],
+    tags: ["Phật giáo", "rừng", "tưởng niệm", "yên tĩnh"],
+    nearby: ["kumano-hongu-taisha", "yoshinoyama"],
+    sourceUrl: "https://www.koyasan.or.jp/meguru/",
+    verifiedAt: "2026-12-03",
+    featured: true,
+  },
+  {
+    id: "kumano-nachi-taisha",
+    slug: "kumano-nachi-taisha",
+    provinceSlug: "wakayama",
+    name: "Đền Kumano Nachi Taisha và thác Nachi",
+    nameEn: "Kumano Nachi Taisha & Nachi Falls",
+    type: "temple",
+    lng: 135.89049,
+    lat: 33.66857,
+    summary: "Đền sơn son trên sườn núi, chùa và tháp ba tầng bên cạnh, nhìn sang ngọn thác 133 mét mà chính nó là vị thần được thờ.",
+    story:
+      "Nachi là nơi bạn thấy rõ nhất người Nhật từng thờ thần và Phật chung một chỗ. Đền Kumano Nachi Taisha sơn đỏ đứng trên sườn núi, sát vách là chùa Seiganto-ji, và từ sân chùa nhìn ra là ngọn tháp ba tầng màu son với thác Nachi đổ trắng phía sau, một khung hình gần như ai đến cũng chụp. Bản thân ngọn thác là thần: đền Hirō dưới chân thác không có điện thờ, người ta bái thẳng vào dòng nước. Cách lên đẹp nhất là bỏ xe ở Daimonzaka, leo con dốc bậc đá giữa hai hàng tuyết tùng cổ thụ, đúng đường hành hương Kumano Kodō ngày xưa. Mỗi năm vào ngày 14/7, lễ hội lửa Nachi đưa mười hai cây đuốc lớn xuống bậc đá trước thác.",
+    facts: [
+      "Thác Nachi cao 133 m, là thác một tầng cao nhất Nhật Bản.",
+      "Đền Hirō thờ chính ngọn thác nên không có điện thờ; sàn ngắm thác ngay sát chân thác thu phí 500 JPY.",
+      "Chùa Seiganto-ji bên cạnh là điểm số một của tuyến hành hương 33 chùa Saigoku; tháp ba tầng được dựng lại năm 1972.",
+      "Đền thuộc di sản thế giới 'Các thánh địa và đường hành hương ở dãy núi Kii' (2004).",
+    ],
+    travelTips: [
+      "Xuống bus ở Daimonzaka rồi leo bậc đá lên đền; đá ướt rất trơn, mang giày bám tốt.",
+      "Đền xin khách không viếng sau khi trời tối; văn phòng đền mở khoảng 08:00–16:30.",
+      "Bảo vật điện nghỉ thứ Tư; vào tháp ba tầng phải mua vé riêng.",
+    ],
+    bestTime: "Tháng 4–5 và 10–11",
+    visitDuration: "Nửa ngày",
+    ticket: "Đền miễn phí; sàn ngắm thác 500 JPY (tiểu học, THCS 200 JPY); bảo vật điện 300 JPY (trẻ em 200 JPY)",
+    openingHours: "Viếng ban ngày, đền xin không đến sau khi trời tối; văn phòng đền khoảng 08:00–16:30; sàn ngắm thác nhận khách 08:00–16:00",
+    badges: ["unesco", "verified"],
+    tags: ["thác nước", "núi thiêng", "rừng", "lễ hội"],
+    nearby: ["kumano-hongu-taisha"],
+    sourceUrl: "https://kumanonachitaisha.or.jp/pavilion/waterfall/",
+    verifiedAt: "2026-12-03",
+    featured: true,
+  },
+  {
+    id: "kumano-hongu-taisha",
+    slug: "kumano-hongu-taisha",
+    provinceSlug: "wakayama",
+    name: "Đền Kumano Hongū Taisha và Ōyunohara",
+    nameEn: "Kumano Hongu Taisha",
+    type: "temple",
+    lng: 135.7736,
+    lat: 33.8404,
+    summary: "Đền trung tâm của ba đại đền Kumano, điểm cuối của đường hành hương Kumano Kodō, và bãi sông nơi đền từng đứng trước trận lũ 1889.",
+    story:
+      "Mọi nhánh của đường hành hương Kumano Kodō, từ Kyoto, từ Ise, từ núi Kōya, cuối cùng đều dồn về đây. Hongū Taisha nằm trên một gò đất giữa rừng tuyết tùng, lên bằng 158 bậc đá, mái điện thờ lợp vỏ cây bách màu nâu sẫm chứ không sơn son như Nachi. Nhưng đền không phải lúc nào cũng ở chỗ này: trước năm 1889, nó đứng trên bãi bồi Ōyunohara nơi hai con sông gặp nhau, cho đến khi trận lũ lớn cuốn trôi phần lớn điện thờ và phần còn lại được dời lên gò cao. Bãi cũ giờ chỉ còn hai miếu đá nhỏ và một cổng torii khổng lồ đứng giữa ruộng, nhìn từ xa giống như cánh cổng mở vào khoảng không. Biểu tượng của đền là con quạ ba chân Yatagarasu, mà bạn sẽ gặp lại trên áo đội tuyển bóng đá Nhật.",
+    facts: [
+      "Đền là một trong ba đại đền Kumano Sanzan, cùng Kumano Hayatama và Kumano Nachi.",
+      "Trận lũ năm 1889 cuốn trôi phần lớn điện thờ ở Ōyunohara; phần còn lại được dựng lại ở vị trí hiện nay.",
+      "Cổng torii lớn ở Ōyunohara được đền gọi là torii lớn nhất Nhật Bản.",
+      "Quạ ba chân Yatagarasu, sứ giả của thần Kumano, là biểu tượng của Liên đoàn Bóng đá Nhật Bản.",
+    ],
+    travelTips: [
+      "Đi bộ đoạn cuối Kumano Kodō từ Hosshinmon-ōji hoặc Fushiogami-ōji để đến đền đúng như người hành hương.",
+      "Từ đền đi bộ khoảng 10 phút qua quốc lộ là tới Ōyunohara; viếng đền trước rồi xuống bãi sau.",
+      "Bảo vật điện chỉ mở thứ Bảy, Chủ nhật và ngày lễ, nghỉ trưa 12:00–13:30.",
+    ],
+    bestTime: "Tháng 3–5 và 10–11",
+    visitDuration: "1,5 giờ",
+    ticket: "Đền miễn phí; bảo vật điện 300 JPY (trẻ em 100 JPY)",
+    openingHours: "Đền không công bố giờ đóng cổng; bảo vật điện 09:00–16:00 (nghỉ 12:00–13:30), chỉ mở thứ Bảy, Chủ nhật và ngày lễ",
+    badges: ["unesco"],
+    tags: ["núi thiêng", "đi bộ đường dài", "rừng", "truyền thuyết"],
+    nearby: ["kumano-nachi-taisha", "koyasan-okunoin"],
+    sourceUrl: "https://www.hongutaisha.jp/tresure",
+    verifiedAt: "2026-12-03",
+  },
+];
+
+export const wakayamaProvince: ProvinceEditorial = {
+  slug: "wakayama",
+  summary: "Bán đảo Kii rừng núi dày đặc, nơi núi Kōya và ba đại đền Kumano nối với nhau bằng những con đường hành hương nghìn năm tuổi.",
+  story:
+    "Wakayama chiếm phần lớn bán đảo Kii, và phần lớn bán đảo Kii là núi và rừng. Từ thời Heian, hoàng thất và quý tộc ở Kyoto đã đi bộ hàng tuần lễ qua những rặng núi này để đến Kumano, và các con đường ấy, Kumano Kodō, vẫn đi được tới hôm nay. Phía bắc là núi Kōya, thị trấn chùa của phái Chân Ngôn với hơn trăm ngôi chùa, nhiều chùa nhận khách ngủ lại. Phía nam là bờ biển ấm với suối nóng Shirahama và cảng cá ngừ Katsuura. Đây là chỗ để đi chậm: một đêm trong chùa, một ngày đi bộ trên đường đá, một buổi ngâm suối nóng bên sông.",
+  bestTime: "Tháng 4–5 và 10–11",
+  specialties: ["Mì ramen Wakayama", "Mơ muối Kishū", "Cá ngừ Katsuura"],
+};

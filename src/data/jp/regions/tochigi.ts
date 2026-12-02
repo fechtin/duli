@@ -1,0 +1,115 @@
+import type { Destination, ProvinceContent } from "@/lib/types";
+
+type ProvinceEditorial = Omit<ProvinceContent, "destinationIds">;
+
+export const tochigiDestinations: Destination[] = [
+  {
+    id: "nikko-toshogu",
+    slug: "nikko-toshogu",
+    provinceSlug: "tochigi",
+    name: "Đền Nikkō Tōshō-gū",
+    nameEn: "Nikkō Tōshō-gū Shrine",
+    type: "temple",
+    lng: 139.59896,
+    lat: 36.75806,
+    summary: "Lăng đền của Tokugawa Ieyasu, phủ kín chạm khắc sơn màu và vàng lá giữa rừng tuyết tùng.",
+    story:
+      "Nếu phần lớn đền chùa Nhật đẹp nhờ sự tiết chế, thì Tōshō-gū đi theo hướng ngược lại. Tokugawa Iemitsu, cháu của người lập ra Mạc phủ Edo, cho xây lại lăng ông nội thành một quần thể phủ vàng lá, sơn mài và hàng nghìn chạm khắc nhiều màu. Cổng Yōmeimon dày đặc hình người, rồng và hoa đến mức người ta bảo nhìn cả ngày không chán. Nhưng hai chạm khắc nổi tiếng nhất lại nhỏ xíu: ba con khỉ bịt mắt, bịt tai, bịt miệng trên chuồng ngựa thiêng, và con mèo ngủ trên lối dẫn lên lăng. Qua con mèo là hơn hai trăm bậc đá giữa hàng tuyết tùng lên tới mộ Ieyasu — đoạn yên tĩnh nhất của cả chuyến đi.",
+    facts: [
+      "Tōshō-gū thờ Tokugawa Ieyasu, người lập ra Mạc phủ Edo.",
+      "Phần lớn công trình hiện nay được xây lại dưới thời tướng quân Tokugawa Iemitsu vào thế kỷ 17.",
+      "Đền thuộc Di sản Thế giới 'Đền và chùa Nikkō' được UNESCO công nhận năm 1999.",
+      "Chạm khắc ba con khỉ nằm trên chuồng ngựa thiêng, con mèo ngủ nằm trên lối dẫn lên Okumiya.",
+    ],
+    travelTips: [
+      "Từ ga Tōbu-Nikkō hoặc JR Nikkō đi bus khoảng 10 phút, hoặc đi bộ khoảng 30 phút qua cầu Shinkyō.",
+      "Đến lúc 09:00 khi mở cửa; các đoàn học sinh thường tới từ khoảng 10 giờ.",
+      "Mùa đông đền đóng lúc 16:00 và ngừng bán vé từ 15:30, nên đi buổi sáng.",
+    ],
+    bestTime: "Tháng 5–6 và 10–11",
+    visitDuration: "2–3 giờ",
+    ticket: "1.600 JPY (tiểu học, THCS 550 JPY); vé kèm Bảo vật quán 2.400 JPY (870 JPY)",
+    openingHours: "09:00–17:00 (1/4–31/10), 09:00–16:00 (1/11–31/3); ngừng bán vé 30 phút trước giờ đóng",
+    badges: ["unesco", "popular", "verified"],
+    tags: ["UNESCO", "Thần đạo", "kiến trúc gỗ", "lịch sử"],
+    nearby: ["kegon-falls", "lake-chuzenji"],
+    sourceUrl: "https://toshogu.jp/pages/25/",
+    verifiedAt: "2026-12-03",
+    featured: true,
+  },
+  {
+    id: "kegon-falls",
+    slug: "kegon-falls",
+    provinceSlug: "tochigi",
+    name: "Thác Kegon",
+    nameEn: "Kegon Falls",
+    type: "waterfall",
+    lng: 139.5025,
+    lat: 36.73806,
+    summary: "Dòng nước duy nhất thoát ra khỏi hồ Chūzenji, đổ thẳng xuống gần một trăm mét vào vực đá.",
+    story:
+      "Hồ Chūzenji chỉ có một lối thoát, và đó là thác Kegon: nước tràn qua mép dung nham cũ rồi rơi thẳng một mạch gần trăm mét xuống vực. Đứng ở đài ngắm phía trên miễn phí thì chỉ thấy thác từ xa. Muốn thấy đúng cú rơi ấy, bạn đi thang máy khoét trong vách đá xuống đài quan sát gần chân thác, nơi hơi nước phả vào mặt. Mùa thu, vách hai bên đỏ lá phong; mùa đông có năm các dòng nhỏ quanh thác đóng băng thành cột. Đường lên đây là đèo Iroha nhiều khúc cua, mùa lá đỏ tắc xe cả giờ.",
+    facts: [
+      "Thác cao khoảng 97 m và là cửa thoát nước của hồ Chūzenji.",
+      "Thang máy đưa khách xuống khoảng 100 m tới đài quan sát gần chân thác trong khoảng 1 phút.",
+      "Đường lên từ thị trấn Nikkō là đèo Iroha với các khúc cua hình chữ chi.",
+      "Thác nằm trong Vườn quốc gia Nikkō.",
+    ],
+    travelTips: [
+      "Bus từ ga Nikkō tới trạm Chūzenji Onsen khoảng 50 phút, rồi đi bộ vài phút.",
+      "Mùa lá đỏ (giữa tháng 10) đi chuyến bus sớm nhất để không kẹt trên đèo Iroha.",
+      "Mặc áo khoác: đài chân thác lạnh và ướt hơi nước kể cả mùa hè.",
+    ],
+    bestTime: "Tháng 5–6 và 10",
+    visitDuration: "1 giờ",
+    ticket: "Đài ngắm phía trên miễn phí; thang máy xuống đài chân thác 600 JPY khứ hồi (tiểu học 400 JPY)",
+    openingHours: "08:00–17:00 (1/3–30/11), 09:00–16:30 (1/12–28/2), theo giờ chạy thang máy",
+    badges: ["popular", "verified"],
+    tags: ["thác nước", "lá đỏ", "viewpoint", "vườn quốc gia"],
+    nearby: ["lake-chuzenji", "nikko-toshogu"],
+    sourceUrl: "https://www.kegon.jp/info/",
+    verifiedAt: "2026-12-03",
+  },
+  {
+    id: "lake-chuzenji",
+    slug: "lake-chuzenji",
+    provinceSlug: "tochigi",
+    name: "Hồ Chūzenji",
+    nameEn: "Lake Chūzenji",
+    type: "lake",
+    lng: 139.46222,
+    lat: 36.74056,
+    summary: "Hồ trên cao hơn 1.200 mét dưới chân núi Nantai, nơi giới ngoại giao thời Minh Trị lên tránh nóng.",
+    story:
+      "Hồ Chūzenji hình thành khi núi Nantai phun trào và dung nham chặn ngang dòng sông, để lại một mặt nước sâu lạnh ở độ cao hơn 1.200 mét. Cuối thế kỷ 19, các đại sứ quán phương Tây ở Tokyo chọn bờ hồ này làm chỗ nghỉ hè, và vài biệt thự cũ của họ nay mở cửa cho khách vào xem, ngồi hiên gỗ nhìn ra mặt nước. Ở đây không có gì để làm ngoài đi dạo ven hồ, ngồi thuyền, và nhìn sương kéo qua mặt nước buổi sáng. Vậy mà sau sự đông đúc của Tōshō-gū bên dưới, chính cái không có gì làm ấy lại dễ chịu.",
+    facts: [
+      "Mặt hồ ở độ cao khoảng 1.269 m so với mực nước biển.",
+      "Chu vi hồ khoảng 25 km, chỗ sâu nhất khoảng 163 m.",
+      "Hồ hình thành khi dung nham núi Nantai chặn dòng chảy.",
+      "Thác Kegon là cửa thoát nước của hồ.",
+    ],
+    travelTips: [
+      "Bus từ ga Nikkō tới trạm Chūzenji Onsen khoảng 50 phút, hồ cách đó 5 phút đi bộ.",
+      "Trên hồ lạnh hơn thị trấn Nikkō nhiều; mang áo khoác cả vào mùa hè.",
+      "Tàu du ngoạn nghỉ vào mùa đông; xem lịch chạy trước nếu muốn đi thuyền.",
+    ],
+    bestTime: "Tháng 6–8 và 10",
+    visitDuration: "2 giờ",
+    ticket: "",
+    openingHours: "Cả ngày",
+    badges: ["hidden-gem"],
+    tags: ["hồ", "lá đỏ", "mát mẻ", "đường ven hồ"],
+    nearby: ["kegon-falls", "nikko-toshogu"],
+    sourceUrl: "https://www.nikko-kankou.org/spot/12",
+    verifiedAt: "2026-12-03",
+  },
+];
+
+export const tochigiProvince: ProvinceEditorial = {
+  slug: "tochigi",
+  summary: "Đất của Nikkō: lăng đền dát vàng nhà Tokugawa, thác nước và hồ núi chỉ cách Tokyo hai giờ tàu.",
+  story:
+    "Phần lớn người ta tới Tochigi vì Nikkō, và có lý do: chỉ trong một thung lũng là lăng đền rực rỡ nhất Nhật Bản, cây cầu đỏ Shinkyō và những con đường lát đá giữa hàng tuyết tùng trăm năm. Leo qua đèo Iroha là sang một thế giới khác — cao nguyên hồ Chūzenji, thác Kegon và đồng cỏ ngập nước Senjōgahara. Phía nam, Utsunomiya tự nhận là thủ phủ sủi cảo, còn vùng đồng bằng trồng dâu tây cho cả nước. Mùa thu là mùa đẹp nhất mà cũng đông nhất.",
+  bestTime: "Tháng 5–6 và 10–11",
+  specialties: ["Váng đậu yuba Nikkō", "Sủi cảo Utsunomiya", "Dâu tây Tochiotome"],
+};

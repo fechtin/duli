@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { destinations } from "@/data/destinations";
-import { destinationsKr } from "@/data/kr/index";
+import { ATLAS_CONTENT } from "@/data/atlases";
 import { tryParseVisitDuration } from "./duration.ts";
 import { parseOpeningHours } from "./hours.ts";
 
@@ -11,7 +10,7 @@ import { parseOpeningHours } from "./hours.ts";
 // So this file asserts against the shipped seeds rather than fixtures: it fails when someone
 // authors a duration nobody taught the parser to read, on the commit that authors it.
 
-const ALL = [...destinations, ...destinationsKr];
+const ALL = Object.values(ATLAS_CONTENT).flatMap((a) => a.destinations);
 
 describe("visitDuration coverage", () => {
   it("reads every duration in both atlases", () => {

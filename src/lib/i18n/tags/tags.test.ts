@@ -1,16 +1,15 @@
 import { describe, it, expect } from "vitest";
 import { tagLabel } from "./index";
 import { tagsVi } from "./vi";
-import { destinationsKr } from "@/data/kr";
-import { destinations } from "@/data/destinations";
+import { ATLAS_CONTENT } from "@/data/atlases";
 import type { Locale } from "../dictionaries";
 
 const LOCALES: Locale[] = ["vi", "en", "ko", "ja", "zh"];
 
 describe("destination tag labels", () => {
-  it("covers every tag used by either atlas", () => {
+  it("covers every tag used by any atlas", () => {
     const used = new Set<string>();
-    for (const d of [...destinationsKr, ...destinations]) for (const t of d.tags) used.add(t);
+    for (const atlas of Object.values(ATLAS_CONTENT)) for (const d of atlas.destinations) for (const t of d.tags) used.add(t);
     expect([...used].filter((t) => !(t in tagsVi))).toEqual([]);
   });
 

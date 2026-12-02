@@ -295,6 +295,12 @@ export const tagsVi = {
   "độc lập": "độc lập",
   "ẩm thực": "ẩm thực",
   "ẩm thực đường phố": "ẩm thực đường phố",
+  // Japan atlas (051)
+  "Thần đạo": "Thần đạo",
+  "anime": "anime",
+  "quán bar": "quán bar",
+  "suối nước nóng": "suối nước nóng",
+  "đèn lồng": "đèn lồng",
 };
 
 export type TagKey = keyof typeof tagsVi;

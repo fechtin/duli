@@ -191,7 +191,21 @@ hai nhánh và fallback im lặng về VN.
       Ảnh chụp: tổng quan + Okinawa (Yaeyama trong khung) + Tokyo (Ogasawara ngoài khung) đúng.
       `countries.test.ts` đỏ ĐÚNG 1 chỗ (jp 0 điểm) = chốt chặn merge. Worker trả 404 cho `/jp` khi chưa có nội dung.
       Đã thử phạt nhãn vùng rời đất của mình (`onOwnLand`) → không đổi kết quả nào → HOÀN TÁC.
-- [ ] 4. Khung nội dung theo vùng (<500 LOC/file), ~150 điểm, id tiền tố `jp-`, nguồn + `verifiedAt`.
+- [ ] 4. Khung nội dung theo vùng (<500 LOC/file), ~150 điểm, nguồn + `verifiedAt`.
+      **Đổi so với kế hoạch:** id/slug KHÔNG tiền tố `jp-` (URL `/jp/kyoto/jp-fushimi-inari` lặp chữ);
+      va chạm giữa các atlas đã có `countries.test.ts` chặn.
+      Khung: 16 module (`regions/<m>.ts` + `i18n/<m>.{en,ko,ja,zh}.ts`), mỗi module sở hữu tỉnh xuất
+      `<x>Province` (null = tỉnh chưa có nội dung, index lọc bỏ). `tags.test` + `coverage.test` giờ quét
+      mọi atlas qua `ATLAS_CONTENT`.
+  - [x] 4a. Kanto (28) + Kansai (35) = 63 điểm, 14 tỉnh — brief chung cho 5 agent song song,
+        giá/giờ tra trang chính thức từng điểm (2026-12-03). 620/620 test, check:* xanh, toạ độ
+        đúng tỉnh (3 điểm ven biển rơi ra biển do giản lược 25%: enoshima, ine-funaya, meoto-iwa — dữ liệu đúng).
+        CHƯA xác nhận được trên trang chính thức: fushimi-inari (miễn phí/24h), arashiyama-bamboo-grove (giờ),
+        tsurugaoka-hachimangu (giờ lấy từ hiệp hội du lịch), golden-gai, kumano-hongu-taisha (không công bố giờ),
+        umeda-sky-building (2.000 hay 2.400 tại quầy). Hết hạn sớm: Yoshino mở tượng bí 24/10–30/11/2026,
+        Hakone ropeway bảo trì 7–24/12/2026, Enryaku-ji Konpon-chūdō đóng ~2 năm từ 1/2026,
+        teamLab Planets Toyosu kết thúc cuối 2027, Nijō có thể tách giá cư dân từ FY2027.
+  - [ ] 4b. Còn ~87 điểm: Hokkaido, Tohoku, Chubu, Chugoku, Shikoku, Kyushu, Okinawa.
 - [ ] 5. i18n 5 locale, món (~40), nhà hàng, living (sakura/lá đỏ theo vĩ độ), lễ hội có nguồn.
 - [ ] 6. Ảnh (`images:propose jp` + review), place id Google (HỎI trước khi dùng key), trip patterns.
 - [ ] 7. Seed D1, sitemap, check:*, ảnh chụp mobile + desktop, deploy.

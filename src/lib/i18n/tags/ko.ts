@@ -289,4 +289,10 @@ export const tagsKo: Record<TagKey, string> = {
   "độc lập": "독립",
   "ẩm thực": "음식",
   "ẩm thực đường phố": "길거리 음식",
+  // Japan atlas (051)
+  "Thần đạo": "신토",
+  "anime": "애니메이션",
+  "quán bar": "바",
+  "suối nước nóng": "온천",
+  "đèn lồng": "등롱",
 };
