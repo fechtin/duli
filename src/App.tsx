@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { PanelContainer } from "@/components/panel/PanelContainer";
 import { TopBar } from "@/components/shell/TopBar";
 import { MobileTopBar } from "@/components/shell/MobileTopBar";
-import { WeatherWidget } from "@/components/shell/WeatherWidget";
 import { BottomNav } from "@/components/shell/BottomNav";
 import { CrawlNav } from "@/components/shell/CrawlNav";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
@@ -99,7 +98,6 @@ export default function App() {
             <Suspense fallback={null}>
               <MapEngine />
             </Suspense>
-            {mapVisible && <WeatherWidget />}
           </div>
         )}
         {notFound ? <NotFoundPage /> : tab === "today" && <TodayPage />}

@@ -1,10 +1,20 @@
 import { useEffect, useState } from "react";
+import { Cloud, CloudFog, CloudLightning, CloudRain, CloudSun, Sun } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { CITY_COORDS, fetchCityWeather, wmoToCondition } from "@/lib/living/weather";
-import type { WeatherData } from "@/lib/living/types";
+import type { WeatherCondition, WeatherData } from "@/lib/living/types";
 import type { CountryCode } from "@/lib/types";
 import { useT } from "@/lib/i18n";
-import { COND_ICON } from "@/components/shell/WeatherWidget";
 import { FeedSection } from "./primitives";
+
+const COND_ICON: Record<WeatherCondition, LucideIcon> = {
+  "sunny": Sun,
+  "partly-cloudy": CloudSun,
+  "cloudy": Cloud,
+  "foggy": CloudFog,
+  "rainy": CloudRain,
+  "stormy": CloudLightning,
+};
 
 /** Cities with a place on the first screen — the ones a trip is most often planned around. */
 const CITIES: Record<CountryCode, string[]> = {
