@@ -216,6 +216,12 @@ hai nhánh và fallback im lặng về VN.
         đường lên miệng núi lửa; Sakurajima cấp 3; Shuri mở chính điện 23/11/2026 (1.000 JPY, vé giờ);
         Asahiyama 1.400 JPY từ 29/4/2027; Sado 2.000 JPY từ 1/1/2027; Ginzan mùa đông chỉ shuttle đặt trước;
         Hirosaki tenshu không vào được đến ~FY2032; Chichu đóng 12/1–19/3/2027; Kanazawa 21st đóng 6/5/2027–3/2028.
-- [ ] 5. i18n 5 locale, món (~40), nhà hàng, living (sakura/lá đỏ theo vĩ độ), lễ hội có nguồn.
+- [x] 5. (2026-12-03) 54 món (`food/dishes-{north,south}.ts`, id `jp-`, `name` = ĐÚNG chuỗi `specialties`
+      của tỉnh → 56/56 cặp món–tỉnh ghép qua `specialtyHasDish`), 16 nhà hàng (nguồn từng quán),
+      lịch mùa 45 mục (sakura/lá đỏ theo chuẩn JMA 1991–2020) + 17 lễ hội, 5 có ngày + nguồn
+      (White Illumination, Kasuga On-matsuri, Shōgatsu, Wakakusa Yamayaki, Sapporo Snow 4–11/2/2027).
+      Vá guard: `festivalDates.test` quét cả jpFestivals; `zh-simplify` SCOPED thêm jp living-i18n + restaurants.
+      Món viết từ kiến thức (không giá/giờ) — điểm đáng kiểm lại: mùa cua Echizen, kani-men 11–12,
+      giờ Jingisukan Daruma (17:00–05:00 vs 23:00), toạ độ Kushikatsu Daruma (đặt tay).
 - [ ] 6. Ảnh (`images:propose jp` + review), place id Google (HỎI trước khi dùng key), trip patterns.
 - [ ] 7. Seed D1, sitemap, check:*, ảnh chụp mobile + desktop, deploy.

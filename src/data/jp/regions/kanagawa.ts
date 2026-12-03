@@ -211,5 +211,5 @@ export const kanagawaProvince: ProvinceEditorial = {
   story:
     "Kanagawa là chỗ người Tokyo đi trong ngày. Kamakura từng là kinh đô của chính quyền tướng quân đầu tiên, nên một thị trấn ven biển nhỏ lại có Đại Phật bằng đồng và hàng chục ngôi chùa trên đồi. Đi tiếp theo tuyến Enoden là đảo Enoshima và bờ biển Shōnan của dân lướt sóng. Phía tây là Hakone, vùng núi lửa với suối nước nóng, hồ Ashi và Phú Sĩ đứng sau. Còn Yokohama, cảng mở cửa đầu tiên với phương Tây, mang theo khu phố Tàu và những dãy nhà gạch ven cảng.",
   bestTime: "Tháng 3–5 và 10–12",
-  specialties: ["Cơm cá cơm trắng shirasu", "Mì Sanma-men Yokohama", "Trứng đen Ōwakudani"],
+  specialties: ["Cơm cá cơm trắng (shirasu-don)","Mì Sanma-men Yokohama", "Trứng đen Ōwakudani"],
 };

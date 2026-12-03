@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import festivalCalendar from "@/data/living/festival-calendar.json";
 import { krFestivals } from "@/data/kr/living";
+import { jpFestivals } from "@/data/jp/living";
 import type { FestivalOccurrence } from "./todayFeed";
 
 /**
@@ -12,6 +13,7 @@ import type { FestivalOccurrence } from "./todayFeed";
 const all: { id: string; occurrences?: FestivalOccurrence[] }[] = [
   ...(festivalCalendar.festivals as { id: string; occurrences?: FestivalOccurrence[] }[]),
   ...krFestivals,
+  ...jpFestivals,
 ];
 const runs = all.flatMap((f) => (f.occurrences ?? []).map((o) => [f.id, o] as const));
 const ymd = /^\d{4}-\d{2}-\d{2}$/;

@@ -1,4 +1,7 @@
 import type { Destination, Dish, ProvinceContent, Restaurant } from "@/lib/types";
+import { jpNorthDishes } from "./food/dishes-north.ts";
+import { jpSouthDishes } from "./food/dishes-south.ts";
+import { jpRestaurants } from "./food/restaurants.ts";
 
 import { hokkaidoDestinations, hokkaidoProvince } from "./regions/hokkaido.ts";
 import { hokkaidoEastDestinations } from "./regions/hokkaido-east.ts";
@@ -177,6 +180,6 @@ export const provinceContentJp: Record<string, ProvinceEditorial> = Object.fromE
   provinces.filter((p): p is ProvinceEditorial => p !== null).map((p) => [p.slug, p]),
 );
 
-export const dishesJp: Dish[] = [];
+export const dishesJp: Dish[] = [...jpNorthDishes, ...jpSouthDishes];
 
-export const restaurantsJp: Restaurant[] = [];
+export const restaurantsJp: Restaurant[] = jpRestaurants;

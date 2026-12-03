@@ -6,9 +6,9 @@ import type {
   DestinationI18n,
   DestinationTranslation,
   DishI18n,
+  DishTranslation,
   ProvinceI18n,
   ProvinceTranslation,
-  RestaurantI18n,
 } from "@/lib/types";
 import { provinceNames, provinceSlugs } from "../../i18n/province-names.ts";
 
@@ -212,6 +212,14 @@ import * as oitaZh from "./oita.zh.ts";
 import * as miyazakiZh from "./miyazaki.zh.ts";
 import * as kagoshimaZh from "./kagoshima.zh.ts";
 import * as okinawaZh from "./okinawa.zh.ts";
+import * as dishesNorthEn from "./dishes-north.en.ts";
+import * as dishesNorthKo from "./dishes-north.ko.ts";
+import * as dishesNorthJa from "./dishes-north.ja.ts";
+import * as dishesNorthZh from "./dishes-north.zh.ts";
+import * as dishesSouthEn from "./dishes-south.en.ts";
+import * as dishesSouthKo from "./dishes-south.ko.ts";
+import * as dishesSouthJa from "./dishes-south.ja.ts";
+import * as dishesSouthZh from "./dishes-south.zh.ts";
 
 interface BucketModule {
   destinations: Record<string, DestinationTranslation>;
@@ -431,8 +439,6 @@ const byLocale: Record<Exclude<ContentLocale, "vi">, BucketModule[]> = {
 
 export const destinationI18nJp: Record<string, DestinationI18n> = {};
 export const provinceI18nJp: Record<string, ProvinceI18n> = {};
-export const dishI18nJp: Record<string, DishI18n> = {};
-export const restaurantI18nJp: Record<string, RestaurantI18n> = {};
 
 for (const [locale, mods] of Object.entries(byLocale) as [ContentLocale, BucketModule[]][]) {
   for (const mod of mods) {
@@ -448,3 +454,19 @@ for (const slug of provinceSlugs) {
     ((provinceI18nJp[slug] ??= {})[locale] ??= {}).name = name;
   }
 }
+
+// ── Food Explorer ────────────────────────────────────────────────
+
+const dishesByLocale: Record<Exclude<ContentLocale, "vi">, Record<string, DishTranslation>[]> = {
+  en: [dishesNorthEn.dishes, dishesSouthEn.dishes],
+  ko: [dishesNorthKo.dishes, dishesSouthKo.dishes],
+  ja: [dishesNorthJa.dishes, dishesSouthJa.dishes],
+  zh: [dishesNorthZh.dishes, dishesSouthZh.dishes],
+};
+
+export const dishI18nJp: Record<string, DishI18n> = {};
+for (const [locale, maps] of Object.entries(dishesByLocale) as [ContentLocale, Record<string, DishTranslation>[]][]) {
+  for (const map of maps) for (const [id, tr] of Object.entries(map)) (dishI18nJp[id] ??= {})[locale] = tr;
+}
+
+export { restaurantI18nJp } from "./restaurants.ts";

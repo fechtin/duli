@@ -64,6 +64,8 @@ function wholeFileTargets() {
 const SCOPED = [
   { file: "src/data/kr/living-i18n.ts", markers: ["const seasonalZh", "\n  zh: {"] },
   { file: "src/data/kr/i18n/restaurants.ts", markers: ["const zh"] },
+  { file: "src/data/jp/living-i18n.ts", markers: ["const seasonalZh", "const festivalZh"] },
+  { file: "src/data/jp/i18n/restaurants.ts", markers: ["const zh"] },
 ];
 
 /**
