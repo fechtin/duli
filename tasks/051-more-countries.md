@@ -224,4 +224,11 @@ hai nhánh và fallback im lặng về VN.
       Món viết từ kiến thức (không giá/giờ) — điểm đáng kiểm lại: mùa cua Echizen, kani-men 11–12,
       giờ Jingisukan Daruma (17:00–05:00 vs 23:00), toạ độ Kushikatsu Daruma (đặt tay).
 - [ ] 6. Ảnh (`images:propose jp` + review), place id Google (HỎI trước khi dùng key), trip patterns.
+  - [x] Đề xuất ảnh điểm đến (WIKI_GAP_MS=2500, không 429): 151/153 điểm, 609 ứng viên trong
+        `tasks/review-queue.json` → **chờ user duyệt `npm run review`**. Không ứng viên: ine-funaya, akiyoshido.
+  - [x] Ảnh món (feaff6a): 42/54, audit bằng mắt, 15 tấm sai đã REJECT. Sửa 3 bug CJK trong resolver
+        (fold bỏ chữ không-Latin, truy vấn bản địa dùng tên tiếng Việt, ngưỡng 5 ký tự).
+        Còn thiếu 12: tebasaki, masu-zushi, echizen-crab, kanazawa-oden, akashiyaki, matsuba-crab,
+        fugu, taimeshi, mentaiko, kurobuta, goya-champuru, kiritanpo → Pexels (hỏi trước) hoặc AI (050).
+  - [ ] Place id Google, trip patterns.
 - [ ] 7. Seed D1, sitemap, check:*, ảnh chụp mobile + desktop, deploy.
