@@ -295,4 +295,6 @@ export const tagsJa: Record<TagKey, string> = {
   "quán bar": "バー",
   "suối nước nóng": "温泉",
   "đèn lồng": "灯籠",
+  "oải hương": "ラベンダー",
+  "động vật": "動物",
 };

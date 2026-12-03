@@ -295,4 +295,6 @@ export const tagsEn: Record<TagKey, string> = {
   "quán bar": "bars",
   "suối nước nóng": "hot springs",
   "đèn lồng": "lanterns",
+  "oải hương": "lavender",
+  "động vật": "animals",
 };

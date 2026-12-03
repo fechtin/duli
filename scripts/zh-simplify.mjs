@@ -28,7 +28,17 @@ import * as OpenCC from "opencc-js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const r = (p) => resolve(ROOT, p);
-const convert = OpenCC.Converter({ from: "t", to: "cn" });
+const toSimplified = OpenCC.Converter({ from: "t", to: "cn" });
+
+/**
+ * Proper names whose mainland form keeps a character OpenCC would simplify. Each entry needs an
+ * authority: 五箇山 is how Baidu Baike and UNESCO's Chinese listing ("白川乡和五箇山的历史村落")
+ * write the Gokayama villages; OpenCC turns it into 五个山, a name nobody uses.
+ */
+const KEEP = ["五箇山"];
+
+/** Convert, leaving every KEEP name exactly as written. */
+const convert = (text) => text.split(new RegExp(`(${KEEP.join("|")})`)).map((part, i) => (i % 2 ? part : toSimplified(part))).join("");
 
 const CHECK = process.argv.includes("--check");
 

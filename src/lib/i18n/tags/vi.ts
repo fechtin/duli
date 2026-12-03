@@ -301,6 +301,8 @@ export const tagsVi = {
   "quán bar": "quán bar",
   "suối nước nóng": "suối nước nóng",
   "đèn lồng": "đèn lồng",
+  "oải hương": "oải hương",
+  "động vật": "động vật",
 };
 
 export type TagKey = keyof typeof tagsVi;

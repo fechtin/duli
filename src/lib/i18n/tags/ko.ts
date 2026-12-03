@@ -295,4 +295,6 @@ export const tagsKo: Record<TagKey, string> = {
   "quán bar": "바",
   "suối nước nóng": "온천",
   "đèn lồng": "등롱",
+  "oải hương": "라벤더",
+  "động vật": "동물",
 };

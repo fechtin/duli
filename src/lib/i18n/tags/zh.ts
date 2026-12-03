@@ -295,4 +295,6 @@ export const tagsZh: Record<TagKey, string> = {
   "quán bar": "酒吧",
   "suối nước nóng": "温泉",
   "đèn lồng": "灯笼",
+  "oải hương": "薰衣草",
+  "động vật": "动物",
 };

@@ -1,0 +1,115 @@
+import type { Destination, ProvinceContent } from "@/lib/types";
+
+type ProvinceEditorial = Omit<ProvinceContent, "destinationIds">;
+
+export const shimaneDestinations: Destination[] = [
+  {
+    id: "izumo-taisha",
+    slug: "izumo-taisha",
+    provinceSlug: "shimane",
+    name: "Đền Izumo Taisha",
+    nameEn: "Izumo Taisha",
+    type: "temple",
+    lng: 132.6852,
+    lat: 35.3998,
+    summary: "Một trong những đền Thần đạo cổ nhất Nhật Bản, thờ vị thần se duyên Ōkuninushi, với sợi thừng rơm khổng lồ trước điện Kagura.",
+    story:
+      "Izumo Taisha thờ Ōkuninushi, vị thần trong thần thoại đã nhường đất cho dòng dõi thần Mặt Trời, và ngày nay được người Nhật tìm đến để cầu duyên. Chính điện hiện tại dựng năm 1744, cao 24 m, là quốc bảo; năm 2000 người ta đào được chân cột ghép từ ba thân cây lớn, củng cố truyền thuyết rằng điện xưa còn cao gấp đôi. Theo lịch cũ, tháng 10 là lúc thần linh khắp nước về Izumo họp, nên nơi khác gọi là “tháng vắng thần” còn ở đây là “tháng có thần”. Thứ khiến bạn dừng lại lâu nhất thường là sợi thừng rơm shimenawa treo trước điện Kagura, to như thân cây nằm ngang. Ở đây người ta vái theo kiểu riêng: hai lạy, bốn tiếng vỗ tay, một lạy — khác với hai tiếng vỗ ở hầu hết các đền khác.",
+    facts: [
+      "Chính điện dựng năm 1744, cao 24 m, được xếp hạng quốc bảo.",
+      "Năm 2000 đào được chân cột khổng lồ ghép từ ba thân cây, có từ thời Kamakura.",
+      "Cách vái ở Izumo Taisha là hai lạy, bốn lần vỗ tay, một lạy.",
+      "Tháng 10 âm lịch được gọi ở Izumo là Kamiari-zuki, “tháng có thần”.",
+    ],
+    travelTips: [
+      "Khu phía sau chính điện đóng lúc 16:30; muốn lấy cát ở đền Soga-no-yashiro thì đến trước giờ đó.",
+      "Đi bộ từ cổng gỗ Seidamari theo đường dốc xuống — đường vào đền đi xuống chứ không lên, hiếm thấy ở Nhật.",
+      "Ăn mì Izumo soba ở dãy quán đường Shinmon-dōri trước cổng, gọi kiểu warigo xếp ba tầng.",
+    ],
+    bestTime: "Tháng 10–11",
+    visitDuration: "1,5–2 giờ",
+    ticket: "",
+    openingHours: "06:00–19:00; khu sau chính điện đóng lúc 16:30",
+    badges: ["popular", "verified"],
+    tags: ["Thần đạo", "truyền thuyết", "kiến trúc gỗ", "quốc bảo"],
+    nearby: ["matsue-castle", "adachi-museum"],
+    sourceUrl: "https://izumooyashiro.or.jp/archives/news/12552",
+    verifiedAt: "2026-12-03",
+    featured: true,
+  },
+  {
+    id: "matsue-castle",
+    slug: "matsue-castle",
+    provinceSlug: "shimane",
+    name: "Thành Matsue",
+    nameEn: "Matsue Castle",
+    type: "palace",
+    lng: 133.0508,
+    lat: 35.4751,
+    summary: "Một trong mười hai toà thành chính còn nguyên bản ở Nhật, gỗ đen sẫm, nhìn xuống hồ Shinji và hào nước quanh thành.",
+    story:
+      "Thành Matsue hoàn thành năm 1611 dưới tay Horio Yoshiharu, và là một trong mười hai thiên thủ các còn đứng từ thời Edo đến nay. Năm 2015 nó được xếp hạng quốc bảo, sau khi người ta tìm lại được hai tấm thẻ cầu an ghi niên hiệu xây thành. Bên trong là cầu thang gỗ dốc đứng, sàn bóng lên vì hàng trăm năm chân người, và một cái giếng ngay trong tầng hầm phòng khi bị vây. Từ tầng trên cùng nhìn ra bốn phía, bạn thấy hồ Shinji, mái ngói thành phố và dãy hào nước bao quanh. Dưới chân thành có thuyền Horikawa chạy vòng quanh hào; đến cầu thấp, mái thuyền hạ xuống và mọi người phải cúi rạp người. Đó là cách xem Matsue mà tôi thích nhất.",
+    facts: [
+      "Thành hoàn thành năm 1611, do Horio Yoshiharu cho xây.",
+      "Thiên thủ các được xếp hạng quốc bảo năm 2015.",
+      "Thành Matsue là một trong 12 thiên thủ các còn nguyên bản từ thời Edo.",
+      "Giá vé thiên thủ các điều chỉnh từ 1/7/2026 để góp tiền cho đợt đại tu thời Reiwa.",
+    ],
+    travelTips: [
+      "Trẻ em tiểu học và THCS vào thiên thủ các miễn phí; sân thành (Honmaru) vào tự do.",
+      "Đi thuyền Horikawa quanh hào trước rồi mới lên thành; vé chung ba điểm chỉ bán online.",
+      "Ở lại đến hoàng hôn rồi ra bờ hồ Shinji — mặt trời lặn sau đảo Yomegashima rất đáng chờ.",
+    ],
+    bestTime: "Tháng 3–4 và 11",
+    visitDuration: "2 giờ",
+    ticket: "1.200 JPY (tiểu học, THCS miễn phí)",
+    openingHours: "08:30–18:00 (tháng 4–9), 08:30–17:00 (tháng 10–3); vào thiên thủ các đến 30 phút trước giờ đóng",
+    badges: ["verified"],
+    tags: ["thành cổ", "quốc bảo", "kiến trúc gỗ", "sunset"],
+    nearby: ["izumo-taisha", "adachi-museum"],
+    sourceUrl: "https://www.matsue-castle.jp/userguide/index",
+    verifiedAt: "2026-12-03",
+  },
+  {
+    id: "adachi-museum",
+    slug: "adachi-museum",
+    provinceSlug: "shimane",
+    name: "Bảo tàng Nghệ thuật Adachi",
+    nameEn: "Adachi Museum of Art",
+    type: "museum",
+    lng: 133.1955,
+    lat: 35.3808,
+    summary: "Bảo tàng tranh Nhật hiện đại với khu vườn được một tạp chí vườn Mỹ xếp hạng nhất Nhật Bản suốt hơn hai mươi năm.",
+    story:
+      "Adachi Zenkō, một doanh nhân sinh ra ở vùng này, mở bảo tàng năm 1970 với hai niềm say mê: tranh của Yokoyama Taikan và vườn cảnh. Khu vườn được chăm như một bức tranh sống — bạn không bước vào, mà ngắm qua những ô cửa kính lớn, nơi núi phía xa được “mượn” làm phông nền. Có một ô cửa gỗ được gọi là “bức tranh treo sống”, nhìn ra một thác nước nhỏ đúng như một cuộn tranh treo tường. Tạp chí Mỹ Sukiya Living đã xếp vườn Adachi đứng đầu Nhật Bản liên tục từ năm 2003. Bên trong là bộ sưu tập Taikan lớn, tranh được thay theo mùa. Vé đắt, nhưng đi vào một sáng mưa nhẹ, khi rêu và đá sẫm màu, bạn sẽ hiểu vì sao người ta đi xa đến vậy.",
+    facts: [
+      "Bảo tàng mở năm 1970, do doanh nhân Adachi Zenkō sáng lập.",
+      "Tạp chí Sukiya Living (Mỹ) xếp vườn Adachi hạng nhất Nhật Bản liên tục từ năm 2003.",
+      "Bộ sưu tập nổi tiếng nhất là tranh của Yokoyama Taikan.",
+      "Giá vé hiện tại áp dụng từ 1/4/2025.",
+    ],
+    travelTips: [
+      "Có xe buýt đưa đón miễn phí từ ga JR Yasugi; xem giờ xe trên trang bảo tàng trước khi đi.",
+      "Vườn chỉ ngắm từ trong nhà và hành lang, không đi dạo trong vườn được; đến sớm để đứng trước các ô cửa khi còn vắng.",
+      "Học sinh tiểu học đến THPT vào miễn phí các ngày thứ Bảy trường công nghỉ, nhớ mang thẻ học sinh.",
+    ],
+    bestTime: "Tháng 5 và 11",
+    visitDuration: "2 giờ",
+    ticket: "2.500 JPY (đại học 2.000 JPY, THPT 1.000 JPY, tiểu học và THCS 500 JPY)",
+    openingHours: "09:00–17:30 (tháng 4–9), 09:00–17:00 (tháng 10–3); mở cửa quanh năm",
+    badges: ["hidden-gem", "verified"],
+    tags: ["vườn", "nghệ thuật", "bảo tàng", "lá đỏ"],
+    nearby: ["matsue-castle", "izumo-taisha"],
+    sourceUrl: "https://www.adachi-museum.or.jp/hours-admission",
+    verifiedAt: "2026-12-03",
+  },
+];
+
+export const shimaneProvince: ProvinceEditorial = {
+  slug: "shimane",
+  summary: "Vùng đất của thần thoại Izumo, hồ Shinji và một trong số ít thành cổ còn nguyên bản.",
+  story:
+    "Shimane nằm quay mặt ra biển Nhật Bản, xa các tuyến shinkansen, nên giữ được nhịp chậm mà ít nơi ở Nhật còn có. Phần lớn thần thoại trong sách cổ Kojiki diễn ra ở vùng Izumo, và đền Izumo Taisha vẫn là nơi người Nhật đến cầu duyên. Thủ phủ Matsue nằm giữa hồ Shinji và biển, với thành gỗ đen, hào nước và những buổi hoàng hôn trên hồ mà người địa phương ra bờ ngồi xem mỗi chiều. Phía đông là Bảo tàng Adachi, phía tây xa hơn là mỏ bạc Iwami Ginzan, Di sản Thế giới. Bạn cần xe hoặc nhiều thời gian chờ tàu, nhưng đổi lại là những nơi gần như không phải xếp hàng.",
+  bestTime: "Tháng 4–5 và 10–11",
+  specialties: ["Mì Izumo soba", "Canh hến hồ Shinji (shijimi-jiru)", "Cá hồng nodoguro nướng"],
+};

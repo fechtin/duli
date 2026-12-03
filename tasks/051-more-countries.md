@@ -205,7 +205,17 @@ hai nhánh và fallback im lặng về VN.
         umeda-sky-building (2.000 hay 2.400 tại quầy). Hết hạn sớm: Yoshino mở tượng bí 24/10–30/11/2026,
         Hakone ropeway bảo trì 7–24/12/2026, Enryaku-ji Konpon-chūdō đóng ~2 năm từ 1/2026,
         teamLab Planets Toyosu kết thúc cuối 2027, Nijō có thể tách giá cư dân từ FY2027.
-  - [ ] 4b. Còn ~87 điểm: Hokkaido, Tohoku, Chubu, Chugoku, Shikoku, Kyushu, Okinawa.
+  - [x] 4b. 90 điểm còn lại (2026-12-03), 8 agent: Hokkaido 12, Tohoku 13, Chubu 22, Chugoku 14,
+        Shikoku 9, Kyushu 15, Okinawa 8 → **153 điểm, cả 47 tỉnh có editorial**. 620/620 test, check:* xanh.
+        `zh-simplify` có danh sách `KEEP` cho tên riêng (五箇山 — OpenCC biến thành 五个山).
+        **Giới hạn Natural Earth:** 17 điểm ven biển/đảo nằm ngoài đất trên bản đồ; NE 10m không có
+        Taketomi, Zamami, Naoshima, Gunkanjima, Enoshima, và đặt Inuyama (Aichi) sang Gifu. Dữ liệu đúng,
+        thành viên tỉnh theo `provinceSlug`. KR cũng có (Wolmido, Muuido…). Muốn vẽ đảo nhỏ → cần nguồn
+        chi tiết hơn (cân nhắc ở bước 7).
+        Mới/sắp đổi đáng nhớ: động đất Kumamoto 28/7/2026 (thành sập tường lại, mở lại 13/8); Aso đóng
+        đường lên miệng núi lửa; Sakurajima cấp 3; Shuri mở chính điện 23/11/2026 (1.000 JPY, vé giờ);
+        Asahiyama 1.400 JPY từ 29/4/2027; Sado 2.000 JPY từ 1/1/2027; Ginzan mùa đông chỉ shuttle đặt trước;
+        Hirosaki tenshu không vào được đến ~FY2032; Chichu đóng 12/1–19/3/2027; Kanazawa 21st đóng 6/5/2027–3/2028.
 - [ ] 5. i18n 5 locale, món (~40), nhà hàng, living (sakura/lá đỏ theo vĩ độ), lễ hội có nguồn.
 - [ ] 6. Ảnh (`images:propose jp` + review), place id Google (HỎI trước khi dùng key), trip patterns.
 - [ ] 7. Seed D1, sitemap, check:*, ảnh chụp mobile + desktop, deploy.

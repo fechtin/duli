@@ -1,0 +1,116 @@
+import type { Destination, ProvinceContent } from "@/lib/types";
+
+type ProvinceEditorial = Omit<ProvinceContent, "destinationIds">;
+
+export const yamaguchiDestinations: Destination[] = [
+  {
+    id: "kintaikyo",
+    slug: "kintaikyo",
+    provinceSlug: "yamaguchi",
+    name: "Cầu Kintaikyō (Cẩm Đới Kiều)",
+    nameEn: "Kintaikyo Bridge",
+    type: "bridge",
+    lng: 132.1783,
+    lat: 34.1676,
+    summary: "Cây cầu gỗ năm nhịp vồng lên vắt qua sông Nishiki ở Iwakuni, với thành Iwakuni trên đỉnh núi phía sau.",
+    story:
+      "Năm 1673, lãnh chúa Kikkawa Hiroyoshi muốn một cây cầu không bị lũ sông Nishiki cuốn trôi, và thợ của ông làm ra năm nhịp vòm gỗ nối nhau trên trụ đá. Cầu đứng gần ba thế kỷ, được thay ván đều đặn, cho đến khi trận lũ do bão năm 1950 cuốn sập; người dân dựng lại năm 1953 theo đúng kỹ thuật cũ. Ba nhịp giữa vồng cao, nên đi qua cầu là leo lên rồi xuống ba lần trên những bậc gỗ. Đầu cầu bên kia là công viên Kikkō với hàng anh đào, và cáp treo lên thành Iwakuni trên núi, nơi bạn nhìn xuống thấy cầu như một sợi đai trên sông. Mùa hè có câu cá bằng chim cốc vào buổi tối dưới chân cầu.",
+    facts: [
+      "Cầu được xây năm 1673 dưới thời lãnh chúa Kikkawa Hiroyoshi.",
+      "Cầu bị lũ cuốn sập năm 1950 và được dựng lại năm 1953.",
+      "Cầu gồm năm nhịp vòm gỗ, ba nhịp giữa vồng cao trên trụ đá.",
+      "Có thể đi qua cầu 24 giờ; đèn chiếu sáng tắt lúc 22:00.",
+    ],
+    travelTips: [
+      "Mua vé bộ cầu + cáp treo khứ hồi + thành Iwakuni (1.550 JPY) nếu định lên thành.",
+      "Ngoài giờ có người bán vé, bỏ tiền vào hộp thu phí ban đêm ở đầu cầu.",
+      "Từ ga JR Iwakuni hoặc Shin-Iwakuni đi xe buýt khoảng 20 phút đến bến Kintaikyō.",
+    ],
+    bestTime: "Tháng 4 và 11",
+    visitDuration: "2 giờ",
+    ticket: "Qua cầu khứ hồi 500 JPY (tiểu học 250 JPY); vé bộ cầu, cáp treo khứ hồi và thành Iwakuni 1.550 JPY (trẻ em 700 JPY)",
+    openingHours: "Cả ngày; quầy vé 08:00–17:00 (mùa du lịch đến 18:00, mùa hè đến 19:00)",
+    badges: ["popular", "verified"],
+    tags: ["cầu gỗ", "hoa anh đào", "cáp treo", "thành cổ", "kiến trúc gỗ"],
+    nearby: ["itsukushima-shrine", "hiroshima-peace-memorial"],
+    sourceUrl: "https://kintaikyo.iwakuni-city.net/summary.html",
+    verifiedAt: "2026-12-03",
+    featured: true,
+  },
+  {
+    id: "motonosumi-shrine",
+    slug: "motonosumi-shrine",
+    provinceSlug: "yamaguchi",
+    name: "Đền Motonosumi",
+    nameEn: "Motonosumi Shrine",
+    type: "temple",
+    lng: 131.0627,
+    lat: 34.4197,
+    summary: "Hàng 123 cổng torii đỏ chạy xuống vách đá xanh bên biển Nhật Bản, ở mũi đất hẻo lánh của thành phố Nagato.",
+    story:
+      "Motonosumi là một đền nhỏ, mới có từ năm 1955, khi một ngư dân địa phương kể rằng thần cáo trắng hiện về trong giấc mơ. Hàng cổng torii đỏ được người dân cúng dần trong khoảng mười năm, đến nay là 123 chiếc, uốn từ vách đá xuống sát mép sóng. Màu đỏ trên nền cỏ xanh và biển xanh thẫm là thứ làm nơi này nổi lên trên mạng xã hội, sau khi CNN đưa nó vào danh sách những nơi đẹp nhất Nhật Bản. Trên cổng lớn có một hòm công đức cao khoảng 6 m, ai ném trúng đồng xu thì được tin là gặp may. Ngay cạnh đó là Ryūgū no Shiofuki, hốc đá nơi sóng lớn phun nước lên trời. Đường đến khá xa và quanh co, nhưng đó cũng là lý do chiều tối ở đây vẫn yên.",
+    facts: [
+      "Đền được lập năm 1955.",
+      "Có 123 cổng torii đỏ chạy từ vách đá xuống biển.",
+      "Hòm công đức nằm trên cổng torii lớn cao khoảng 6 m (hiện đang tạm ngưng).",
+      "Năm 2026, đền ngưng cho vào các ngày cuối tuần, lễ, Tuần lễ Vàng và Obon từ tháng 3 đến 11.",
+    ],
+    travelTips: [
+      "Gần như chỉ đi được bằng ô tô; bãi đỗ xe 300 JPY giờ đầu, tối đa 500 JPY/ngày.",
+      "Gọi trung tâm du lịch Nagato (0837-26-0708) hỏi lịch mở cửa trước khi đi, vì lịch ngưng đổi theo năm.",
+      "Ban đêm cấm vào và cấm chụp ảnh; khi ngưng tham bái, vẫn chụp được hàng torii từ phía Ryūgū no Shiofuki.",
+    ],
+    bestTime: "Tháng 4–6 và 9–11",
+    visitDuration: "1 giờ",
+    ticket: "",
+    openingHours: "09:30–16:30; cấm vào ban đêm",
+    badges: ["hidden-gem"],
+    tags: ["Thần đạo", "vách đá", "bờ biển", "viewpoint"],
+    nearby: ["akiyoshido"],
+    sourceUrl: "https://yamaguchi-tourism.jp/spot/detail_17060.html",
+    verifiedAt: "2026-12-03",
+  },
+  {
+    id: "akiyoshido",
+    slug: "akiyoshido",
+    provinceSlug: "yamaguchi",
+    name: "Hang Akiyoshidō",
+    nameEn: "Akiyoshido Cave",
+    type: "cave",
+    lng: 131.3034,
+    lat: 34.2281,
+    summary: "Một trong những hang đá vôi lớn nhất Nhật Bản, nằm dưới cao nguyên karst Akiyoshidai, với ruộng bậc thang đá vôi Hyakumaizara.",
+    story:
+      "Dưới cao nguyên đá vôi Akiyoshidai, nước ngầm đã khoét ra một hang dài hơn mười cây số, và đoạn mở cho khách đi bộ khoảng một cây số. Bạn đi vào từ cửa chính bên dòng suối xanh, nơi nước ngầm chảy ra, và hơi lạnh phả vào mặt ngay lập tức: trong hang khoảng 17 °C quanh năm. Lối đi dọc dòng sông ngầm dẫn qua Hyakumaizara, hàng trăm bậc ruộng đá vôi nhỏ đầy nước, rồi đến Koganebashira, cột đá vôi vàng cao hơn mười mét như một thác nước đóng băng. Hang được Thái tử Hirohito đặt tên năm 1926 và là Di tích thiên nhiên đặc biệt của Nhật. Đi hết hang, bạn có thể lên thang máy để ra cao nguyên Akiyoshidai, nơi đồi cỏ lấm tấm đá vôi trắng trải tới chân trời.",
+    facts: [
+      "Hang được Thái tử Hirohito (sau là Thiên hoàng Shōwa) đặt tên năm 1926.",
+      "Nhiệt độ trong hang khoảng 17 °C quanh năm.",
+      "Akiyoshidō là Di tích thiên nhiên đặc biệt của Nhật Bản.",
+      "Từ 1/4/2026 vé người lớn đổi theo mùa: 1.600 JPY thường, 1.900 JPY cao điểm, 1.350 JPY mùa thấp điểm.",
+    ],
+    travelTips: [
+      "Vào từ cửa chính (Akiyoshidō) và ra ở cửa thang máy Akiyoshidai để đi tiếp lên cao nguyên.",
+      "Mang áo khoác mỏng cả mùa hè; lối đi ẩm và trơn, đi giày đế bám.",
+      "Tháng 12–2 vé rẻ nhất (1.350 JPY) và hang vắng; Tuần lễ Vàng và tháng 7–8 là đắt và đông nhất.",
+    ],
+    bestTime: "Quanh năm",
+    visitDuration: "2 giờ",
+    ticket: "1.600 JPY (THCS 1.300 JPY, tiểu học 850 JPY); cao điểm 1.900 JPY, tháng 12–2 1.350 JPY",
+    openingHours: "09:00–16:30 (nhận khách vào hang), 09:00–17:30 (1/7–30/9), 08:30–17:30 (Tuần lễ Vàng và Obon)",
+    badges: ["popular", "verified"],
+    tags: ["cave", "đá vôi", "nhũ đá", "cao nguyên"],
+    nearby: ["motonosumi-shrine"],
+    sourceUrl: "https://karusuto.com/wp-content/uploads/2026/02/2d0d10839c900cecd662f2e4b319fd69.pdf",
+    verifiedAt: "2026-12-03",
+    featured: true,
+  },
+];
+
+export const yamaguchiProvince: ProvinceEditorial = {
+  slug: "yamaguchi",
+  summary: "Mũi cực tây của Honshu, có cầu gỗ Kintaikyō, hàng torii bên biển và cao nguyên đá vôi lớn nhất Nhật.",
+  story:
+    "Yamaguchi nằm ở đầu cùng phía tây của đảo Honshu, ba mặt giáp biển, và thường bị lướt qua trên đường từ Hiroshima xuống Kyushu. Đó là một thiệt thòi: Iwakuni có cầu gỗ Kintaikyō, bờ biển phía bắc có hàng torii đỏ Motonosumi, và ở giữa là cao nguyên Akiyoshidai với hang đá vôi khổng lồ bên dưới. Thời cuối Edo, phiên Chōshū ở đây là một trong hai thế lực lật đổ Mạc phủ, và thị trấn Hagi vẫn giữ những dãy nhà samurai cũ. Shimonoseki ở mũi cực tây là thủ phủ cá nóc của Nhật. Ở đây bạn cần xe hơn ở bất cứ đâu trong vùng, nhưng đổi lại là đường vắng và biển rất xanh.",
+  bestTime: "Tháng 4–5 và 10–11",
+  specialties: ["Cá nóc Shimonoseki (fugu)", "Mì trà nướng trên ngói (kawara soba)", "Cơm ép Iwakuni (iwakuni-zushi)"],
+};
