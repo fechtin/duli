@@ -63,6 +63,7 @@ const cc = parseCountry(arg);
 const SEARCH = {
   vn: { qid: "Q881", titleWord: "viet ?nam" },
   kr: { qid: "Q884", titleWord: "hanguk" },
+  jp: { qid: "Q17", titleWord: "nippon" },
 };
 if (!cc || !SEARCH[cc]) {
   console.error(`[fetch-images] unknown country "${arg}" (expected: ${Object.keys(SEARCH).join(", ")})`);

@@ -8,12 +8,15 @@
 //
 // Modes:
 //   node scripts/fetch-dish-images.mjs         → Vietnam dishes
-//   node scripts/fetch-dish-images.mjs kr      → Korea dishes
+//   node scripts/fetch-dish-images.mjs kr      → Korea dishes (likewise jp, …)
+//   WIKI_GAP_MS=2500 slows every Wikimedia request (see lib/image-sources.mjs)
 //   FORCE=1 refetches all;  ONLY=id1,id2 restricts to those dish ids
 //   DRY=1 resolves without downloading (prints what each dish would get)
-// After running, VISUALLY AUDIT — blank wrong seeds from the manifest.
+//   REJECT=id1,id2 records those dishes' current photos as wrong and removes them, then runs
+// After running, VISUALLY AUDIT — and turn wrong photos down with REJECT, not by hand: the
+// resolver is deterministic, so a photo merely deleted comes straight back on the next run.
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { ATLAS_CONTENT } from "../src/data/atlases.ts";
@@ -41,7 +44,21 @@ if (!cc) {
   console.error(`[fetch-dish-images] unknown country "${arg}" (expected: ${Object.keys(ATLAS_CONTENT).join(", ")})`);
   process.exit(1);
 }
-const atlas = { dishes: ATLAS_CONTENT[cc].dishes, nameLang: COUNTRY_PROFILES[cc].language };
+const atlas = {
+  dishes: ATLAS_CONTENT[cc].dishes,
+  dishI18n: ATLAS_CONTENT[cc].dishI18n,
+  nameLang: COUNTRY_PROFILES[cc].language,
+};
+
+/**
+ * The dish's name in the atlas's own language — the key its home Wikipedia is titled by.
+ * `d.name` is the Vietnamese source string; asking ja.wikipedia for "Thịt cừu nướng Jingisukan"
+ * spends a request on a guaranteed miss, while the ja translation already says ジンギスカン.
+ */
+function nativeName(d) {
+  if (atlas.nameLang === "vi") return d.name;
+  return atlas.dishI18n[d.id]?.[atlas.nameLang]?.name ?? d.name;
+}
 
 // Regional dishes are named "<dish> <place>" — Wikipedia and Commons carry the bare dish, so
 // "Bún cá Kiên Giang" also has to be tried as "Bún cá". Stripping is only safe when what
@@ -58,7 +75,7 @@ const TOO_GENERIC = new Set([
 /** Query variants for a dish, most specific first. */
 function variants(d) {
   const out = [];
-  const vi = d.name.replace(/\s*\(.*\)$/, "").trim();
+  const vi = nativeName(d).replace(/\s*\(.*\)$/, "").trim();
   const en = d.nameEn.replace(/\s*\(.*\)$/, "").trim();
   out.push({ q: vi, lang: atlas.nameLang }, { q: en, lang: "en" });
 
@@ -75,7 +92,11 @@ function variants(d) {
   // A one-word query is not a search key: "Don (river clam soup)" reduces to "Don", which
   // matched a Commons category for the cartoonist Don Rosa. Anything this short can only be
   // resolved by the exact-title path, never by a search.
-  const usable = (q) => q.split(/\s+/).length >= 2 || q.replace(/\s/g, "").length >= 5;
+  // The 5-letter floor is a Latin-alphabet measure: a CJK name packs a word into each glyph, and
+  // 湯豆腐 or 馬刺し (3 glyphs) are as specific as any dish name gets.
+  const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+  const usable = (q) =>
+    q.split(/\s+/).length >= 2 || q.replace(/\s/g, "").length >= (CJK.test(q) ? 2 : 5);
   const seen = new Set();
   return out.filter((v) => v.q && usable(v.q) && !seen.has(v.q) && seen.add(v.q));
 }
@@ -91,20 +112,40 @@ function chain(d) {
   const steps = [];
   // Cheapest and most reliable first: an exact article title needs one REST call, and REST
   // keeps answering when `w/api.php` is rate-limited. Most dishes are titled as they're named.
-  for (const v of vs) steps.push(() => wikiTitle(v.lang, v.q, food));
-  // Openverse next — it indexes Commons *and* Flickr, and spends no Wikimedia quota.
+  for (const v of vs) steps.push(() => wikiTitle(v.lang, v.q, food));  // Openverse next — it indexes Commons *and* Flickr, and spends no Wikimedia quota.
   for (const v of vs) steps.push(() => openverse(v.q, food));
   // Then the search-based Wikimedia paths, which are the ones that get throttled.
   for (const v of vs) steps.push(() => wikiLead(v.lang, v.q, food));
   for (const v of vs) steps.push(() => commonsCategory(v.q, food));
   steps.push(() => commonsSearch(vs[0].q, food));
   steps.push(() => stock(vs.at(-1).q, food));
-  return steps;
+  return steps.map((step) => async () => {
+    const pick = await step();
+    return pick && rejected.has(pick.sourceUrl || pick.url) ? null : pick;
+  });
 }
 
 mkdirSync(OUT_DIR, { recursive: true });
 const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, "utf8")) : {};
 const save = () => writeFileSync(MANIFEST, JSON.stringify(manifest));
+
+// The same turned-down list the destination review writes (keyed on sourceUrl), so one record
+// of "this photo is wrong" serves both pipelines and survives across machines (it is tracked).
+const REJECTED = r("tasks/review-rejected.json");
+const rejected = new Set(existsSync(REJECTED) ? JSON.parse(readFileSync(REJECTED, "utf8")) : []);
+const toReject = process.env.REJECT ? process.env.REJECT.split(",").map((s) => s.trim()) : [];
+for (const id of toReject) {
+  const entry = manifest[`dish-${id}`];
+  if (!entry) { console.error(`[dish-images] REJECT: dish-${id} has no photo`); process.exit(1); }
+  rejected.add(entry.sourceUrl || entry.src);
+  delete manifest[`dish-${id}`];
+  rmSync(`${OUT_DIR}/${id}.webp`, { force: true });
+}
+if (toReject.length) {
+  writeFileSync(REJECTED, JSON.stringify([...rejected], null, 1));
+  save();
+  console.log(`[dish-images] turned down ${toReject.length}: ${toReject.join(", ")}`);
+}
 
 const todo = atlas.dishes.filter(
   (d) => (!ONLY || ONLY.has(d.id)) && (FORCE || !manifest[`dish-${d.id}`]),

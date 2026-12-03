@@ -22,13 +22,17 @@ export const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
 
 // ── Text normalisation ────────────────────────────────────────────────────────
 // Vietnamese diacritics folded away so "Bánh cuốn" and "Banh cuon" compare equal.
+// Letters of every script survive: the old `[^a-z0-9]` filter folded "ジンギスカン" (and all
+// Hangul) to "", so a Japanese or Korean query could never match its own ja/ko article title.
+// Only the Latin combining accents are dropped, and NFC re-joins kana voicing marks and jamo.
 export const fold = (s) =>
   (s ?? "")
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/đ/gi, "d")
     .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, " ")
+    .normalize("NFC")
+    .replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
 
@@ -147,7 +151,10 @@ export function usableImage({ width, height, mime }) {
 // from this module is serialised through one queue with a minimum gap per host, and a 429
 // puts that host in a cooldown every later request waits out.
 
-const MIN_GAP_MS = { "wikipedia.org": 1100, "wikimedia.org": 1100, default: 350 };
+// WIKI_GAP_MS slows Wikimedia further for a long run (e.g. 2500 after a recent 429): the ban is
+// per IP, so a run that is merely slow beats one that locks the machine out for hours.
+const WIKI_GAP = Number(process.env.WIKI_GAP_MS) || 1100;
+const MIN_GAP_MS = { "wikipedia.org": WIKI_GAP, "wikimedia.org": WIKI_GAP, default: 350 };
 const lastCall = new Map();
 const coolUntil = new Map();
 let queue = Promise.resolve();
