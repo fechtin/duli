@@ -14,7 +14,7 @@ import type { TripInterest, TripPace, TripStyle } from "./types.ts";
  * Bump on ANY change that alters engine output. It rides in the request URL, so a deploy cannot
  * leave stale plans cached at Cloudflare's edge for the full TTL.
  */
-export const ENGINE_VERSION = "2";
+export const ENGINE_VERSION = "3";
 
 // ── The day ──────────────────────────────────────────────────────────────────
 

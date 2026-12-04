@@ -4,7 +4,8 @@
  *   node --experimental-strip-types scripts/sweep-itineraries.mjs
  *   npm run sweep:trips
  *
- * Every province of both atlases × {3,5,7} days × three style/pace pairs — 720 itineraries. Unit
+ * Every province of every atlas × {3,5,7} days × three style/pace pairs (`… sweep-itineraries.mjs jp`
+ * runs one country). Unit
  * tests pin the rules; this pins the *behaviour in aggregate*, which is where this engine keeps
  * going wrong: four separate constants were tuned on Đà Nẵng and silently broke elsewhere (a
  * cross-province leg limit destroyed the Red River Delta; a province-centroid anchor put every
@@ -15,12 +16,9 @@
  * Exits non-zero if any HARD invariant breaks. The quality counters below it are judgement calls,
  * printed to be read rather than enforced.
  */
-import { destinations } from "../src/data/destinations.ts";
-import { destinationsKr } from "../src/data/kr/index.ts";
-import { restaurants } from "../src/data/food/restaurants.ts";
+import { readFileSync } from "node:fs";
+import { ATLAS_CONTENT } from "../src/data/atlases.ts";
 import { itineraryPatterns } from "../src/data/itinerary-patterns.ts";
-import geoVn from "../src/data/generated/geo-meta.vn.json" with { type: "json" };
-import geoKr from "../src/data/generated/geo-meta.kr.json" with { type: "json" };
 import { generateTrip } from "../src/lib/itinerary/plan.ts";
 import { parseOpeningHours } from "../src/lib/itinerary/hours.ts";
 import { DAY_END_MIN, DAY_START_MIN, MAX_TRAVEL_TO_VISIT_RATIO, PACE } from "../src/lib/itinerary/config.ts";
@@ -28,14 +26,27 @@ import { DAY_END_MIN, DAY_START_MIN, MAX_TRAVEL_TO_VISIT_RATIO, PACE } from "../
 const mk = d => ({ id:d.id, slug:d.slug, provinceSlug:d.provinceSlug, name:d.name, type:d.type, lng:d.lng, lat:d.lat,
   badges:d.badges, tags:d.tags, featured:!!d.featured, visitDuration:d.visitDuration, openingHours:d.openingHours, nearby:d.nearby });
 
-const ATLAS = {
-  vn: { places: destinations.map(mk), provinces: geoVn.provinces.map(p=>({slug:p.slug,lng:p.centroid[0],lat:p.centroid[1]})),
-        meals: restaurants.map(r=>({id:r.id,name:r.name,provinceSlug:r.provinceSlug,lng:r.lng,lat:r.lat,openHours:r.openHours,atlasScore:r.atlasScore})),
-        patterns: itineraryPatterns },
-  kr: { places: destinationsKr.map(mk), provinces: geoKr.provinces.map(p=>({slug:p.slug,lng:p.centroid[0],lat:p.centroid[1]})), meals: [] },
-};
+// Every atlas, fed the way the Worker feeds it (`GET /api/v1/trip/plan`): its places, its
+// provinces, its restaurants as meals, and the one shared pattern list (ids are unique across
+// atlases, so a pattern can only ever match its own country). The previous hand-written vn/kr
+// table silently skipped any country added after it and ran Korea with no meals at all.
+const ONLY_CC = process.argv[2];
+const ATLAS = Object.fromEntries(
+  Object.entries(ATLAS_CONTENT)
+    .filter(([cc]) => !ONLY_CC || cc === ONLY_CC)
+    .map(([cc, c]) => {
+      const geo = JSON.parse(readFileSync(new URL(`../src/data/generated/geo-meta.${cc}.json`, import.meta.url), "utf8"));
+      return [cc, {
+        places: c.destinations.map(mk),
+        provinces: geo.provinces.map(p=>({slug:p.slug,lng:p.centroid[0],lat:p.centroid[1]})),
+        meals: c.restaurants.map(r=>({id:r.id,name:r.name,provinceSlug:r.provinceSlug,lng:r.lng,lat:r.lat,openHours:r.openHours,atlasScore:r.atlasScore})),
+        patterns: itineraryPatterns,
+      }];
+    }),
+);
 
-const approxKm=(a,b)=>Math.hypot((a.lng-b.lng)*108,(a.lat-b.lat)*111);
+// Mirrors the engine's `approxKm` (schedule.ts): a degree of longitude shrinks with latitude.
+const approxKm=(a,b)=>Math.hypot((a.lng-b.lng)*111*Math.cos((a.lat+b.lat)/2*Math.PI/180),(a.lat-b.lat)*111);
 const legMin=(a,b)=>approxKm(a,b)*1.25/45*60;
 
 const issues = new Map();
@@ -81,10 +92,16 @@ for (const [cc, data] of Object.entries(ATLAS)) {
           // --- quality signals ---
           const budget = PACE[pace].activeMinutes;
           if (d.estimatedTravelMinutes > budget) add("day-mostly-driving", `${tag} d${d.day} ${d.estimatedTravelMinutes}p drive vs ${budget}p budget`);
+          // A move day — read off the plan itself: only a day that slept elsewhere last night
+          // charges its first leg (`layOutDay`). Not the theme, which stays a place-mix theme when
+          // the move stays inside one province (Hokkaido holds several bases).
+          const moved = d.day > 1 && d.stops[0].travelFromPreviousMinutes > 0;
           // A transfer day legitimately starts late — you spent the morning relocating.
-          if (d.themeKey !== "transfer" && d.stops[0].arrivalMinutes > 11*60) add("late-start-no-transfer", `${tag} d${d.day} ${Math.floor(d.stops[0].arrivalMinutes/60)}:${String(d.stops[0].arrivalMinutes%60).padStart(2,"0")} drive ${d.estimatedTravelMinutes}p`);
+          if (!moved && d.stops[0].arrivalMinutes > 11*60) add("late-start-no-transfer", `${tag} d${d.day} ${Math.floor(d.stops[0].arrivalMinutes/60)}:${String(d.stops[0].arrivalMinutes%60).padStart(2,"0")} drive ${d.estimatedTravelMinutes}p`);
           // A day is only "wasted" if it barely used its budget AND barely visited anything.
-          if (d.stops.length === 1 && d.estimatedVisitMinutes < budget * 0.35) add("thin-day", `${tag} d${d.day} visit ${d.estimatedVisitMinutes}p of ${budget}p`);
+          // A transfer day's one stop is what fits after the move, so it is counted apart: mixing
+          // the two hid how many STAYING days are thin behind the (expected) moving ones.
+          if (d.stops.length === 1 && d.estimatedVisitMinutes < budget * 0.35) add(moved ? "thin-transfer-day" : "thin-day", `${tag} d${d.day} visit ${d.estimatedVisitMinutes}p of ${budget}p`);
         }
         // night thrash: A -> B -> A
         const nights = plan.days.map(d=>d.nightProvince);

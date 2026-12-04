@@ -61,7 +61,10 @@ export function deriveTheme(
   candidates: Candidate[],
   options: { transfer: boolean; fromProvince: string | null; toProvince: string },
 ): ThemeResult {
-  if (options.transfer && options.fromProvince) {
+  // Only a move ACROSS a province line is titled as one — the label reads "Chuyển tỉnh: {from} →
+  // {to}". Hokkaido holds several bases, and moving between two of them printed "Hokkaido →
+  // Hokkaido"; that day is better named by what is seen on it.
+  if (options.transfer && options.fromProvince && options.fromProvince !== options.toProvince) {
     return {
       themeKey: "transfer",
       themeParams: { from: options.fromProvince, to: options.toProvince },

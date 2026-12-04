@@ -62,14 +62,22 @@ export function generateTrip(
   const bases = buildBases(set, provider, input.originProvince);
   if (!bases.length) return empty;
 
+  // Each base gets its own route id. `base.slug` only names the province a base sleeps in, and
+  // one province can hold several: Hokkaido's places form five bases, all `hokkaido`, and routing
+  // on the slug dropped every base sharing the origin's name — a five-day Hokkaido trip ended after
+  // day two. `buildBases` puts home first, so the route starts there. The index keeps ties
+  // deterministic, as `sequence` requires.
   const ordered = sequence(
-    bases.map((b) => ({ lng: b.lng, lat: b.lat, id: b.slug, base: b })),
-    input.originProvince,
+    bases.map((b, i) => ({ lng: b.lng, lat: b.lat, id: `${b.slug}#${String(i).padStart(3, "0")}`, base: b })),
+    `${bases[0].slug}#000`,
     provider,
   ).map((n) => n.base);
 
   const allocation = allocateDays(ordered, input.days, input.originProvince, input.pace);
-  const itinerary = ordered.filter((b) => allocation.has(b.slug));
+  // Every base stays on the route, allocated or not: a base that cannot use its days carries them
+  // forward, and when the route was cut at the last ALLOCATED base those days fell off the end
+  // with more of the route still unvisited. An unallocated base only gets carried days.
+  const itinerary = ordered;
 
   const used = new Set<string>();
   const takenMeals = new Set<string>();
@@ -85,7 +93,7 @@ export function generateTrip(
   let carry = 0;
 
   for (const base of itinerary) {
-    const allocated = (allocation.get(base.slug) ?? 1) + carry;
+    const allocated = (allocation.get(base) ?? 0) + carry;
     carry = 0;
     for (const p of base.provinces) if (!provinceOrder.includes(p)) provinceOrder.push(p);
 
@@ -122,7 +130,11 @@ export function generateTrip(
       // traveller asked to start from; rejecting it for thinness handed the whole itinerary to a
       // neighbour, which is the one outcome nobody would forgive.
       const floor = Math.max(MIN_DAY_VISIT_MIN, PACE[input.pace].activeMinutes * 0.3);
-      const threadbare = dayNumber > 1 && laid.stops.length <= 1 && laid.visitMinutes < floor;
+      // A transfer day is spent getting somewhere, and that IS its content: three hours' drive
+      // and one stop is a full day, not padding. Counting only the visit cut Hokkaido's move to
+      // Noboribetsu — and with it every remaining night of that base.
+      const spent = laid.visitMinutes + (transfer ? laid.travelMinutes : 0);
+      const threadbare = dayNumber > 1 && laid.stops.length <= 1 && spent < floor;
       if (!laid.stops.length || threadbare) {
         carry = allocated - nth;
         break;

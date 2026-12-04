@@ -64,13 +64,17 @@ export interface DayPlan {
  * a day by itself no matter how the arithmetic divides, so it is counted separately — measuring
  * only `weight / budget` under-counts Đà Nẵng (one full-day cable car plus two half-days is three
  * days of content, not two).
+ *
+ * Keyed by the Base itself, never by `base.slug`. The slug only NAMES a base after its province,
+ * and one province can hold several: Hokkaido's twelve places form five bases, all `hokkaido`, and
+ * a slug-keyed map gave every one of them whatever the last write said.
  */
 export function allocateDays(
   bases: Base[],
   days: number,
   _originSlug: string,
   pace: TripPace,
-): Map<string, number> {
+): Map<Base, number> {
   const budget = PACE[pace].activeMinutes;
 
   const capOf = (base: Base) => {
@@ -83,12 +87,12 @@ export function allocateDays(
     return Math.max(1, fullDays + Math.ceil(rest / budget));
   };
 
-  const alloc = new Map<string, number>();
+  const alloc = new Map<Base, number>();
   let remaining = days;
   for (const base of bases) {
     if (remaining <= 0) break;
     const take = Math.min(capOf(base), remaining);
-    alloc.set(base.slug, take);
+    alloc.set(base, take);
     remaining -= take;
   }
   return alloc;
@@ -226,15 +230,29 @@ function legLimitFor(
   to: { visitMinutes: number },
   isFirstStop: boolean,
   pace: PaceProfile,
+  transfer = false,
 ): number {
+  // A transfer day's first leg is the move to the new base, not a day trip out of the old one, so
+  // the day-trip ceiling is the wrong bound. Holding it to `maxOutboundMinutes` emptied every
+  // transfer day whose bases sat more than ~110 km apart — Hokkaido's twelve places yielded a
+  // one-day trip at any length asked. What bounds the move is the day's own driving budget, which
+  // `layOutDay` enforces for every stop.
+  if (isFirstStop && transfer) return pace.activeMinutes;
   if (isFirstStop) return pace.maxOutboundMinutes;
   // Whichever is stricter: the pace's own ceiling, or the worth of the place being driven to.
   return Math.min(pace.maxLegMinutes, to.visitMinutes * MAX_TRAVEL_TO_VISIT_RATIO);
 }
 
-/** Equirectangular approximation — fine at these distances and far cheaper than haversine. */
-function approxKm(a: { lng: number; lat: number }, b: { lng: number; lat: number }): number {
-  const dLng = (a.lng - b.lng) * 108;
+/**
+ * Equirectangular approximation — fine at these distances and far cheaper than haversine.
+ *
+ * A degree of longitude shrinks with latitude, so it is scaled by the cosine of the pair's mean
+ * latitude. It used to be a fixed 108 km, which is a degree at ~13°N — right for Vietnam, and 22%
+ * long in Seoul, 33% long in Hokkaido: east–west legs there failed the reach checks the real
+ * (haversine) travel time would have passed.
+ */
+export function approxKm(a: { lng: number; lat: number }, b: { lng: number; lat: number }): number {
+  const dLng = (a.lng - b.lng) * 111 * Math.cos((((a.lat + b.lat) / 2) * Math.PI) / 180);
   const dLat = (a.lat - b.lat) * 111;
   return Math.sqrt(dLng * dLng + dLat * dLat);
 }
@@ -309,9 +327,17 @@ export function layOutDay(
       cursor += MEAL_DURATION_MIN;
     }
     // Re-check reach against the ORDER THE DAY IS ACTUALLY DRIVEN, not the order it was picked in.
-    if (legMinutes(previous, c.place) > legLimitFor({ visitMinutes: c.visit.minutes }, stops.length === 0, pace)) continue;
+    if (legMinutes(previous, c.place) > legLimitFor({ visitMinutes: c.visit.minutes }, stops.length === 0, pace, startFrom !== null)) continue;
     const leg = provider.minutesBetween({ ...previous }, { lng: c.place.lng, lat: c.place.lat, type: c.place.type });
-    const arriveBy = cursor + leg;
+    // Set off before the lunch window and arrive inside it — a transfer morning, or a long day
+    // trip out — and the traveller eats on arrival, before the visit. Checked only at departure,
+    // a four-hour drive leaving at 08:00 "skipped" lunch and ran the afternoon visit through it.
+    // Tentative until the stop is accepted: a stop rejected below must not have eaten.
+    const lunchOnArrival =
+      lunchAtMinutes === null && cursor + leg >= LUNCH_EARLIEST_MIN && cursor + leg <= LUNCH_LATEST_MIN
+        ? cursor + leg
+        : null;
+    const arriveBy = cursor + leg + (lunchOnArrival === null ? 0 : MEAL_DURATION_MIN);
     // Fit the stay to the gate rather than demanding the nominal duration: "1 ngày" is a tourist
     // day, not eight unbroken hours, and insisting on the literal figure made three national parks
     // unschedulable in every trip the atlas can generate.
@@ -338,6 +364,10 @@ export function layOutDay(
       { lng: base.lng, lat: base.lat },
     );
     if (stops.length > 0 && end + home > LATEST_HOME_MIN) continue;
+    // A day is for being somewhere, not for getting there: everything driven, including the way
+    // back to the bed, stays inside the pace's active minutes. Binding for transfer days, whose
+    // first leg is the move itself and is otherwise only bounded by this.
+    if (travelMinutes + leg + home > pace.activeMinutes) continue;
 
     stops.push({
       destinationId: c.place.id,
@@ -350,6 +380,7 @@ export function layOutDay(
       hoursKnown: c.hours.kind !== "unknown",
     });
     if (c.hours.kind === "unknown") hoursUnknown = true;
+    if (lunchOnArrival !== null) lunchAtMinutes = lunchOnArrival;
     travelMinutes += stops.length === 1 && !startFrom ? 0 : leg;
     visitMinutes += fit.minutes;
     cursor = end + BUFFER_PER_STOP_MIN;
@@ -390,9 +421,7 @@ function nearestTo(from: { lng: number; lat: number }, candidates: Candidate[]):
   let bestId = candidates[0].place.id;
   let bestKm = Infinity;
   for (const c of candidates) {
-    const dLng = (from.lng - c.place.lng) * 108;
-    const dLat = (from.lat - c.place.lat) * 111;
-    const km = Math.sqrt(dLng * dLng + dLat * dLat);
+    const km = approxKm(from, c.place);
     if (km < bestKm || (km === bestKm && c.place.id < bestId)) {
       bestKm = km;
       bestId = c.place.id;
