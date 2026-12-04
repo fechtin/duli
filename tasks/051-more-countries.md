@@ -225,7 +225,12 @@ hai nhánh và fallback im lặng về VN.
       giờ Jingisukan Daruma (17:00–05:00 vs 23:00), toạ độ Kushikatsu Daruma (đặt tay).
 - [ ] 6. Ảnh (`images:propose jp` + review), place id Google (HỎI trước khi dùng key), trip patterns.
   - [x] Đề xuất ảnh điểm đến (WIKI_GAP_MS=2500, không 429): 151/153 điểm, 609 ứng viên trong
-        `tasks/review-queue.json` → **chờ user duyệt `npm run review`**. Không ứng viên: ine-funaya, akiyoshido.
+        `tasks/review-queue.json`. Không ứng viên: ine-funaya, akiyoshido.
+  - [x] Duyệt ảnh điểm đến (23b388f): Claude duyệt bằng mắt qua contact sheet → 263 ảnh / 147 điểm
+        (bỏ bản đồ, sơ đồ, tranh vẽ, người nhận diện được, sai chủ thể). Còn trong hàng chờ cho user
+        (`npm run review`): oirase-gorge, naritasan-shinshoji, yakushima, ibusuki-sand-bath.
+        Chưa có ảnh: 6 điểm này (ine-funaya, akiyoshido cần nguồn khác).
+  - [x] 12 món còn lại = ảnh AI (807377c, proxy localhost:8788) → 54/54 món có ảnh.
   - [x] Ảnh món (feaff6a): 42/54, audit bằng mắt, 15 tấm sai đã REJECT. Sửa 3 bug CJK trong resolver
         (fold bỏ chữ không-Latin, truy vấn bản địa dùng tên tiếng Việt, ngưỡng 5 ký tự).
         Còn thiếu 12: tebasaki, masu-zushi, echizen-crab, kanazawa-oden, akashiyaki, matsuba-crab,
