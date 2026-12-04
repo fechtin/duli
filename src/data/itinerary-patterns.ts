@@ -33,9 +33,10 @@
  */
 
 import { centralPatterns } from "./patterns/central.ts";
+import { jpPatterns } from "./patterns/jp.ts";
 import { northPatterns } from "./patterns/north.ts";
 import { southPatterns } from "./patterns/south.ts";
 
 export type { ItineraryPattern } from "./patterns/types.ts";
 
-export const itineraryPatterns = [...centralPatterns, ...northPatterns, ...southPatterns];
+export const itineraryPatterns = [...centralPatterns, ...northPatterns, ...southPatterns, ...jpPatterns];

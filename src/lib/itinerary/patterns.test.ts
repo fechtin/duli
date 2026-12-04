@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { ATLAS_CONTENT } from "@/data/atlases";
 import { destinations } from "@/data/destinations";
 import { itineraryPatterns } from "@/data/itinerary-patterns";
 import { patternBonus } from "./candidates.ts";
@@ -14,7 +15,9 @@ import type { PatternRow, PlaceRow, TripData } from "./types.ts";
 // structured signal, not copying itineraries. Every claim carrying a source URL is what keeps this
 // file on the right side of that line.
 
-const byId = new Map(destinations.map((d) => [d.id, d]));
+// Every atlas: patterns are one shared list (ids are unique across atlases — countries.test.ts), so
+// a Japanese group must resolve against Japan's places, not be reported missing from Vietnam's.
+const byId = new Map(Object.values(ATLAS_CONTENT).flatMap((a) => a.destinations).map((d) => [d.id, d]));
 
 describe("mined pattern data", () => {
   it("references only destinations the atlas actually has", () => {
