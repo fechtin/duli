@@ -150,6 +150,70 @@ export const destinations: Record<string, DestinationTranslation> = {
     ticket: "",
     openingHours: "Each shop sets its own hours and closing days; most open only in the daytime",
   },
+  sannenzaka: {
+    name: "Sannenzaka & Ninenzaka",
+    summary: "Two stone-paved slopes below Kiyomizu-dera, lined with wooden houses selling pottery, sweets and tea.",
+    story:
+      "This is the way most people walk up to Kiyomizu-dera: coming from the Yasaka side you go down Ninenzaka first, then climb the stone steps of Sannenzaka to join the Kiyomizu slope. On both sides stand two-storey wooden houses with tiled roofs and timber lattice fronts, selling Kiyomizu pottery, yatsuhashi sweets, tea and paper fans. The name Sannenzaka has at least three explanations, and the one people love to tell is the rumour that anyone who falls on this slope will die within three years — which is why the slope was once full of shops selling gourds, believed to hold the soul in place for anyone who tripped. The whole district is protected as a group of historic buildings, so however crowded it gets it still looks like a real Kyoto street. I like it early, before the shops open, when all you hear is the clack of geta from a few people in kimono out for photos.",
+    facts: [
+      "The 1762 book \"Kyo Machikagami\" records that the slope was opened in 808, hence Sannenzaka (\"slope of the third year\").",
+      "Its other name, Sanneizaka, means \"slope of safe childbirth\", after the pagoda for safe delivery at Taisan-ji temple above it.",
+      "The rumour that a fall here means death within three years was already written down in a guidebook of 1679.",
+      "In 1976 the Sanneizaka area was among the first districts selected as an Important Preservation District for Groups of Traditional Buildings.",
+    ],
+    travelTips: [
+      "Arrive before 8 a.m. for photos of an empty slope; from 10 a.m. the stream of people heading to the temple barely breaks.",
+      "The Sannenzaka steps are steep and slippery in rain — especially in geta, so go slowly and hold the rail.",
+      "Make a loop: go up to Kiyomizu-dera by the Kiyomizu slope, come down by Sannenzaka and Ninenzaka, then on towards Yasaka.",
+    ],
+    bestTime: "March–April and November",
+    visitDuration: "1 hour",
+    ticket: "",
+    openingHours: "Open all day; most shops open in the daytime",
+  },
+  "yasaka-shrine": {
+    name: "Yasaka Shrine",
+    summary: "The shrine at the end of Shijo street that Kyoto people fondly call \"Gion-san\", home of the Gion Matsuri.",
+    story:
+      "The vermilion West Tower Gate at the end of Shijo is the one every visitor to Gion sees, but the shrine's main gate is actually the South Gate, facing the main hall. The shrine is dedicated to the god Susanoo, his consort and their children, and since the Heian period it has been believed to drive away epidemics — the name of the Gion district itself comes from the shrine's old name. The Gion Matsuri, which runs through the whole of July, began as a ritual to end a plague in 869. The shrine never closes: every night the dance pavilion is hung with lanterns, each carrying the name of a shop or patron. On New Year's Eve, Kyoto people queue for the sacred Okera fire, light a length of rope from it and swing it in circles to keep it alive on the way home. Walk east through the grounds and you reach Maruyama Park and its famous weeping cherry.",
+    facts: [
+      "According to the shrine, its origins go back to before the capital moved to Heian-kyo in 794.",
+      "The main hall is a National Treasure; 29 other buildings in and around the shrine are Important Cultural Properties.",
+      "The Gion Matsuri grew out of an 869 ritual to end an epidemic and is one of Japan's three great festivals.",
+      "Until the Meiji era the shrine was called Gion-sha — and the Gion district takes its name from it.",
+      "The West Tower Gate gets the most visitors, but the shrine's main gate is the South Tower Gate.",
+    ],
+    travelTips: [
+      "The shrine is open 24 hours: come after dark, when the dance pavilion's lanterns are lit and Gion is lighting up.",
+      "Gion-Shijo station (Keihan line) is about a 5-minute walk; Kyoto-Kawaramachi (Hankyu) about 8 minutes.",
+      "The night of 31 December is packed for Okera Mairi; if you go, arrive early and expect a crush.",
+    ],
+    bestTime: "April and July",
+    visitDuration: "1 hour",
+    ticket: "",
+    openingHours: "Open all day; shrine office (charms, seals) 09:00–17:00",
+  },
+  pontocho: {
+    name: "Pontocho",
+    summary: "A narrow stone-paved alley along the west bank of the Kamo River, packed with restaurants, bars and geiko teahouses.",
+    story:
+      "Pontocho is an alley about half a kilometre long, squeezed between the Kamo River and the Takase canal, from Sanjo street down to Shijo. It is so narrow that two people passing must turn their shoulders, and both sides are lined with wooden houses hung with lanterns printed with plovers — the emblem of this teahouse quarter. Pontocho is one of Kyoto's five hanamachi: geiko and maiko still work here, and in May they perform the Kamogawa Odori. The name sounds nothing like Japanese; the most popular theory traces it to Portuguese, but no one has proved it. In summer the riverside restaurants build wooden platforms out over the riverbank for dinner in the breeze. By day the alley is half asleep; it only really comes alive once the lanterns are lit.",
+    facts: [
+      "The alley runs about 500 m between Sanjo and Shijo streets.",
+      "Pontocho is one of Kyoto's five hanamachi (geiko districts); its emblem is the plover.",
+      "The Kamogawa Noryo-yuka riverside dining platforms on the west bank of the Kamo run from 1 May to 15 October, with about 90 restaurants taking part.",
+      "The origin of the name Pontocho is uncertain; the most popular theory is that it comes from Portuguese.",
+    ],
+    travelTips: [
+      "Go around 6–7 p.m., as the lanterns come on and the restaurants start taking guests.",
+      "Many places are expensive and need booking; the summer riverside platforms are often full at weekends.",
+      "The alley is narrow and a place of work: do not block it for photos, and do not photograph geiko or maiko without asking.",
+    ],
+    bestTime: "May–September",
+    visitDuration: "1 hour",
+    ticket: "",
+    openingHours: "Open all day; each restaurant sets its own hours, most open from early evening",
+  },
 };
 
 export const provinces: Record<string, ProvinceTranslation> = {

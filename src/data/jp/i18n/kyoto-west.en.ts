@@ -148,6 +148,27 @@ export const destinations: Record<string, DestinationTranslation> = {
     ticket: "",
     openingHours: "The village never closes; bay cruise 09:00–16:00, year-round",
   },
+  togetsukyo: {
+    name: "Togetsukyo Bridge",
+    summary: "A long bridge across the Katsura river in Arashiyama, with forested mountains behind — the area's most familiar view.",
+    story:
+      "A few steps out of Arashiyama station you see the bridge stretched across the wide river, with Mount Arashiyama behind it, dotted with cherry blossom in spring, red and gold in autumn. The name means \"moon-crossing bridge\": legend says the retired emperor Kameyama watched the moon drift across the sky above it and thought it looked as if it were crossing the river. The first bridge here was built in the 9th century; the one you walk on today was finished in 1934, with concrete piers and beams but wooden railings to keep the old look. In the middle of the bridge all you see is people; the best view is from the riverbank, especially the south bank, or from a rowing boat hired upstream. If you have a thirteen-year-old with you, there is an old custom: on the way back from praying at Horin-ji temple, do not look back on the bridge, or the wisdom you just received will fall away.",
+    facts: [
+      "By tradition the first bridge was built by the monk Dosho around 834–848.",
+      "The present bridge was completed in June 1934; it is about 155 m long.",
+      "The name \"moon-crossing bridge\" comes from the words of the retired emperor Kameyama as he watched the moon pass over it.",
+      "The bridge links the Sagano area on the north bank with the foot of Mount Arashiyama on the south bank.",
+    ],
+    travelTips: [
+      "Arashiyama station (Randen line) is a 2-minute walk; Hankyu's Arashiyama station about 8 minutes.",
+      "Go early in the morning or at dusk: in the daytime in autumn the pavements at both ends of the bridge are jammed.",
+      "Combine it with the bamboo grove and Tenryu-ji: all three are within about a 10-minute walk.",
+    ],
+    bestTime: "April and November",
+    visitDuration: "1 hour",
+    ticket: "",
+    openingHours: "Open all day",
+  },
 };
 
 export const provinces: Record<string, ProvinceTranslation> = {};

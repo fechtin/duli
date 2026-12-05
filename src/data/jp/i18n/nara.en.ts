@@ -108,6 +108,49 @@ export const destinations: Record<string, DestinationTranslation> = {
     ticket: "Mountain free; Zao-do hall 800 JPY (1,600 JPY during the hidden-statue openings)",
     openingHours: "Open all day; Zao-do hall 08:30–16:00",
   },
+  "kofuku-ji": {
+    name: "Kofuku-ji",
+    summary: "The Fujiwara clan temple right by Nara station, home to the most famous Ashura statue in Japan.",
+    story:
+      "Kofuku-ji was the family temple of the Fujiwara clan; it followed the court to Nara in 710 and at times even governed the whole Yamato province. The grounds have no wall or ticket gate, so you can walk straight through on the way from Kintetsu station to Nara Park. What is most worth paying for is the National Treasure Museum: it holds the dry-lacquer Ashura statue of 734, with three faces and six arms and the face of a frowning teenage boy — people in Japan queue for hours whenever it travels to an exhibition. The red Central Golden Hall was rebuilt in 2018, three hundred years after a fire in 1717 destroyed the old one. As for the five-storey pagoda, about 50 m tall and the symbol of Nara, it is undergoing its first major restoration in about 120 years and is hidden inside a protective shed until around 2033 — if you are coming to photograph the pagoda, know that before you go.",
+    facts: [
+      "The temple was founded in 669 in Yamashina and moved to Nara in 710; it was the clan temple of the Fujiwara.",
+      "The five-storey pagoda was rebuilt in 1426 and is about 50 m tall; the current restoration is due to finish in fiscal year 2033.",
+      "The Ashura statue (734) is a National Treasure, displayed in the temple's National Treasure Museum.",
+      "The Central Golden Hall was rebuilt and dedicated in 2018.",
+      "The temple is part of the \"Historic Monuments of Ancient Nara\" World Heritage Site (1998).",
+    ],
+    travelTips: [
+      "It is about a 5-minute walk from Kintetsu Nara station; the grounds lie right on the way into Nara Park.",
+      "If you buy only one ticket, make it the National Treasure Museum; to see both Golden Halls as well, the combined ticket is cheaper.",
+      "There are no toilets in the temple buildings; use the public toilets near the site of the South Gate before going in.",
+    ],
+    bestTime: "Year-round",
+    visitDuration: "1.5 hours",
+    ticket: "Grounds free; National Treasure Museum 900 JPY (800 JPY junior and senior high; 500 JPY elementary); Central and Eastern Golden Halls 500 JPY each; combined ticket for all three 1,600 JPY",
+    openingHours: "Grounds open all day; National Treasure Museum and Golden Halls 09:00–17:00 (last entry 16:45)",
+  },
+  naramachi: {
+    name: "Naramachi",
+    summary: "The old merchant quarter south of Sarusawa Pond, rows of lattice-fronted wooden houses built on the grounds of an ancient temple.",
+    story:
+      "Naramachi stands on land that was once the vast precinct of Gango-ji temple. As the temple declined from the Middle Ages, people built houses right on its old grounds, and by the Edo period it had become a quarter of craftsmen, ink makers and sake brewers. What remains is a web of small lanes with narrow-fronted machiya townhouses, heavy wooden lattices and interiors that run deep into the block. Under many eaves hangs a string of red cloth monkeys called migawari-zaru, charms that \"take misfortune in your place\" from the Koshin faith, tied to the little Koshin-do hall in the quarter. Stop at Koshi-no-ie, a machiya recreated in late-Edo style, to see what the inside of such a house looks like — entry is free. It is only ten minutes' walk from Nara Park, yet there are no deer, and most tour groups never come.",
+    facts: [
+      "The quarter grew up on the former precinct of Gango-ji, one of the oldest temples in Japan.",
+      "Gango-ji (Gokuraku-bo) is part of the \"Historic Monuments of Ancient Nara\" World Heritage Site.",
+      "The strings of red monkeys under the eaves are migawari-zaru charms, believed to take misfortune in place of the household.",
+      "Koshi-no-ie recreates a Naramachi townhouse of the late Edo to Meiji periods, inside and out.",
+    ],
+    travelTips: [
+      "From Kintetsu Nara station it is about a 15–20 minute walk south, past Sarusawa Pond.",
+      "Koshi-no-ie is open 09:00–17:00, free, closed Mondays (the following day if Monday is a holiday), the day after a holiday, and over New Year.",
+      "This is a residential area: walk quietly and do not photograph into people's homes through their doorways.",
+    ],
+    bestTime: "Year-round",
+    visitDuration: "1.5–2 hours",
+    ticket: "",
+    openingHours: "Open all day; shops set their own hours; Koshi-no-ie 09:00–17:00, closed Mondays",
+  },
 };
 
 export const provinces: Record<string, ProvinceTranslation> = {

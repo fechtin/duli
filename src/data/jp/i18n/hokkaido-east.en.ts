@@ -132,6 +132,48 @@ export const destinations: Record<string, DestinationTranslation> = {
     ticket: "Free; car parking 500 JPY (shared with the Mount Io car park for the day), free in winter",
     openingHours: "Open all day; Kamuy Terrace 08:30–17:00",
   },
+  "shikisai-no-oka": {
+    name: "Shikisai-no-Oka",
+    summary: "A 7-hectare flower hill on Biei's Panorama Road, planted in bands of colour from late spring to early autumn.",
+    story:
+      "If Farm Tomita is the place for lavender, Shikisai-no-Oka is the place for colour. On a gently rolling hillside near Bibaushi station, around thirty kinds of flowers — lavender, lupins, sunflowers, cosmos — are planted in parallel bands, so that from the top of the hill they look like a striped carpet. On a clear day the Tokachi range rises behind. The hill is bigger than most people want to walk, so there is a tractor-drawn wagon that does a loop, four-seat carts you can hire for 15 minutes, and buggies too. I like to stay until late afternoon, when the slanting light makes the bands of colour stand out most. In winter the hill turns white and switches to snow rafts towed by snowmobile, while the alpaca farm stays open all year.",
+    facts: [
+      "The flower hill covers about 7 hectares and is planted with around 30 kinds of flowers each year.",
+      "From July to September the hill charges an entry fee of 800 JPY for high-schoolers and above.",
+      "In winter, roughly early December to late March, there is snow rafting and snowmobiling.",
+      "The alpaca farm in the grounds is open all year, with its own entry fee.",
+    ],
+    travelTips: [
+      "Take the Furano line to Bibaushi station (unstaffed) and walk about 25 minutes, or drive from Biei.",
+      "From June to September parking costs 500 JPY per visit, taxis included.",
+      "The restaurant in the grounds is closed on Wednesdays and takes last orders at 15:00.",
+    ],
+    bestTime: "July–September",
+    visitDuration: "1.5 hours",
+    ticket: "July–September: 800 JPY (elementary and junior high 500 JPY; preschoolers free); tractor wagon, carts, buggies and alpaca farm charged separately; parking 500 JPY June–September",
+    openingHours: "January: 08:40–16:30; February–April: 09:10–17:00; May and October: 08:40–17:00; June–September: 08:40–17:30; November–December: 09:10–16:30; closed 31 December and 1 January",
+  },
+  "shirahige-falls": {
+    name: "Shirahige Falls",
+    summary: "A spring-fed waterfall seeping out of a rock face into the milky-blue Biei River, right in the middle of Shirogane hot spring village.",
+    story:
+      "No river flows over the top of Shirahige Falls. Groundwater soaks through the volcanic rock of the Tokachi range and seeps out from between the rock layers, becoming white threads of water that hang down like a white beard — which is exactly what 'Shirahige' means. Below, the Biei River has the same cloudy blue as the Blue Pond downstream, and the white strands against the blue water make the scene look unreal. You watch from the bridge across the gorge, right among the Shirogane hot spring hotels, so you can walk out after a soak. I find it more beautiful in winter: snow on both cliffs, steam rising off the river, and the falls lit up in the evening.",
+    facts: [
+      "The falls drop about 30 m, at an altitude of about 600 m.",
+      "It is a rare type of groundwater fall in Japan: the water seeps from cracks in the rock rather than flowing from a river above.",
+      "The falls pour into the Biei River, which flows on towards the Shirogane Blue Pond.",
+      "The falls have been lit up as a permanent display since 1 November 2018.",
+    ],
+    travelTips: [
+      "Dōhoku buses run from JR Biei station to Shirogane Onsen; the timetable changed on 1 October 2026, so check before you go.",
+      "In winter the bridge deck freezes and gets slippery; wear shoes with grip.",
+      "Volcanic monitoring of Mount Tokachi has been stepped up; check Biei town's notices before you go.",
+    ],
+    bestTime: "December–March (snow and lights)",
+    visitDuration: "1 hour",
+    ticket: "",
+    openingHours: "Open to view all day; lit until 21:00 — from about late October to late April on the same schedule as the Blue Pond (from 16:30–18:30 depending on the month), the rest of the year 18:00–21:00",
+  },
 };
 
 export const provinces: Record<string, ProvinceTranslation> = {};

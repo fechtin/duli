@@ -107,6 +107,69 @@ export const destinations: Record<string, DestinationTranslation> = {
     ticket: "",
     openingHours: "06:00–17:00 (opens at 06:30 October–March)",
   },
+  "shinsaibashi-suji": {
+    name: "Shinsaibashi-suji Shopping Street",
+    summary: "A covered arcade about 580 m long running from Shinsaibashi station down to Dotonbori, with some 180 shops from drugstores to department stores.",
+    story:
+      "Shinsaibashi is named after a bridge over the Nagahori canal that the merchant Okada Shinsai had built in the early 17th century; the canal has been filled in, but the name stayed. In the Edo period this was where Osaka people came to buy books and kimono cloth; the Meiji era added watchmakers and imported goods, and the big drapers slowly turned into department stores. Today it is a glass-roofed tunnel running straight from Nagahori-dori down to the Dotonbori canal, lined with drugstores, fashion shops, bakeries and the Daimaru Shinsaibashi building with its old facade kept intact. Walking the whole length without stopping takes about ten minutes, but nobody here walks it without stopping. I like to come on a weekday evening, when the roof makes the voices echo and the lights of Dotonbori are waiting at the far end.",
+    facts: [
+      "The street is about 580 m long with roughly 180 shops, according to the Osaka Convention & Tourism Bureau.",
+      "About 60,000 people pass through on a weekday, and about 120,000 on weekends and holidays.",
+      "The Nagahori canal was filled in long ago, so standing in Shinsaibashi today you won't see a bridge at all.",
+      "Daimaru Shinsaibashi was rebuilt in 2019 but kept the facade designed by the architect William Merrell Vories.",
+    ],
+    travelTips: [
+      "Come up from Shinsaibashi station (Midosuji line) at the north end, then just keep walking south to Ebisu Bridge and Dotonbori.",
+      "Many drugstores and big shops sell tax-free to foreign visitors — bring your passport.",
+      "The whole street is roofed, which makes it the best walk in Osaka on a rainy day.",
+    ],
+    bestTime: "All year",
+    visitDuration: "1.5–2 hours",
+    ticket: "",
+    openingHours: "The street is open all day; shop hours vary, typically around 10:00–21:00",
+  },
+  "kuromon-market": {
+    name: "Kuromon Market",
+    summary: "A covered market about 580 m long in Nipponbashi with some 150 shops, where people come to eat seafood right at the stall.",
+    story:
+      "Osaka people call Kuromon the city's kitchen. The market began in the late Edo period, when fishmongers gathered in front of the gate of Enmyo-ji temple, and that black-painted gate — kuromon — gave the market its name, even though the temple and its gate burned down in the fire of 1912. Bombed in World War II, the market was rebuilt and now runs about 580 m south from Sennichimae. Its customers used to be chefs from the restaurants of the Minami district buying stock; today most are tourists, and many stalls have put out seats so you can eat on the spot: grilled oysters, crab, sea urchin, sliced tuna, strawberries on skewers. It isn't cheap, but just walking the length past the fish on ice and the Osaka-style patter of the vendors is worth the trip.",
+    facts: [
+      "The market took shape in the Bunsei era (1818–1831) in front of the gate of Enmyo-ji temple.",
+      "The name Kuromon, “black gate”, comes from the temple gate, though the temple burned in 1912 and moved elsewhere.",
+      "There are about 150 wholesale and retail shops along a stretch of roughly 580 m.",
+      "Osaka people call it “Naniwa's kitchen” — Naniwa is the old name for Osaka.",
+    ],
+    travelTips: [
+      "From Nipponbashi station (Sennichimae and Sakaisuji lines), exit 10 brings you to the end of the market.",
+      "Come before noon: many stalls pack up in the afternoon and the best seafood sells out early.",
+      "Ask the price first for anything sold by weight or by the piece; eat in the stall's seating, not while walking.",
+    ],
+    bestTime: "All year",
+    visitDuration: "1.5 hours",
+    ticket: "",
+    openingHours: "Varies by stall; most open roughly 09:00–18:00, and each stall has its own closing days",
+  },
+  "hozenji-yokocho": {
+    name: "Hozenji Yokocho & Mizukake Fudo",
+    summary: "Two stone-paved alleys behind Dotonbori, where people splash water over a statue of Fudo Myoo covered in green moss.",
+    story:
+      "Only a few dozen steps from the neon of Dotonbori, Hozenji Yokocho is a pair of parallel stone-paved alleys, each about 80 m long and around 3 m wide. They grew out of small shops serving visitors to Hozen-ji, a Pure Land temple that moved here in 1637. The bombing of 1945 burned the temple down, but its stone statue of Fudo Myoo survived; people splash water on it each time they pray, moss has slowly covered it, and it is now known as Mizukake Fudo — the water-splashed Fudo. Around it are okonomiyaki and kushikatsu places, tiny bars and long-established restaurants with noren curtains and paper lanterns. In the early 2000s two fires burned part of the alley, and both times the owners rebuilt it to the same narrow width as before. I like to drop by at dusk, when the lanterns have just come on and water is still dripping from the moss.",
+    facts: [
+      "Hozen-ji temple moved to its current site in 1637.",
+      "The Mizukake Fudo statue survived the March 1945 air raid that destroyed the rest of the temple.",
+      "The name signs at the two gates were written by the comic actor Fujiyama Kanbi and the rakugo performer Katsura Harudanji III.",
+      "The alley is the setting of Oda Sakunosuke's 1940 novel “Meoto Zenzai”.",
+    ],
+    travelTips: [
+      "Scoop a little water, splash it gently on the statue and put your hands together to pray — that is how Osaka people do it.",
+      "About a 5-minute walk from Namba station; from Dotonbori, turn south through a small passage and you're there.",
+      "The restaurants are small with few seats and mostly open from early evening; when taking photos, don't block the alley or point the camera into the shops.",
+    ],
+    bestTime: "All year",
+    visitDuration: "1 hour",
+    ticket: "",
+    openingHours: "The alley and the Mizukake Fudo statue are open all day; restaurant hours vary, most from early evening",
+  },
 };
 
 export const provinces: Record<string, ProvinceTranslation> = {

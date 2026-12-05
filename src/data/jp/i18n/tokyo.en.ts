@@ -174,6 +174,27 @@ export const destinations: Record<string, DestinationTranslation> = {
     openingHours:
       "Trails open all day; cable car from 08:00 with the last run varying by season (around 17:15 in winter, 18:00 in April–May), chairlift from 09:00",
   },
+  "yoyogi-park": {
+    name: "Yoyogi Park",
+    summary: "A large park next to Meiji Jingu where Tokyo spreads out picnic mats, goes jogging and watches weekend performers.",
+    story:
+      "Yoyogi was once an army drill ground, then after the war a US military housing estate called Washington Heights, then the athletes' village for the 1964 Olympics, and only became a park in 1967. Today it is one of the biggest lawns in central Tokyo: at weekends people spread out mats for lunch, rehearse dances, play drums and walk their dogs. Near the Harajuku gate on Sunday mornings there is often a group of rockabilly dancers with slicked-back hair and leather jackets, dancing to a cassette player. Spring brings cherry blossoms, and in late November the ginkgo avenue turns bright yellow. Across the road is the event plaza, which often hosts food festivals from different countries at weekends. I like pairing Yoyogi with Meiji Jingu next door: on one side a quiet sacred forest, on the other the place where Tokyo lets its hair down.",
+    facts: [
+      "The site was an army drill ground, the US Washington Heights housing estate and the 1964 Olympic athletes' village.",
+      "The park holds a monument to the first powered flight in Japan, in 1910.",
+      "The park is open all day and free to enter; some facilities inside charge separately.",
+      "The event plaza across the road often hosts festivals at weekends.",
+    ],
+    travelTips: [
+      "Enter by the Harajuku gate, a few minutes' walk from JR Harajuku Station.",
+      "From late November to early December, walk the ginkgo avenue near the Harajuku gate.",
+      "Bring a mat and food if you want to picnic; take your rubbish home.",
+    ],
+    bestTime: "March–April and November",
+    visitDuration: "1.5–2 hours",
+    ticket: "",
+    openingHours: "Open all day; the service centre and facilities close over the New Year holidays",
+  },
 };
 
 export const provinces: Record<string, ProvinceTranslation> = {

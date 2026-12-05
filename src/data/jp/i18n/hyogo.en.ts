@@ -86,6 +86,49 @@ export const destinations: Record<string, DestinationTranslation> = {
     ticket: "800 JPY per bathhouse (children 400 JPY); Yumepa day pass 1,500 JPY (children 750 JPY) for unlimited entry",
     openingHours: "07:00–23:00 (last entry 30 minutes before; Mandara-yu and Yanagi-yu open from 15:00); each bathhouse closes one day a week",
   },
+  "meriken-park": {
+    name: "Meriken Park & Harborland",
+    summary: "Kobe's waterfront, with the red drum-shaped Port Tower, a stretch of wharf left in ruins from the 1995 earthquake, and Harborland across the bay.",
+    story:
+      "Meriken is how people in Meiji-era Kobe pronounced “American”, because the pier here once stood next to the US consulate. Today's park is reclaimed land finished in 1987, and the first thing you see is Kobe Port Tower: a red steel lattice 108 m tall, pinched at the waist like a tsuzumi drum, standing here since 1963. The tower reopened in 2024 after seismic strengthening, with a new open-air rooftop deck. In a corner of the park, a section of wharf that sank in the 1995 Hanshin earthquake has been left as it was, as a memorial — the lamp posts still tilt and the paving is still cracked. A ten-minute walk around the edge of the bay brings you to Harborland, a waterfront shopping area with a Ferris wheel and restaurants looking across at the tower. I like sitting on the quay just after dark, when the red tower and the white, sail-like Maritime Museum light up together.",
+    facts: [
+      "Kobe Port Tower is 108 m tall and opened in 1963.",
+      "The tower closed in September 2021 for seismic strengthening and reopened on 26 April 2024 with a new open-air rooftop deck.",
+      "The Port of Kobe Earthquake Memorial Park preserves a section of Meriken wharf that collapsed in the earthquake of 17 January 1995.",
+      "The “BE KOBE” letters in the park were put up for the 150th anniversary of the opening of the Port of Kobe.",
+      "Harborland opened in 1992 on the site of a former freight station.",
+    ],
+    travelTips: [
+      "Tower tickets are timed: buy them on the official site or at the counter, and once inside you can stay as long as you like.",
+      "From Motomachi station (JR, Hanshin) it is about a 10–15 minute walk south.",
+      "To get the tower and the Maritime Museum in one frame, stand on the Harborland side and shoot across just as the lights come on.",
+    ],
+    bestTime: "All year",
+    visitDuration: "2 hours",
+    ticket: "Park free; Kobe Port Tower 1,000 JPY for the observation floors, 1,200 JPY with the rooftop deck (elementary and junior high 400/500 JPY; preschoolers free)",
+    openingHours: "Park open all day; Port Tower 09:00–23:00 (last entry 22:30), open all year except maintenance or private-hire days",
+  },
+  "koko-en": {
+    name: "Koko-en Garden",
+    summary: "Nine Edo-style gardens laid out on the site of Himeji Castle's west residence, looking up at the white keep right next door.",
+    story:
+      "Koko-en sits at the south-west foot of Himeji Castle, on the very site of the Nishi-oyashiki, the west residence built in 1618. Excavations turned up traces of the old buildings and paths, and the garden that opened in 1992 was laid out following an Edo-period map of the samurai quarter. The result is nine gardens divided by earthen walls and wooden gates, each with its own theme: the large garden of the lord's residence with its koi pond and waterfall, a tea garden, a bamboo garden, a pine garden, a garden of summer trees. In the tea garden is the Soju-an teahouse, where you can sit with a bowl of matcha looking out over the grounds. Period dramas are often filmed here because the gates and corridors look as if they had survived from the Edo era. My favourite corner is beside the pond in the large garden, where the roof of Himeji Castle peeks out above the trees.",
+    facts: [
+      "The garden opened in 1992 and covers about 3.5 hectares.",
+      "It is made up of nine Edo-style strolling gardens, separated by earthen walls along the boundaries of the old plots.",
+      "From 1 March 2026, adult admission is 400 JPY and the combined ticket with Himeji Castle is 2,600 JPY.",
+      "Kassui-ken, the restaurant inside the garden, serves Japanese lunches overlooking the pond.",
+    ],
+    travelTips: [
+      "Buy the combined ticket when you visit Himeji Castle: it is only 100 JPY more than the 2,500 JPY castle ticket.",
+      "See the castle first and the garden after; in the afternoon the garden is far quieter while the castle is still crowded.",
+      "In autumn-leaf season the garden usually holds evening illuminations; check the dates on the official site before you go.",
+    ],
+    bestTime: "April and November",
+    visitDuration: "1 hour",
+    ticket: "400 JPY (under 18 free; combined ticket with Himeji Castle 2,600 JPY)",
+    openingHours: "09:00–17:00 (last entry 16:30); hours may change during events; closed 29–30 Dec",
+  },
 };
 
 export const provinces: Record<string, ProvinceTranslation> = {

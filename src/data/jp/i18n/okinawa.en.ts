@@ -173,6 +173,27 @@ export const destinations: Record<string, DestinationTranslation> = {
     ticket: "",
     openingHours: "Open all day",
   },
+  "kouri-island": {
+    name: "Kouri Island",
+    summary: "A small round island in northern Okinawa, linked to the mainland by a bridge of almost 2 km over turquoise water.",
+    story:
+      "Kouri is a round island less than 8 km around, lying off the Motobu Peninsula and belonging to Nakijin village. Before 2005 you needed a boat to get here; now the 1,960 m Kouri Bridge links it to Yagaji Island, and the drive across, with water so clear on both sides that you can see the sand on the bottom, is the reason most visitors come. Okinawans tell that the people of the islands descend from a young man and woman who lived in a sea cave on this island, so Kouri is also called “Love Island”. At Tinu Beach on the north side, two heart-shaped rocks rise from the water, made famous by a TV commercial. Driving all the way round the island takes just fifteen minutes, so take it slowly: swim at the beach by the bridge, have lunch somewhere with a sea view, and drive back across the bridge at sunset.",
+    facts: [
+      "Kouri Bridge is 1,960 m long, opened in February 2005 and is free to cross.",
+      "The island covers about 3.2 km² and is about 7.9 km around.",
+      "The two heart-shaped rocks are at Tinu Beach on the north side of the island.",
+      "Tokei, Peace and Tinu beaches have no lifeguards or facilities.",
+    ],
+    travelTips: [
+      "Rent a car in Naha; via the Okinawa Expressway it takes about 1.5–2 hours.",
+      "Stop at the car park at the Yagaji end of the bridge and walk out onto the bridge for photos.",
+      "The water is bluest in strong sun around midday; the northern beaches have no lifeguards, so don't swim far out.",
+    ],
+    bestTime: "April–October",
+    visitDuration: "2–3 hours",
+    ticket: "",
+    openingHours: "Open all day",
+  },
 };
 
 export const provinces: Record<string, ProvinceTranslation> = {

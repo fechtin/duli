@@ -131,6 +131,115 @@ export const destinations: Record<string, DestinationTranslation> = {
       "Adults from 3,800 JPY (price varies by date), junior high and high school students 2,800 JPY, children 4–12 1,500 JPY, under 4 free",
     openingHours: "08:00–22:00, last entry 1 hour before closing; closes at 20:30 from 31 December to 2 January",
   },
+  "harajuku-takeshita": {
+    name: "Takeshita Street, Harajuku",
+    summary: "A narrow pedestrian street opposite Harajuku Station, packed with clothing shops, kawaii accessories and crepe stands.",
+    story:
+      "Leave JR Harajuku Station by the Takeshita exit, cross the road, and there is the Takeshita Street gate with a solid stream of people flowing down the slope. The street is only about 350 m long but squeezes in hundreds of small shops: streetwear, candy-coloured accessories, idol merchandise, giant cotton candy and crepe stands rolling cream and strawberries. This is where young Tokyo comes to try out new looks, so watching the passers-by is as much fun as shopping. Turn left a little past the end and you reach Omotesandō, the avenue opened in 1920 as the approach to Meiji Jingu — today its zelkova trees shade big fashion houses in buildings by famous architects, such as Andō Tadao's Omotesando Hills. I like doing Takeshita first and then stepping out onto Omotesandō to breathe, because the two streets feel like two worlds a few hundred steps apart.",
+    facts: [
+      "Takeshita Street is about 350 m long and starts right opposite the Takeshita exit of JR Harajuku Station.",
+      "From 11:00 to 18:00 bollards rise and the street is for pedestrians only.",
+      "Omotesandō avenue opened in 1920 as the approach to Meiji Jingu.",
+      "Andō Tadao's Omotesando Hills stands on the site of the old Dōjunkai apartments.",
+    ],
+    travelTips: [
+      "The street is very crowded; the shopping association asks you to keep left and walk in one direction.",
+      "Come before noon on a weekday for an easy stroll; Sunday afternoons are the busiest.",
+      "If someone tries to recruit or sell to you on the street, decline politely and keep walking; street touting is banned here.",
+    ],
+    bestTime: "Year-round",
+    visitDuration: "2 hours",
+    ticket: "",
+    openingHours: "Street open all day; pedestrian-only 11:00–18:00, shop hours vary by shop",
+  },
+  "tokyo-tower": {
+    name: "Tokyo Tower",
+    summary: "A 333 m orange-and-white steel tower built in 1958, with observation decks at 150 m and 250 m.",
+    story:
+      "Tokyo Tower was completed in 1958, while the city was still rebuilding after the war, and for half a century it was the capital's main broadcasting antenna. Its shape recalls the Eiffel Tower but it is taller, and the international orange and white paint follows aviation safety rules rather than taste. The Main Deck at 150 m has glass floor panels looking straight down to the foot of the tower; to reach the Top Deck at 250 m you need a separate tour ticket. Skytree is almost twice as tall, but here you are in the middle of the city, closer to the Roppongi towers and Tokyo Bay. I like looking at the tower from outside just as much: in the evening, with the lights on, the view from the gate of Zōjō-ji temple right below is one of the most familiar frames in Tokyo.",
+    facts: [
+      "The tower is 333 m tall and was completed in 1958.",
+      "Two observation decks: the Main Deck at 150 m and the Top Deck at 250 m.",
+      "The international orange and white colours follow aviation safety rules.",
+      "Main digital TV broadcasting moved to Tokyo Skytree in 2013.",
+    ],
+    travelTips: [
+      "Buy the Top Deck Tour online: it is 200 JPY cheaper than at the counter.",
+      "Pair it with Zōjō-ji temple at the foot of the tower; photograph the tower from the temple grounds at dusk.",
+      "Akabanebashi Station (Ōedo line) is about a 5-minute walk away.",
+    ],
+    bestTime: "Year-round",
+    visitDuration: "1.5 hours",
+    ticket:
+      "Main Deck: adults 1,500 JPY, high school students 1,200 JPY, elementary and junior high 900 JPY; Top Deck Tour adults 3,300 JPY online, 3,500 JPY at the counter",
+    openingHours: "Main Deck 09:00–23:00 (last entry 22:30); Top Deck Tour 09:00–22:45 (last entry 22:15)",
+  },
+  "tocho-observatory": {
+    name: "Tokyo Metropolitan Government Building Observation Decks",
+    summary: "Two free observation decks on the 45th floor of the city hall in Shinjuku, 202 m up.",
+    story:
+      "Tokyo's city hall in Shinjuku was designed by Tange Kenzō and completed in 1990, its twin towers looking like a Gothic cathedral in glass and stone. On the 45th floor of each tower is an observation deck 202 m up, and what draws people here is simple: entry is free. You pass a security check on the ground floor and ride a lift straight up in under a minute. From the top you look out over the Shinjuku skyscrapers and, further off, Skytree and Tokyo Tower; on a clear winter morning you can see Mount Fuji to the west. The South deck has a piano decorated with Kusama Yayoi's polka dots that anyone may sit down and play. In the evening the building's facade becomes a giant light projection, worth watching from the plaza below.",
+    facts: [
+      "The building was designed by Tange Kenzō and completed in 1990.",
+      "The North and South decks are both on the 45th floor, 202 m up, and free to enter.",
+      "The South deck has a \"memories piano\" decorated by Kusama Yayoi that visitors may play.",
+      "Each deck closes two days a month on its own schedule, so one is almost always open.",
+    ],
+    travelTips: [
+      "Go to the South deck in the evening; the North deck only admits visitors until 17:00.",
+      "Clear winter mornings give the best chance of seeing Mount Fuji.",
+      "Bags are checked at the entrance; Tochōmae Station (Ōedo line) is right under the building.",
+    ],
+    bestTime: "November–February",
+    visitDuration: "1 hour",
+    ticket: "",
+    openingHours:
+      "South deck entry 09:30–21:30, closed 1st and 3rd Tuesdays; North deck entry 09:30–17:00, closed 2nd and 4th Mondays (if a holiday, closed the next weekday); both closed 29–31 December, 2–3 January and on building inspection days",
+  },
+  ginza: {
+    name: "Ginza",
+    summary: "Tokyo's most upmarket shopping district, where Chūō-dōri closes to cars at weekends and becomes a pedestrian street.",
+    story:
+      "The name Ginza means \"silver mint\": in 1612 the shogunate moved its silver coin mint here, and the district has kept the name ever since. After a great fire in 1872 Ginza was rebuilt in Western-style brick and became the place where Tokyo came to see what was new. Its heart is still the Ginza 4-chome crossing with the Wakō clock tower, surrounded by long-established department stores, luxury boutiques and Ginza Six. A few minutes' walk east is the Kabuki-za theatre, where you can buy a ticket for a single act. I like it best on Saturday and Sunday afternoons: when the Wakō clock strikes noon, Chūō-dōri closes to traffic and the whole avenue becomes a promenade between the two rows of buildings.",
+    facts: [
+      "The name Ginza comes from the silver mint moved here in 1612.",
+      "The Wakō clock tower at the Ginza 4-chome crossing is the symbol of the district.",
+      "The pedestrian street runs about 1,100 m along Chūō-dōri, from Ginza-dōri-guchi to Ginza 8-chome.",
+      "The pedestrian street may be cancelled in bad weather or at the police's discretion.",
+    ],
+    travelTips: [
+      "Come on a Saturday, Sunday or holiday after 12:00 to stroll the pedestrian street.",
+      "Bring your passport for tax-free shopping at department stores and big shops.",
+      "Pair it with a morning at the Tsukiji Outer Market, about a 15-minute walk away.",
+    ],
+    bestTime: "Year-round",
+    visitDuration: "2–3 hours",
+    ticket: "",
+    openingHours:
+      "District open all day; Chūō-dōri pedestrian street on Saturdays, Sundays and holidays, 12:00–18:00 (April–September), 12:00–17:00 (October–March)",
+  },
+  "shibuya-sky": {
+    name: "SHIBUYA SKY",
+    summary: "An open-air rooftop on top of Shibuya Scramble Square, looking straight down on the Shibuya crossing.",
+    story:
+      "Shibuya Sky opened at the end of 2019 on top of Shibuya Scramble Square, the tallest building in Shibuya. You buy your ticket on the 14th floor, ride a darkened lift with light effects to the 45th, then take an escalator out onto an open-air roof about 229 m up. There is no window in front of you as at other observatories: just a low glass railing, the wind, and the whole city spread out on every side. The \"Sky Edge\" corner is where everyone queues for photos, and from the edge you look down on the Shibuya crossing, its criss-crossing crowds as small as ants. Sunset slots sell out first; I think they are worth booking a few weeks ahead, then staying until the city lights come on.",
+    facts: [
+      "Opened in November 2019 on Shibuya Scramble Square.",
+      "The Sky Stage rooftop is about 229 m up and completely open to the air.",
+      "Bags, hats and anything that could blow away are not allowed on the roof; they go in lockers.",
+      "The rooftop may close in rain, strong wind or bad weather.",
+    ],
+    travelTips: [
+      "Book online a few weeks ahead if you want a sunset slot.",
+      "Counter tickets cost more and are not sold if online tickets have sold out.",
+      "Bring a jacket: the roof is much windier and colder than the street.",
+    ],
+    bestTime: "Year-round",
+    visitDuration: "1.5 hours",
+    ticket:
+      "Adults online 2,700 JPY (entry before 15:00), 3,400 JPY (from 15:00); at the counter 3,000/3,700 JPY. Children under 5 free",
+    openingHours: "10:00–22:30, last entry 21:20; closed 1 January, occasionally closed or shortened at short notice",
+  },
 };
 
 export const provinces: Record<string, ProvinceTranslation> = {};

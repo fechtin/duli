@@ -127,6 +127,69 @@ export const destinations: Record<string, DestinationTranslation> = {
     ticket: "",
     openingHours: "The streets are open all day; restaurant hours vary; Kanteibyō 09:00–19:00",
   },
+  "hasedera": {
+    name: "Hase-dera Temple, Kamakura",
+    summary: "A temple built in terraces up a hillside facing Yuigahama beach, home to one of the largest wooden Kannon statues in Japan.",
+    story:
+      "Hase-dera is only a few minutes' walk from the Great Buddha, yet the mood is completely different. The temple climbs the slope in tiers: a pond and garden at the bottom, halfway up the Jizō hall with thousands of small Jizō statues placed by families in memory of children who died young or were never born, and at the top the Kannon hall. Inside stands a gilded wooden Eleven-faced Kannon more than 9 m tall; you have to stand right at its feet to make out the small faces crowning its head. Out on the terrace, the viewing platform looks straight down over Kamakura's rooftops to Yuigahama beach. On the lower level is the Benten-kutsu cave, its rock walls carved with the goddess Benzaiten and her attendants, the passage so low you have to stoop. In June the slope behind blooms solid with hydrangeas and people queue to get onto the flower path.",
+    facts: [
+      "The wooden Eleven-faced Kannon stands 9.18 m tall, among the largest wooden Buddhist statues in Japan.",
+      "According to temple tradition, Hase-dera was founded in 736.",
+      "The temple is the fourth of the 33 Bandō Kannon pilgrimage sites.",
+      "The walls of the Benten-kutsu cave are carved with the goddess Benzaiten and her attendants.",
+    ],
+    travelTips: [
+      "It is about a 5-minute walk from Hase station on the Enoden line; pair it with the Great Buddha nearby.",
+      "In hydrangea season in June the flower path usually needs a numbered ticket and a wait; arrive at 08:00 when the gate opens.",
+      "The ceiling of the Benten-kutsu cave is very low, so mind your head.",
+    ],
+    bestTime: "June and November–December",
+    visitDuration: "1.5 hours",
+    ticket: "400 JPY (elementary 200 JPY)",
+    openingHours: "08:00–16:30, gate closes 17:00; extended April–June to 08:00–17:00, gate closes 17:30",
+  },
+  "komachi-dori": {
+    name: "Komachi-dōri Street, Kamakura",
+    summary: "A narrow street running from Kamakura station up towards Tsurugaoka Hachimangū, packed with snack stalls, bakeries and souvenir shops.",
+    story:
+      "Leave Kamakura station by the east exit, pass under the red torii on the left, and you are on Komachi-dōri. The street runs about 350 m parallel to Wakamiya-ōji avenue up to near Tsurugaoka Hachimangū, lined on both sides with grilled rice cracker stalls, matcha ice cream, dried whitebait, pottery shops and cafes. In the early Meiji era this was a dirt track through rice fields; shops only began to appear after the Yokosuka line opened and Kamakura station was built in 1889, and after the 1923 Kantō earthquake many merchants from around the station moved here. At weekends it is so crowded you can only shuffle along. I like to walk up Komachi to shop and come back down the Dankazura path in the middle of Wakamiya-ōji for some air. One thing to remember: Kamakura asks visitors not to eat while walking in crowded places, so eat whatever you buy beside the stall.",
+    facts: [
+      "The street is about 350 m long, starting at the red torii beside the east exit of Kamakura station.",
+      "In the early Meiji era the area was rice fields; shops grew up after Kamakura station opened in 1889.",
+      "The Kamakura Komachi shopkeepers' association was founded in 1952.",
+      "In 2019 Kamakura passed an ordinance on manners in public places, asking people not to eat while walking in crowded spots.",
+    ],
+    travelTips: [
+      "Go before 10 or late in the afternoon on a weekday; at midday on weekends the street is close to gridlock.",
+      "Walk up via Komachi and back via the Dankazura path so you don't retrace your steps.",
+      "Many stalls have standing room inside; finish eating before you move on.",
+    ],
+    bestTime: "Year-round (weekdays)",
+    visitDuration: "1 hour",
+    ticket: "",
+    openingHours: "The street is open all day; shops typically open around 10:00 until early evening, varying by shop",
+  },
+  "hakone-open-air-museum": {
+    name: "The Hakone Open-Air Museum",
+    summary: "Japan's first open-air sculpture museum: works scattered over grassy hills in the Hakone mountains, plus a Picasso pavilion.",
+    story:
+      "Here the sculptures don't stand behind glass but under the sky: on lawns, against the hillside, one even floating on a pond. The museum opened in 1969 as Japan's first open-air sculpture museum, on about 7 hectares of hilly ground. A loop takes you past Henry Moore's reclining figures, human figures by Japanese sculptors, and an 18 m round tower clad entirely in stained glass — Gabriel Loire's 'Symphonic Sculpture' — with a spiral staircase inside and coloured light falling on every step. The Picasso Pavilion holds a collection of his ceramics and other works. Children will only want the 'Woods of Net', a multicoloured crocheted net hung inside a wooden pavilion for climbing. When your legs tire, there is a hot-water footbath right in the grounds. I like coming on a day of low cloud: mist drifting between the sculptures makes the place far stranger than on a sunny day.",
+    facts: [
+      "The museum opened on 6 September 1969 as Japan's first open-air sculpture museum.",
+      "The grounds cover about 70,000 m²; the sculptures may not be touched and most of the lawns are off limits.",
+      "Gabriel Loire's 'Symphonic Sculpture' tower is 18 m tall and made of about 480 panes of stained glass.",
+      "Ninotaira station on the Hakone Tozan railway was renamed Chōkoku-no-Mori station in 1972.",
+    ],
+    travelTips: [
+      "Take the Hakone Tozan railway to Chōkoku-no-Mori station and walk a few minutes; combine it with Ōwakudani the same day.",
+      "Tickets bought online are cheaper than at the counter (1,800 JPY instead of 2,000 JPY for adults).",
+      "From 6 to 11 December 2026 the main gallery is closed for an exhibition change; the stained-glass tower also has different entry hours in winter.",
+    ],
+    bestTime: "April–May and October–November",
+    visitDuration: "2 hours",
+    ticket: "2,000 JPY (high school and university 1,600 JPY; elementary and junior high 800 JPY; preschoolers free); cheaper online",
+    openingHours: "09:00–17:00, last entry 16:30, open all year",
+  },
 };
 
 export const provinces: Record<string, ProvinceTranslation> = {

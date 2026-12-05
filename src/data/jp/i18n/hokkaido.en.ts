@@ -130,6 +130,27 @@ export const destinations: Record<string, DestinationTranslation> = {
     ticket: "",
     openingHours: "Open all day; fireworks at 20:45 every night from 28 April to 31 October 2026 (cancelled in strong wind)",
   },
+  "hakodate-morning-market": {
+    name: "Hakodate Morning Market",
+    summary: "A seafood market right beside Hakodate station, where breakfast is a bowl of rice heaped with squid, crab, sea urchin and salmon roe.",
+    story:
+      "The Hakodate Morning Market began just after the war, in 1945, when farmers sold vegetables standing in front of the station; after a few moves it settled in 1956 on its present site next to Hakodate station. In its heyday in the early 1960s it had about 400 stalls and was called the city's kitchen. Today most customers are visitors, but the seafood is still worth seeking out: hairy crab, sea urchin, salmon roe and above all squid — Hakodate's emblematic fish. In the Ekini market there is a squid-fishing pool: you catch a live squid yourself and the stallholder slices it straight into translucent sashimi, the strips still moving on the plate. Donburi Yokochō gathers the seafood rice bowl restaurants, each with photos of every bowl outside. I go early, before 8, while the sellers are still calling out and the stock is full; towards noon many stalls start packing up.",
+    facts: [
+      "The market began in 1945, when farmers sold vegetables standing in front of Hakodate station.",
+      "The market moved to its present site in 1956.",
+      "In the early 1960s the market had about 400 stalls.",
+      "Squid is the emblematic fish of Hakodate city; the Ekini market has a live squid-fishing pool.",
+    ],
+    travelTips: [
+      "It is only a few minutes' walk from JR Hakodate station, handy for breakfast before catching a train.",
+      "Crab is priced by weight: ask the price clearly before letting the seller weigh or boil one.",
+      "Many stalls close on Wednesdays; some restaurants stay open later than the market stalls.",
+    ],
+    bestTime: "Year-round; early morning",
+    visitDuration: "1.5 hours",
+    ticket: "",
+    openingHours: "05:00 to about 14:00 (May–December), 06:00 to about 14:00 (January–April); hours and closing days vary by stall",
+  },
 };
 
 export const provinces: Record<string, ProvinceTranslation> = {
