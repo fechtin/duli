@@ -402,9 +402,18 @@ if (propose) {
     await sleep(60);
   }
 
-  writeFileSync(queuePath, JSON.stringify(queue, null, 1));
+  // Merge, never overwrite: the queue is the reviewer's pending work. A narrow run (ONLY=…, one
+  // country, or a Pexels-only pass that finds nothing) used to replace the whole file and silently
+  // drop every destination still waiting for review. Entries this run looked at are replaced (or
+  // removed, if it found nothing); everything else stays.
+  const looked = new Set(places.map((d) => d.id));
+  const kept = existsSync(queuePath)
+    ? JSON.parse(readFileSync(queuePath, "utf8")).filter((q) => !looked.has(q.id))
+    : [];
+  writeFileSync(queuePath, JSON.stringify([...kept, ...queue], null, 1));
   const total = queue.reduce((n, q) => n + q.candidates.length, 0);
   console.log(`\n[fetch-images] ${queue.length} điểm đến · ${total} ứng viên → tasks/review-queue.json`);
+  if (kept.length) console.log(`  · giữ nguyên ${kept.length} điểm đang chờ duyệt từ lượt trước`);
   console.log("  duyệt bằng:  npm run review");
   process.exit(0);
 }

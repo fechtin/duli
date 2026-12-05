@@ -241,7 +241,12 @@ hai nhánh và fallback im lặng về VN.
         Ngày giao: VN 88→97%, KR 97→99%, JP 55→89%. ENGINE_VERSION "3".
   - [x] Trip patterns (1e89d22): 26 nhóm / 9 hub (`src/data/patterns/jp.ts`), ~75 lịch trình đọc
         2026-12-05. Cặp cùng ngày: 52% → 80%.
-        Ứng viên điểm đến (ghép mạnh nhưng chưa có trong atlas): Sannenzaka/Ninenzaka (8), Yasaka (6),
+        → 24 điểm dưới đây ĐÃ THÊM (6ec761b, 153→177) và nối vào pattern (fb779d4, 26→45 nhóm,
+        cặp cùng ngày 52%→72%). Chưa xác nhận trên trang nhà vận hành: giá Shibuya Sky (GoTokyo),
+        giờ tiệm Komachi-dōri/Shinsaibashi/Kuromon (giờ thường lệ), vé chung 3 nơi Kōfuku-ji. Sắp đổi:
+        tháp Kōfuku-ji trong nhà che đến ~FY2033; Hakone Open-Air Museum đóng gallery chính 6–11/12/2026;
+        núi Tokachi tăng giám sát (16/11/2026) gần thác Shirahige.
+        Ứng viên điểm đến (ghép mạnh nhưng chưa có trong atlas, nay đã thêm): Sannenzaka/Ninenzaka (8), Yasaka (6),
         Togetsukyo, Pontocho (6), Shinsaibashi (5), Kuromon, Hozenji; Harajuku/Takeshita (9), Tokyo
         Tower, Tochō observatory, Ginza (6), Shibuya Sky, Yoyogi; Hasedera, Komachi-dori, Hakone
         Open-Air Museum; Shikisai-no-oka, Shirahige Falls, Hakodate morning market; Kouri Island;
