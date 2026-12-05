@@ -261,7 +261,8 @@ if (suspect.length) {
   }
 }
 
-const total = Object.keys(resolved).length;
+// The manifest holds every country; count only what this run swept, or `--country=jp` reads 670/193.
+const total = corpus.filter(({ entry }) => resolved[entry.id]).length;
 console.log(
   `\n${total}/${corpus.length} entries have a Google place id` +
     `, ${corpus.length - total} fall back to a coordinate pin` +
