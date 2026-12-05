@@ -253,5 +253,5 @@ hai nhánh và fallback im lặng về VN.
         Kofuku-ji, Naramachi; Meriken Park; Kokoen (cạnh Himeji).
         Hạn chế còn lại: engine chỉ đi đường bộ → đông Hokkaido (Kushiro/Shiretoko) không tới sau
         Hakodate; Okinawa 3 ngày chỉ ra 1; Hiroshima↔Matsuyama vượt biển không có notice waterCrossing.
-  - [ ] Place id Google (HỎI trước khi dùng key).
+  - [x] Place id Google — fd6f07c, 193/193 (170 sweep + 23 tay theo quy tắc vùng/alias), ~215 lượt gọi. Key nằm ở `../vivel/.env`, chạy bằng `node --env-file=../vivel/.env`.
 - [ ] 7. Seed D1, sitemap, check:*, ảnh chụp mobile + desktop, deploy.
