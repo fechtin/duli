@@ -149,7 +149,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     bestTime: "Year-round; early morning",
     visitDuration: "1.5 hours",
     ticket: "",
-    openingHours: "05:00 to about 14:00 (May–December), 06:00 to about 14:00 (January–April); hours and closing days vary by stall",
+    openingHours: "06:00–14:00 (from 05:00 May–December); hours and closing days vary by stall",
   },
 };
 

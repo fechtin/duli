@@ -148,7 +148,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     bestTime: "연중, 이른 아침",
     visitDuration: "1.5시간",
     ticket: "",
-    openingHours: "05:00~14:00쯤(5~12월), 06:00~14:00쯤(1~4월). 영업시간과 휴무일은 가게마다 다름",
+    openingHours: "06:00~14:00(5~12월은 05:00부터). 영업시간과 휴무일은 가게마다 다름",
   },
 };
 

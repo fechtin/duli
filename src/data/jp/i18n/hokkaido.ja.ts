@@ -148,7 +148,7 @@ export const destinations: Record<string, DestinationTranslation> = {
     bestTime: "通年、早朝",
     visitDuration: "1.5時間",
     ticket: "",
-    openingHours: "05:00〜14:00過ぎ（5〜12月）、06:00〜14:00過ぎ（1〜4月）。営業時間・定休日は店舗により異なる",
+    openingHours: "06:00〜14:00（5〜12月は05:00から）。営業時間・定休日は店舗により異なる",
   },
 };
 

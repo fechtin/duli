@@ -232,7 +232,7 @@ export const hokkaidoDestinations: Destination[] = [
     bestTime: "Quanh năm; sáng sớm",
     visitDuration: "1,5 giờ",
     ticket: "",
-    openingHours: "05:00 đến khoảng 14:00 (tháng 5–12), 06:00 đến khoảng 14:00 (tháng 1–4); giờ và ngày nghỉ tuỳ từng gian",
+    openingHours: "06:00–14:00 (tháng 5–12 mở từ 05:00); giờ và ngày nghỉ tuỳ từng gian",
     badges: ["popular", "verified"],
     tags: ["chợ", "hải sản", "breakfast", "ẩm thực"],
     nearby: ["mount-hakodate", "goryokaku"],
