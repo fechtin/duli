@@ -235,5 +235,18 @@ hai nhánh và fallback im lặng về VN.
         (fold bỏ chữ không-Latin, truy vấn bản địa dùng tên tiếng Việt, ngưỡng 5 ký tự).
         Còn thiếu 12: tebasaki, masu-zushi, echizen-crab, kanazawa-oden, akashiyaki, matsuba-crab,
         fugu, taimeshi, mentaiko, kurobuta, goya-champuru, kiritanpo → Pexels (hỏi trước) hoặc AI (050).
-  - [ ] Place id Google, trip patterns.
+  - [x] Engine nhiều base trong một tỉnh (7fa3cb2): Hokkaido 12 điểm ra trip 1 ngày → map phân ngày
+        và id route theo slug tỉnh, chặng đầu ngày chuyển bị giới hạn day-trip, ngày chuyển 1 điểm bị
+        cắt, approxKm không nhân cos(lat). Ăn trưa khi đến nơi. Sweep chạy mọi atlas (`… jp`).
+        Ngày giao: VN 88→97%, KR 97→99%, JP 55→89%. ENGINE_VERSION "3".
+  - [x] Trip patterns (1e89d22): 26 nhóm / 9 hub (`src/data/patterns/jp.ts`), ~75 lịch trình đọc
+        2026-12-05. Cặp cùng ngày: 52% → 80%.
+        Ứng viên điểm đến (ghép mạnh nhưng chưa có trong atlas): Sannenzaka/Ninenzaka (8), Yasaka (6),
+        Togetsukyo, Pontocho (6), Shinsaibashi (5), Kuromon, Hozenji; Harajuku/Takeshita (9), Tokyo
+        Tower, Tochō observatory, Ginza (6), Shibuya Sky, Yoyogi; Hasedera, Komachi-dori, Hakone
+        Open-Air Museum; Shikisai-no-oka, Shirahige Falls, Hakodate morning market; Kouri Island;
+        Kofuku-ji, Naramachi; Meriken Park; Kokoen (cạnh Himeji).
+        Hạn chế còn lại: engine chỉ đi đường bộ → đông Hokkaido (Kushiro/Shiretoko) không tới sau
+        Hakodate; Okinawa 3 ngày chỉ ra 1; Hiroshima↔Matsuyama vượt biển không có notice waterCrossing.
+  - [ ] Place id Google (HỎI trước khi dùng key).
 - [ ] 7. Seed D1, sitemap, check:*, ảnh chụp mobile + desktop, deploy.
